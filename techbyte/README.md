@@ -11,7 +11,7 @@ TechByte Advisor is a PC build advisor: software that helps a customer end up wi
 | **Parts Picker** | Pick each part yourself. A warning shows as soon as two parts do not work together. |
 | **Check** | Every compatibility check in plain words, with a button to swap in a part that fixes each problem. |
 | **Summary** | The full parts list with the price and reason for each part, the total with tax, the storage choice, the display cable, and RAID 1 for businesses. |
-| **Build Game** | PC shop game with a start screen, 3 levels (one per customer, each harder), a score, 3 tries per level, and an end screen with the final score. |
+| **Build Game** | Simple PC shop card game. Three customers, each harder. Tap the right part; a wrong part costs a heart and shows why. Score, streaks, start screen, and an end screen with the final score. |
 | **Workflow** | The steps that run on every customer message, a ticket log, and a follow-up message draft. |
 | **Settings** | The chatbot's instructions and knowledge file, editable in the browser. |
 

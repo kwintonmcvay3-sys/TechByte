@@ -27,10 +27,11 @@ The final build summary: the full parts list, the price and reason for each part
 
 ## Build Game
 1. Read the start screen and press **Start the game**.
-2. Each level is a customer: office worker, then gamer, then small business. Each one is harder.
-3. Click a slot on the bench, then pick a part from the shelf. Press **Power on**.
-4. The startup screen checks each part in order. A wrong part fails and tells you why.
-5. You get 3 tries per customer. Finish all three to win. Run out of tries and the game is over. The end screen shows your final score.
+2. Three customers come in, one at a time: Dana (office worker, easy), Marcus (gamer, medium), and Bright Smile Dental (small business, hard).
+3. The customer says what they need. Tap the right part out of the cards.
+4. Right part: +100 points, plus a bonus for a streak. Wrong part: you lose a heart and the card tells you why it does not work.
+5. When the PC is done, it powers on and runs every check. You get 50 bonus points for each heart left.
+6. Lose all 3 hearts and the customer walks out (game over). Finish all 3 customers to win. The end screen shows your final score and rank.
 
 ## Settings
 Shows the chatbot's instructions and knowledge file. You can edit and test them in your browser. Press **Restore original files** to undo.

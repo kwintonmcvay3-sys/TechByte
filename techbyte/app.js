@@ -460,88 +460,162 @@ function renderSummary(){
 }
 
 // ================= Build game =================
+// One customer at a time. Each step asks for one part. Tap the right card.
+const NONE={none:true,name:"No part",spec:"Leave this empty",price:0};
 const LEVELS=[
-  {who:"Office worker on a budget",name:"Dana",brief:"Dana works from home: email, spreadsheets, and video calls. Build a PC that starts up and scores at least 45 for everyday work, using $600 or less in parts.",budget:600,goal:["work",45],raid:false},
-  {who:"Gamer",name:"Marcus",brief:"Marcus is a senior who saved up for his first gaming PC. Reach a 1080p gaming score of 70 or higher for $1,300 or less in parts. Watch the power supply cables.",budget:1300,goal:["g1080",70],raid:false},
-  {who:"Small business that cannot lose its files",name:"Bright Smile Dental",brief:"The front desk PC holds every patient appointment. Score at least 60 for everyday work, protect the files with a RAID 1 mirror (two hard drives), and spend $1,000 or less in parts.",budget:1000,goal:["work",60],raid:true}
+  {name:"Dana",who:"Office worker on a budget",av:"D",cls:"a1",budget:600,
+   hello:"Hi! I work from home: email, spreadsheets, and video calls. I do not want to spend a lot.",
+   given:["ssd_500","igpu","psu_500","case_office"],
+   steps:[
+    {cat:"cpu",say:"First the brain of the PC. I really do not want to buy a graphics card.",q:"Pick Dana's processor",
+     opts:[["cpu_i3",1,"Four cores are plenty for office work, and it has built-in graphics and a cooler in the box."],
+           ["cpu_5600",0,"The Ryzen 5 5600 has no built-in graphics. Without a graphics card, Dana's screen would stay blank."],
+           ["cpu_9800x3d",0,"$449 is most of Dana's $600 budget, and it does not come with a cooler. Way more than office work needs."]]},
+    {cat:"board",say:"Now the motherboard. Everything plugs into it.",q:"Pick the motherboard that fits the i3",
+     opts:[["mb_b650",0,"This board has an AM5 socket, but the i3 uses LGA1700. The pins do not line up, so the processor will not fit."],
+           ["mb_h610",1,"Same LGA1700 socket as the i3, so the processor fits."],
+           ["mb_b550",0,"This board has an AM4 socket, but the i3 needs LGA1700. The processor will not fit."]]},
+    {cat:"ram",say:"I keep about 30 browser tabs open. Is that bad?",q:"Pick the memory",
+     opts:[["ram_d5_16",0,"The H610M board only takes DDR4. A DDR5 stick has its notch in a different place, so it will not go in the slot."],
+           ["ram_d5_32",0,"The board only takes DDR4, so this will not fit. It would also cost $480, almost all of Dana's budget."],
+           ["ram_d4_16",1,"The board takes DDR4, and 16GB handles lots of tabs. Two sticks work together and run faster than one."]]},
+    {cat:"cable",say:"Last thing. How do I hook up my monitor?",q:"Pick the display cable",
+     opts:[["cable_hdmi",1,"The picture comes from the motherboard's HDMI port, and almost every monitor has HDMI. One cable carries picture and sound."],
+           ["cable_usbc",0,"This motherboard has no USB-C video port, so a USB-C cable has nowhere to plug in."]]}]},
+  {name:"Marcus",who:"Gamer",av:"M",cls:"a2",budget:2200,
+   hello:"I just got a 1440p 165Hz monitor and I want max settings in every game!",
+   given:["ssd_1tb","case_207"],
+   steps:[
+    {cat:"cpu",say:"Give me a fast gaming processor.",q:"Pick Marcus's processor",
+     opts:[["cpu_i3",0,"Only four cores, made for office work. It would hold back a 1440p gaming PC."],
+           ["cpu_7800x3d",1,"Its extra game cache makes it one of the fastest gaming chips, and it fits the budget."],
+           ["cpu_9800x3d",0,"Great chip, but its $449 price pushes the full build over Marcus's $2,200 budget."]]},
+    {cat:"cooler",say:"Does the processor need anything else?",q:"Does it need a cooler?",
+     opts:[["none",0,"The 7800X3D does not come with a cooler. Without one it overheats and shuts off in seconds."],
+           ["cool_pa120",1,"The 7800X3D has no cooler in the box. This quiet air cooler keeps it from overheating."]]},
+    {cat:"board",say:"Now the motherboard.",q:"Pick the motherboard that fits the 7800X3D",
+     opts:[["mb_h610",0,"LGA1700 is the socket for Intel chips. The AMD 7800X3D needs an AM5 socket."],
+           ["mb_b550",0,"AM4 is AMD's older socket. The 7800X3D needs AM5, so it will not fit."],
+           ["mb_b650",1,"AM5 socket, the same as the 7800X3D, and it fits the big case."]]},
+    {cat:"ram",say:"How much memory for gaming?",q:"Pick the memory",
+     opts:[["ram_d5_32",1,"AM5 boards take DDR5, and 32GB is right for a high end gaming PC."],
+           ["ram_d4_32",0,"The B650 board only takes DDR5. DDR4 sticks will not fit the slots."]]},
+    {cat:"gpu",say:"This is the big one. Max settings at 1440p!",q:"Pick the graphics",
+     opts:[["igpu",0,"Built-in graphics are fine for email, but nowhere near strong enough for max settings games."],
+           ["gpu_b570",0,"A good 1080p card, but too weak for max settings at 1440p."],
+           ["gpu_9070xt",1,"Runs 1440p at max settings with 16GB of video memory. A gaming budget should go here."]]},
+    {cat:"psu",say:"Will the power supply handle all of that?",q:"Pick the power supply",
+     opts:[["psu_500",0,"The parts use about 541 watts. A 500 watt supply would shut the PC off in the middle of a game."],
+           ["psu_650",0,"Too weak: these parts need about 700 watts with safe room. It also has only one 8-pin cable, and the 9070 XT needs two."],
+           ["psu_850",1,"850 watts leaves safe room over the 541 watts the parts use, and it has the two 8-pin cables the card needs."]]},
+    {cat:"cable",say:"My monitor runs at 165Hz. Which cable?",q:"Pick the display cable",
+     opts:[["cable_usbc",0,"The 9070 XT has HDMI and DisplayPort but no USB-C port."],
+           ["cable_dp",1,"DisplayPort handles high refresh rates like 165Hz. Plug it into the graphics card, not the motherboard."]]}]},
+  {name:"Bright Smile Dental",who:"Small business that cannot lose its files",av:"B",cls:"a3",budget:1000,
+   hello:"Our front desk PC holds every patient appointment. We can NOT lose those files, and the PC has to fit under the counter.",
+   given:["ssd_500","igpu","psu_500","case_office"],
+   steps:[
+    {cat:"cpu",say:"We run scheduling software on two monitors. No graphics card, please.",q:"Pick the processor",
+     opts:[["cpu_5600",0,"No built-in graphics. The office would have to buy a graphics card just to see the screen."],
+           ["cpu_8600g",1,"Six cores and strong built-in graphics that can run two monitors, with a cooler in the box."],
+           ["cpu_9800x3d",0,"A $449 gaming chip with no cooler. It is too much for a front desk and pushes the build over budget."]]},
+    {cat:"board",say:"Remember, it has to fit in our small case.",q:"Pick the motherboard",
+     opts:[["mb_b650",0,"Right socket, but it is a full size ATX board. It will not fit the compact micro ATX case under the counter."],
+           ["mb_h610",0,"LGA1700 is for Intel chips. The 8600G needs an AM5 socket."],
+           ["mb_b650m",1,"AM5 socket for the 8600G, and it is micro ATX, so it fits the small case."]]},
+    {cat:"ram",say:"Memory, please.",q:"Pick the memory",
+     opts:[["ram_d4_16",0,"The B650M board only takes DDR5. DDR4 will not fit the slots."],
+           ["ram_d5_16",1,"DDR5 matches the board, and fast memory also helps the built-in graphics."]]},
+    {cat:"hdd",say:"If a drive dies, we cannot lose a single appointment.",q:"Where should the patient files live?",
+     opts:[["ssd_2tb",0,"That is still one drive. If it dies, every file on it is gone."],
+           ["hdd_raid2",1,"RAID 1 mirror: every file is saved on both drives. If one dies, the other still has every appointment."],
+           ["none",0,"Then the files live only on the one small SSD. One dead drive and every appointment is lost."]]},
+    {cat:"cable",say:"And to plug in the monitor?",q:"Pick the display cable",
+     opts:[["cable_usbc",0,"The B650M board has HDMI and DisplayPort but no USB-C video port."],
+           ["cable_hdmi",1,"The picture comes from the motherboard's HDMI port, which almost every monitor has."]]}]}
 ];
-const SCORE_NAMES={work:"Everyday work",g1080:"1080p gaming",g1440:"1440p gaming"};
-const TRIES=3;
-const sim={slots:{},pick:"case",booted:false,timer:null,running:false};
-const game={phase:"start",level:0,tries:TRIES,score:0,results:[],done:false};
+const HEARTS=3;
+const game={phase:"start",level:0,step:0,hearts:HEARTS,score:0,streak:0,picked:[],wrong:[],results:[],busy:false};
+const part=id=>id==="none"?NONE:P[id];
 function renderGame(){
   $("gStart").hidden=game.phase!=="start"; $("gPlay").hidden=game.phase!=="play"; $("gEnd").hidden=game.phase!=="end";
-  if(game.phase==="play") renderSim();
+  if(game.phase==="play") renderPlay();
   if(game.phase==="end") renderEnd();
 }
-function simTile(k){const id=sim.slots[k]; const p=id?P[id]:null; const opt=OPTIONAL_SLOTS.includes(k);
-  return `<button type="button" class="tile ${p?"full":""} ${sim.pick===k?"sel":""} t-${k}" data-slot="${k}"><span class="cat">${esc(CATS[k])}${opt?" (if needed)":""}</span><span class="tname">${p?esc(p.name):"Empty slot"}</span><span class="tprice">${p?money(p.price):"Choose a part"}</span></button>`;}
-function renderSim(){
-  const L=LEVELS[game.level];
-  $("gLevel").textContent=`Level ${game.level+1} of ${LEVELS.length}`;
-  $("gWho").textContent=`Customer: ${L.name} (${L.who})`;
-  $("brief").textContent=L.brief;
-  $("gTries").textContent=`Tries left: ${game.tries}`;
-  $("gScore").textContent=`Score: ${game.score}`;
-  const cost=simCost(sim.slots);
+function lvlItems(){const L=LEVELS[game.level]; return L.given.concat(game.picked.filter(id=>id!=="none"));}
+function renderPlay(){
+  const L=LEVELS[game.level]; const done=game.step>=L.steps.length; const S=done?null:L.steps[game.step];
+  $("gLevel").textContent=`Customer ${game.level+1} of ${LEVELS.length}`;
+  $("gHearts").innerHTML=Array.from({length:HEARTS},(_,i)=>`<span class="heart ${i<game.hearts?"on":""}">&#9829;</span>`).join("");
+  $("gHearts").setAttribute("aria-label",`${game.hearts} of ${HEARTS} hearts left`);
+  $("gScore").textContent=`${game.score} pts`;
+  $("gAvatar").textContent=L.av; $("gAvatar").className="avatar "+L.cls;
+  $("gName").textContent=L.name; $("gWho").textContent=L.who;
+  $("gSay").textContent=done?"That is everything I need. Let's turn it on!":(game.step===0?L.hello+" "+S.say:S.say);
+  $("gQ").textContent=done?"":S.q;
+  $("gStreak").textContent=game.streak>=2?`Streak x${game.streak}`:"";
+  $("gStep").textContent=done?"Done":`Part ${game.step+1} of ${L.steps.length}`;
+  $("gOpts").innerHTML=done?"":S.opts.map(([id])=>{const p=part(id); const w=game.wrong.includes(id);
+    return `<button type="button" class="ocard ${w?"wrong":""}" data-opt="${id}" ${w||game.busy?"disabled":""}><span class="cat">${esc(CATS[S.cat])}</span><b>${esc(p.name)}</b><span class="spec">${esc(p.spec)}</span><span class="price">${id==="none"?"":money(p.price)}</span>${w?`<span class="wtag">Wrong part</span>`:""}</button>`;}).join("");
+  // their PC
+  const items=lvlItems(); const cost=items.reduce((s,id)=>s+P[id].price,0);
   const pct=Math.min(100,Math.round(cost/L.budget*100)); $("meterBar").style.width=pct+"%"; $("meterBar").className=cost>L.budget?"over":"";
-  $("meterText").textContent=`${money(cost)} of ${plainMoney(L.budget)} budget spent`+(cost>L.budget?`, ${money(cost-L.budget)} over`:"");
-  $("tower").innerHTML=SLOTS.map(simTile).join("");
-  const list=Object.entries(P).filter(([,p])=>p.cat===sim.pick);
-  $("shelfTitle").textContent="Parts shelf: "+CATS[sim.pick];
-  $("shelf").innerHTML=list.map(([id,p])=>`<button type="button" class="part ${sim.slots[sim.pick]===id?"on":""}" data-part="${id}" ${game.done?"disabled":""}><span><b>${esc(p.name)}</b><br><span class="spec">${esc(p.spec)}</span></span><span class="price">${money(p.price)}</span></button>`).join("")+(sim.slots[sim.pick]&&!game.done?`<button type="button" class="btn ghost" data-part="">Remove this part</button>`:"");
-  $("toAdvisor").disabled=!sim.booted;
-  $("powerOn").disabled=game.done||sim.running; $("simClear").disabled=game.done||sim.running;
+  $("meterText").textContent=`${money(cost)} of ${plainMoney(L.budget)} budget`;
+  const cats=SLOTS.filter(c=>L.given.some(id=>P[id].cat===c)||L.steps.some(s=>s.cat===c));
+  $("gSlots").innerHTML=cats.map(c=>{const id=items.find(x=>P[x].cat===c); const now=S&&S.cat===c&&!id; const skipped=!id&&game.picked.includes("none")&&L.steps.findIndex(s=>s.cat===c)<game.step;
+    return `<div class="slot ${id?"full":""} ${now?"now":""}"><span class="cat">${esc(CATS[c])}</span><span class="sname">${id?esc(P[id].name):now?"Picking now...":skipped?"None":"Empty"}</span></div>`;}).join("");
+  $("gPcTitle").textContent=`${L.name}'s PC`;
 }
-function simInvalidate(){ sim.booted=false; clearTimeout(sim.timer); sim.running=false; $("post").textContent="Parts changed. Press Power on to test the build."; $("simResult").innerHTML=""; }
-function powerOn(){
-  if(game.done||sim.running) return;
-  clearTimeout(sim.timer); sim.running=true; renderSim();
-  const checks=simChecks(sim.slots); const post=$("post"); post.textContent="TechByte Build Bench\nStarting self test...\n"; $("simResult").innerHTML="";
-  const firstFail=checks.findIndex(c=>!c.ok); const shown=firstFail===-1?checks:checks.slice(0,firstFail+1);
-  let i=0;
+function pickPart(id){
+  if(game.busy) return;
+  const L=LEVELS[game.level]; const S=L.steps[game.step]; const opt=S.opts.find(o=>o[0]===id); if(!opt) return;
+  const good=!!opt[1];
+  if(good){
+    game.streak++; const pts=100+(game.streak>=2?20*(game.streak-1):0); game.score+=pts;
+    game.picked.push(id); game.step++; game.wrong=[];
+    $("gFeed").innerHTML=`<div class="feed good pop"><b>Correct! +${pts}${game.streak>=2?` (streak x${game.streak})`:""}</b><p>${esc(opt[2])}</p></div>`;
+    renderPlay();
+    if(game.step>=L.steps.length) bootLevel();
+  }else{
+    game.streak=0; game.hearts--; game.wrong.push(id);
+    $("gFeed").innerHTML=`<div class="feed bad shake"><b>Wrong part. It does not work.</b><p>${esc(opt[2])}</p>${game.hearts>0?`<p class="spec">${game.hearts} ${game.hearts===1?"heart":"hearts"} left. Try another card.</p>`:""}</div>`;
+    renderPlay();
+    if(game.hearts<=0){
+      game.busy=true; game.results.push({level:game.level,passed:false,pts:0});
+      $("gFeed").innerHTML+=`<div class="feed bad"><b>Out of hearts. ${esc(L.name)} walked out of the shop.</b><div class="row" style="margin-top:8px"><button class="btn" type="button" id="gOver">See your final score</button></div></div>`;
+      $("gOver").onclick=()=>{game.phase="end";renderGame();};
+      renderPlay();
+    }
+  }
+}
+function bootLevel(){
+  const L=LEVELS[game.level]; game.busy=true;
+  const res=checkBuild(lvlItems().map(id=>({id}))); const box=$("gBoot");
+  box.innerHTML=`<h4 class="lbl">Power on</h4><pre class="post" id="gPost">Starting ${esc(L.name)}'s PC...\n</pre>`;
+  const post=$("gPost"); let i=0;
   const next=()=>{
-    if(i<shown.length){const c=shown[i++]; post.textContent+=`[${c.ok?" OK ":"FAIL"}] ${c.label}: ${c.text}\n`; post.scrollTop=post.scrollHeight; sim.timer=setTimeout(next,PAUSE?260:0); return;}
-    const ok=firstFail===-1; sim.booted=ok; sim.running=false;
-    post.textContent+=ok?"\nSelf test passed. Loading Windows... Welcome!":"\nThe PC did not start.";
-    post.scrollTop=post.scrollHeight; simFinish(ok,checks);
+    if(i<res.length){const c=res[i++]; post.textContent+=`[${c.ok?" OK ":"FAIL"}] ${c.label}\n`; post.scrollTop=post.scrollHeight; setTimeout(next,PAUSE?170:0); return;}
+    const bonus=50*game.hearts; game.score+=bonus;
+    const levelPts=game.score-game.results.reduce((s,r)=>s+r.pts,0);
+    game.results.push({level:game.level,passed:true,pts:levelPts,hearts:game.hearts});
+    post.textContent+=`\nIt works! Welcome to Windows.`;
+    const last=game.level===LEVELS.length-1;
+    $("gFeed").innerHTML+=`<div class="feed good pop"><b>${esc(L.name)} is happy! +${bonus} bonus for ${game.hearts} ${game.hearts===1?"heart":"hearts"} left</b><p>This customer earned you ${levelPts} points.</p><div class="row" style="margin-top:8px"><button class="btn big" type="button" id="gNext">${last?"See your final score":"Next customer"}</button></div></div>`;
+    $("gQ").textContent=`${L.name}'s PC works!`;
+    $("gNext").onclick=()=>{ if(last){game.phase="end";renderGame();} else {Object.assign(game,{level:game.level+1,step:0,hearts:HEARTS,streak:0,picked:[],wrong:[],busy:false}); $("gFeed").innerHTML=""; $("gBoot").innerHTML=""; renderGame(); window.scrollTo(0,0);} };
+    $("gScore").textContent=`${game.score} pts`;
   };
   next();
 }
-function simFinish(ok,checks){
-  const L=LEVELS[game.level]; const cost=simCost(sim.slots); const sc=simScores(sim.slots);
-  const hit=ok&&sc[L.goal[0]]>=L.goal[1]; const inBudget=cost<=L.budget; const raidOk=!L.raid||(sim.slots.hdd&&P[sim.slots.hdd].raid);
-  const pass=ok&&hit&&inBudget&&raidOk;
-  const list=[[ok,"The PC starts up"],[hit,`${SCORE_NAMES[L.goal[0]]} score: ${ok?sc[L.goal[0]]:0} (goal ${L.goal[1]})`],[inBudget,`Parts cost ${money(cost)} (budget ${plainMoney(L.budget)})`]].concat(L.raid?[[!!raidOk,"Files protected with a RAID 1 mirror"]]:[]);
-  const goalList=`<ul class="goal">${list.map(([g,t])=>`<li class="${g?"":"no"}">${esc(t)}</li>`).join("")}</ul>`;
-  const bars=ok?Object.keys(SCORE_NAMES).map(k=>`<div class="bar"><span>${SCORE_NAMES[k]}</span><div class="track"><div style="width:${sc[k]}%"></div></div><b>${sc[k]}</b></div>`).join(""):"";
-  if(pass){
-    const left=game.tries-1; const pts=200+50*left+Math.floor((L.budget-cost)/10);
-    game.score+=pts; game.done=true; game.results.push({level:game.level,passed:true,pts,cost,triesUsed:TRIES-left});
-    const last=game.level===LEVELS.length-1;
-    $("simResult").innerHTML=`<div class="result good"><h4>Customer happy! +${pts} points</h4><p>${esc(L.name)} takes the PC home. 200 for the build, ${50*left} for ${left} unused ${left===1?"try":"tries"}, and ${Math.floor((L.budget-cost)/10)} for staying ${money(L.budget-cost)} under budget.</p>${goalList}${bars}<div class="row"><button class="btn" type="button" id="gNext">${last?"See the final score":"Next customer"}</button></div></div>`;
-    $("gNext").onclick=()=>{ if(last){game.phase="end";renderGame();} else {game.level++;game.tries=TRIES;game.done=false;sim.slots={};sim.pick="case";sim.booted=false;$("post").textContent="Add parts, then press Power on.";$("simResult").innerHTML="";renderGame();} };
-  }else{
-    game.tries--;
-    const why=!ok?checks.find(c=>!c.ok).text:!hit?(L.goal[0]==="work"?"The build starts, but it is too slow for this customer. A faster processor or more memory raises the everyday work score.":"The build starts, but the gaming score is too low. The graphics card matters most for gaming."):!raidOk?"The build works, but this business cannot lose its files. Add the RAID 1 hard drive pair.":"The build works, but it costs more than the customer can spend. Find cheaper parts that still meet the goal.";
-    if(game.tries<=0){
-      game.results.push({level:game.level,passed:false,pts:0,cost,triesUsed:TRIES}); game.done=true;
-      $("simResult").innerHTML=`<div class="result bad"><h4>Out of tries</h4><p>${esc(why)}</p>${goalList}<div class="row"><button class="btn" type="button" id="gOver">See the final score</button></div></div>`;
-      $("gOver").onclick=()=>{game.phase="end";renderGame();};
-    }else{
-      $("simResult").innerHTML=`<div class="result bad"><h4>${ok?"Not what the customer needs":"It did not start"}</h4><p>${esc(why)}</p>${goalList}${bars}<p class="spec">${game.tries} ${game.tries===1?"try":"tries"} left. Fix the build and press Power on again.</p></div>`;
-    }
-  }
-  renderSim();
-}
 function renderEnd(){
   const won=game.results.length===LEVELS.length&&game.results.every(r=>r.passed);
-  $("gEndTitle").textContent=won?"You win! Every customer is happy.":"Game over";
-  $("gEndSub").textContent=won?"You built three PCs that start up, meet each customer's goal, and stay in budget.":`You ran out of tries on level ${game.results.length}. Every wrong part on the startup screen showed why it failed, so try again with what you learned.`;
+  $("gEndTitle").textContent=won?"You win! Every customer went home happy.":"Game over";
+  $("gEndSub").textContent=won?"You picked parts that fit each customer's needs and work together.":"A customer walked out. Every wrong card told you why it did not work, so try again and beat your score.";
   $("gFinal").textContent=game.score;
-  $("gTable").innerHTML=`<thead><tr><th>Level</th><th>Customer</th><th>Result</th><th>Parts cost</th><th>Points</th></tr></thead><tbody>${LEVELS.map((L,i)=>{const r=game.results.find(x=>x.level===i);return `<tr><td>${i+1}</td><td>${esc(L.who)}</td><td>${r?(r.passed?`<span class="pill good">Passed in ${r.triesUsed} ${r.triesUsed===1?"try":"tries"}</span>`:`<span class="pill bad">Out of tries</span>`):`<span class="pill note">Not reached</span>`}</td><td class="mono">${r?money(r.cost):"-"}</td><td class="mono">${r?r.pts:0}</td></tr>`;}).join("")}</tbody>`;
+  const s=game.score; $("gRank").textContent="Rank: "+(won&&s>=2200?"Master Builder":won&&s>=1800?"Pro Builder":won?"Shop Tech":s>=800?"Apprentice":"Rookie");
+  $("gTable").innerHTML=`<thead><tr><th>Customer</th><th>Needed</th><th>Result</th><th>Points</th></tr></thead><tbody>${LEVELS.map((L,i)=>{const r=game.results.find(x=>x.level===i);return `<tr><td>${esc(L.name)}</td><td>${esc(L.who)}</td><td>${r?(r.passed?`<span class="pill good">Happy, ${r.hearts} ${r.hearts===1?"heart":"hearts"} left</span>`:`<span class="pill bad">Walked out</span>`):`<span class="pill note">Not reached</span>`}</td><td class="mono">${r?r.pts:0}</td></tr>`;}).join("")}</tbody>`;
 }
-function gameReset(){Object.assign(game,{phase:"play",level:0,tries:TRIES,score:0,results:[],done:false}); sim.slots={}; sim.pick="case"; sim.booted=false; $("post").textContent="Add parts, then press Power on."; $("simResult").innerHTML=""; renderGame();}
+function gameReset(){Object.assign(game,{phase:"play",level:0,step:0,hearts:HEARTS,score:0,streak:0,picked:[],wrong:[],results:[],busy:false}); $("gFeed").innerHTML=""; $("gBoot").innerHTML=""; renderGame();}
 
 // ================= Instructions and knowledge editor =================
 function store(k,v){try{if(v==null) localStorage.removeItem(k); else localStorage.setItem(k,v);}catch(_){}}
@@ -615,20 +689,7 @@ $("smEdit").addEventListener("click",()=>{ const c=state.current; if(!c) return;
 // game
 $("gBegin").addEventListener("click",gameReset);
 $("gAgain").addEventListener("click",gameReset);
-$("tower").addEventListener("click",e=>{const b=e.target.closest("[data-slot]"); if(!b) return; sim.pick=b.dataset.slot; renderSim();});
-$("shelf").addEventListener("click",e=>{const b=e.target.closest("[data-part]"); if(!b||game.done) return; const id=b.dataset.part; if(id) sim.slots[sim.pick]=id; else delete sim.slots[sim.pick];
-  if(id){const i=SLOTS.indexOf(sim.pick); const skip=k=>OPTIONAL_SLOTS.includes(k)&&!(k==="cooler"&&sim.slots.cpu&&!P[sim.slots.cpu].cooler)&&!(k==="hdd"&&LEVELS[game.level].raid);
-    const nextEmpty=SLOTS.slice(i+1).concat(SLOTS.slice(0,i)).find(k=>!sim.slots[k]&&!skip(k)); if(nextEmpty) sim.pick=nextEmpty;}
-  simInvalidate(); renderSim();});
-$("powerOn").addEventListener("click",powerOn);
-$("simClear").addEventListener("click",()=>{if(game.done) return; sim.slots={};sim.pick="case";simInvalidate();$("post").textContent="Add parts, then press Power on.";renderSim();});
-$("toAdvisor").addEventListener("click",()=>{
-  if(!sim.booted) return;
-  const prof=LEVELS[game.level].raid?"business":(sim.slots.gpu&&!P[sim.slots.gpu].builtin?"gamer":"office"); state.profile=prof; state.budget=null; setDefaults(prof);
-  setCustomBuild(prof,"My Build Game PC","Built on the TechByte Build Bench.",SLOTS.filter(k=>sim.slots[k]).map(k=>({id:sim.slots[k],why:reasonFor(sim.slots[k],prof)})));
-  say("I loaded your Build Game PC onto the build sheet with tax and the compatibility checks. Ask me anything about it, or tell me your budget and I will suggest changes.");
-  setChips(AFTER_CHIPS); location.hash="advisor";
-});
+$("gOpts").addEventListener("click",e=>{const b=e.target.closest("[data-opt]"); if(b&&!b.disabled) pickPart(b.dataset.opt);});
 $("applyBrain").addEventListener("click",applyBrain);
 $("restoreBrain").addEventListener("click",restoreBrain);
 

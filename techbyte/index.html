@@ -175,43 +175,40 @@
         <div class="scroll gscreen">
           <p class="zkind">TechByte PC Shop</p>
           <h2 class="hero-title">Build It Right</h2>
-          <p class="hero-sub">You run a PC shop. Three customers walk in, one at a time, and each one is harder than the last. Build each customer a PC that starts up, meets their goal, and stays in their budget.</p>
+          <p class="hero-sub">Three customers walk into your shop. Each one needs a PC. Pick the right part every time and send them home happy.</p>
+          <div class="gcusts" aria-label="Customers">
+            <div class="gc"><span class="avatar a1">D</span><b>Dana</b><span>Office worker</span><em>Easy</em></div>
+            <div class="gc"><span class="avatar a2">M</span><b>Marcus</b><span>Gamer</span><em>Medium</em></div>
+            <div class="gc"><span class="avatar a3">B</span><b>Bright Smile Dental</b><span>Small business</span><em>Hard</em></div>
+          </div>
           <h4 class="lbl">How to play</h4>
-          <ol class="steps">
-            <li><b>Read the order.</b> Each level shows the customer, their score goal, and their budget for parts.</li>
-            <li><b>Install parts.</b> Click a slot on the bench, then pick a part from the shelf. Every build needs a motherboard, processor, memory, storage, power supply, video, a display cable, and a case.</li>
-            <li><b>Press Power on.</b> The startup screen checks each part in order. A wrong part fails and tells you why.</li>
-            <li><b>Win or lose.</b> You get 3 tries per customer. Run out of tries and the game is over.</li>
-          </ol>
-          <h4 class="lbl">Scoring</h4>
-          <p class="lead">Each customer you finish is worth 200 points, plus 50 points for every try you have left, plus 1 point for every $10 you stay under budget.</p>
-          <div class="row"><button class="btn big" id="gBegin" type="button">Start the game</button></div>
+          <ul class="rules">
+            <li><span class="rn">1</span><span>The customer tells you what they need.</span></li>
+            <li><span class="rn">2</span><span>Tap the right part out of the cards.</span></li>
+            <li><span class="rn">3</span><span>Right part: <b>+100 points</b>, and more for a streak. Wrong part: you lose a heart <span class="heart on">&#9829;</span> and see why it does not work.</span></li>
+            <li><span class="rn">4</span><span>Lose all 3 hearts and the customer walks out. Game over. Finish all 3 customers to win.</span></li>
+          </ul>
+          <div class="row" style="margin-top:18px"><button class="btn big" id="gBegin" type="button">Start the game</button></div>
         </div>
       </section>
     </div>
     <div class="cols" id="gPlay" hidden>
-      <section class="panel" aria-label="Build bench">
-        <div class="panel-head"><h2 id="gLevel">Level 1</h2><div class="row"><span class="pill note" id="gTries"></span><span class="pill note" id="gScore"></span></div></div>
+      <section class="panel" aria-label="Customer order">
+        <div class="panel-head"><h2 id="gLevel">Customer 1 of 3</h2><div class="row"><span class="hearts" id="gHearts" aria-label="Hearts"></span><span class="pill note" id="gScore">0 pts</span></div></div>
         <div class="scroll">
-          <h4 class="lbl" id="gWho"></h4>
-          <p class="lead" id="brief"></p>
-          <div class="meter"><div id="meterBar"></div></div>
-          <p class="spec" id="meterText" style="margin:6px 0 0"></p>
-          <div class="tower" id="tower"></div>
-          <div class="row">
-            <button class="btn" id="powerOn" type="button">Power on</button>
-            <button class="btn ghost" id="simClear" type="button">Clear bench</button>
-            <button class="btn ghost" id="toAdvisor" type="button" disabled>Send build to the Advisor</button>
-          </div>
+          <div class="cust"><span class="avatar" id="gAvatar">D</span><div><b id="gName"></b><span class="spec" id="gWho"></span><p class="bubble" id="gSay"></p></div></div>
+          <div class="qrow"><h3 class="q" id="gQ"></h3><span class="streak" id="gStreak"></span></div>
+          <div class="ocards" id="gOpts"></div>
+          <div id="gFeed" aria-live="polite"></div>
         </div>
       </section>
-      <section class="panel" aria-label="Parts shelf and startup screen">
-        <div class="panel-head"><h2 id="shelfTitle">Parts shelf</h2></div>
+      <section class="panel" aria-label="Customer PC">
+        <div class="panel-head"><h2 id="gPcTitle">Their PC</h2><span class="pill note" id="gStep"></span></div>
         <div class="scroll">
-          <div id="shelf"></div>
-          <h4 class="lbl">Startup screen</h4>
-          <pre class="post" id="post" aria-live="polite">Add parts, then press Power on.</pre>
-          <div id="simResult"></div>
+          <div class="meter"><div id="meterBar"></div></div>
+          <p class="spec" id="meterText" style="margin:6px 0 12px"></p>
+          <div class="slots" id="gSlots"></div>
+          <div id="gBoot"></div>
         </div>
       </section>
     </div>
@@ -222,6 +219,7 @@
           <h2 class="hero-title" id="gEndTitle"></h2>
           <p class="hero-sub" id="gEndSub"></p>
           <p class="final">Final score <b id="gFinal">0</b></p>
+          <p class="rank" id="gRank"></p>
           <div class="tkwrap"><table class="tk" id="gTable"></table></div>
           <div class="row" style="margin-top:16px"><button class="btn big" id="gAgain" type="button">Play again</button><a class="btn ghost big" href="#home">Back to Home</a></div>
         </div>

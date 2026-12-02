@@ -231,3 +231,56 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   .panel-head{flex-wrap:wrap}
 }
 @media (min-width:920px){ .app:has(#view-home:not([hidden])){height:auto;min-height:100%} }
+
+/* ---- Build game (simple card version) ---- */
+.gcusts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:6px 0 8px;max-width:760px}
+.gc{display:grid;justify-items:start;gap:2px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+.gc .avatar{margin-bottom:6px}
+.gc span:not(.avatar){color:var(--muted);font-size:14px}
+.gc em{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--accent-hi)}
+.avatar{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:19px;color:#fff;flex:none}
+.avatar.a1{background:linear-gradient(135deg,#4a3ae0,#a394ff)}
+.avatar.a2{background:linear-gradient(135deg,#0D00A4,#22b8f0)}
+.avatar.a3{background:linear-gradient(135deg,#1e8a5a,#5fd08a)}
+.rules{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-width:640px}
+.rules li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;font-size:16px}
+.rn{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--accent);border:1px solid var(--accent-mid);font-weight:700;font-size:14px}
+.heart{color:var(--line);font-size:20px;line-height:1}
+.heart.on{color:#ff5d8f}
+.hearts{display:flex;gap:2px}
+.cust{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
+.cust b{display:block;font-size:16px}
+.bubble{position:relative;margin:8px 0 0;padding:11px 14px;background:var(--surface-2);border:1px solid var(--line);border-radius:4px 14px 14px 14px;font-size:16px;max-width:60ch}
+.qrow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 10px}
+.q{margin:0;font-size:20px;font-weight:800;letter-spacing:-.01em}
+.streak{font-family:var(--mono);font-size:13px;color:var(--warn);font-weight:600}
+.ocards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.ocard{display:grid;align-content:start;gap:4px;text-align:left;padding:14px;min-height:130px;border-radius:12px;border:2px solid var(--line);background:var(--surface-2);cursor:pointer;transition:transform .12s ease,border-color .12s ease,background .12s ease}
+.ocard b{font-size:16px;line-height:1.25}
+.ocard .price{text-align:left;margin-top:auto;font-size:15px}
+.ocard:hover:not(:disabled){border-color:var(--accent-hi);transform:translateY(-2px);background:var(--accent-soft)}
+.ocard:disabled{cursor:default}
+.ocard.wrong{border-color:var(--bad);opacity:.55}
+.wtag{font-family:var(--mono);font-size:11px;justify-self:start;padding:1px 6px;border-radius:4px;border:1px solid currentColor;color:var(--bad)}
+.feed{margin-top:12px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);border-left:4px solid var(--line);background:var(--surface-2)}
+.feed p{margin:4px 0 0}
+.feed.good{border-left-color:var(--good)} .feed.good b{color:var(--good)}
+.feed.bad{border-left-color:var(--bad)} .feed.bad b{color:var(--bad)}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slot{display:grid;gap:2px;padding:10px 12px;border-radius:8px;border:1px dashed var(--line);background:var(--surface);min-width:0}
+.slot .sname{font-weight:700;color:var(--muted);overflow-wrap:anywhere}
+.slot.full{border-style:solid;border-color:var(--accent-mid);background:var(--accent-soft)}
+.slot.full .sname{color:var(--ink)}
+.slot.now{border-style:solid;border-color:var(--warn)}
+.slot.now .sname{color:var(--warn)}
+#gBoot .post{min-height:0;max-height:none}
+.rank{font-family:var(--mono);color:var(--warn);margin:-6px 0 14px;font-size:15px}
+@media (prefers-reduced-motion: no-preference){
+  .pop{animation:pop .3s ease}
+  .shake{animation:shake .35s ease}
+  .slot.now{animation:pulse 1.4s ease-in-out infinite}
+}
+@keyframes pop{0%{transform:scale(.96);opacity:.4}100%{transform:scale(1);opacity:1}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pulse{50%{box-shadow:0 0 0 3px rgba(240,169,74,.25)}}
+@media (max-width:480px){ .ocards{grid-template-columns:1fr} .ocard{min-height:0} .slots{grid-template-columns:1fr 1fr} }

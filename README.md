@@ -25,7 +25,7 @@ A PC build advisor that helps a customer end up with a computer whose parts fit 
 | **Parts Picker** | Pick parts yourself, with a warning as soon as two parts do not work together. |
 | **Check** | Every compatibility check in plain words, with one-click fixes. |
 | **Summary** | Full parts list with the price and reason for each part. |
-| **Build Game** | PC shop game: 3 levels, a score, a way to win and lose, and start and end screens. |
+| **Build Game** | Simple PC shop card game: pick the right part for 3 customers, each harder. Score, streaks, hearts, and start and end screens. |
 
 ## Highlights
 
