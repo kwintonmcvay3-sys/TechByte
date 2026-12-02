@@ -19,16 +19,17 @@ No build step, no install, and no server. It is plain HTML, CSS, and JavaScript.
 
 **On GitHub Pages:**
 
-1. Push this folder to a new GitHub repository.
+1. Push the whole repository to GitHub.
 2. Open the repository's **Settings**, then **Pages**.
 3. Under **Build and deployment**, set **Source** to **Deploy from a branch**, choose the `main` branch and the `/ (root)` folder, then save.
-4. After a minute or two, the site address appears at the top of the Pages screen.
+4. After a minute or two, the site address appears at the top of the Pages screen. The `index.html` at the top of the repository sends visitors straight to this app.
 
 ## Project files
 
 ```
 techbyte/
-  index.html         Page layout and styles
+  index.html         Page layout
+  styles.css         Colors, fonts, and layout styles
   app.js             Chat, workflow, simulator, and editor
   data.js            Parts catalog, tested builds, compatibility checks, simulator scoring
   instructions.js    The chatbot's instructions (rules and tone)
