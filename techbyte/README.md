@@ -2,14 +2,20 @@
 
 **AI PC Parts & Support** for office workers on a budget, gamers, and small businesses in Oklahoma and the Midwest.
 
-TechByte Advisor is a browser web app with four sections:
+TechByte Advisor is a PC build advisor: software that helps a customer end up with a computer whose parts fit their needs and work together. It serves three customers: an office worker on a budget, a gamer, and a small business that cannot lose its files.
 
-| Section | What it does |
+| Screen | What it does |
 |---|---|
-| **Advisor** | A help desk chatbot. It recommends full PC builds from a parts catalog and explains every part, walks customers through computer problems, and helps with files (deleted, lost, backups, transfers). |
-| **Workflow** | A Zapier-style workflow that runs on every customer message: a trigger and five actions (sort, search, answer, ticket, follow-up), each passing its result to the next step. Includes a ticket log and a follow-up message draft. |
-| **Build Simulator** | A small game. Pick a mission, install parts on a virtual bench, and press Power on. A startup screen checks each part in order, explains failures, and awards up to three stars. |
-| **Instructions and Knowledge** | Shows the chatbot's instructions and knowledge file, and lets you edit and test them in the browser. |
+| **Home** | Pick a customer type and start with the Advisor, the Parts Picker, or the Build Game. |
+| **Advisor** | AI chatbot. Asks what the computer is for and the budget, then recommends a full build from the parts list and explains every part. Says no to parts that do not work together and offers one that does. Also helps with computer problems and files. |
+| **Parts Picker** | Pick each part yourself. A warning shows as soon as two parts do not work together. |
+| **Check** | Every compatibility check in plain words, with a button to swap in a part that fixes each problem. |
+| **Summary** | The full parts list with the price and reason for each part, the total with tax, the storage choice, the display cable, and RAID 1 for businesses. |
+| **Build Game** | PC shop game with a start screen, 3 levels (one per customer, each harder), a score, 3 tries per level, and an end screen with the final score. |
+| **Workflow** | The steps that run on every customer message, a ticket log, and a follow-up message draft. |
+| **Settings** | The chatbot's instructions and knowledge file, editable in the browser. |
+
+Every build has all 7 parts (motherboard, processor, memory, storage, power supply, video, display cable) plus a case. The checks cover: processor socket, memory type, M.2 and SATA storage connections, case size, cooler, video, display cable ports, power supply size, and power supply cables.
 
 No build step, no install, and no server. It is plain HTML, CSS, and JavaScript.
 
@@ -30,11 +36,15 @@ No build step, no install, and no server. It is plain HTML, CSS, and JavaScript.
 techbyte/
   index.html         Page layout
   styles.css         Colors, fonts, and layout styles
-  app.js             Chat, workflow, simulator, and editor
-  data.js            Parts catalog, tested builds, compatibility checks, simulator scoring
+  app.js             Advisor, Parts Picker, Check, Summary, Build Game, workflow, editor
+  data.js            Parts list, tested builds, compatibility checks, game scoring
   instructions.js    The chatbot's instructions (rules and tone)
   knowledge.js       The knowledge file (help articles)
   assets/logo.png    TechByte logo
+  docs/
+    PARTS_LIST.md    Parts list (39 parts) and the 3 customer builds written out
+    USER_GUIDE.md    One page user guide
+    TEST_LOG.md      Test log: one test per compatibility check, plus the advisor and game
 ```
 
 ## Customize the chatbot
@@ -58,7 +68,7 @@ techbyte/
 
 The chatbot matches the customer's message against `keywords`. Longer phrases count for more.
 
-**Parts and prices:** edit the `P` catalog and the `TIERS` builds in `data.js`.
+**Parts and prices:** edit the `P` parts list and the `TIERS` builds in `data.js`.
 
 > Edits made on the Instructions and Knowledge page save only in that one browser. To change the app for everyone, edit the files and push them to GitHub.
 
@@ -70,7 +80,7 @@ The chatbot matches the customer's message against `keywords`. Longer phrases co
 ## Notes
 
 - Prices are sample estimates from November 2026. Memory and storage prices are changing quickly, so check a live listing before buying.
-- Simulator scores are estimates on a 0 to 100 scale, not real benchmarks.
+- Game scores are estimates on a 0 to 100 scale, not real benchmarks.
 - Tickets live only in the open page and clear when it reloads.
 - Help articles follow the CompTIA A+ Core 1 (220-1201) and Core 2 (220-1202) troubleshooting topics.
 

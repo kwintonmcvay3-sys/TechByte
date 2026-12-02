@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TechByte Advisor | AI PC Parts &amp; Support</title>
-<meta name="description" content="TechByte Advisor: an AI help desk for PC builds, computer troubleshooting, and file help. Built for budget office workers, gamers, and small businesses in Oklahoma and the Midwest.">
+<meta name="description" content="TechByte Advisor: an AI PC build advisor. Get a full build with every part explained, check that parts work together, and play the PC shop build game.">
 <meta name="theme-color" content="#02010A">
 <meta property="og:type" content="website">
 <meta property="og:title" content="TechByte Advisor | AI PC Parts &amp; Support">
-<meta property="og:description" content="Get a PC build with every part explained, fix computer problems step by step, and practice building on a virtual bench.">
+<meta property="og:description" content="Get a PC build with every part explained, check that parts work together, and practice building in the PC shop game.">
 <meta property="og:image" content="assets/logo.png">
 <link rel="icon" type="image/png" href="assets/logo.png">
 <link rel="apple-touch-icon" href="assets/logo.png">
@@ -20,58 +20,213 @@
 <body>
 <div class="app">
   <header>
-    <div class="brand">
+    <a class="brand" href="#home">
       <img src="assets/logo.png" alt="TechByte logo" width="52" height="52">
       <div><h1>TECHBYTE</h1><p class="tag">AI PC Parts &amp; Support</p></div>
-    </div>
-    <nav class="nav" aria-label="Sections">
+    </a>
+    <nav class="nav" aria-label="Screens">
+      <a href="#home" id="nav-home">Home</a>
       <a href="#advisor" id="nav-advisor">Advisor</a>
+      <a href="#picker" id="nav-picker">Parts Picker</a>
+      <a href="#check" id="nav-check">Check</a>
+      <a href="#summary" id="nav-summary">Summary</a>
+      <a href="#game" id="nav-game">Build Game</a>
       <a href="#workflow" id="nav-workflow">Workflow</a>
-      <a href="#simulator" id="nav-simulator">Build Simulator</a>
-      <a href="#brain" id="nav-brain">Instructions and Knowledge</a>
+      <a href="#brain" id="nav-brain">Settings</a>
     </nav>
-    <div class="status" id="status"><i></i><span id="statusText">Guided demo mode</span></div>
   </header>
 
   <main id="main">
+  <!-- Home -->
+  <div class="view" id="view-home">
+    <section class="hero">
+      <div>
+        <h2 class="hero-title">Build it right the first time.</h2>
+        <p class="hero-sub">TechByte helps you end up with a computer whose parts fit your needs and work together. Tell the advisor what you do and your budget, and it builds a full PC from our parts list and explains every part in plain words.</p>
+        <div class="row">
+          <a class="btn big" href="#advisor">Ask the Advisor</a>
+          <a class="btn ghost big" href="#picker">Pick parts myself</a>
+          <a class="btn ghost big" href="#game">Play the Build Game</a>
+        </div>
+      </div>
+      <img class="hero-logo" src="assets/logo.png" alt="" width="180" height="180">
+    </section>
+    <h3 class="lbl">Who we build for</h3>
+    <div class="cards">
+      <article class="card">
+        <h4>Office worker on a budget</h4>
+        <p>Email, documents, spreadsheets, and video calls. Quiet and low cost, with built-in graphics and an HDMI cable.</p>
+        <div class="row"><button class="btn" type="button" data-start="office">Ask the Advisor</button><button class="btn ghost" type="button" data-pick="office">Pick parts</button></div>
+      </article>
+      <article class="card">
+        <h4>Gamer</h4>
+        <p>Smooth frame rates at 1080p or 1440p. A graphics card, a power supply with the right cables, and a DisplayPort cable.</p>
+        <div class="row"><button class="btn" type="button" data-start="gamer">Ask the Advisor</button><button class="btn ghost" type="button" data-pick="gamer">Pick parts</button></div>
+      </article>
+      <article class="card">
+        <h4>Small business that cannot lose its files</h4>
+        <p>Reliable all day, with two hard drives in a RAID 1 mirror, a battery backup, and Windows 11 Pro.</p>
+        <div class="row"><button class="btn" type="button" data-start="business">Ask the Advisor</button><button class="btn ghost" type="button" data-pick="business">Pick parts</button></div>
+      </article>
+    </div>
+    <h3 class="lbl">How it works</h3>
+    <ol class="steps">
+      <li><b>Tell us what you need.</b> The advisor asks what the computer is for and your budget before it recommends anything.</li>
+      <li><b>Get a full build.</b> Every build has all 7 parts: motherboard, processor, memory, storage, power supply, video, and a display cable.</li>
+      <li><b>Check it.</b> TechByte checks the socket, memory type, storage slots, power, cables, and case, and explains any problem.</li>
+      <li><b>Read the summary.</b> The build summary lists every part, its price, and the reason it was picked.</li>
+    </ol>
+  </div>
+
   <!-- Advisor: chat plus build sheet -->
-  <div class="cols" id="view-advisor">
+  <div class="cols" id="view-advisor" hidden>
     <section class="panel" aria-label="Chat with the advisor">
-      <div class="panel-head"><h2>Ask the advisor</h2><button class="btn ghost" id="reset" type="button">Start over</button></div>
+      <div class="panel-head"><h2>Ask the advisor</h2><div class="row"><span class="status" id="status"><i></i><span id="statusText">Guided mode</span></span><button class="btn ghost" id="reset" type="button">Start over</button></div></div>
       <div id="log" aria-live="polite"></div>
       <div class="chips" id="chips"></div>
       <form class="ask" id="ask" autocomplete="off">
-        <input id="q" type="text" placeholder="Example: my PC will not turn on, or gaming PC about $1,500" aria-label="Your message">
+        <input id="q" type="text" placeholder="Example: gaming PC about $1,600, or can I use DDR4 with a B650 board?" aria-label="Your message">
         <button class="btn" id="send" type="submit">Send</button>
       </form>
     </section>
-    <section class="panel" aria-label="Build sheet and parts catalog">
+    <section class="panel" aria-label="Build sheet and parts list">
       <div class="panel-head">
         <div class="tabs" role="tablist">
           <button class="tab" role="tab" id="tabBuild" aria-controls="buildView" aria-selected="true" type="button">Build sheet</button>
-          <button class="tab" role="tab" id="tabCat" aria-controls="catView" aria-selected="false" type="button">Parts catalog</button>
+          <button class="tab" role="tab" id="tabCat" aria-controls="catView" aria-selected="false" type="button">Parts list</button>
         </div>
         <button class="btn ghost" id="copy" type="button">Copy build</button>
       </div>
       <div class="scroll" id="buildView" role="tabpanel" aria-labelledby="tabBuild">
-        <div class="ticket-top">
-          <div><h3 id="bTitle"></h3><p id="bBlurb"></p></div>
-          <span class="pill note" id="bFit"></span>
+        <div class="empty" id="bEmpty">
+          <h3>No build yet</h3>
+          <p>The advisor first asks what the computer is for and what your budget is. Then it puts a full build here, with every part, its price, the reason it was picked, and the compatibility checks.</p>
         </div>
-        <ul class="rows" id="bRows"></ul>
-        <div class="totals" id="bTotals"></div>
-        <div class="opts">
-          <h4>Options</h4>
-          <label><input type="checkbox" id="optStorm"><span><b id="stormName"></b><small>Oklahoma storms and power flickers are hard on electronics.</small></span></label>
-          <label><input type="checkbox" id="optWin"><span><b id="winName"></b><small>Skip this if you already own a license or the PC includes one.</small></span></label>
-          <label><input type="checkbox" id="optDesk"><span><b>24 inch monitor, keyboard, and mouse ($130)</b><small>Add this if you are starting from nothing.</small></span></label>
-          <div class="taxrow"><label for="tax" style="cursor:default">Sales tax %</label><input id="tax" type="number" min="0" max="15" step="0.001" value="8.625"><small style="color:var(--muted)">Set to the Oklahoma City combined rate. Change it for your city.</small></div>
+        <div id="bSheet" hidden>
+          <div class="ticket-top">
+            <div><h3 id="bTitle"></h3><p id="bBlurb"></p></div>
+            <span class="pill note" id="bFit"></span>
+          </div>
+          <ul class="rows" id="bRows"></ul>
+          <div class="totals" id="bTotals"></div>
+          <div class="opts">
+            <h4>Options</h4>
+            <label><input type="checkbox" id="optStorm"><span><b id="stormName"></b><small>Oklahoma storms and power flickers are hard on electronics.</small></span></label>
+            <label><input type="checkbox" id="optWin"><span><b id="winName"></b><small>Skip this if you already own a license.</small></span></label>
+            <label><input type="checkbox" id="optDesk"><span><b>24 inch monitor, keyboard, and mouse ($130)</b><small>Add this if you are starting from nothing.</small></span></label>
+            <div class="taxrow"><label for="tax" style="cursor:default">Sales tax %</label><input id="tax" type="number" min="0" max="15" step="0.001" value="8.625"><small style="color:var(--muted)">Set to the Oklahoma City combined rate. Change it for your city.</small></div>
+          </div>
+          <div class="checks"><h4>Compatibility checks</h4><ul id="bChecks"></ul></div>
+          <div class="row" style="margin-top:14px"><a class="btn" href="#summary">See the build summary</a><button class="btn ghost" type="button" id="toPicker">Edit in Parts Picker</button></div>
+          <p class="foot">Prices are sample estimates from November 2026. Memory and storage prices are unusually high right now and change weekly, so check a live listing before you buy.</p>
         </div>
-        <div class="checks"><h4>Compatibility checks</h4><ul id="bChecks"></ul></div>
-        <p class="foot">Demo only. Prices are sample estimates from November 2026. Memory and storage prices are unusually high right now and change weekly, so check a live listing before you buy.</p>
       </div>
       <div class="scroll" id="catView" role="tabpanel" aria-labelledby="tabCat" hidden></div>
     </section>
+  </div>
+
+  <!-- Parts picker with live warnings -->
+  <div class="cols" id="view-picker" hidden>
+    <section class="panel" aria-label="Pick parts">
+      <div class="panel-head"><h2>Parts picker</h2><button class="btn ghost" id="pkClear" type="button">Clear all</button></div>
+      <div class="scroll">
+        <h4 class="lbl">1. Who is this computer for?</h4>
+        <div class="chips flat" id="pkWho"></div>
+        <div class="taxrow" style="margin-top:10px"><label for="pkBudget">Budget for parts ($)</label><input id="pkBudget" type="number" min="0" step="50" placeholder="Optional"><button class="btn ghost" id="pkLoad" type="button">Load the recommended build</button></div>
+        <h4 class="lbl">2. Pick each part</h4>
+        <div class="picks" id="pkRows"></div>
+      </div>
+    </section>
+    <section class="panel" aria-label="Live compatibility check">
+      <div class="panel-head"><h2>Live compatibility check</h2><span class="pill note" id="pkCount"></span></div>
+      <div class="scroll">
+        <div id="pkAlert" role="alert"></div>
+        <div class="checks" style="margin-top:0"><ul id="pkChecks"></ul></div>
+        <div class="totals" id="pkTotals"></div>
+        <div class="row" style="margin-top:14px"><a class="btn" href="#check">Full compatibility check</a><a class="btn ghost" href="#summary">Build summary</a></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Full compatibility check -->
+  <div class="cols one" id="view-check" hidden>
+    <section class="panel" aria-label="Compatibility check">
+      <div class="panel-head"><h2>Compatibility check</h2><a class="btn ghost" href="#picker">Back to the Parts Picker</a></div>
+      <div class="scroll">
+        <div class="ticket-top"><div><h3 id="ckTitle"></h3><p id="ckSub"></p></div><span class="pill" id="ckVerdict"></span></div>
+        <ul class="cklist" id="ckList"></ul>
+        <p class="foot">These are the same checks a technician runs before ordering parts: socket, memory type, storage connections, case size, cooling, video, display cable, power supply size, and power supply cables.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Build summary -->
+  <div class="cols one" id="view-summary" hidden>
+    <section class="panel" aria-label="Build summary">
+      <div class="panel-head"><h2>Build summary</h2><div class="row"><button class="btn ghost" id="smCopy" type="button">Copy summary</button><button class="btn ghost" id="smEdit" type="button">Edit in Parts Picker</button></div></div>
+      <div class="scroll" id="smBody"></div>
+    </section>
+  </div>
+
+  <!-- Build game -->
+  <div id="view-game" hidden>
+    <div class="cols one" id="gStart">
+      <section class="panel" aria-label="Build game start screen">
+        <div class="scroll gscreen">
+          <p class="zkind">TechByte PC Shop</p>
+          <h2 class="hero-title">Build It Right</h2>
+          <p class="hero-sub">You run a PC shop. Three customers walk in, one at a time, and each one is harder than the last. Build each customer a PC that starts up, meets their goal, and stays in their budget.</p>
+          <h4 class="lbl">How to play</h4>
+          <ol class="steps">
+            <li><b>Read the order.</b> Each level shows the customer, their score goal, and their budget for parts.</li>
+            <li><b>Install parts.</b> Click a slot on the bench, then pick a part from the shelf. Every build needs a motherboard, processor, memory, storage, power supply, video, a display cable, and a case.</li>
+            <li><b>Press Power on.</b> The startup screen checks each part in order. A wrong part fails and tells you why.</li>
+            <li><b>Win or lose.</b> You get 3 tries per customer. Run out of tries and the game is over.</li>
+          </ol>
+          <h4 class="lbl">Scoring</h4>
+          <p class="lead">Each customer you finish is worth 200 points, plus 50 points for every try you have left, plus 1 point for every $10 you stay under budget.</p>
+          <div class="row"><button class="btn big" id="gBegin" type="button">Start the game</button></div>
+        </div>
+      </section>
+    </div>
+    <div class="cols" id="gPlay" hidden>
+      <section class="panel" aria-label="Build bench">
+        <div class="panel-head"><h2 id="gLevel">Level 1</h2><div class="row"><span class="pill note" id="gTries"></span><span class="pill note" id="gScore"></span></div></div>
+        <div class="scroll">
+          <h4 class="lbl" id="gWho"></h4>
+          <p class="lead" id="brief"></p>
+          <div class="meter"><div id="meterBar"></div></div>
+          <p class="spec" id="meterText" style="margin:6px 0 0"></p>
+          <div class="tower" id="tower"></div>
+          <div class="row">
+            <button class="btn" id="powerOn" type="button">Power on</button>
+            <button class="btn ghost" id="simClear" type="button">Clear bench</button>
+            <button class="btn ghost" id="toAdvisor" type="button" disabled>Send build to the Advisor</button>
+          </div>
+        </div>
+      </section>
+      <section class="panel" aria-label="Parts shelf and startup screen">
+        <div class="panel-head"><h2 id="shelfTitle">Parts shelf</h2></div>
+        <div class="scroll">
+          <div id="shelf"></div>
+          <h4 class="lbl">Startup screen</h4>
+          <pre class="post" id="post" aria-live="polite">Add parts, then press Power on.</pre>
+          <div id="simResult"></div>
+        </div>
+      </section>
+    </div>
+    <div class="cols one" id="gEnd" hidden>
+      <section class="panel" aria-label="Build game end screen">
+        <div class="scroll gscreen">
+          <p class="zkind">TechByte PC Shop</p>
+          <h2 class="hero-title" id="gEndTitle"></h2>
+          <p class="hero-sub" id="gEndSub"></p>
+          <p class="final">Final score <b id="gFinal">0</b></p>
+          <div class="tkwrap"><table class="tk" id="gTable"></table></div>
+          <div class="row" style="margin-top:16px"><button class="btn big" id="gAgain" type="button">Play again</button><a class="btn ghost big" href="#home">Back to Home</a></div>
+        </div>
+      </section>
+    </div>
   </div>
 
   <!-- Workflow: trigger and actions -->
@@ -97,34 +252,6 @@
     </section>
   </div>
 
-  <!-- Simulator -->
-  <div class="cols" id="view-simulator" hidden>
-    <section class="panel" aria-label="Build bench">
-      <div class="panel-head"><h2>Build bench</h2><button class="btn ghost" id="simClear" type="button">Clear bench</button></div>
-      <div class="scroll">
-        <h4 class="lbl">Pick a mission</h4>
-        <div class="chips flat" id="missions"></div>
-        <p class="lead" id="brief" style="margin-top:10px"></p>
-        <div class="meter"><div id="meterBar"></div></div>
-        <p class="spec" id="meterText" style="margin:6px 0 0"></p>
-        <div class="tower" id="tower"></div>
-        <div class="row">
-          <button class="btn" id="powerOn" type="button">Power on</button>
-          <button class="btn ghost" id="toAdvisor" type="button" disabled>Send build to the Advisor</button>
-        </div>
-      </div>
-    </section>
-    <section class="panel" aria-label="Parts shelf and startup screen">
-      <div class="panel-head"><h2 id="shelfTitle">Parts shelf</h2></div>
-      <div class="scroll">
-        <div id="shelf"></div>
-        <h4 class="lbl">Startup screen</h4>
-        <pre class="post" id="post" aria-live="polite">Add parts, then press Power on.</pre>
-        <div id="simResult"></div>
-      </div>
-    </section>
-  </div>
-
   <!-- Instructions and knowledge -->
   <div class="cols" id="view-brain" hidden>
     <section class="panel" aria-label="Chatbot instructions">
@@ -143,8 +270,8 @@
   </main>
 
   <footer class="site-foot">
-    <p>&copy; 2026 TechByte &middot; Built by the TechByte team, Douglass Tech Pathway, with Between Two Divs.</p>
-    <p>Prices are sample estimates. Simulator scores are not real benchmarks.</p>
+    <p>&copy; 2026 TechByte &middot; Built by Team B &middot; Douglass Tech Pathway, Between Two Divs.</p>
+    <p>Prices are sample estimates. Game scores are not real benchmarks.</p>
   </footer>
 </div>
 <script src="instructions.js"></script>

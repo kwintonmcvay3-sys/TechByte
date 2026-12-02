@@ -16,21 +16,30 @@ An AI help desk that builds PCs, fixes computer problems, and helps with files, 
 
 ## What it does
 
-| Section | Description |
+A PC build advisor that helps a customer end up with a computer whose parts fit their needs and work together, for three customers: an office worker on a budget, a gamer, and a small business that cannot lose its files.
+
+| Screen | Description |
 |---|---|
-| **Advisor** | A chatbot that recommends full PC builds from a parts catalog and explains every part, walks customers through computer problems, and helps with lost files, backups, and transfers. |
-| **Workflow** | An automation view that runs on every customer message: one trigger and five actions (sort, search, answer, ticket, follow-up), with a ticket log and a follow-up message draft. |
-| **Build Simulator** | A game where you pick a mission, install parts on a virtual bench, and press Power on. A startup screen checks each part in order, explains failures, and awards up to three stars. |
-| **Instructions and Knowledge** | Shows the chatbot's instructions and knowledge file, and lets you edit and test them in the browser. |
+| **Home** | Pick a customer and start with the Advisor, the Parts Picker, or the Build Game. |
+| **Advisor** | AI chatbot that asks what you do and your budget, recommends a full build from our parts list, and explains every part. It says no to parts that do not work together and offers one that does. |
+| **Parts Picker** | Pick parts yourself, with a warning as soon as two parts do not work together. |
+| **Check** | Every compatibility check in plain words, with one-click fixes. |
+| **Summary** | Full parts list with the price and reason for each part. |
+| **Build Game** | PC shop game: 3 levels, a score, a way to win and lose, and start and end screens. |
 
 ## Highlights
 
-- **No install, no server, no build step.** Plain HTML, CSS, and JavaScript that runs in any browser.
-- **Explains every part.** Each recommendation shows the price, specs, and a plain-language reason it was chosen.
-- **Automatic compatibility checks.** Socket, memory type, case size, cooler, and power supply wattage are checked on every build.
-- **Real troubleshooting method.** Help articles follow the CompTIA A+ Core 1 (220-1201) and Core 2 (220-1202) topics.
-- **Two answer modes.** Guided mode works everywhere. Live AI mode turns on automatically when the app runs as a Claude artifact.
-- **Works on phones.** Responsive layout for desktop and mobile.
+- **All 7 parts in every build:** motherboard, processor, memory, storage, power supply, video, and display cable, plus a case.
+- **9 compatibility checks:** socket, memory type, M.2/SATA storage, case size, cooler, video, display cable, power supply size, and power supply cables.
+- **Small business file safety:** two hard drives in a RAID 1 mirror, a battery backup, and Windows 11 Pro.
+- **Plain words:** every part has a reason a customer with no IT background can follow.
+- **No install, no server.** Plain HTML, CSS, and JavaScript. Works on laptops and phones.
+
+## Project documents
+
+- [Parts list and the 3 customer builds](techbyte/docs/PARTS_LIST.md)
+- [User guide](techbyte/docs/USER_GUIDE.md)
+- [Test log](techbyte/docs/TEST_LOG.md)
 
 ## Run it locally
 

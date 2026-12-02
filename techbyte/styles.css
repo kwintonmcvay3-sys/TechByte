@@ -168,3 +168,66 @@ main>.cols{flex:1}
   .status{order:3}
   .brand .tag{letter-spacing:.24em}
 }
+
+/* ---- screens added for the project criteria ---- */
+a.brand{color:inherit;text-decoration:none}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.btn.big{padding:11px 18px;font-size:15.5px}
+.row{align-items:center}
+.cols.one{grid-template-columns:1fr !important}
+.view{display:block}
+#view-home{padding:4px 2px 8px}
+.hero{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;padding:26px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(135deg,rgba(34,0,124,.55),rgba(4,5,46,.9) 60%);margin-bottom:6px}
+.hero-title{font-family:var(--display);font-weight:800;font-size:clamp(28px,4vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+.hero-sub{color:var(--muted);font-size:16.5px;max-width:62ch;margin:0 0 18px}
+.hero-logo{width:180px;height:180px;border-radius:36px;box-shadow:0 18px 50px rgba(13,0,164,.45)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card h4{margin:0;font-size:17px}
+.card p{margin:0;color:var(--muted);flex:1}
+.steps{margin:0;padding-left:22px;display:grid;gap:8px;max-width:80ch}
+.steps li{padding-left:4px}
+.steps b{color:var(--ink)}
+.empty{text-align:center;padding:40px 16px;color:var(--muted)}
+.empty h3{color:var(--ink);margin:0 0 8px;font-size:20px}
+.empty p{max-width:52ch;margin:0 auto 14px}
+.picks{display:grid;gap:8px}
+.pick{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:center}
+.pick select,.taxrow input#pkBudget{width:100%;min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:14.5px}
+.taxrow input#pkBudget{width:130px}
+.alert{border:1px solid var(--line);border-left:4px solid var(--muted);border-radius:8px;padding:12px 14px;margin-bottom:12px;background:var(--surface-2)}
+.alert.bad{border-color:var(--bad);border-left-color:var(--bad);background:rgba(240,133,115,.1)}
+.alert.bad b{color:var(--bad)}
+.alert.good{border-left-color:var(--good)}
+.alert.good b{color:var(--good)}
+.alert ul{margin:8px 0 10px;padding-left:18px;display:grid;gap:4px}
+.alert.note{color:var(--muted)}
+.checks li.none::before{display:none}
+.checks li.none{color:var(--muted)}
+.okc{color:var(--good)} .badc{color:var(--bad)}
+.cklist{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.ck{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2)}
+.ck.no{border-color:var(--bad)}
+.ck p{margin:4px 0 0}
+.ck .badge{font-family:var(--mono);font-size:12px;text-align:center;border:1px solid var(--good);color:var(--good);border-radius:6px;padding:2px 0;height:24px}
+.ck.no .badge{border-color:var(--bad);color:var(--bad)}
+.ck:not(.no):has(.row) {grid-template-columns:1fr}
+.fixrow{margin-top:10px}
+.note-box{margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--accent-hi);border-radius:8px;background:var(--surface-2);font-size:14.5px}
+.note-box b{color:var(--accent-hi)}
+.goal{list-style:none;margin:8px 0;padding:0;display:grid;gap:4px}
+.goal li::before{content:"OK";font-family:var(--mono);font-size:11px;color:var(--good);border:1px solid currentColor;border-radius:4px;padding:0 4px;margin-right:8px}
+.goal li.no::before{content:"NO";color:var(--bad)}
+.gscreen{padding:28px clamp(16px,4vw,40px)}
+.final{font-size:18px;margin:4px 0 14px}
+.final b{font-family:var(--mono);font-size:34px;color:var(--accent-hi);margin-left:8px}
+.part:disabled{opacity:.5;cursor:default}
+#view-game>.cols{min-height:100%}
+@media (min-width:920px){ #view-game{height:100%} #view-game>.cols{height:100%} }
+@media (max-width:700px){
+  .hero{grid-template-columns:1fr;padding:18px}
+  .hero-logo{display:none}
+  .pick{grid-template-columns:1fr;gap:4px}
+  .panel-head{flex-wrap:wrap}
+}
+@media (min-width:920px){ .app:has(#view-home:not([hidden])){height:auto;min-height:100%} }
