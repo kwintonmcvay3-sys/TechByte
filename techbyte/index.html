@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TechByte Advisor | AI PC Parts &amp; Support</title>
-<meta name="description" content="TechByte Advisor: an AI PC build advisor. Get a full build with every part explained, check that parts work together, and play the PC shop build game.">
+<title>TechByte | Jarvis AI PC Parts &amp; Support</title>
+<meta name="description" content="TechByte: meet Jarvis, an AI assistant that plans a PC for any use and any budget with real prices, checks that every part works together, and helps fix computer problems.">
 <meta name="theme-color" content="#02010A">
 <meta property="og:type" content="website">
-<meta property="og:title" content="TechByte Advisor | AI PC Parts &amp; Support">
-<meta property="og:description" content="Get a PC build with every part explained, check that parts work together, and practice building in the PC shop game.">
+<meta property="og:title" content="TechByte | Jarvis AI PC Parts &amp; Support">
+<meta property="og:description" content="Plan a PC for any budget with real prices, check parts work together, and play Build Rush.">
 <meta property="og:image" content="assets/logo.png">
 <link rel="icon" type="image/png" href="assets/logo.png">
 <link rel="apple-touch-icon" href="assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -26,13 +26,11 @@
     </a>
     <nav class="nav" aria-label="Screens">
       <a href="#home" id="nav-home">Home</a>
-      <a href="#advisor" id="nav-advisor">Advisor</a>
+      <a href="#jarvis" id="nav-jarvis">Jarvis</a>
       <a href="#picker" id="nav-picker">Parts Picker</a>
       <a href="#check" id="nav-check">Check</a>
       <a href="#summary" id="nav-summary">Summary</a>
-      <a href="#game" id="nav-game">Build Game</a>
-      <a href="#workflow" id="nav-workflow">Workflow</a>
-      <a href="#brain" id="nav-brain">Settings</a>
+      <a href="#game" id="nav-game">Build Rush</a>
     </nav>
   </header>
 
@@ -41,240 +39,141 @@
   <div class="view" id="view-home">
     <section class="hero">
       <div>
-        <h2 class="hero-title">Build it right the first time.</h2>
-        <p class="hero-sub">TechByte helps you end up with a computer whose parts fit your needs and work together. Tell the advisor what you do and your budget, and it builds a full PC from our parts list and explains every part in plain words.</p>
-        <div class="row">
-          <a class="btn big" href="#advisor">Ask the Advisor</a>
-          <a class="btn ghost big" href="#picker">Pick parts myself</a>
-          <a class="btn ghost big" href="#game">Play the Build Game</a>
-        </div>
+        <p class="kicker">Meet Jarvis, the TechByte AI</p>
+        <h2 class="hero-title">The right PC for anyone, at any budget.</h2>
+        <p class="hero-sub">Tell Jarvis what you need, like a $500 school PC, a gaming rig, or a computer for your shop. Jarvis plans the whole build with real prices, checks that every part works together, and explains each choice in plain words.</p>
+        <form class="hero-ask" id="heroAsk" autocomplete="off">
+          <input id="heroQ" type="text" placeholder="Try: gaming PC around $1,200 with Wi-Fi" aria-label="Ask Jarvis">
+          <button class="btn big" type="submit">Ask Jarvis</button>
+        </form>
       </div>
-      <img class="hero-logo" src="assets/logo.png" alt="" width="180" height="180">
+      <div class="hero-art" aria-hidden="true"><img src="assets/logo.png" alt="" width="170" height="170"></div>
     </section>
-    <h3 class="lbl">Who we build for</h3>
+    <h3 class="lbl">What will you use it for?</h3>
+    <div class="uses" id="uses"></div>
+    <h3 class="lbl">More ways to build</h3>
     <div class="cards">
-      <article class="card">
-        <h4>Office worker on a budget</h4>
-        <p>Email, documents, spreadsheets, and video calls. Quiet and low cost, with built-in graphics and an HDMI cable.</p>
-        <div class="row"><button class="btn" type="button" data-start="office">Ask the Advisor</button><button class="btn ghost" type="button" data-pick="office">Pick parts</button></div>
-      </article>
-      <article class="card">
-        <h4>Gamer</h4>
-        <p>Smooth frame rates at 1080p or 1440p. A graphics card, a power supply with the right cables, and a DisplayPort cable.</p>
-        <div class="row"><button class="btn" type="button" data-start="gamer">Ask the Advisor</button><button class="btn ghost" type="button" data-pick="gamer">Pick parts</button></div>
-      </article>
-      <article class="card">
-        <h4>Small business that cannot lose its files</h4>
-        <p>Reliable all day, with two hard drives in a RAID 1 mirror, a battery backup, and Windows 11 Pro.</p>
-        <div class="row"><button class="btn" type="button" data-start="business">Ask the Advisor</button><button class="btn ghost" type="button" data-pick="business">Pick parts</button></div>
-      </article>
+      <article class="card"><h4>Parts Picker</h4><p>Choose every part yourself. A warning shows the moment two parts do not work together.</p><a class="btn ghost" href="#picker">Open the Parts Picker</a></article>
+      <article class="card"><h4>Compatibility Check</h4><p>14 checks in plain words: socket, memory, drives, case size, cooler, power, cables, and more.</p><a class="btn ghost" href="#check">See the checks</a></article>
+      <article class="card"><h4>Build Rush</h4><p>A fast arcade game. Grab the right parts off the belt before the customer runs out of patience.</p><a class="btn ghost" href="#game">Play Build Rush</a></article>
     </div>
-    <h3 class="lbl">How it works</h3>
-    <ol class="steps">
-      <li><b>Tell us what you need.</b> The advisor asks what the computer is for and your budget before it recommends anything.</li>
-      <li><b>Get a full build.</b> Every build has all 7 parts: motherboard, processor, memory, storage, power supply, video, and a display cable.</li>
-      <li><b>Check it.</b> TechByte checks the socket, memory type, storage slots, power, cables, and case, and explains any problem.</li>
-      <li><b>Read the summary.</b> The build summary lists every part, its price, and the reason it was picked.</li>
-    </ol>
+    <p class="foot" id="priceNote"></p>
   </div>
 
-  <!-- Advisor: chat plus build sheet -->
-  <div class="cols" id="view-advisor" hidden>
-    <section class="panel" aria-label="Chat with the advisor">
-      <div class="panel-head"><h2>Ask the advisor</h2><div class="row"><span class="status" id="status"><i></i><span id="statusText">Guided mode</span></span><button class="btn ghost" id="reset" type="button">Start over</button></div></div>
+  <!-- Jarvis -->
+  <div class="cols" id="view-jarvis" hidden>
+    <section class="panel" aria-label="Chat with Jarvis">
+      <div class="panel-head"><h2><span class="jdot"></span>Jarvis</h2><div class="row"><span class="status" id="status"><i></i><span id="statusText">Starting up</span></span><button class="btn ghost" id="reset" type="button">Start over</button></div></div>
       <div id="log" aria-live="polite"></div>
       <div class="chips" id="chips"></div>
       <form class="ask" id="ask" autocomplete="off">
-        <input id="q" type="text" placeholder="Example: gaming PC about $1,600, or can I use DDR4 with a B650 board?" aria-label="Your message">
+        <input id="q" type="text" placeholder="Ask Jarvis anything about PC parts" aria-label="Your message">
         <button class="btn" id="send" type="submit">Send</button>
       </form>
     </section>
-    <section class="panel" aria-label="Build sheet and parts list">
+    <section class="panel" aria-label="Build sheet">
       <div class="panel-head">
         <div class="tabs" role="tablist">
           <button class="tab" role="tab" id="tabBuild" aria-controls="buildView" aria-selected="true" type="button">Build sheet</button>
+          <button class="tab" role="tab" id="tabMind" aria-controls="mindView" aria-selected="false" type="button">How Jarvis thinks</button>
           <button class="tab" role="tab" id="tabCat" aria-controls="catView" aria-selected="false" type="button">Parts list</button>
         </div>
-        <button class="btn ghost" id="copy" type="button">Copy build</button>
       </div>
-      <div class="scroll" id="buildView" role="tabpanel" aria-labelledby="tabBuild">
-        <div class="empty" id="bEmpty">
-          <h3>No build yet</h3>
-          <p>The advisor first asks what the computer is for and what your budget is. Then it puts a full build here, with every part, its price, the reason it was picked, and the compatibility checks.</p>
-        </div>
-        <div id="bSheet" hidden>
-          <div class="ticket-top">
-            <div><h3 id="bTitle"></h3><p id="bBlurb"></p></div>
-            <span class="pill note" id="bFit"></span>
-          </div>
-          <ul class="rows" id="bRows"></ul>
-          <div class="totals" id="bTotals"></div>
-          <div class="opts">
-            <h4>Options</h4>
-            <label><input type="checkbox" id="optStorm"><span><b id="stormName"></b><small>Oklahoma storms and power flickers are hard on electronics.</small></span></label>
-            <label><input type="checkbox" id="optWin"><span><b id="winName"></b><small>Skip this if you already own a license.</small></span></label>
-            <label><input type="checkbox" id="optDesk"><span><b>24 inch monitor, keyboard, and mouse ($130)</b><small>Add this if you are starting from nothing.</small></span></label>
-            <div class="taxrow"><label for="tax" style="cursor:default">Sales tax %</label><input id="tax" type="number" min="0" max="15" step="0.001" value="8.625"><small style="color:var(--muted)">Set to the Oklahoma City combined rate. Change it for your city.</small></div>
-          </div>
-          <div class="checks"><h4>Compatibility checks</h4><ul id="bChecks"></ul></div>
-          <div class="row" style="margin-top:14px"><a class="btn" href="#summary">See the build summary</a><button class="btn ghost" type="button" id="toPicker">Edit in Parts Picker</button></div>
-          <p class="foot">Prices are sample estimates from November 2026. Memory and storage prices are unusually high right now and change weekly, so check a live listing before you buy.</p>
-        </div>
-      </div>
+      <div class="scroll" id="buildView" role="tabpanel" aria-labelledby="tabBuild"></div>
+      <div class="scroll" id="mindView" role="tabpanel" aria-labelledby="tabMind" hidden></div>
       <div class="scroll" id="catView" role="tabpanel" aria-labelledby="tabCat" hidden></div>
     </section>
   </div>
 
-  <!-- Parts picker with live warnings -->
+  <!-- Parts picker -->
   <div class="cols" id="view-picker" hidden>
     <section class="panel" aria-label="Pick parts">
-      <div class="panel-head"><h2>Parts picker</h2><button class="btn ghost" id="pkClear" type="button">Clear all</button></div>
-      <div class="scroll">
-        <h4 class="lbl">1. Who is this computer for?</h4>
-        <div class="chips flat" id="pkWho"></div>
-        <div class="taxrow" style="margin-top:10px"><label for="pkBudget">Budget for parts ($)</label><input id="pkBudget" type="number" min="0" step="50" placeholder="Optional"><button class="btn ghost" id="pkLoad" type="button">Load the recommended build</button></div>
-        <h4 class="lbl">2. Pick each part</h4>
-        <div class="picks" id="pkRows"></div>
-      </div>
+      <div class="panel-head"><h2>Parts picker</h2><div class="row"><button class="btn ghost" id="pkSample" type="button">Load a sample build</button><button class="btn ghost" id="pkClear" type="button">Clear all</button></div></div>
+      <div class="scroll"><div class="picks" id="pkRows"></div></div>
     </section>
     <section class="panel" aria-label="Live compatibility check">
-      <div class="panel-head"><h2>Live compatibility check</h2><span class="pill note" id="pkCount"></span></div>
+      <div class="panel-head"><h2>Live check</h2><span class="pill note" id="pkCount"></span></div>
       <div class="scroll">
         <div id="pkAlert" role="alert"></div>
         <div class="checks" style="margin-top:0"><ul id="pkChecks"></ul></div>
         <div class="totals" id="pkTotals"></div>
-        <div class="row" style="margin-top:14px"><a class="btn" href="#check">Full compatibility check</a><a class="btn ghost" href="#summary">Build summary</a></div>
+        <div class="row" style="margin-top:14px"><a class="btn" href="#check">Full check</a><a class="btn ghost" href="#summary">Build summary</a></div>
       </div>
     </section>
   </div>
 
-  <!-- Full compatibility check -->
+  <!-- Compatibility check -->
   <div class="cols one" id="view-check" hidden>
     <section class="panel" aria-label="Compatibility check">
-      <div class="panel-head"><h2>Compatibility check</h2><a class="btn ghost" href="#picker">Back to the Parts Picker</a></div>
+      <div class="panel-head"><h2>Compatibility check</h2><a class="btn ghost" href="#picker">Edit parts</a></div>
       <div class="scroll">
         <div class="ticket-top"><div><h3 id="ckTitle"></h3><p id="ckSub"></p></div><span class="pill" id="ckVerdict"></span></div>
         <ul class="cklist" id="ckList"></ul>
-        <p class="foot">These are the same checks a technician runs before ordering parts: socket, memory type, storage connections, case size, cooling, video, display cable, power supply size, and power supply cables.</p>
       </div>
     </section>
   </div>
 
-  <!-- Build summary -->
+  <!-- Summary -->
   <div class="cols one" id="view-summary" hidden>
     <section class="panel" aria-label="Build summary">
-      <div class="panel-head"><h2>Build summary</h2><div class="row"><button class="btn ghost" id="smCopy" type="button">Copy summary</button><button class="btn ghost" id="smEdit" type="button">Edit in Parts Picker</button></div></div>
+      <div class="panel-head"><h2>Build summary</h2><div class="row"><button class="btn ghost" id="smCopy" type="button">Copy summary</button><button class="btn ghost" id="smEdit" type="button">Edit parts</button></div></div>
       <div class="scroll" id="smBody"></div>
     </section>
   </div>
 
-  <!-- Build game -->
+  <!-- Build Rush game -->
   <div id="view-game" hidden>
-    <div class="cols one" id="gStart">
-      <section class="panel" aria-label="Build game start screen">
-        <div class="scroll gscreen">
-          <p class="zkind">TechByte PC Shop</p>
-          <h2 class="hero-title">Build It Right</h2>
-          <p class="hero-sub">Three customers walk into your shop. Each one needs a PC. Pick the right part every time and send them home happy.</p>
-          <div class="gcusts" aria-label="Customers">
-            <div class="gc"><span class="avatar a1">D</span><b>Dana</b><span>Office worker</span><em>Easy</em></div>
-            <div class="gc"><span class="avatar a2">M</span><b>Marcus</b><span>Gamer</span><em>Medium</em></div>
-            <div class="gc"><span class="avatar a3">B</span><b>Bright Smile Dental</b><span>Small business</span><em>Hard</em></div>
+    <div class="game" id="game">
+      <div class="g-screen" id="gStart">
+        <div class="g-title"><span>BUILD</span><span>RUSH</span></div>
+        <p class="g-sub">Customers are lining up at the TechByte shop. Grab the right parts off the belt and build their PCs before they run out of patience.</p>
+        <div class="g-how">
+          <div><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="6" width="28" height="28" rx="4" fill="#4a3ae0"/><rect x="12" y="12" width="16" height="16" rx="2" fill="#a394ff"/></svg><b>Tap the part</b><span>the glowing slot needs</span></div>
+          <div><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 34 6 20a8 8 0 0 1 14-10 8 8 0 0 1 14 10z" fill="#ff5d8f"/></svg><b>Wrong part?</b><span>you lose a heart and see why</span></div>
+          <div><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14" fill="none" stroke="#f0a94a" stroke-width="4"/><path d="M20 11v10l6 4" stroke="#f0a94a" stroke-width="4" fill="none" stroke-linecap="round"/></svg><b>Beat the clock</b><span>fast builds earn bonus points</span></div>
+          <div><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#5fd08a"/></svg><b>Chain combos</b><span>up to x5 points</span></div>
+        </div>
+        <div class="row" style="justify-content:center"><button class="btn big" id="gBegin" type="button">Start shift</button><button class="btn ghost big" id="gMute" type="button">Sound: on</button></div>
+        <p class="g-best" id="gBestStart"></p>
+      </div>
+      <div class="g-play" id="gPlay" hidden>
+        <div class="g-hud">
+          <div class="g-cust"><svg id="gFace" viewBox="0 0 64 64" aria-hidden="true"></svg><div><b id="gName"></b><span id="gNeed"></span></div></div>
+          <div class="g-stats"><span id="gHearts" class="hearts"></span><span class="g-score"><b id="gScore">0</b> pts</span><span class="g-combo" id="gCombo"></span></div>
+        </div>
+        <div class="g-timer"><div id="gTime"></div></div>
+        <div class="g-belt" id="gBelt" aria-label="Parts belt"><div class="g-belt-track"></div></div>
+        <div class="g-main">
+          <div class="g-order">
+            <p class="bubble" id="gSay"></p>
+            <div class="g-ask">Needs now: <b id="gSlot"></b></div>
+            <ol class="g-steps" id="gSteps"></ol>
+            <p class="g-budget" id="gBudget"></p>
           </div>
-          <h4 class="lbl">How to play</h4>
-          <ul class="rules">
-            <li><span class="rn">1</span><span>The customer tells you what they need.</span></li>
-            <li><span class="rn">2</span><span>Tap the right part out of the cards.</span></li>
-            <li><span class="rn">3</span><span>Right part: <b>+100 points</b>, and more for a streak. Wrong part: you lose a heart <span class="heart on">&#9829;</span> and see why it does not work.</span></li>
-            <li><span class="rn">4</span><span>Lose all 3 hearts and the customer walks out. Game over. Finish all 3 customers to win.</span></li>
-          </ul>
-          <div class="row" style="margin-top:18px"><button class="btn big" id="gBegin" type="button">Start the game</button></div>
+          <div class="g-pc"><svg id="gPC" viewBox="0 0 530 440" role="img" aria-label="The customer's PC"></svg><div class="g-toast" id="gToast" role="status"></div></div>
         </div>
-      </section>
-    </div>
-    <div class="cols" id="gPlay" hidden>
-      <section class="panel" aria-label="Customer order">
-        <div class="panel-head"><h2 id="gLevel">Customer 1 of 3</h2><div class="row"><span class="hearts" id="gHearts" aria-label="Hearts"></span><span class="pill note" id="gScore">0 pts</span></div></div>
-        <div class="scroll">
-          <div class="cust"><span class="avatar" id="gAvatar">D</span><div><b id="gName"></b><span class="spec" id="gWho"></span><p class="bubble" id="gSay"></p></div></div>
-          <div class="qrow"><h3 class="q" id="gQ"></h3><span class="streak" id="gStreak"></span></div>
-          <div class="ocards" id="gOpts"></div>
-          <div id="gFeed" aria-live="polite"></div>
-        </div>
-      </section>
-      <section class="panel" aria-label="Customer PC">
-        <div class="panel-head"><h2 id="gPcTitle">Their PC</h2><span class="pill note" id="gStep"></span></div>
-        <div class="scroll">
-          <div class="meter"><div id="meterBar"></div></div>
-          <p class="spec" id="meterText" style="margin:6px 0 12px"></p>
-          <div class="slots" id="gSlots"></div>
-          <div id="gBoot"></div>
-        </div>
-      </section>
-    </div>
-    <div class="cols one" id="gEnd" hidden>
-      <section class="panel" aria-label="Build game end screen">
-        <div class="scroll gscreen">
-          <p class="zkind">TechByte PC Shop</p>
-          <h2 class="hero-title" id="gEndTitle"></h2>
-          <p class="hero-sub" id="gEndSub"></p>
-          <p class="final">Final score <b id="gFinal">0</b></p>
-          <p class="rank" id="gRank"></p>
-          <div class="tkwrap"><table class="tk" id="gTable"></table></div>
-          <div class="row" style="margin-top:16px"><button class="btn big" id="gAgain" type="button">Play again</button><a class="btn ghost big" href="#home">Back to Home</a></div>
-        </div>
-      </section>
-    </div>
-  </div>
-
-  <!-- Workflow: trigger and actions -->
-  <div class="cols" id="view-workflow" hidden>
-    <section class="panel" aria-label="Request workflow">
-      <div class="panel-head"><h2>Request workflow</h2><span class="pill note" id="zapRun">No runs yet</span></div>
-      <div class="scroll">
-        <p class="lead">Every customer message starts this workflow. One trigger sets off five actions, and each step hands its result to the next one.</p>
-        <ol class="zap" id="zap"></ol>
       </div>
-    </section>
-    <section class="panel" aria-label="Tickets and follow-up">
-      <div class="panel-head"><h2>Tickets and follow-up</h2></div>
-      <div class="scroll">
-        <h4 class="lbl">Run a test request</h4>
-        <div class="chips flat" id="zapTests"></div>
-        <h4 class="lbl">Ticket log</h4>
-        <div class="tkwrap" id="tickets"></div>
-        <h4 class="lbl">Follow-up message draft</h4>
-        <pre class="draft" id="follow"></pre>
-        <button class="btn ghost" id="copyFollow" type="button">Copy message</button>
+      <div class="g-screen" id="gEnd" hidden>
+        <div class="g-title small" id="gEndTitle"></div>
+        <p class="g-sub" id="gEndSub"></p>
+        <div class="g-final"><div><span>Final score</span><b id="gFinal">0</b></div><div><span>Best</span><b id="gBest">0</b></div><div><span>Rank</span><b id="gRank"></b></div></div>
+        <div class="tkwrap"><table class="tk" id="gTable"></table></div>
+        <div class="row" style="justify-content:center;margin-top:16px"><button class="btn big" id="gAgain" type="button">Play again</button><a class="btn ghost big" href="#jarvis">Ask Jarvis to build one</a></div>
       </div>
-    </section>
-  </div>
-
-  <!-- Instructions and knowledge -->
-  <div class="cols" id="view-brain" hidden>
-    <section class="panel" aria-label="Chatbot instructions">
-      <div class="panel-head"><h2>Chatbot instructions</h2><button class="btn" id="applyBrain" type="button">Save changes</button></div>
-      <p class="hint">These are the rules the chatbot follows when live AI answers are on. Edit them, then save. <span class="pill note" id="brainMsg">Using the original files</span></p>
-      <label class="sr" for="instr">Chatbot instructions</label>
-      <textarea id="instr" spellcheck="false"></textarea>
-    </section>
-    <section class="panel" aria-label="Knowledge file">
-      <div class="panel-head"><h2>Knowledge file <span class="spec" id="kbCount"></span></h2><button class="btn ghost" id="restoreBrain" type="button">Restore original files</button></div>
-      <p class="hint">Help articles the chatbot answers from, in both modes. Each article needs a type, a title, keywords to listen for, and steps.</p>
-      <label class="sr" for="kb">Knowledge file</label>
-      <textarea id="kb" spellcheck="false"></textarea>
-    </section>
+    </div>
   </div>
   </main>
 
   <footer class="site-foot">
-    <p>&copy; 2026 TechByte &middot; Built by Team B &middot; Douglass Tech Pathway, Between Two Divs.</p>
-    <p>Prices are sample estimates. Game scores are not real benchmarks.</p>
+    <p>&copy; 2026 TechByte &middot; Built by Kwinton McVay</p>
+    <p id="footPrices">Prices checked December 2, 2026. Check the live price before you buy.</p>
   </footer>
 </div>
-<script src="instructions.js"></script>
+<script src="parts.js"></script>
 <script src="knowledge.js"></script>
-<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="jarvis-bundle.js"></script>
 <script src="app.js"></script>
+<script src="game.js"></script>
 </body>
 </html>

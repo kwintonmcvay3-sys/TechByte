@@ -1,0 +1,52 @@
+"""Knowledge search. Finds the best help article for a question with TF-IDF and cosine similarity,
+plus a bonus when an article's keyword phrase appears word for word."""
+import math
+import re
+from .nlu import tokens
+
+STOP = set("a an the to of and or for is are be it i me my we our you your this that these do does can will with on in at by from not no".split())
+
+
+def _terms(text):
+    return [w for w in tokens(text) if w not in STOP and len(w) > 1]
+
+
+class KnowledgeBase:
+    def __init__(self, articles):
+        self.articles = articles
+        docs = []
+        for a in articles:
+            text = " ".join([a["title"], a["title"], " ".join(a.get("keywords", [])) * 2, " ".join(a.get("steps", []))])
+            docs.append(_terms(text))
+        n = len(docs)
+        df = {}
+        for d in docs:
+            for w in set(d):
+                df[w] = df.get(w, 0) + 1
+        self.idf = {w: math.log((n + 1) / (c + 1)) + 1 for w, c in df.items()}
+        self.vecs = [self._vec(d) for d in docs]
+
+    def _vec(self, terms):
+        tf = {}
+        for w in terms:
+            tf[w] = tf.get(w, 0) + 1
+        v = {w: (1 + math.log(c)) * self.idf.get(w, 0) for w, c in tf.items()}
+        norm = math.sqrt(sum(x * x for x in v.values())) or 1
+        return {w: x / norm for w, x in v.items()}
+
+    def search(self, text, kind=None, top=3):
+        q = self._vec(_terms(text))
+        low = " " + re.sub(r"[^a-z0-9 ]+", " ", text.lower().replace("'", "")) + " "
+        res = []
+        for a, v in zip(self.articles, self.vecs):
+            if kind and a["type"] != kind:
+                continue
+            s = sum(q.get(w, 0) * x for w, x in v.items())
+            for k in a.get("keywords", []):
+                kk = " " + re.sub(r"[^a-z0-9 ]+", " ", k.lower().replace("'", "")) + " "
+                if kk.strip() and kk in low:
+                    s += 0.25 * len(kk.split())
+            if s > 0.12:
+                res.append((s, a))
+        res.sort(key=lambda r: -r[0])
+        return res[:top]

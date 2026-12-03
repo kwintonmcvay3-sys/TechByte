@@ -1,0 +1,269 @@
+// Build Rush: an arcade game. Parts ride a belt; tap the one the glowing slot needs before the customer runs out of patience.
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const {P,CATS,check,money}=window.TB;
+const an=w=>(/^[aeiou]/i.test(w)?"an ":"a ")+w;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const REDUCED=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Six customers, each harder: less time, faster belt, more tricky parts. Every build was planned by Jarvis with real prices.
+const ORDERS=[
+  {name:"Dana",need:"Office PC",budget:550,time:70,speed:70,look:{skin:"#c68642",hair:"#2b1b10",style:"bun",shirt:"#4a3ae0"},
+   say:"I work from home. Email, spreadsheets, video calls. Nothing fancy, and I really do not want a graphics card.",
+   ids:["cpu_i5_14400","mb_h610m_g","ram_d4_16","ssd_p300_512","gpu_igpu","psu_a550bn","case_q300l","cable_hdmi"]},
+  {name:"Jordan",need:"School PC",budget:650,time:65,speed:80,look:{skin:"#f1c27d",hair:"#7a4a1e",style:"short",shirt:"#22b8f0",glasses:true},
+   say:"College starts soon. I need it for essays and research, plus a little Minecraft.",
+   ids:["cpu_i5_14400","mb_h610m_g","ram_d4_16","ssd_nv3_1tb","gpu_igpu","psu_a550bn","case_q300l","cable_hdmi"]},
+  {name:"Marcus",need:"1080p gaming PC",budget:1100,time:60,speed:92,look:{skin:"#8d5524",hair:"#111",style:"fade",shirt:"#f08573"},
+   say:"I saved up for my first gaming PC. Smooth 1080p in Fortnite and Valorant, please.",
+   ids:["cpu_i5_14400f","mb_h610m_g","ram_d4_16","ssd_nv3_1tb","gpu_5060","psu_a550bn","case_q300l","cable_dp"]},
+  {name:"Bright Smile Dental",need:"Business PC",budget:1300,time:62,speed:100,look:{skin:"#e0ac69",hair:"#3b2a20",style:"long",shirt:"#5fd08a"},
+   say:"Our front desk PC holds every patient appointment. We can NOT lose those files.",
+   ids:["cpu_i5_14400","mb_h610m_g","ram_d4_32","ssd_nv3_2tb","gpu_igpu","raid_hdd4","psu_a550bn","case_q300l","cable_hdmi"]},
+  {name:"Priya",need:"Video editing PC",budget:1900,time:58,speed:112,look:{skin:"#a0693f",hair:"#1a0f0a",style:"long",shirt:"#a394ff"},
+   say:"I edit 4K videos for my YouTube channel. Lots of cores and memory, please.",
+   ids:["cpu_r9_9950x","cool_pa120se","mb_b650m_gp","ram_d5_32","ssd_nv3_2tb","gpu_b570","psu_a650bn","case_q300l","cable_hdmi"]},
+  {name:"Leo",need:"1440p streaming PC",budget:2300,time:58,speed:124,look:{skin:"#f6d5b8",hair:"#d4a017",style:"spiky",shirt:"#f0a94a",glasses:true},
+   say:"I stream at 1440p on Twitch. It has to game and stream at the same time.",
+   ids:["cpu_r9_9950x","cool_pa120se","mb_b650m_gp","ram_d5_32","ssd_nv3_1tb","gpu_5070","psu_rm850e","case_q300l","cable_dp"]}
+];
+const STEP_ORDER=["cpu","cooler","board","ram","ssd","raid","gpu","psu","cable"];
+const HEARTS=3;
+const G={phase:"start",level:0,step:0,hearts:HEARTS,score:0,combo:0,best:0,installed:[],steps:[],timeLeft:0,cards:[],spawnIn:0,paused:0,raf:null,last:0,served:[],muted:false,visible:false,pool:[]};
+try{G.best=+localStorage.getItem("tb_rush_best")||0; G.muted=localStorage.getItem("tb_rush_mute")==="1";}catch(_){}
+
+// ---------- sound (tiny beeps made in the browser) ----------
+let actx=null;
+function tone(freqs,dur,type,vol){
+  if(G.muted) return;
+  try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    freqs.forEach((f,i)=>{const o=actx.createOscillator(), g=actx.createGain(); o.type=type||"square"; o.frequency.value=f; g.gain.value=vol||0.05;
+      const t=actx.currentTime+i*dur; o.connect(g); g.connect(actx.destination); g.gain.setValueAtTime(vol||0.05,t); g.gain.exponentialRampToValueAtTime(0.0001,t+dur); o.start(t); o.stop(t+dur);});
+  }catch(_){}
+}
+const SFX={good:()=>tone([660,990],0.07,"square",0.04),bad:()=>tone([180,120],0.12,"sawtooth",0.05),win:()=>tone([523,659,784,1047],0.09,"triangle",0.06),lose:()=>tone([300,200,120],0.15,"triangle",0.06)};
+
+// ---------- drawings ----------
+const ICON={
+  cpu:'<rect x="10" y="10" width="40" height="40" rx="4" fill="#4a3ae0"/><rect x="18" y="18" width="24" height="24" rx="2" fill="#a394ff"/>'+[14,22,30,38,46].map(v=>`<rect x="${v-1}" y="4" width="2" height="6" fill="#d9d4ff"/><rect x="${v-1}" y="50" width="2" height="6" fill="#d9d4ff"/><rect x="4" y="${v-1}" width="6" height="2" fill="#d9d4ff"/><rect x="50" y="${v-1}" width="6" height="2" fill="#d9d4ff"/>`).join(""),
+  cooler:'<rect x="8" y="8" width="44" height="44" rx="6" fill="#2c2f4a"/><circle cx="30" cy="30" r="17" fill="#141629"/><g fill="#7f8cff">'+[0,72,144,216,288].map(a=>`<path d="M30 30 L30 15 A15 15 0 0 1 40 19 Z" transform="rotate(${a} 30 30)"/>`).join("")+'</g><circle cx="30" cy="30" r="4" fill="#d9d4ff"/>',
+  board:'<rect x="6" y="6" width="48" height="48" rx="3" fill="#13544f"/><rect x="14" y="12" width="16" height="16" fill="#0b2f2c" stroke="#5fd08a"/><rect x="36" y="10" width="4" height="26" fill="#5fd08a"/><rect x="43" y="10" width="4" height="26" fill="#5fd08a"/><rect x="12" y="38" width="36" height="5" fill="#0b2f2c"/><path d="M10 50h40M30 30v18" stroke="#3fb98f" stroke-width="1.5"/>',
+  ram:'<rect x="6" y="20" width="48" height="16" rx="2" fill="#1d1b3f"/><rect x="6" y="16" width="48" height="5" rx="2" fill="url(#rgb)"/>'+[10,19,28,37,46].map(x=>`<rect x="${x}" y="24" width="6" height="8" fill="#3d3a7a"/>`).join("")+'<rect x="8" y="36" width="44" height="4" fill="#f0c04a"/>',
+  ssd:'<rect x="4" y="22" width="52" height="16" rx="2" fill="#163a2e"/><rect x="10" y="25" width="16" height="10" fill="#0d0d16"/><rect x="30" y="25" width="16" height="10" fill="#0d0d16"/><rect x="50" y="24" width="4" height="12" fill="#f0c04a"/>',
+  raid:'<rect x="6" y="8" width="48" height="20" rx="3" fill="#565b72"/><circle cx="20" cy="18" r="6" fill="#8a90ad"/><rect x="6" y="32" width="48" height="20" rx="3" fill="#565b72"/><circle cx="20" cy="42" r="6" fill="#8a90ad"/><circle cx="46" cy="18" r="2" fill="#5fd08a"/><circle cx="46" cy="42" r="2" fill="#5fd08a"/>',
+  gpu:'<rect x="4" y="16" width="52" height="26" rx="4" fill="#1f2033"/><circle cx="20" cy="29" r="9" fill="#0d0e1a"/><circle cx="40" cy="29" r="9" fill="#0d0e1a"/><circle cx="20" cy="29" r="3" fill="#7f8cff"/><circle cx="40" cy="29" r="3" fill="#7f8cff"/><rect x="8" y="42" width="30" height="4" fill="#f0c04a"/><rect x="4" y="14" width="52" height="3" fill="url(#rgb)"/>',
+  igpu:'<rect x="10" y="10" width="40" height="40" rx="4" fill="#4a3ae0"/><rect x="18" y="18" width="24" height="24" rx="2" fill="#5fd08a"/><path d="M22 34l6-8 4 5 4-3 4 6z" fill="#0b2f2c"/>',
+  psu:'<rect x="6" y="12" width="48" height="36" rx="4" fill="#2a2a38"/><circle cx="30" cy="30" r="13" fill="#141420"/><path d="M19 30h22M30 19v22M22 22l16 16M38 22 22 38" stroke="#555a78" stroke-width="2"/><rect x="44" y="16" width="6" height="6" fill="#f0a94a"/>',
+  case:'<rect x="14" y="4" width="32" height="52" rx="4" fill="#1d1b3f" stroke="#4a3ae0" stroke-width="2"/><rect x="19" y="10" width="22" height="30" fill="#0c0a2e"/><circle cx="30" cy="48" r="3" fill="#a394ff"/>',
+  cable:'<path d="M6 30 C20 10, 40 50, 54 30" fill="none" stroke="#a394ff" stroke-width="5" stroke-linecap="round"/><rect x="2" y="24" width="10" height="12" rx="2" fill="#d9d4ff"/><rect x="48" y="24" width="10" height="12" rx="2" fill="#d9d4ff"/>'
+};
+const DEFS='<defs><linearGradient id="rgb" x1="0" x2="1"><stop offset="0" stop-color="#ff5d8f"/><stop offset=".33" stop-color="#a394ff"/><stop offset=".66" stop-color="#22b8f0"/><stop offset="1" stop-color="#5fd08a"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#a394ff" stop-opacity=".5"/><stop offset="1" stop-color="#a394ff" stop-opacity="0"/></radialGradient></defs>';
+function icon(id){const p=P[id]; const key=p.builtin?"igpu":p.cat; return `<svg viewBox="0 0 60 60" aria-hidden="true">${DEFS}${ICON[key]||ICON.case}</svg>`;}
+function face(look,mood){
+  const mouth=mood==="happy"?'<path d="M22 42q10 9 20 0" stroke="#3a1d10" stroke-width="3" fill="none" stroke-linecap="round"/>':mood==="mad"?'<path d="M22 46q10-7 20 0" stroke="#3a1d10" stroke-width="3" fill="none" stroke-linecap="round"/>':'<path d="M24 44h16" stroke="#3a1d10" stroke-width="3" stroke-linecap="round"/>';
+  const brows=mood==="mad"?'<path d="M18 22l9 3M46 22l-9 3" stroke="#2b1b10" stroke-width="3" stroke-linecap="round"/>':"";
+  const hair={bun:`<circle cx="32" cy="8" r="7" fill="${look.hair}"/><path d="M12 28q2-18 20-18t20 18q-6-8-20-8t-20 8z" fill="${look.hair}"/>`,
+    short:`<path d="M12 26q0-16 20-16t20 16q-4-6-20-7-16 1-20 7z" fill="${look.hair}"/>`,
+    fade:`<path d="M14 22q2-11 18-11t18 11q-6-3-18-3t-18 3z" fill="${look.hair}"/>`,
+    long:`<path d="M10 46q-4-34 22-35 26 1 22 35l-6-2q2-16-4-22-6 4-24 4-6 6-4 18z" fill="${look.hair}"/>`,
+    spiky:`<path d="M12 24l4-12 5 6 5-9 5 8 6-9 4 9 5-6 3 12q-8-5-19-5t-18 6z" fill="${look.hair}"/>`}[look.style]||"";
+  const glasses=look.glasses?'<g fill="none" stroke="#1a1a2e" stroke-width="2"><circle cx="24" cy="30" r="6"/><circle cx="40" cy="30" r="6"/><path d="M30 30h4"/></g>':"";
+  return `<circle cx="32" cy="32" r="30" fill="#161433"/><path d="M8 64q4-14 24-14t24 14z" fill="${look.shirt}"/><circle cx="32" cy="32" r="18" fill="${look.skin}"/>${hair}<circle cx="25" cy="31" r="2.4" fill="#1a1a2e"/><circle cx="39" cy="31" r="2.4" fill="#1a1a2e"/>${brows}${glasses}${mouth}`;
+}
+function fan(cx,cy,r,cls){return `<g class="${cls||"fan"}" style="transform-origin:${cx}px ${cy}px"><circle cx="${cx}" cy="${cy}" r="${r}" fill="#0d0e1a" stroke="#2c2f4a" stroke-width="2"/>${[0,72,144,216,288].map(a=>`<path d="M${cx} ${cy} L${cx} ${cy-r+3} A${r-3} ${r-3} 0 0 1 ${cx+r*0.62} ${cy-r*0.62} Z" fill="#3b3f63" transform="rotate(${a} ${cx} ${cy})"/>`).join("")}<circle cx="${cx}" cy="${cy}" r="${r*0.22}" fill="#7f8cff"/></g>`;}
+function drawPC(booting){
+  const O=ORDERS[G.level]; const has=cat=>G.installed.find(id=>P[id].cat===cat);
+  const need=G.steps[G.step]; const glow=cat=>need&&need.cat===cat&&!booting;
+  const slot=(cat,x,y,w,h,label)=>glow(cat)?`<rect class="slotglow" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/><text x="${x+w/2}" y="${y+h/2+5}" class="slotlabel">${label}</text>`:(!has(cat)&&cat!=="cooler"&&cat!=="raid"?`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="none" stroke="#27267c" stroke-dasharray="6 6"/>`:"");
+  const cpuId=has("cpu"), gpuId=has("gpu"), board=has("board"), cable=has("cable");
+  let s=DEFS;
+  // monitor
+  s+=`<g class="monitor"><rect x="372" y="120" width="140" height="96" rx="8" fill="#0d0c26" stroke="#3a3896" stroke-width="3"/><rect x="382" y="130" width="120" height="76" rx="3" class="screen ${booting?"on":""}"/><rect x="432" y="216" width="20" height="22" fill="#3a3896"/><rect x="410" y="238" width="64" height="6" rx="3" fill="#3a3896"/><text x="442" y="174" class="scrtext">${booting?"WELCOME":"NO SIGNAL"}</text></g>`;
+  // case
+  s+=`<rect x="14" y="14" width="344" height="412" rx="16" fill="#0a0926" stroke="#3a3896" stroke-width="3"/><rect x="26" y="26" width="320" height="388" rx="10" fill="#0e0c33"/>`;
+  s+=`<rect x="300" y="40" width="40" height="230" rx="6" fill="#120f3d"/>`+[0,1,2].map(i=>fan(320,78+i*72,24,booting?"fan spin":"fan")).join("");
+  s+=`<rect x="26" y="26" width="320" height="388" rx="10" fill="url(#glow)" class="caseglow ${booting?"on":""}"/>`;
+  // board
+  if(board) s+=`<g class="part-in"><rect x="44" y="46" width="240" height="250" rx="6" fill="#13544f"/><path d="M60 280h200M60 270h120M200 60v80" stroke="#3fb98f" stroke-width="1.5" opacity=".7"/><rect x="232" y="56" width="9" height="120" fill="#0b2f2c"/><rect x="246" y="56" width="9" height="120" fill="#0b2f2c"/><rect x="60" y="230" width="200" height="10" fill="#0b2f2c"/><rect x="70" y="186" width="90" height="16" fill="#0b2f2c"/></g>`;
+  else s+=slot("board",44,46,240,250,"MOTHERBOARD");
+  // cpu
+  if(cpuId){ s+=`<g class="part-in"><rect x="100" y="76" width="70" height="70" rx="6" fill="#4a3ae0"/><rect x="114" y="90" width="42" height="42" rx="3" fill="#a394ff"/></g>`;
+    const stock=P[cpuId].cooler, tower=has("cooler");
+    if(stock||tower) s+=`<g class="part-in">${tower?'<rect x="88" y="64" width="94" height="94" rx="10" fill="#2c2f4a"/>':""}${fan(135,111,tower?40:30,booting?"fan spin":"fan")}</g>`;
+  } else s+=slot("cpu",100,76,70,70,"CPU");
+  if(cpuId&&!P[cpuId].cooler&&!has("cooler")) s+=slot("cooler",88,64,94,94,"COOLER");
+  // ram
+  if(has("ram")) s+=`<g class="part-in"><rect x="232" y="56" width="9" height="120" rx="2" fill="url(#rgb)" class="rgb ${booting?"on":""}"/><rect x="246" y="56" width="9" height="120" rx="2" fill="url(#rgb)" class="rgb ${booting?"on":""}"/></g>`;
+  else s+=slot("ram",224,52,40,128,"RAM");
+  // ssd
+  if(has("ssd")) s+=`<g class="part-in"><rect x="72" y="188" width="86" height="12" rx="2" fill="#163a2e" stroke="#5fd08a"/></g>`;
+  else s+=slot("ssd",66,182,100,24,"SSD");
+  // gpu
+  if(gpuId){ if(P[gpuId].builtin) s+=`<g class="part-in"><rect x="100" y="76" width="70" height="70" rx="6" fill="none" stroke="#5fd08a" stroke-width="3"/><text x="135" y="168" class="slotlabel ok">BUILT-IN GRAPHICS</text></g>`;
+    else s+=`<g class="part-in"><rect x="52" y="214" width="250" height="56" rx="8" fill="#1f2033" stroke="#3a3896"/><rect x="52" y="210" width="250" height="5" rx="2" fill="url(#rgb)" class="rgb ${booting?"on":""}"/>${fan(112,242,22,booting?"fan spin":"fan")}${fan(176,242,22,booting?"fan spin":"fan")}${fan(240,242,22,booting?"fan spin":"fan")}</g>`;
+  } else s+=slot("gpu",52,212,250,58,"GRAPHICS");
+  // psu
+  s+=`<rect x="34" y="322" width="268" height="84" rx="8" fill="#0b0a28"/>`;
+  if(has("psu")) s+=`<g class="part-in"><rect x="44" y="334" width="150" height="62" rx="6" fill="#2a2a38"/>${fan(90,365,22,booting?"fan spin":"fan")}<text x="152" y="370" class="psutext">${P[has("psu")].watts}W</text></g>`;
+  else s+=slot("psu",44,334,150,62,"POWER");
+  // raid
+  if(has("raid")) s+=`<g class="part-in"><rect x="206" y="334" width="86" height="28" rx="4" fill="#565b72"/><rect x="206" y="368" width="86" height="28" rx="4" fill="#565b72"/><circle cx="280" cy="348" r="3" fill="#5fd08a" class="led ${booting?"on":""}"/><circle cx="280" cy="382" r="3" fill="#5fd08a" class="led ${booting?"on":""}"/></g>`;
+  else if(O.ids.includes("raid_hdd4")) s+=slot("raid",204,332,90,66,"RAID 1");
+  // cable
+  if(cable) s+=`<path class="part-in cablepath" d="M${gpuId&&!P[gpuId].builtin?60:48} ${gpuId&&!P[gpuId].builtin?250:150} C 0 ${gpuId&&!P[gpuId].builtin?250:150}, 330 300, 376 190" fill="none" stroke="${P[cable].port==="HDMI"?"#22b8f0":"#f0a94a"}" stroke-width="5" stroke-linecap="round"/>`;
+  else if(glow("cable")) s+=`<rect class="slotglow" x="364" y="112" width="156" height="112" rx="10"/><text x="442" y="104" class="slotlabel">CABLE</text>`;
+  s+=`<circle cx="330" cy="404" r="5" class="pled ${booting?"on":""}"/>`;
+  $("gPC").innerHTML=s;
+}
+
+// ---------- order and steps ----------
+function startOrder(){
+  const O=ORDERS[G.level];
+  G.installed=["case_q300l"].filter(id=>O.ids.includes(id));
+  G.steps=STEP_ORDER.filter(c=>O.ids.some(id=>P[id].cat===c)).map(c=>({cat:c,id:O.ids.find(id=>P[id].cat===c)}));
+  G.step=0; G.timeLeft=O.time; G.cards=[]; G.spawnIn=0; G.paused=0; G.combo=0;
+  $("gBelt").querySelectorAll(".bcard").forEach(n=>n.remove());
+  buildPool(); renderHud("neutral"); drawPC(false); toast("");
+}
+// A wrong part always has a reason: wrong slot, does not fit, over budget, or not what the customer needs.
+function reasonWrong(id){
+  const O=ORDERS[G.level]; const st=G.steps[G.step]; const p=P[id];
+  if(p.cat!==st.cat){
+    if(st.cat==="raid"&&p.cat==="ssd") return "That is still one drive. If it dies, every file is gone. This business needs two drives in a RAID 1 mirror.";
+    return `That is ${/^[aeiou]/i.test(CATS[p.cat])?"an":"a"} ${CATS[p.cat].toLowerCase()}. The glowing slot needs ${/^[aeiou]/i.test(CATS[st.cat])?"an":"a"} ${CATS[st.cat].toLowerCase()} right now.`;
+  }
+  const after=G.installed.concat(O.ids.filter(i=>P[i].cat==="case")).concat([id]);
+  const fail=check(after,true).find(r=>r.status==="fail"&&r.cats.includes(st.cat));
+  if(fail) return fail.text;
+  const proj=O.ids.reduce((s,i)=>s+P[i].price,0)-P[st.id].price+p.price;
+  if(proj>O.budget) return `Too expensive. It would put ${O.name}'s PC ${money(proj-O.budget)} over the ${money(O.budget).replace(".00","")} budget.`;
+  if(st.cat==="gpu"&&p.builtin) return `Built-in graphics are too weak for ${an(O.need.toLowerCase())}. This customer needs a graphics card.`;
+  if(st.cat==="gpu"&&P[st.id].builtin&&!p.builtin) return `${O.name} asked for no graphics card, and the processor's built-in graphics already do the job.`;
+  if(st.cat==="ram"&&p.gb<P[st.id].gb) return `${p.gb}GB is not enough for ${an(O.need.toLowerCase())}. It needs ${P[st.id].gb}GB.`;
+  if(st.cat==="cpu"&&(p.m<P[st.id].m-8||p.g<P[st.id].g-8)) return `Too slow for ${an(O.need.toLowerCase())}. Pick a stronger processor that still fits the budget.`;
+  if(st.cat==="gpu"&&p.p1080<P[st.id].p1080) return `Too weak for ${an(O.need.toLowerCase())}.`;
+  if(st.cat==="psu"&&p.watts<P[st.id].watts) return `Cutting it too close. Pick a power supply with more room.`;
+  if(st.cat==="ssd"&&p.tb<P[st.id].tb) return `Too small. ${O.name} needs at least ${P[st.id].tb}TB.`;
+  return null;
+}
+function buildPool(){
+  const st=G.steps[G.step]; if(!st){G.pool=[]; return;}
+  const same=Object.keys(P).filter(id=>P[id].cat===st.cat&&id!==st.id&&P[id].cat!=="os").map(id=>[id,reasonWrong(id)]).filter(x=>x[1]);
+  const other=Object.keys(P).filter(id=>P[id].cat!==st.cat&&!["os","case"].includes(P[id].cat)&&!G.installed.includes(id)).sort(()=>Math.random()-0.5).slice(0,4).map(id=>[id,reasonWrong(id)]);
+  G.pool={same,other};
+}
+function nextCardId(){
+  const st=G.steps[G.step];
+  const hasRight=G.cards.some(c=>c.id===st.id);
+  if(!hasRight&&Math.random()<(G.cards.length>=2?0.9:0.4)) return st.id;
+  const pool=Math.random()<0.72&&G.pool.same.length?G.pool.same:G.pool.other.length?G.pool.other:G.pool.same;
+  return pool.length?pool[Math.floor(Math.random()*pool.length)][0]:st.id;
+}
+function spawn(){
+  const id=nextCardId(); const p=P[id];
+  const el=document.createElement("button"); el.type="button"; el.className="bcard"; el.dataset.id=id;
+  el.innerHTML=`${icon(id)}<b>${esc(p.name.replace(" (inside the processor)",""))}</b><span>${p.builtin?"Free":money(p.price)}</span>`;
+  const belt=$("gBelt"); belt.appendChild(el);
+  G.cards.push({id,el,x:belt.clientWidth+10});
+}
+function renderHud(mood){
+  const O=ORDERS[G.level];
+  $("gFace").innerHTML=face(O.look,mood);
+  $("gName").textContent=`${O.name}`; $("gNeed").textContent=`Customer ${G.level+1} of ${ORDERS.length}: ${O.need}`;
+  $("gHearts").innerHTML=Array.from({length:HEARTS},(_,i)=>`<span class="heart ${i<G.hearts?"on":""}">&#9829;</span>`).join("");
+  $("gScore").textContent=G.score; $("gCombo").textContent=G.combo>=2?`COMBO x${Math.min(5,G.combo)}`:"";
+  $("gSay").textContent=O.say;
+  const st=G.steps[G.step]; $("gSlot").textContent=st?CATS[st.cat]:"Powering on...";
+  $("gSteps").innerHTML=G.steps.map((s,i)=>`<li class="${i<G.step?"done":i===G.step?"now":""}">${esc(CATS[s.cat])}${i<G.step?`: <span>${esc(P[s.id].name.replace(" (inside the processor)",""))}</span>`:""}</li>`).join("");
+  const spent=G.installed.reduce((s,i)=>s+P[i].price,0);
+  $("gBudget").textContent=`Budget ${money(O.budget).replace(".00","")}. Spent so far ${money(spent)}.`;
+}
+function toast(msg,kind){const t=$("gToast"); t.className="g-toast"+(msg?" show "+(kind||""):""); t.innerHTML=msg;}
+
+// ---------- play ----------
+function pick(card){
+  if(G.phase!=="play"||G.busy) return;
+  const st=G.steps[G.step];
+  if(card.id===st.id){
+    G.combo++; const mult=Math.min(5,G.combo); const pts=100*mult; G.score+=pts; SFX.good();
+    G.installed.push(card.id); G.step++;
+    card.el.classList.add("grab"); setTimeout(()=>card.el.remove(),250); G.cards=G.cards.filter(c=>c!==card);
+    pop(`+${pts}`,card.el);
+    toast(`<b>Nice!</b> ${esc(P[card.id].name.replace(" (inside the processor)",""))} installed.`,"good");
+    if(G.step>=G.steps.length){ finishOrder(); return; }
+    buildPool(); G.cards.forEach(c=>{ if(P[c.id].cat!==G.steps[G.step].cat && c.id!==G.steps[G.step].id && Math.random()<0.5){ c.el.remove(); c.dead=true; } }); G.cards=G.cards.filter(c=>!c.dead);
+    renderHud("neutral"); drawPC(false);
+  } else {
+    const why=reasonWrong(card.id)||"That part does not fit this build.";
+    G.combo=0; G.hearts--; SFX.bad();
+    card.el.classList.add("wrong"); setTimeout(()=>card.el.remove(),400); G.cards=G.cards.filter(c=>c!==card);
+    toast(`<b>Wrong part!</b> ${esc(why)}`,"bad"); G.paused=1.4;
+    $("game").classList.add("hurt"); setTimeout(()=>$("game").classList.remove("hurt"),300);
+    renderHud("mad");
+    if(G.hearts<=0) endGame(false);
+  }
+}
+function pop(text,el){const r=el.getBoundingClientRect(), g=$("game").getBoundingClientRect(); const d=document.createElement("div"); d.className="popup"; d.textContent=text; d.style.left=(r.left-g.left+r.width/2)+"px"; d.style.top=(r.top-g.top)+"px"; $("game").appendChild(d); setTimeout(()=>d.remove(),900);}
+function finishOrder(){
+  const O=ORDERS[G.level]; G.busy=true;
+  const bonus=200+Math.round(G.timeLeft)*10; G.score+=bonus; SFX.win();
+  G.served.push({name:O.name,need:O.need,ok:true,pts:bonus,time:Math.round(O.time-G.timeLeft)});
+  renderHud("happy"); drawPC(true);
+  toast(`<b>${esc(O.name)}'s PC boots up!</b> +${bonus} (200 plus ${Math.round(G.timeLeft)} seconds left x 10)`,"good");
+  G.cards.forEach(c=>c.el.remove()); G.cards=[];
+  setTimeout(()=>{ G.busy=false; if(G.phase!=="play") return; G.level++; if(G.level>=ORDERS.length) endGame(true); else startOrder(); },REDUCED?1200:2600);
+}
+function timeUp(){
+  const O=ORDERS[G.level]; G.hearts--; G.combo=0; SFX.lose(); G.busy=true;
+  G.served.push({name:O.name,need:O.need,ok:false,pts:0,time:O.time});
+  renderHud("mad"); toast(`<b>${esc(O.name)} ran out of patience</b> and left the shop.`,"bad");
+  G.cards.forEach(c=>c.el.remove()); G.cards=[];
+  setTimeout(()=>{ G.busy=false; if(G.phase!=="play") return; if(G.hearts<=0){endGame(false);return;} G.level++; if(G.level>=ORDERS.length) endGame(true); else startOrder(); },1800);
+}
+function loop(t){
+  G.raf=null; if(G.phase!=="play"||!G.visible) return;
+  const dt=Math.min(0.05,(t-(G.last||t))/1000); G.last=t;
+  if(!G.busy){
+    const O=ORDERS[G.level];
+    G.timeLeft-=dt; const pct=Math.max(0,G.timeLeft/O.time*100);
+    $("gTime").style.width=pct+"%"; $("gTime").className=pct<25?"low":pct<50?"mid":"";
+    if(G.timeLeft<=0){ timeUp(); }
+    else if(G.paused>0){ G.paused-=dt; }
+    else {
+      const speed=O.speed*(window.innerWidth<600?0.75:1);
+      G.cards.forEach(c=>{ c.x-=speed*dt; c.el.style.transform=`translateX(${c.x}px)`; });
+      G.cards.filter(c=>c.x<-170).forEach(c=>c.el.remove()); G.cards=G.cards.filter(c=>c.x>=-170);
+      G.spawnIn-=dt; if(G.spawnIn<=0){ spawn(); G.spawnIn=(window.innerWidth<600?150:168)/speed; }
+    }
+  }
+  G.raf=requestAnimationFrame(loop);
+}
+function run(){ if(!G.raf&&G.phase==="play"&&G.visible){ G.last=0; G.raf=requestAnimationFrame(loop); } }
+function show(which){ $("gStart").hidden=which!=="start"; $("gPlay").hidden=which!=="play"; $("gEnd").hidden=which!=="end"; }
+function begin(){
+  Object.assign(G,{phase:"play",level:0,step:0,hearts:HEARTS,score:0,combo:0,served:[],busy:false});
+  show("play"); startOrder(); run();
+}
+function endGame(won){
+  G.phase="end"; if(G.raf) cancelAnimationFrame(G.raf); G.raf=null;
+  const served=G.served.filter(s=>s.ok).length;
+  if(G.score>G.best){ G.best=G.score; try{localStorage.setItem("tb_rush_best",String(G.best));}catch(_){} }
+  $("gEndTitle").textContent=won?(served===ORDERS.length?"PERFECT SHIFT":"SHIFT COMPLETE"):"SHIFT OVER";
+  $("gEndSub").textContent=won?`You served ${served} of ${ORDERS.length} customers. Every PC you built passed TechByte's compatibility checks.`:`You ran out of hearts after ${served} happy ${served===1?"customer":"customers"}. Every wrong part told you why, so you will be faster next shift.`;
+  $("gFinal").textContent=G.score; $("gBest").textContent=G.best;
+  $("gRank").textContent=G.score>=15000?"Master Builder":G.score>=10000?"Pro Builder":G.score>=5000?"Shop Tech":G.score>=2000?"Apprentice":"Rookie";
+  $("gTable").innerHTML=`<thead><tr><th>Customer</th><th>Wanted</th><th>Result</th><th>Bonus</th></tr></thead><tbody>${ORDERS.map(o=>{const r=G.served.find(s=>s.name===o.name); return `<tr><td>${esc(o.name)}</td><td>${esc(o.need)}</td><td>${r?(r.ok?`<span class="pill good">Built in ${r.time}s</span>`:`<span class="pill bad">Walked out</span>`):`<span class="pill note">Not reached</span>`}</td><td class="mono">${r?r.pts:0}</td></tr>`;}).join("")}</tbody>`;
+  won?SFX.win():SFX.lose();
+  show("end");
+}
+function muteLabel(){ $("gMute").textContent="Sound: "+(G.muted?"off":"on"); }
+$("gBegin").onclick=begin; $("gAgain").onclick=begin;
+$("gMute").onclick=()=>{G.muted=!G.muted; try{localStorage.setItem("tb_rush_mute",G.muted?"1":"0");}catch(_){} muteLabel(); if(!G.muted) SFX.good();};
+$("gBelt").addEventListener("click",e=>{const el=e.target.closest(".bcard"); if(!el) return; const c=G.cards.find(x=>x.el===el); if(c) pick(c);});
+muteLabel();
+$("gBestStart").textContent=G.best?`Best score: ${G.best}`:"";
+// start-screen art: a finished, glowing PC
+window.BuildRush={onRoute(v){ G.visible=v; if(v) run(); }, _state:G, _orders:ORDERS, _pick:id=>{const c=G.cards.find(x=>x.id===id); if(c) pick(c); return !!c;}, _reason:reasonWrong, _spawnNow:()=>{spawn();}};
+if(window.TBApp) window.TBApp.route();
+})();

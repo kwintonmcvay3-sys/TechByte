@@ -1,41 +1,37 @@
-# TechByte Advisor: User Guide
+# TechByte: User Guide
 
-TechByte helps you end up with a computer whose parts fit your needs and work together. Open the app and use the menu at the top to move between screens. On a phone, swipe the menu sideways to see every screen.
+TechByte helps anyone end up with a PC whose parts fit their needs and work together. Use the menu at the top to move between screens. On a phone, swipe the menu sideways.
 
 ## Home
-Pick who the computer is for: **Office worker on a budget**, **Gamer**, or **Small business that cannot lose its files**. Press **Ask the Advisor** to chat, or **Pick parts** to choose parts yourself.
+Type what you need in the box, like "gaming PC around $1,200 with Wi-Fi", or tap what you will use the computer for. Jarvis takes it from there.
 
-## Advisor (AI chatbot)
-1. Type what you need, or tap a button like **Gaming PC**.
-2. The advisor asks what the computer is for and your budget. It does not recommend anything until it knows both.
-3. It puts a full build on the **Build sheet**: every part, its price, the reason it was picked, tax, and the compatibility checks.
-4. Ask about parts in your own words, like "Can I use DDR4 with this?" If the parts do not work together, the advisor says no, explains why, and offers a part that does.
-5. Tap **Show the build summary** to finish with the full parts list and the reason for each part.
+## Jarvis (the AI assistant)
+1. Tell Jarvis what the PC is for and your budget. If you leave one out, Jarvis asks before it recommends anything.
+2. Jarvis plans a full build from the parts list with real prices and puts it on the **Build sheet**: every part, its price, where the price came from, a link to check today's price, the reason it was picked, and every compatibility check.
+3. Change it in plain words: "make it cheaper", "step it up", "add Wi-Fi", "I want 1440p", "more storage".
+4. Ask about parts: "can I use DDR4 with a B650 board?" If they do not work together, Jarvis says no, explains why, and offers a part that works.
+5. Ask "show the build summary" to finish with the full list and the reason for each part.
+6. Jarvis also helps with problems ("my PC won't turn on") and files ("I deleted a file").
+7. The **How Jarvis thinks** tab shows what Jarvis understood from your message.
 
-The advisor also helps with computer problems ("my PC will not turn on") and files ("I deleted a file").
+Jarvis loads Python in your browser the first time, which takes a few seconds and needs an internet connection.
 
 ## Parts Picker
-1. Choose who the computer is for. The recommended build loads so you have a starting point.
-2. Change any part with the drop-down menus.
-3. The **Live compatibility check** shows a red warning as soon as two parts do not work together.
+Choose each part from the menus, or press **Load a sample build**. The live check shows a red warning the moment two parts do not work together, and a yellow note for things to know.
 
 ## Check
-Shows every compatibility check for your build in plain words: socket, memory type, storage connections, case size, cooler, video, display cable, power supply size, and power supply cables. If something fails, press a **Use the ...** button to swap in a part that fixes it.
+All 14 compatibility checks in plain words. If something fails, press a **Use the ...** button to swap in a part that fixes it.
 
 ## Summary
-The final build summary: the full parts list, the price and reason for each part, the total with tax, the storage choice (SSD or HDD), the display cable, and RAID 1 for small businesses. Press **Copy summary** to paste it anywhere.
+The final build summary: every part, its price and source, the reason it was picked, the total with tax, the storage choice (SSD or HDD), RAID 1 for businesses, and the display cable. Press **Copy summary** to paste it anywhere.
 
-## Build Game
-1. Read the start screen and press **Start the game**.
-2. Three customers come in, one at a time: Dana (office worker, easy), Marcus (gamer, medium), and Bright Smile Dental (small business, hard).
-3. The customer says what they need. Tap the right part out of the cards.
-4. Right part: +100 points, plus a bonus for a streak. Wrong part: you lose a heart and the card tells you why it does not work.
-5. When the PC is done, it powers on and runs every check. You get 50 bonus points for each heart left.
-6. Lose all 3 hearts and the customer walks out (game over). Finish all 3 customers to win. The end screen shows your final score and rank.
-
-## Settings
-Shows the chatbot's instructions and knowledge file. You can edit and test them in your browser. Press **Restore original files** to undo.
+## Build Rush (the game)
+1. Press **Start shift**.
+2. A customer says what they need. The glowing slot in their PC shows the part needed now.
+3. Parts ride the belt. Tap the right one. Each right part in a row raises your combo, up to x5.
+4. A wrong part costs a heart and tells you why it does not work.
+5. Finish each PC before the timer runs out. When the PC boots, you get 200 points plus 10 for every second left.
+6. Six customers, each one harder. Lose all 3 hearts and the shift is over. The end screen shows your final score, best score, and rank.
 
 ## Good to know
-- Prices are sample estimates from November 2026. Check a live price before you buy.
-- Game scores are estimates, not real benchmarks.
+Prices were checked December 2, 2026, mostly from Tom's Hardware price trackers and retailer listings. Prices change quickly this year, so use the price link on each part before you buy.

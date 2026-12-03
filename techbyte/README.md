@@ -1,96 +1,75 @@
-# TechByte Advisor
+# TechByte
 
-**AI PC Parts & Support** for office workers on a budget, gamers, and small businesses in Oklahoma and the Midwest.
+**AI PC Parts & Support.** TechByte helps anyone end up with a computer whose parts fit their needs and work together. It is built around **Jarvis**, a custom AI assistant written in Python.
 
-TechByte Advisor is a PC build advisor: software that helps a customer end up with a computer whose parts fit their needs and work together. It serves three customers: an office worker on a budget, a gamer, and a small business that cannot lose its files.
+Built by Kwinton McVay.
+
+## Screens
 
 | Screen | What it does |
 |---|---|
-| **Home** | Pick a customer type and start with the Advisor, the Parts Picker, or the Build Game. |
-| **Advisor** | AI chatbot. Asks what the computer is for and the budget, then recommends a full build from the parts list and explains every part. Says no to parts that do not work together and offers one that does. Also helps with computer problems and files. |
-| **Parts Picker** | Pick each part yourself. A warning shows as soon as two parts do not work together. |
-| **Check** | Every compatibility check in plain words, with a button to swap in a part that fixes each problem. |
-| **Summary** | The full parts list with the price and reason for each part, the total with tax, the storage choice, the display cable, and RAID 1 for businesses. |
-| **Build Game** | Simple PC shop card game. Three customers, each harder. Tap the right part; a wrong part costs a heart and shows why. Score, streaks, start screen, and an end screen with the final score. |
-| **Workflow** | The steps that run on every customer message, a ticket log, and a follow-up message draft. |
-| **Settings** | The chatbot's instructions and knowledge file, editable in the browser. |
+| **Home** | Type what you need or tap what the PC is for. |
+| **Jarvis** | The AI assistant. Plans a PC for any use and any budget with real prices, checks every part, explains every choice, and helps fix computer and file problems. The "How Jarvis thinks" tab shows what it understood. |
+| **Parts Picker** | Pick each part yourself, with a warning the moment two parts do not work together. |
+| **Check** | All 14 compatibility checks in plain words, with one-click fixes. |
+| **Summary** | The full parts list with price, source, and reason for each part. Copy it anywhere. |
+| **Build Rush** | Arcade game: grab the right parts off a moving belt and build six customers' PCs against the clock. |
 
-Every build has all 7 parts (motherboard, processor, memory, storage, power supply, video, display cable) plus a case. The checks cover: processor socket, memory type, M.2 and SATA storage connections, case size, cooler, video, display cable ports, power supply size, and power supply cables.
+## Jarvis
 
-No build step, no install, and no server. It is plain HTML, CSS, and JavaScript.
+Jarvis is its own AI. It does not call ChatGPT, Claude, or any other outside AI service. It runs in Python, right in the browser, using [Pyodide](https://pyodide.org). It also runs in a terminal.
+
+| File | What it does |
+|---|---|
+| `jarvis/nlu.py` | Understands messages: a Naive Bayes classifier trained on example sentences, plus entity extraction for budget, use, Wi-Fi, resolution, memory, storage, brands, and part names. |
+| `jarvis/planner.py` | Plans builds: tries thousands of part combinations, keeps the ones that pass every check and fit the budget, and scores them for the customer's use. |
+| `jarvis/compat.py` | 14 compatibility checks. |
+| `jarvis/kb.py` | Finds the right help article with TF-IDF search. |
+| `jarvis/brain.py` | Conversation memory, decisions, explanations, and replies. |
+| `jarvis/INSTRUCTIONS.md` | The rules Jarvis follows. |
+
+Chat with Jarvis in a terminal (Python 3.9 or newer, nothing to install):
+
+```
+cd techbyte
+python -m jarvis.cli
+```
+
+## The 14 compatibility checks
+
+All 7 parts present, processor socket, BIOS readiness, memory type, memory slots, M.2 and SATA drive connections, 3.5 inch drive bays, motherboard size versus case, graphics card length versus case, cooler (needed, socket, and height), video output, display cable ports, power supply wattage, and power supply cables (8-pin and 16-pin). A Wi-Fi check runs when the customer asks for Wi-Fi.
+
+The website (`engine.js`) and Jarvis (`compat.py`) run the same checks. `tests/test_parity.py` runs 3,000 random builds through both and confirms they agree.
+
+## Prices
+
+Every price in `data/parts.json` is real and lists its source and date (checked December 2, 2026, mostly from Tom's Hardware price trackers and retailer listings). Each part also links to today's price. A website cannot update prices by itself, so update the JSON file and rebuild when prices change.
 
 ## Run it
 
-**On your computer:** download the repo and open `index.html` in a web browser.
+**On your computer:** open `index.html` in a browser. Jarvis needs an internet connection the first time to load Python.
 
-**On GitHub Pages:**
+**On GitHub Pages:** in the repository's **Settings > Pages**, deploy from the `main` branch and the `/ (root)` folder. The top-level `index.html` sends visitors to this app.
 
-1. Push the whole repository to GitHub.
-2. Open the repository's **Settings**, then **Pages**.
-3. Under **Build and deployment**, set **Source** to **Deploy from a branch**, choose the `main` branch and the `/ (root)` folder, then save.
-4. After a minute or two, the site address appears at the top of the Pages screen. The `index.html` at the top of the repository sends visitors straight to this app.
+## Change the data
+
+1. Edit `data/parts.json` (parts and prices) or `data/knowledge.json` (help articles), or Jarvis's Python files.
+2. Run `python tools/build_web.py` to rebuild `parts.js`, `knowledge.js`, and `jarvis-bundle.js`.
+3. Run the tests: `python tests/test_jarvis.py` and `python tests/test_parity.py`.
 
 ## Project files
 
 ```
 techbyte/
-  index.html         Page layout
-  styles.css         Colors, fonts, and layout styles
-  app.js             Advisor, Parts Picker, Check, Summary, Build Game, workflow, editor
-  data.js            Parts list, tested builds, compatibility checks, game scoring
-  instructions.js    The chatbot's instructions (rules and tone)
-  knowledge.js       The knowledge file (help articles)
-  assets/logo.png    TechByte logo
-  docs/
-    PARTS_LIST.md    Parts list (39 parts) and the 3 customer builds written out
-    USER_GUIDE.md    One page user guide
-    TEST_LOG.md      Test log: one test per compatibility check, plus the advisor and game
+  index.html, styles.css    Page layout and look
+  app.js                    Home, Jarvis chat, Parts Picker, Check, Summary
+  engine.js                 Compatibility checks for the website
+  game.js                   Build Rush
+  data/parts.json           Parts list with real prices and sources
+  data/knowledge.json       Help articles
+  jarvis/                   Jarvis, the Python AI
+  parts.js, knowledge.js, jarvis-bundle.js   Built by tools/build_web.py
+  tests/                    Jarvis tests and website-versus-Jarvis tests
+  docs/                     Parts list, user guide, test log
+  assets/logo.png
 ```
-
-## Customize the chatbot
-
-**Instructions:** edit the text inside `instructions.js`. This sets the chatbot's role, troubleshooting method, safety rules, and when to send a ticket to a technician.
-
-**Knowledge file:** add or edit articles in `knowledge.js`. Each article looks like this:
-
-```js
-{
-  "id": "no-power",
-  "type": "hardware",            // "hardware" or "files"
-  "title": "The PC will not turn on",
-  "keywords": ["wont turn on", "no power"],
-  "steps": ["Check the power cable...", "Try a different outlet..."],
-  "replace": { "part": "psu_750", "note": "A failed power supply is replaced, never opened." },
-  "open": false,                 // true adds the "unplug before opening the case" warning
-  "source": "Core 1 guide, 5A: No Power"
-}
-```
-
-The chatbot matches the customer's message against `keywords`. Longer phrases count for more.
-
-**Parts and prices:** edit the `P` parts list and the `TIERS` builds in `data.js`.
-
-> Edits made on the Instructions and Knowledge page save only in that one browser. To change the app for everyone, edit the files and push them to GitHub.
-
-## Two answer modes
-
-- **Guided mode** (default): answers come from the knowledge file and the tested builds in `data.js`. Works everywhere, including GitHub Pages.
-- **Live AI mode:** when the app runs as a Claude artifact on claude.ai, typed questions are answered by Claude using `instructions.js`, `knowledge.js`, and the catalog. Outside claude.ai the app stays in guided mode automatically.
-
-## Notes
-
-- Prices are sample estimates from November 2026. Memory and storage prices are changing quickly, so check a live listing before buying.
-- Game scores are estimates on a 0 to 100 scale, not real benchmarks.
-- Tickets live only in the open page and clear when it reloads.
-- Help articles follow the CompTIA A+ Core 1 (220-1201) and Core 2 (220-1202) troubleshooting topics.
-
-## Team
-
-| Role | Responsibility |
-|---|---|
-| Project Manager | Schedule, check-ins, scope decisions |
-| Part Researcher | Catalog accuracy: prices, sockets, memory types, wattage |
-| Builder | Builds and updates the app |
-| Tester and Writer | Tests customer scenarios, logs bugs, writes the docs and presentation |
-
-Built by the TechByte team, Douglass Tech Pathway, with Between Two Divs.
