@@ -116,5 +116,10 @@ function suggestFix(ids, failed, cat){
 function money(n){ return "$"+Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}); }
 function total(ids){ return ids.reduce((s,id)=>s+(P[id]?P[id].price:0),0); }
 const ROLE={cpu:"The processor is the brain of the computer. It runs every program.",cooler:"Keeps the processor from overheating.",board:"The motherboard connects every part together.",ram:"Memory holds the programs you have open right now.",ssd:"The main drive for Windows and your files. An SSD has no moving parts, so it is fast.",raid:"Two matching drives that save every file twice, so one dead drive does not lose your files.",gpu:"Makes the picture on your screen.",psu:"Turns wall power into the power the parts use.",case:"Holds and protects the parts and keeps air flowing.",cable:"Connects the computer to the monitor.",os:"The operating system."};
-root.TB = {P, CATS, REQUIRED, check, suggestFix, byCat, powerNeed, money, total, ROLE, checked: DB.checked};
+// Real photos from Wikimedia Commons (free licenses, credited on the page). Each part says if the photo is the exact model or a similar part.
+const COMMONS="https://commons.wikimedia.org/wiki/";
+function photo(id,w){const p=P[id]; if(!p||!p.photo) return null; return COMMONS+"Special:FilePath/"+encodeURIComponent(p.photo.file)+"?width="+(w||320);}
+function photoPage(id){const p=P[id]; return p&&p.photo?COMMONS+"File:"+encodeURIComponent(p.photo.file):null;}
+const MATCH={exact:"This exact model",kind:"Same kind of part",similar:"Similar part"};
+root.TB = {P, CATS, REQUIRED, check, suggestFix, byCat, powerNeed, money, total, ROLE, checked: DB.checked, photo, photoPage, MATCH};
 })(typeof window!=="undefined"?window:globalThis);

@@ -17,6 +17,15 @@ USE_CHIPS = [["Gaming", "gaming"], ["School", "school"], ["Office work", "office
 START_CHIPS = [["Build me a PC", "I need a new PC"], ["$500 PC", "build me a $500 pc for everyday use"], ["Gaming PC, $1,500", "gaming pc around $1500"],
                ["Is DDR4 OK with B650?", "can I use DDR4 with a B650 board?"], ["My PC won't turn on", "my pc won't turn on"], ["I deleted a file", "I deleted a file"]]
 AFTER_CHIPS = [["Build summary", "show the build summary"], ["Cheaper", "make it cheaper"], ["Step it up", "step it up"], ["Why these parts?", "why these parts?"], ["Add Wi-Fi", "add wifi"], ["Where to buy", "where can I buy these parts?"]]
+def _cap(t):
+    return t[:1].upper() + t[1:]
+
+
+LABELS = {"build": "planning a PC", "budget": "setting a budget", "use": "what the PC is for", "cheaper": "making it cheaper", "better": "making it better", "add": "changing the build",
+          "why": "explaining the parts", "summary": "the build summary", "compat": "checking if parts work together", "price": "a price check", "info": "explaining a part",
+          "compare": "comparing parts", "where": "where to buy", "trouble": "fixing a computer problem", "files": "fixing a file problem", "identity": "who I am",
+          "capability": "what I can do", "bye": "saying goodbye"}
+TROUBLE_WORDS = r"\b(won'?t|wont|doesn'?t|not (turn|turning|work|working|charging|booting)|slow|broken|broke|crash|freez|frozen|blue screen|black screen|overheat|hot|fix|repair|virus|battery|charge|charging|cracked|spill|dead|beep|noise|stuck)"
 ISSUE_CHIPS = [["That fixed it", "that fixed it"], ["Still not working", "still not working"], ["Start over", "start over"]]
 
 INFO = {
@@ -52,7 +61,6 @@ ADVICE = [
     (r"\b(my |an |the )?(old|current|existing|own) (monitor|screen|display|tv)\b|use (a|my) tv|which monitor|what monitor", "monitor"),
     (r"\b(difference|diff|better|vs|versus)\b.*\b(ssd|hdd|hard drive)\b.*\b(ssd|hdd|hard drive)\b", "ssd_hdd"),
     (r"\b(windows|operating system|\bos\b|license key)\b", "windows"),
-    (r"\b(prebuilt|pre-built|pre built|laptop|buy one already built|already built)\b", "prebuilt"),
     (r"\b(how long|how much time).*(build|take|last)", "time"),
     (r"\b(keyboard|mouse|headset|speakers|webcam|peripherals|accessories)\b", "peripherals"),
 ]
@@ -65,7 +73,6 @@ ADVICE_TEXT = {
     "monitor": "Yes, you can almost always use the monitor or TV you already have. Look at the back for the plug type. HDMI works with nearly everything, and DisplayPort is common on gaming monitors. I include the right cable in every build. If your monitor only has VGA (a blue plug with screws), you will need a $10 adapter.",
     "ssd_hdd": "An SSD (solid state drive) has no moving parts, so Windows starts in seconds and apps open fast. An HDD (hard disk drive) spins and is much slower, but holds a lot more for the money. Best of both: run Windows on an SSD and keep big files, like photos and videos, on an HDD.",
     "windows": "A new PC needs Windows. Windows 11 Home is $139 and fine for most people; Windows 11 Pro is $199 and adds business tools like BitLocker drive encryption. You can turn on \"Add Windows\" on the build sheet to include it in the total.",
-    "prebuilt": "A prebuilt PC or laptop is easier, but you usually pay more for the same speed and get cheaper parts you cannot see, like the power supply. Building lets you pick every part and upgrade later. If you want a laptop, I am not the best help, because I only plan desktop builds.",
     "time": "Most first-time builders finish in 2 to 3 hours, plus about 30 minutes to install Windows. A well-built desktop usually lasts 5 to 7 years, and you can upgrade the graphics card or memory later to keep it going.",
     "peripherals": "My builds cover the computer itself plus the cable to your monitor. You will also need a keyboard and mouse. A basic set costs about $20 to $30, and any USB or wireless set works.",
 }
@@ -87,6 +94,9 @@ class Jarvis:
         self.issue = None
         self.turn = 0
         self.last_score = None
+        self.last_unknown = None
+        if not hasattr(self, "learned"):
+            self.learned = []
 
     def _pick(self, options):
         return options[self.turn % len(options)]
@@ -105,7 +115,23 @@ class Jarvis:
         intent = self._route(text, intent, conf, known, ents)
         handler = getattr(self, "_do_" + intent, self._do_unknown)
         reply, chips = handler(text, ents)
-        return self._out(reply, chips, intent, conf, ents)
+        learned = None
+        # Learning: if the last message was not understood and this one was, remember that the old wording means this intent.
+        if self.last_unknown and intent in LABELS and intent in self.nb.counts and self.last_unknown.lower() != text.lower():
+            if self.learn(self.last_unknown, intent):
+                learned = [self.last_unknown, intent]
+                reply += "\n\n(I learned something: next time, \"{}\" will mean {}.)".format(self.last_unknown, LABELS[intent])
+        self.last_unknown = text if intent == "unknown" else None
+        out = self._out(reply, chips, intent, conf, ents)
+        out["learned"] = learned
+        return out
+
+    def learn(self, text, label):
+        """Teach Jarvis that a wording means an intent. The website saves these and replays them on the next visit."""
+        ok = self.nb.learn(text, label)
+        if ok:
+            self.learned.append([text, label])
+        return ok
 
     def _route(self, text, intent, conf, known, ents):
         low = text.lower()
@@ -123,6 +149,11 @@ class Jarvis:
             if 150 <= v <= 20000:
                 ents["budget"] = v
                 return "build"
+        if not re.search(TROUBLE_WORDS, low) and intent not in ("trouble", "files"):
+            if re.search(r"\b(laptops?|notebook|chromebook|macbook|ultrabook|2-in-1|two-in-one)\b", low):
+                return "laptop"
+            if re.search(r"\b(pre-?built|pre built|prebuilts|already (built|made|put together)|ready.?made|ready to (go|use)|whole (pc|computer|desktop)|complete (pc|computer|desktop)|buy a (pc|computer|desktop) instead|ibuypower|cyberpower|cyberpowerpc|skytech|alienware|nzxt player|system integrator|mini pc|imac|mac mini|all.in.one)\b", low):
+                return "prebuilt"
         if self.build and re.search(r"\b(cheaper|less expensive|lower (the )?(cost|price)|save (some )?money|too expensive|too much money|cut (the )?cost|bring (it|the price) down)\b", low) and not parts:
             return "cheaper"
         if self.build and re.search(r"\b(better|upgrade|more powerful|faster|beef(ier)? (it )?up|stronger|step it up|best you can)\b", low) and not parts and not ents.get("budget"):
@@ -212,7 +243,7 @@ class Jarvis:
         return ("I am Jarvis, TechByte's own AI assistant, built in Python by Kwinton McVay. I understand what you type with a classifier I trained on example questions, I plan builds by searching thousands of part combinations from our parts list, and I check every build with 14 compatibility rules. I only help with PC parts and computer support.", START_CHIPS)
 
     def _do_capability(self, text, e):
-        return ("Here is what I can do:\n1. Plan a full PC for any use and any budget, like a $500 school PC or a $2,000 streaming rig.\n2. Check if parts work together, and offer a part that does if they do not.\n3. Explain any part in plain words.\n4. Walk you through fixing computer problems and file problems.\nTry: \"gaming PC around $1,200 with Wi-Fi\".", START_CHIPS)
+        return ("Here is what I can do:\n1. Plan a full PC for any use and any budget, like a $500 school PC or a $2,000 streaming rig.\n2. Check if parts work together, and offer a part that does if they do not.\n3. Explain any part in plain words.\n4. Help you pick a prebuilt PC or a laptop if you would rather not build.\n5. Walk you through fixing computer problems and file problems.\nTry: \"gaming PC around $1,200 with Wi-Fi\".", START_CHIPS)
 
     def _do_reset(self, text, e):
         self.reset()
@@ -223,7 +254,7 @@ class Jarvis:
         return ("You can buy every part online from Newegg, Amazon, or B&H, and Best Buy carries common parts for same-day pickup. Tap \"Find stores near me\" and I will show computer stores on a map near you, plus a buy link for each part in your build.", chips)
 
     def _do_unknown(self, text, e):
-        return ("I did not quite catch that. I can plan a PC, check if parts work together, explain parts, or help fix a problem. What would you like to do?", START_CHIPS)
+        return ("I did not quite catch that. Could you say it another way, or tap one of these? I learn from how you rephrase it. I can plan a PC, compare prebuilt PCs and laptops, check if parts work together, explain parts, or help fix a problem.", START_CHIPS)
 
     def _do_advice(self, text, e):
         key = e.get("advice")
@@ -237,6 +268,70 @@ class Jarvis:
                     need, compat._round50(need * compat.HEADROOM), psu["name"], psu["watts"]), chips)
             return ("Add up the processor and graphics card watts, add about 75W for everything else, then get a power supply about 30 percent bigger. Most office and school PCs need 450 to 550W, most gaming PCs 650 to 850W. Plan a build with me and I will size it exactly.", chips)
         return (ADVICE_TEXT[key], chips)
+
+    # ---------- prebuilt PCs and laptops ----------
+    def _tier(self, budget, use):
+        gaming = use in ("gaming", "streaming")
+        if not gaming and use not in ("creator", "ai"):
+            return "a Core i5 or Ryzen 5 processor, 16GB of memory, and at least a 512GB SSD. Skip models with 8GB of memory or only a hard drive"
+        if budget and budget < 1300:
+            return "at least an RTX 5060 or RX 9060 XT graphics card, a 6-core processor, 16GB of memory in two sticks, and a 1TB SSD"
+        if budget and budget < 2000:
+            return "an RTX 5060 Ti 16GB, RTX 5070, or RX 9070 class graphics card, 32GB of memory, and a 1TB to 2TB SSD"
+        return "an RTX 5070 Ti, RX 9070 XT, or RTX 5080 class graphics card, a Ryzen 7 7800X3D or 9800X3D, 32GB of memory, and a 2TB SSD"
+
+    def _do_prebuilt(self, text, e):
+        self._apply({k: v for k, v in e.items() if k in ("use", "budget")})
+        n, mk = self.needs, self.cat.market
+        use, budget = n.get("use") or "gaming", n.get("budget")
+        label = planner.USES[use]["label"]
+        msg = "Yes, you can buy a PC that comes already built. " + mk.get("note", "")
+        chips = [["Find stores near me", "__stores__"], ["Show me laptops", "i want a laptop"]]
+        if use in ("gaming", "streaming", "creator", "ai"):
+            picks = sorted(mk.get("prebuilts", []), key=lambda x: x["price"])
+            if budget:
+                fit = [x for x in picks if x["price"] <= budget * 1.1] or picks[:1]
+                picks = fit[-2:]
+            msg += "\n\nPrebuilts that reviewers rate well right now:\n" + "\n".join("- {} ({}): about {}. {}.{}".format(x["name"], x["tag"], self._m(x["price"]).replace(".00", ""), _cap(x["specs"]), " " + _cap(x["note"]) + "." if x["note"] else "") for x in picks)
+        msg += "\n\nAt {}, a good prebuilt for {} should have {}.".format(self._m(budget).replace(".00", "") if budget else "any budget", label, self._tier(budget, use))
+        if budget:
+            ids, total, sc = planner.plan(self.cat, n, budget)
+            if ids:
+                self._set_build(ids, self._title(ids), budget)
+                msg += "\n\nTo compare: building it yourself with my parts list costs {} for parts, plus Windows ($139) and about 2 to 3 hours. I put that build on the sheet. If a prebuilt with the same graphics card and memory costs about the same, the prebuilt is a good deal because it includes Windows, assembly, and a warranty.".format(self._m(total))
+            chips.insert(1, ["Build it myself", "{} pc for ${}".format(use, budget)])
+        else:
+            msg += "\n\nTell me your budget and I will compare a prebuilt with building it yourself."
+            chips[1:1] = [["$800", "$800 prebuilt pc for " + use], ["$1,200", "$1200 prebuilt pc for " + use], ["$2,000", "$2000 prebuilt pc for " + use]]
+        msg += "\n\nWhere to buy one: Best Buy, Micro Center, Costco, Walmart, Newegg, Amazon, or straight from iBuyPower, CyberPowerPC, Dell, HP, and Lenovo. Red flags: one memory stick instead of two, a power supply with no brand listed, \"up to\" specs, and no return policy."
+        msg += "\n\nPicks are from {}. Prices change with sales, so check before you buy.".format(" and ".join(mk.get("prebuilt_sources", [])[:1]))
+        return msg, chips
+
+    def _do_laptop(self, text, e):
+        self._apply({k: v for k, v in e.items() if k in ("use", "budget")})
+        n, mk = self.needs, self.cat.market
+        use, budget = n.get("use") or "school", n.get("budget")
+        tops = [x for x in mk.get("laptops", []) if use in x["use"]] or mk.get("laptops", [])
+        if budget:
+            under = [x for x in tops if x["price"] <= budget * 1.1]
+            tops = under or sorted(tops, key=lambda x: x["price"])[:1]
+        tops = sorted(tops, key=lambda x: x["price"])[-3:]
+        what = {"gaming": "an RTX 5060 laptop graphics chip or better, 16GB of memory, a 1TB SSD, and a 144Hz screen. Check reviews for heat and noise",
+                "streaming": "an RTX 5060 laptop graphics chip or better, 32GB of memory if you can, and a 1TB SSD",
+                "creator": "16 to 32GB of memory, a 1TB SSD, and a bright, color-accurate screen. A MacBook Pro or a laptop with RTX graphics both work",
+                "coding": "16GB of memory at least (32GB is better for Docker and virtual machines), a 512GB to 1TB SSD, and a comfortable keyboard"}.get(
+            use, "16GB of memory if you can (8GB is the bare minimum), a 256GB to 512GB SSD, and all-day battery life")
+        msg = "Sure. I plan desktops part by part, but I can also help you pick a laptop. Laptops cannot be upgraded much later, so buy the memory and storage you need now. Memory shortages pushed laptop prices up in 2026, so a good sale matters."
+        msg += "\n\nFor {}{}, laptops reviewers rate well right now:\n".format(planner.USES[use]["label"], " around " + self._m(budget).replace(".00", "") if budget else "")
+        msg += "\n".join("- {} ({}): about {}. {}.{}".format(x["name"], x["tag"], self._m(x["price"]).replace(".00", ""), _cap(x["specs"]), " " + _cap(x["note"]) + "." if x["note"] else "") for x in tops)
+        msg += "\n\nWhat to look for: {}.".format(what)
+        if use in ("gaming", "streaming", "creator") and budget:
+            ids, total, sc = planner.plan(self.cat, n, budget)
+            if ids:
+                msg += "\n\nGood to know: a desktop gives you more speed for the money. For {} I can build a desktop for {}. Want to see it?".format(self._m(budget).replace(".00", ""), self._m(total))
+        msg += "\n\nPicks are from {}. Students can often save $100 with education discounts from Apple and Dell. Prices change with sales, so check before you buy.".format(" and ".join(mk.get("laptop_sources", [])))
+        chips = [["Find stores near me", "__stores__"], ["Gaming laptop", "gaming laptop"], ["School laptop", "laptop for school"], ["Build a desktop instead", "{} pc{}".format(use, " for $" + str(budget) if budget else "")]]
+        return msg, chips
 
     def _do_total(self, text, e):
         b = self.build

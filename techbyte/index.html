@@ -214,9 +214,19 @@
   </main>
 
   <footer class="site-foot">
-    <p>&copy; 2026 TechByte &middot; Built by Kwinton McVay</p>
+    <p>&copy; 2026 TechByte &middot; Built by Kwinton McVay &middot; <a href="#" id="creditsLink">Photo credits</a></p>
     <p id="footPrices">Prices are checked every day. Check the live price before you buy.</p>
   </footer>
+</div>
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lbName">
+  <figure class="lb-card">
+    <button class="lb-close" id="lbClose" type="button" aria-label="Close photo">&times;</button>
+    <div class="lb-imgwrap"><img id="lbImg" alt=""></div>
+    <figcaption><div class="row"><b id="lbName"></b><span class="pill" id="lbMatch"></span></div><p id="lbNote"></p><p class="spec" id="lbSpec"></p><p class="src" id="lbCredit"></p></figcaption>
+  </figure>
+</div>
+<div class="lightbox" id="credits" hidden role="dialog" aria-modal="true" aria-labelledby="crTitle">
+  <div class="lb-card cr-card"><button class="lb-close" id="crClose" type="button" aria-label="Close">&times;</button><h3 id="crTitle">Photo credits</h3><p class="spec">All part photos are real photos from Wikimedia Commons, used under the free licenses listed. Each part says whether its photo is the exact model or a similar part.</p><ul id="crList"></ul></div>
 </div>
 <script src="parts.js"></script>
 <script src="knowledge.js"></script>

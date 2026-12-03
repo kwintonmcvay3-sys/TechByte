@@ -1,7 +1,11 @@
 (function(){
 "use strict";
 const $=id=>document.getElementById(id);
-const {P,CATS,check,suggestFix,money,total,ROLE}=window.TB;
+const {P,CATS,check,suggestFix,money,total,ROLE,photo,photoPage,MATCH}=window.TB;
+// Small photo button; tap it to see the big photo, what it shows, and who took it
+function thumb(id,size){const u=photo(id,size>100?480:200); const p=P[id];
+  if(!u) return `<span class="thumb none" aria-hidden="true">${p&&p.builtin?"Built in":""}</span>`;
+  return `<button type="button" class="thumb" data-photo="${id}" title="See a photo of the ${esc(p.name)}"><img src="${u}" alt="${esc(p.name)}" loading="lazy" onerror="this.parentNode.classList.add('none');this.remove()"></button>`;}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const PYODIDE_BASE=window.PYODIDE_BASE||"https://cdn.jsdelivr.net/pyodide/v0.26.4/full/";
 const USES=[["Gaming","gaming",'<path d="M10 22h20a6 6 0 0 1 6 7l-1 4a3 3 0 0 1-5 1l-4-4H14l-4 4a3 3 0 0 1-5-1l-1-4a6 6 0 0 1 6-7z" fill="currentColor"/>'],
@@ -28,7 +32,7 @@ function sourceLine(p){
   return `${esc(p.src)}, ${esc(p.date)}.${live}`;
 }
 function rowHtml(id,why){const p=P[id];
-  return `<li><span class="cat">${esc(CATS[p.cat])}</span><span><span class="pname">${esc(p.name)}</span><br><span class="spec">${esc(p.spec)}</span><br><span class="src">${sourceLine(p)}</span></span><span class="price">${money(p.price)}</span>${why?`<span class="why"><b>Why:</b> ${esc(why)}</span>`:""}</li>`;}
+  return `<li><span class="cat">${esc(CATS[p.cat])}</span><span class="pmain">${thumb(id)}<span><span class="pname">${esc(p.name)}</span><br><span class="spec">${esc(p.spec)}</span><br><span class="src">${sourceLine(p)}</span></span></span><span class="price">${money(p.price)}</span>${why?`<span class="why"><b>Why:</b> ${esc(why)}</span>`:""}</li>`;}
 function checkHtml(c){return `<li class="${c.status}">${esc(c.text)}</li>`;}
 function totalsHtml(ids,osId){
   const sub=total(ids)+(osId?P[osId].price:0); const tax=Math.round(sub*state.tax)/100;
@@ -65,7 +69,10 @@ const GUIDE=[["cpu","Processor (CPU)","The brain. It runs every program. More co
   ["psu","Power supply (PSU)","Turns power from the wall into power the parts can use. It needs a little extra room above what the parts draw."],
   ["case","Case","The box that holds and protects everything and keeps air flowing through."],
   ["cooler","CPU cooler","Keeps the processor from overheating. Some processors come with one in the box."]];
-$("guideGrid").innerHTML=GUIDE.map(([c,t,d])=>`<div class="gitem"><span class="gicon">${partIcon(c)}</span><div><b>${esc(t)}</b><p>${esc(d)}</p></div></div>`).join("");
+const GUIDE_PHOTO={cpu:"cpu_r9_9950x",gpu:"gpu_5070ti",ram:"ram_d5_32",ssd:"ssd_990pro_4tb",board:"mb_a520m_k",psu:"psu_rm850e",case:"case_tg3",cooler:"cool_pa120se"};
+$("guideGrid").innerHTML=GUIDE.map(([c,t,d])=>`<div class="gitem"><button type="button" class="gphoto" data-photo="${GUIDE_PHOTO[c]}" title="See a bigger photo"><img src="${photo(GUIDE_PHOTO[c],480)}" alt="A ${esc(t.toLowerCase())}" loading="lazy" onerror="this.replaceWith(document.createRange().createContextualFragment(window.TBIcon('${c}')))"></button><div><b>${esc(t)}</b><p>${esc(d)}</p></div></div>`).join("")
+  +`<p class="foot gcredit">Real photos from Wikimedia Commons. Tap a photo to see it bigger and who took it.</p>`;
+window.TBIcon=partIcon;
 function partIcon(c){const I={cpu:'<rect x="9" y="9" width="22" height="22" rx="3" fill="#4a3ae0"/><rect x="14" y="14" width="12" height="12" rx="2" fill="#a394ff"/><path d="M14 5v4M20 5v4M26 5v4M14 31v4M20 31v4M26 31v4M5 14h4M5 20h4M5 26h4M31 14h4M31 20h4M31 26h4" stroke="#a394ff" stroke-width="2"/>',
   gpu:'<rect x="4" y="11" width="32" height="17" rx="3" fill="#2c2f4a"/><circle cx="14" cy="19.5" r="5.5" fill="#4a3ae0"/><circle cx="26" cy="19.5" r="5.5" fill="#4a3ae0"/><path d="M6 28v4h10v-4" fill="#f0c94a"/>',
   ram:'<rect x="4" y="13" width="32" height="12" rx="2" fill="#13544f"/><path d="M8 16h5v6H8zM15 16h5v6h-5zM22 16h5v6h-5zM29 16h4v6h-4z" fill="#5fd08a"/><path d="M6 25v4M10 25v4M14 25v4M18 25v4M22 25v4M26 25v4M30 25v4M34 25v4" stroke="#f0c94a" stroke-width="1.6"/>',
@@ -77,6 +84,9 @@ function partIcon(c){const I={cpu:'<rect x="9" y="9" width="22" height="22" rx="
   return `<svg viewBox="0 0 40 40" aria-hidden="true">${I[c]||""}</svg>`;}
 
 // ================= Jarvis (Python in the browser) =================
+// Saved in this browser only: what Jarvis learned from you, and your last build so it can pick up where you left off.
+const store={get(k,d){try{const v=localStorage.getItem(k); return v?JSON.parse(v):d;}catch(_){return d;}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(_){}}, del(k){try{localStorage.removeItem(k);}catch(_){}}};
+const USE_WORDS={gaming:"gaming",streaming:"streaming",creator:"video editing",coding:"programming",ai:"running AI models",business:"my small business",home:"a family pc",school:"school",office:"office work",everyday:"everyday use"};
 let py=null, jarvisReady=null, busy=false; const queue=[];
 function setStatus(s,on){ $("statusText").textContent=s; $("status").classList.toggle("on",!!on); }
 function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement("script"); s.src=src; s.onload=res; s.onerror=()=>rej(new Error("Could not load "+src)); document.head.appendChild(s);});}
@@ -97,7 +107,9 @@ function startJarvis(){
     py.FS.mkdirTree("/home/pyodide/jarvis");
     for(const [p,src] of Object.entries(window.JARVIS_SRC)) py.FS.writeFile("/home/pyodide/"+p, src);
     py.globals.set("PARTS_JSON", JSON.stringify(window.TB_PARTS)); py.globals.set("KB_JSON", JSON.stringify(window.TB_KNOWLEDGE));
-    await py.runPythonAsync("import sys, json\nsys.path.insert(0,'/home/pyodide')\nfrom jarvis import Jarvis\nJ = Jarvis(PARTS_JSON, KB_JSON)\ndef ask(t):\n    return json.dumps(J.respond(t))\ndef reset():\n    J.reset()\n");
+    await py.runPythonAsync("import sys, json\nsys.path.insert(0,'/home/pyodide')\nfrom jarvis import Jarvis\nJ = Jarvis(PARTS_JSON, KB_JSON)\ndef ask(t):\n    return json.dumps(J.respond(t))\ndef reset():\n    J.reset()\ndef learn(t, l):\n    return J.learn(t, l)\n");
+    // Replay what Jarvis learned on earlier visits, so it keeps understanding those wordings
+    const L=store.get("tb_learned",[]); const learnFn=py.globals.get("learn"); L.forEach(([t,l])=>{ try{ learnFn(t,l); }catch(_){} });
     setStatus("Online",true);
     return true;
   })().catch(err=>{ setStatus("Offline",false); jarvisReady=null; throw err; });
@@ -118,7 +130,8 @@ async function ask(text){
     await new Promise(r=>setTimeout(r,30));
     const r=JSON.parse(py.globals.get("ask")(text));
     typing.remove(); addMsg("bot",r.reply); setChips(r.chips); showMind(r);
-    if(r.build){ state.jb=r.build; renderBuild(); }
+    if(r.build){ state.jb=r.build; renderBuild(); if(r.needs&&r.needs.use&&r.needs.budget) store.set("tb_memory",{use:r.needs.use,budget:r.needs.budget,title:r.build.title,total:r.build.total,at:new Date().toISOString().slice(0,10)}); }
+    if(r.learned){ const L=store.get("tb_learned",[]); L.push(r.learned); store.set("tb_learned",L.slice(-200)); }
   }catch(err){
     typing.remove();
     addMsg("bot","I could not start up. Jarvis needs an internet connection the first time to load Python. Check your connection and try again, or use the Parts Picker in the meantime.");
@@ -130,11 +143,17 @@ async function ask(text){
 }
 function greet(){
   $("log").innerHTML="";
-  addMsg("bot","Hi, I am Jarvis, TechByte's AI assistant. I can plan a PC for any use and any budget with real prices, check if parts work together, explain any part, or help fix a computer problem. What do you need?");
-  setChips([["Build me a PC","I need a new PC"],["$500 PC","build me a $500 pc for everyday use"],["Gaming PC, $1,500","gaming pc around $1500"],["Is DDR4 OK with B650?","can I use DDR4 with a B650 board?"],["My PC won't turn on","my pc won't turn on"]]);
+  const m=store.get("tb_memory",null);
+  if(m&&m.use&&m.budget){
+    addMsg("bot",`Welcome back! Last time (${m.at}) we planned your ${m.title} with a ${money(m.budget).replace(".00","")} budget. Prices change every day, so I can rebuild it with today's prices, or we can start something new.`);
+    setChips([["Rebuild it with today's prices",`${USE_WORDS[m.use]||m.use} pc for $${m.budget}`],["Start something new","I need a new PC"],["Prebuilt or laptop instead","should I buy a prebuilt pc?"],["My PC won't turn on","my pc won't turn on"]]);
+    return;
+  }
+  addMsg("bot","Hi, I am Jarvis, TechByte's AI assistant. I can plan a PC for any use and any budget with real prices, help you pick a prebuilt PC or a laptop, check if parts work together, explain any part, or help fix a computer problem. What do you need?");
+  setChips([["Build me a PC","I need a new PC"],["$500 PC","build me a $500 pc for everyday use"],["Gaming PC, $1,500","gaming pc around $1500"],["Best prebuilt PCs","what's the best affordable prebuilt pc?"],["Laptop for school","I need a laptop for school"],["My PC won't turn on","my pc won't turn on"]]);
 }
 $("ask").addEventListener("submit",e=>{e.preventDefault(); const v=$("q").value; $("q").value=""; ask(v);});
-$("reset").addEventListener("click",()=>{ if(py) py.globals.get("reset")(); state.jb=null; renderBuild(); greet(); $("mindView").innerHTML=mindEmpty(); });
+$("reset").addEventListener("click",()=>{ if(py) py.globals.get("reset")(); store.del("tb_memory"); state.jb=null; renderBuild(); greet(); $("mindView").innerHTML=mindEmpty(); });
 function showTab(which){ [["tabBuild","buildView"],["tabMind","mindView"],["tabCat","catView"]].forEach(([t,v])=>{ const on=t===which; $(t).setAttribute("aria-selected",on); $(v).hidden=!on; }); }
 $("tabBuild").onclick=()=>showTab("tabBuild"); $("tabMind").onclick=()=>showTab("tabMind"); $("tabCat").onclick=()=>showTab("tabCat");
 
@@ -160,7 +179,7 @@ function renderBuild(){
 function mindEmpty(){return `<div class="empty"><h3>What Jarvis understood</h3><p>Send a message and this panel shows what Jarvis took from it: what you asked for, how sure it was, and details like your budget and what the PC is for. Jarvis runs right here in your browser and does not send your messages to any outside AI.</p></div>`;}
 const INTENT_LABEL={build:"Plan a PC",budget:"Set a budget",use:"What the PC is for",cheaper:"Make it cheaper",better:"Make it better",add:"Change the build",why:"Explain the picks",summary:"Show the summary",
   compat:"Check if parts work together",compat_ask:"Check parts",price:"Look up a price",info:"Explain a part",compare:"Compare two parts",where:"Where to buy",trouble:"Fix a computer problem",files:"Fix a file problem",
-  fixed:"Problem solved",notfixed:"Still broken",greet:"Say hi",thanks:"Say thanks",bye:"Say goodbye",identity:"Who is Jarvis",capability:"What Jarvis can do",reset:"Start over",advice:"Answer a question",total:"Total cost",review:"Is this part good?",unknown:"Not sure",empty:"Nothing typed"};
+  fixed:"Problem solved",notfixed:"Still broken",greet:"Say hi",thanks:"Say thanks",bye:"Say goodbye",identity:"Who is Jarvis",capability:"What Jarvis can do",reset:"Start over",advice:"Answer a question",prebuilt:"Pick a prebuilt PC",laptop:"Pick a laptop",total:"Total cost",review:"Is this part good?",unknown:"Not sure",empty:"Nothing typed"};
 const KEY_LABEL={use:"Used for",budget:"Budget",res:"Screen",wifi:"Wi-Fi",small:"Small case",quiet:"Quiet",ram_gb:"Memory (GB)",tb:"Storage (TB)",more_ram:"More memory",more_storage:"More storage",raid:"File mirror",monitors:"Monitors",no_gpu:"No graphics card",cpu_brand:"Processor brand",gpu_brand:"Graphics brand",cheapest:"Lowest cost",advice:"Topic"};
 const val=(k,v)=>k==="budget"?money(v).replace(".00",""):v===true?"Yes":String(v);
 function showMind(r){
@@ -172,12 +191,13 @@ function showMind(r){
    <h4 class="lbl">Details it picked up</h4><div class="tags">${ent.map(([k,v])=>`<span class="tagc">${esc(KEY_LABEL[k]||k)}: ${esc(val(k,v))}</span>`).join("")||'<span class="spec">None</span>'}</div>
    <h4 class="lbl">Parts it recognized</h4><div class="tags">${parts.map(id=>`<span class="tagc">${esc(P[id]?P[id].name:id)}</span>`).join("")||'<span class="spec">None</span>'}</div>
    <h4 class="lbl">What Jarvis remembers about you</h4><div class="tags">${needs.map(([k,v])=>`<span class="tagc">${esc(KEY_LABEL[k]||k)}: ${esc(val(k,v))}</span>`).join("")||'<span class="spec">Nothing yet</span>'}</div>
+   <h4 class="lbl">Wordings Jarvis learned from you</h4><div class="tags">${store.get("tb_learned",[]).slice(-8).map(([t,l])=>`<span class="tagc">"${esc(t)}" = ${esc(INTENT_LABEL[l]||l)}</span>`).join("")||'<span class="spec">None yet. When Jarvis misses something and you say it another way, it learns the first wording.</span>'}</div>
    <p class="foot">How it works: Jarvis was trained on hundreds of example questions so it can tell what you are asking. To plan a build, it tries thousands of part combinations from the parts list, keeps only the ones that pass all 14 compatibility checks, and picks the best one for your budget. It is written in Python and runs in your browser.</p>`;
 }
 function renderCatalog(){
   const groups={}; Object.entries(P).forEach(([id,p])=>{(groups[p.cat]=groups[p.cat]||[]).push([id,p]);});
   $("catView").innerHTML=`<p class="foot" style="margin-top:0">Jarvis only recommends parts from this list. Each price shows where it came from and when.</p>`+
-    Object.keys(CATS).filter(c=>groups[c]).map(c=>`<div class="catgroup"><h4>${esc(CATS[c])}</h4><table>${groups[c].map(([id,p])=>`<tr><td><b>${esc(p.name)}</b><br><span class="spec">${esc(p.spec)}</span><br><span class="src">${sourceLine(p)}</span></td><td>${money(p.price)}</td></tr>`).join("")}</table></div>`).join("");
+    Object.keys(CATS).filter(c=>groups[c]).map(c=>`<div class="catgroup"><h4>${esc(CATS[c])}</h4><table>${groups[c].map(([id,p])=>`<tr><td class="ctd">${thumb(id)}</td><td><b>${esc(p.name)}</b><br><span class="spec">${esc(p.spec)}</span><br><span class="src">${sourceLine(p)}</span></td><td>${money(p.price)}</td></tr>`).join("")}</table></div>`).join("");
 }
 
 // ================= Parts picker =================
@@ -186,7 +206,7 @@ const pk={sel:{}};
 function pkIds(){return PICK.filter(c=>pk.sel[c]).map(c=>pk.sel[c]);}
 function renderPicker(){
   $("pkRows").innerHTML=PICK.map(c=>{const list=Object.entries(P).filter(([,p])=>p.cat===c);
-    return `<label class="pick"><span class="cat">${esc(CATS[c])}${OPT.includes(c)?" (if needed)":""}</span><select data-cat="${c}"><option value="">${OPT.includes(c)?"None":"Choose a part"}</option>${list.map(([id,p])=>`<option value="${id}" ${pk.sel[c]===id?"selected":""}>${esc(p.name)}, ${money(p.price)}</option>`).join("")}</select></label>`;}).join("");
+    return `<label class="pick"><span class="cat">${esc(CATS[c])}${OPT.includes(c)?" (if needed)":""}</span><span class="pkthumb" id="pkth-${c}">${pk.sel[c]?thumb(pk.sel[c]):'<span class="thumb none"></span>'}</span><select data-cat="${c}"><option value="">${OPT.includes(c)?"None":"Choose a part"}</option>${list.map(([id,p])=>`<option value="${id}" ${pk.sel[c]===id?"selected":""}>${esc(p.name)}, ${money(p.price)}</option>`).join("")}</select></label>`;}).join("");
   renderPickerChecks();
 }
 function renderPickerChecks(){
@@ -204,7 +224,8 @@ function renderPickerChecks(){
   if(ids.length) setCurrent("Parts Picker","Your custom build","your own picks",ids,{},null);
 }
 function pkFrom(ids){pk.sel={}; ids.forEach(id=>{const p=P[id]; if(p&&PICK.includes(p.cat)) pk.sel[p.cat]=id;}); renderPicker();}
-$("pkRows").addEventListener("change",e=>{const s=e.target.closest("select[data-cat]"); if(!s) return; if(s.value) pk.sel[s.dataset.cat]=s.value; else delete pk.sel[s.dataset.cat]; renderPickerChecks();});
+$("pkRows").addEventListener("change",e=>{const s=e.target.closest("select[data-cat]"); if(!s) return; if(s.value) pk.sel[s.dataset.cat]=s.value; else delete pk.sel[s.dataset.cat];
+  $("pkth-"+s.dataset.cat).innerHTML=s.value?thumb(s.value):'<span class="thumb none"></span>'; renderPickerChecks();});
 $("pkClear").onclick=()=>{pk.sel={}; renderPicker();};
 $("pkSample").onclick=()=>{const s=SAMPLES[sampleIdx++%SAMPLES.length]; pkFrom(s.ids); setCurrent("Parts Picker",s.title,s.use,s.ids,{},s.budget); $("pkSample").textContent="Load another sample";};
 
@@ -274,7 +295,7 @@ function renderStores(){
   const items=c.ids.filter(id=>!P[id].builtin);
   const left=items.filter(id=>!stState.got[id]).reduce((s,id)=>s+P[id].price,0);
   $("stParts").innerHTML=`<p class="spec">Shopping list for <b>${esc(c.title)}</b>. Tick each part when you have it.</p><ul class="buylist">${items.map(id=>{const p=P[id]; const q=encodeURIComponent(p.name.replace(/\(.*?\)/g,"").trim());
-    return `<li class="${stState.got[id]?"got":""}"><label class="buy-check"><input type="checkbox" data-got="${id}" ${stState.got[id]?"checked":""}><span class="cat">${esc(CATS[p.cat])}</span></label><div class="buy-name"><b>${esc(p.name)}</b><span class="spec">About ${money(p.price)}</span></div><div class="buy-links">${SHOPS.map(([n,f])=>`<a href="${esc(f(q))}" target="_blank" rel="noopener">${esc(n)}</a>`).join("")}${p.live?`<a class="cmp" href="${esc(p.live)}" target="_blank" rel="noopener">Compare prices</a>`:""}</div></li>`;}).join("")}</ul>
+    return `<li class="${stState.got[id]?"got":""}"><label class="buy-check"><input type="checkbox" data-got="${id}" ${stState.got[id]?"checked":""}><span class="cat">${esc(CATS[p.cat])}</span></label><div class="buy-name">${thumb(id)}<span><b>${esc(p.name)}</b><span class="spec">About ${money(p.price)}</span></span></div><div class="buy-links">${SHOPS.map(([n,f])=>`<a href="${esc(f(q))}" target="_blank" rel="noopener">${esc(n)}</a>`).join("")}${p.live?`<a class="cmp" href="${esc(p.live)}" target="_blank" rel="noopener">Compare prices</a>`:""}</div></li>`;}).join("")}</ul>
     <div class="totals"><span>Still to buy</span><span>${money(left)}</span></div>`;
 }
 $("stParts").addEventListener("change",e=>{const b=e.target.closest("[data-got]"); if(!b) return; stState.got[b.dataset.got]=b.checked; renderStores();});
@@ -292,6 +313,22 @@ $("stGeo").onclick=()=>{
   navigator.geolocation.getCurrentPosition(pos=>{const {latitude:a,longitude:b}=pos.coords; showMap(a.toFixed(3)+","+b.toFixed(3),"your location");},
     ()=>{ $("stNote").textContent="Location is turned off or blocked. Type a ZIP code or city instead."; },{timeout:10000,maximumAge:600000});
 };
+
+// ================= Photo viewer =================
+function openPhoto(id){const p=P[id]; if(!p||!p.photo) return; const lb=$("lightbox");
+  $("lbImg").src=photo(id,960); $("lbImg").alt=p.name; $("lbName").textContent=p.name;
+  $("lbMatch").textContent=MATCH[p.photo.match]||""; $("lbMatch").className="pill "+(p.photo.match==="exact"?"good":"note");
+  $("lbNote").textContent=p.photo.match==="exact"&&p.photo.note==="This exact model."?"":p.photo.note; $("lbSpec").textContent=`${CATS[p.cat]} · ${p.spec} · ${money(p.price)}`;
+  $("lbCredit").innerHTML=`${esc(p.photo.credit)}. <a href="${esc(photoPage(id))}" target="_blank" rel="noopener">Photo page and license</a>${p.live?` · <a href="${esc(p.live)}" target="_blank" rel="noopener">Check today's price</a>`:""}`;
+  lb.hidden=false; requestAnimationFrame(()=>lb.classList.add("open")); $("lbClose").focus();}
+function closePhoto(){const lb=$("lightbox"); lb.classList.remove("open"); setTimeout(()=>{lb.hidden=true; $("lbImg").src="";},200);}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-photo]"); if(b){e.preventDefault(); openPhoto(b.dataset.photo);} });
+$("lbClose").onclick=closePhoto; $("lightbox").addEventListener("click",e=>{if(e.target.id==="lightbox") closePhoto();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("lightbox").hidden) closePhoto();});
+$("creditsLink").onclick=e=>{e.preventDefault(); const seen=new Map(); Object.entries(P).forEach(([id,p])=>{ if(p.photo&&!seen.has(p.photo.file)) seen.set(p.photo.file,[id,p.photo.credit]); });
+  $("crList").innerHTML=[...seen.values()].map(([id,c])=>`<li><a href="${esc(photoPage(id))}" target="_blank" rel="noopener">${esc(decodeURIComponent(P[id].photo.file).replace(/_/g," "))}</a><br><span class="spec">${esc(c.replace(/^Photo: /,""))}</span></li>`).join("");
+  $("credits").hidden=false; };
+$("crClose").onclick=()=>{$("credits").hidden=true;};
 
 // ================= Navigation =================
 const VIEWS=["home","jarvis","picker","check","summary","stores","game"];

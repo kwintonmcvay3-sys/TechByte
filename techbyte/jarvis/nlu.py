@@ -87,6 +87,19 @@ class NaiveBayes:
             self.totals[label] = sum(c.values())
         self.n = n
 
+    def learn(self, text, label):
+        """Add one new example, so Jarvis understands that wording next time."""
+        if label not in self.counts:
+            return False
+        c = self.counts[label]
+        self.docs[label] += 1
+        self.n += 1
+        for f in features(text):
+            c[f] = c.get(f, 0) + 1
+            self.vocab.add(f)
+        self.totals[label] = sum(c.values())
+        return True
+
     def predict(self, text):
         fs = [f for f in features(text) if f in self.vocab]
         v = len(self.vocab)

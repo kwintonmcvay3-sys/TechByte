@@ -2,7 +2,9 @@
 (function(){
 "use strict";
 const $=id=>document.getElementById(id);
-const {P,CATS,check,money}=window.TB;
+const {P,CATS,check,money,photo}=window.TB;
+// Real part photos on the belt cards. Preload them so cards never show up blank.
+const PRE={}; function preload(ids){ ids.forEach(id=>{ const u=photo(id,200); if(u&&!PRE[id]){ const im=new Image(); im.src=u; PRE[id]=im; } }); }
 const an=w=>(/^[aeiou]/i.test(w)?"an ":"a ")+w;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const REDUCED=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -59,7 +61,9 @@ const ICON={
   cable:'<path d="M6 30 C20 10, 40 50, 54 30" fill="none" stroke="#a394ff" stroke-width="5" stroke-linecap="round"/><rect x="2" y="24" width="10" height="12" rx="2" fill="#d9d4ff"/><rect x="48" y="24" width="10" height="12" rx="2" fill="#d9d4ff"/>'
 };
 const DEFS='<defs><linearGradient id="rgb" x1="0" x2="1"><stop offset="0" stop-color="#ff5d8f"/><stop offset=".33" stop-color="#a394ff"/><stop offset=".66" stop-color="#22b8f0"/><stop offset="1" stop-color="#5fd08a"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#a394ff" stop-opacity=".5"/><stop offset="1" stop-color="#a394ff" stop-opacity="0"/></radialGradient></defs>';
-function icon(id){const p=P[id]; const key=p.builtin?"igpu":p.cat; return `<svg viewBox="0 0 60 60" aria-hidden="true">${DEFS}${ICON[key]||ICON.case}</svg>`;}
+function svgIcon(id){const p=P[id]; const key=p.builtin?"igpu":p.cat; return `<svg viewBox="0 0 60 60" aria-hidden="true">${DEFS}${ICON[key]||ICON.case}</svg>`;}
+function icon(id){const u=photo(id,200); const ok=PRE[id]&&PRE[id].complete&&PRE[id].naturalWidth;
+  return u&&ok?`<span class="bphoto"><img src="${u}" alt="" draggable="false"></span>`:`<span class="bphoto icon">${svgIcon(id)}</span>`;}
 function shade(hex,amt){const n=parseInt(hex.slice(1),16); const c=v=>Math.max(0,Math.min(255,Math.round(v*(1+amt)))); return "#"+[n>>16,(n>>8)&255,n&255].map(c).map(v=>v.toString(16).padStart(2,"0")).join("");}
 // Customer portrait: a cartoon bust drawn in SVG. look = skin, hair, style, shirt, plus optional glasses, headset, coat, beard, earrings.
 function face(look,mood){
@@ -221,7 +225,7 @@ function pick(card){
     G.installed.push(card.id); G.step++;
     card.el.classList.add("grab"); setTimeout(()=>card.el.remove(),250); G.cards=G.cards.filter(c=>c!==card);
     pop(`+${pts}`,card.el);
-    toast(`<b>Nice!</b> ${esc(P[card.id].name.replace(" (inside the processor)",""))} installed.`,"good");
+    toast(`${photo(card.id,200)?`<img class="tphoto" src="${photo(card.id,200)}" alt="">`:""}<span><b>Nice!</b> ${esc(P[card.id].name.replace(" (inside the processor)",""))} installed.</span>`,"good");
     if(G.step>=G.steps.length){ finishOrder(); return; }
     buildPool(); G.cards.forEach(c=>{ if(P[c.id].cat!==G.steps[G.step].cat && c.id!==G.steps[G.step].id && Math.random()<0.5){ c.el.remove(); c.dead=true; } }); G.cards=G.cards.filter(c=>!c.dead);
     renderHud("neutral"); setMood("happy",900); drawPC(false);
@@ -296,6 +300,6 @@ $("gBelt").addEventListener("click",e=>{const el=e.target.closest(".bcard"); if(
 muteLabel();
 $("gBestStart").textContent=G.best?`Best score: ${G.best}`:"";
 // start-screen art: a finished, glowing PC
-window.BuildRush={onRoute(v){ G.visible=v; if(v) run(); }, _state:G, _orders:ORDERS, _pick:id=>{const c=G.cards.find(x=>x.id===id); if(c) pick(c); return !!c;}, _reason:reasonWrong, _spawnNow:()=>{spawn();}, _face:face};
+window.BuildRush={onRoute(v){ G.visible=v; if(v){ preload(Object.keys(P)); run(); } }, _state:G, _orders:ORDERS, _pick:id=>{const c=G.cards.find(x=>x.id===id); if(c) pick(c); return !!c;}, _reason:reasonWrong, _spawnNow:()=>{spawn();}, _face:face};
 if(window.TBApp) window.TBApp.route();
 })();

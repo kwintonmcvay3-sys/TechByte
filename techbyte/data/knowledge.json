@@ -698,5 +698,130 @@
    "open": true,
    "source": "CompTIA A+ Core 1, Hardware"
   }
- ]
+ ],
+ "market": {
+  "checked": "2026-12-03",
+  "note": "Memory and storage shortages pushed PC and laptop prices up in 2026. Big PC makers buy parts in bulk, so a prebuilt can cost about the same as building, or less.",
+  "prebuilt_sources": [
+   "PC Gamer, Best gaming PCs (updated November 17, 2026)",
+   "Tom's Guide, Best gaming PCs 2026"
+  ],
+  "prebuilts": [
+   {
+    "name": "ABS Cyclone Aqua",
+    "tag": "best budget gaming",
+    "price": 1050,
+    "specs": "up to Ryzen 7 9700X or Core i7-14700F, up to RTX 5060 Ti 16GB, up to 32GB DDR5, 1TB SSD",
+    "note": "price depends on the configuration and sale"
+   },
+   {
+    "name": "Minisforum AtomMan G1 Pro",
+    "tag": "small mini PC for gaming",
+    "price": 1495,
+    "specs": "Ryzen 9 8945HX, RTX 5060, 32GB DDR5, 1TB SSD",
+    "note": ""
+   },
+   {
+    "name": "iBuyPower RDY Element 9 Pro",
+    "tag": "best overall gaming",
+    "price": 2399,
+    "specs": "Ryzen 7 7800X3D, RX 9070 XT 16GB or RTX 5070, 32GB DDR5-6000, 2TB SSD",
+    "note": "often on sale for less"
+   },
+   {
+    "name": "Corsair Vengeance A7500",
+    "tag": "high-end gaming",
+    "price": 3400,
+    "specs": "Ryzen 7 9800X3D, RTX 5080, 32GB DDR5-6000, up to 2TB SSD",
+    "note": "as reviewed"
+   }
+  ],
+  "laptop_sources": [
+   "Tom's Guide, Best laptops for students (updated November 24, 2026)"
+  ],
+  "laptops": [
+   {
+    "name": "Lenovo Chromebook Plus 2-in-1 Gen 10",
+    "tag": "cheapest for schoolwork (Chromebook)",
+    "price": 442,
+    "specs": "Intel Core 3 N355, 8GB, 128GB",
+    "use": [
+     "school",
+     "everyday"
+    ],
+    "note": "runs ChromeOS, not Windows"
+   },
+   {
+    "name": "Apple MacBook Neo",
+    "tag": "best overall for students",
+    "price": 699,
+    "specs": "Apple A18 Pro, 8GB, 256GB",
+    "use": [
+     "school",
+     "everyday",
+     "office"
+    ],
+    "note": "$599 with Apple's education discount"
+   },
+   {
+    "name": "Dell XPS 13 (2026)",
+    "tag": "best Windows laptop for students",
+    "price": 699,
+    "specs": "Intel Core 5 320, up to 32GB, up to 1TB",
+    "use": [
+     "school",
+     "office",
+     "everyday",
+     "coding"
+    ],
+    "note": "$599 with the student discount"
+   },
+   {
+    "name": "Lenovo Chromebook Plus 14",
+    "tag": "best Chromebook",
+    "price": 600,
+    "specs": "MediaTek Kompanio Ultra 910, 16GB, 256GB",
+    "use": [
+     "school",
+     "everyday"
+    ],
+    "note": "runs ChromeOS"
+   },
+   {
+    "name": "Apple MacBook Air M5",
+    "tag": "best MacBook",
+    "price": 1299,
+    "specs": "Apple M5, 16GB or more, 512GB or more",
+    "use": [
+     "creator",
+     "coding",
+     "school"
+    ],
+    "note": ""
+   },
+   {
+    "name": "Lenovo Legion 5i",
+    "tag": "best gaming laptop",
+    "price": 1576,
+    "specs": "Intel Core Ultra 7 255HX, up to 32GB, up to 2TB, RTX laptop graphics",
+    "use": [
+     "gaming",
+     "streaming",
+     "creator"
+    ],
+    "note": "deal price; it changes often"
+   },
+   {
+    "name": "Apple MacBook Pro 14 (M6)",
+    "tag": "best for video editing and creative work",
+    "price": 1999,
+    "specs": "Apple M6, 16GB or more, 512GB or more",
+    "use": [
+     "creator",
+     "coding"
+    ],
+    "note": "$1,749 on sale"
+   }
+  ]
+ }
 }

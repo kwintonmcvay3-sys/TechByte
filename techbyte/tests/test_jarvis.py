@@ -165,6 +165,29 @@ def t_part_review():
     assert r["intent"] == "review" and "best for gaming" in r["reply"], r["reply"]
 
 
+def t_prebuilt_and_laptop():
+    r = J.respond("do you know where i can buy a already built pc and whats the best thats affordable")
+    assert r["intent"] == "prebuilt" and "Best Buy" in r["reply"], r["reply"][:200]
+    J.reset()
+    r = J.respond("prebuilt gaming pc 1200")
+    assert r["intent"] == "prebuilt" and "building it yourself" in r["reply"], r["reply"][:300]
+    J.reset()
+    r = J.respond("I need a laptop for school")
+    assert r["intent"] == "laptop" and "MacBook" in r["reply"], r["reply"][:200]
+    J.reset()
+    r = J.respond("my laptop wont turn on")
+    assert r["intent"] == "trouble", r["intent"]
+
+
+def t_learns_new_wording():
+    J.respond("sort me out with a decent setup")
+    r = J.respond("I need a new PC")
+    assert r["learned"] == ["sort me out with a decent setup", "build"], r["learned"]
+    J.reset()
+    r = J.respond("sort me out with a decent setup")
+    assert r["intent"] == "build", r["intent"]
+
+
 for name, fn in list(globals().items()):
     if name.startswith("t_"):
         test(name[2:], fn)

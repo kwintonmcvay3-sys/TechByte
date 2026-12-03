@@ -9,7 +9,7 @@ Built by Kwinton McVay.
 | Screen | What it does |
 |---|---|
 | **Home** | Type what you need or tap what the PC is for. |
-| **Jarvis** | The AI assistant. Plans a PC for any use and any budget with real prices, checks every part, explains every choice, and helps fix computer and file problems. The "What Jarvis understood" tab shows what it took from each message. |
+| **Jarvis** | The AI assistant. Plans a PC for any use and any budget with real prices, compares prebuilt PCs and laptops, checks every part, explains every choice, and helps fix computer and file problems. It learns new wordings when you rephrase something it missed, and remembers your last build in your browser. The "What Jarvis understood" tab shows what it took from each message. |
 | **Parts Picker** | Pick each part yourself, with a warning the moment two parts do not work together. |
 | **Check** | All 14 compatibility checks in plain words, with one-click fixes. |
 | **Summary** | The full parts list with price, source, and reason for each part. Copy it anywhere. |
@@ -41,6 +41,10 @@ python -m jarvis.cli
 All 7 parts present, processor socket, BIOS readiness, memory type, memory slots, M.2 and SATA drive connections, 3.5 inch drive bays, motherboard size versus case, graphics card length versus case, cooler (needed, socket, and height), video output, display cable ports, power supply wattage, and power supply cables (8-pin and 16-pin). A Wi-Fi check runs when the customer asks for Wi-Fi.
 
 The website (`engine.js`) and Jarvis (`compat.py`) run the same checks. `tests/test_parity.py` runs 3,000 random builds through both and confirms they agree.
+
+## Part photos
+
+Every part shows a real photo (tap it to see it bigger). The photos come from Wikimedia Commons under free licenses, and the "Photo credits" link in the footer lists every photographer and license. Each photo says whether it is the exact model, the same kind of part, or a similar part, because free photos do not exist for every exact model.
 
 ## Prices
 

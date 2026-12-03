@@ -21,6 +21,7 @@ class Catalog:
         self.parts = data["parts"]
         kb = json.loads(knowledge_json) if isinstance(knowledge_json, str) else knowledge_json
         self.articles = kb["articles"]
+        self.market = kb.get("market", {})
 
     def checked_label(self):
         import datetime
