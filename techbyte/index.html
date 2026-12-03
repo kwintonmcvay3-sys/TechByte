@@ -18,6 +18,23 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<div class="intro" id="intro" aria-hidden="true">
+  <svg class="intro-circuit" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
+    <g fill="none" stroke="#4a3ae0" stroke-width="2" stroke-linecap="round">
+      <path d="M0 160H260l40 40h180"/><path d="M1200 140H930l-40 40H720"/><path d="M0 520H300l50-50h140"/><path d="M1200 560H900l-50-50H710"/>
+      <path d="M600 0v150"/><path d="M600 700V560"/><path d="M0 340h180"/><path d="M1200 360h-170"/>
+    </g>
+    <g fill="#a394ff"><circle cx="480" cy="200" r="5"/><circle cx="720" cy="180" r="5"/><circle cx="490" cy="470" r="5"/><circle cx="710" cy="510" r="5"/><circle cx="600" cy="150" r="5"/><circle cx="600" cy="560" r="5"/><circle cx="180" cy="340" r="5"/><circle cx="1030" cy="360" r="5"/></g>
+  </svg>
+  <div class="intro-core">
+    <div class="intro-logo"><span class="ring"></span><span class="ring r2"></span><img src="assets/logo.png" alt="" width="132" height="132"></div>
+    <div class="intro-word">TECHBYTE</div>
+    <p class="intro-tag">AI PC Parts &amp; Support</p>
+    <div class="intro-bar"><i></i></div>
+    <p class="intro-boot" id="introBoot">Starting Jarvis</p>
+  </div>
+  <button class="intro-skip" id="introSkip" type="button">Skip intro</button>
+</div>
 <div class="app">
   <header>
     <a class="brand" href="#home">
@@ -30,6 +47,7 @@
       <a href="#picker" id="nav-picker">Parts Picker</a>
       <a href="#check" id="nav-check">Check</a>
       <a href="#summary" id="nav-summary">Summary</a>
+      <a href="#stores" id="nav-stores">Where to Buy</a>
       <a href="#game" id="nav-game">Build Rush</a>
     </nav>
   </header>
@@ -49,14 +67,24 @@
       </div>
       <div class="hero-art" aria-hidden="true"><img src="assets/logo.png" alt="" width="170" height="170"></div>
     </section>
-    <h3 class="lbl">What will you use it for?</h3>
-    <div class="uses" id="uses"></div>
-    <h3 class="lbl">More ways to build</h3>
-    <div class="cards">
+    <div class="how reveal">
+      <div class="how-step"><span class="num">1</span><div><b>Tell Jarvis what you need</b><p>What the computer is for and how much you want to spend. Plain words are fine.</p></div></div>
+      <div class="how-step"><span class="num">2</span><div><b>Get a full build that fits</b><p>Every part, its real price, and why it was picked. Every part is checked to work together.</p></div></div>
+      <div class="how-step"><span class="num">3</span><div><b>Find where to buy it</b><p>See computer stores near you on a map, or order each part online.</p></div></div>
+    </div>
+    <h3 class="lbl reveal">What will you use it for?</h3>
+    <div class="uses reveal" id="uses"></div>
+    <h3 class="lbl reveal">More ways to build</h3>
+    <div class="cards reveal">
       <article class="card"><h4>Parts Picker</h4><p>Choose every part yourself. A warning shows the moment two parts do not work together.</p><a class="btn ghost" href="#picker">Open the Parts Picker</a></article>
       <article class="card"><h4>Compatibility Check</h4><p>14 checks in plain words: socket, memory, drives, case size, cooler, power, cables, and more.</p><a class="btn ghost" href="#check">See the checks</a></article>
+      <article class="card"><h4>Where to Buy</h4><p>See computer stores near you on a map, plus a buy link for every part in your build.</p><a class="btn ghost" href="#stores">Find stores</a></article>
       <article class="card"><h4>Build Rush</h4><p>A fast arcade game. Grab the right parts off the belt before the customer runs out of patience.</p><a class="btn ghost" href="#game">Play Build Rush</a></article>
     </div>
+    <details class="guide reveal">
+      <summary><span>New to PCs?</span> What each part does, in plain words</summary>
+      <div class="guide-grid" id="guideGrid"></div>
+    </details>
     <p class="foot" id="priceNote"></p>
   </div>
 
@@ -75,7 +103,7 @@
       <div class="panel-head">
         <div class="tabs" role="tablist">
           <button class="tab" role="tab" id="tabBuild" aria-controls="buildView" aria-selected="true" type="button">Build sheet</button>
-          <button class="tab" role="tab" id="tabMind" aria-controls="mindView" aria-selected="false" type="button">How Jarvis thinks</button>
+          <button class="tab" role="tab" id="tabMind" aria-controls="mindView" aria-selected="false" type="button">What Jarvis understood</button>
           <button class="tab" role="tab" id="tabCat" aria-controls="catView" aria-selected="false" type="button">Parts list</button>
         </div>
       </div>
@@ -118,6 +146,27 @@
     <section class="panel" aria-label="Build summary">
       <div class="panel-head"><h2>Build summary</h2><div class="row"><button class="btn ghost" id="smCopy" type="button">Copy summary</button><button class="btn ghost" id="smEdit" type="button">Edit parts</button></div></div>
       <div class="scroll" id="smBody"></div>
+    </section>
+  </div>
+
+  <!-- Where to buy -->
+  <div class="cols one" id="view-stores" hidden>
+    <section class="panel" aria-label="Where to buy">
+      <div class="panel-head"><h2>Where to buy</h2><a class="btn ghost" href="#summary">Back to summary</a></div>
+      <div class="scroll">
+        <p class="lead">Find computer stores near you, or order each part online. Call a store first to check that the part is in stock.</p>
+        <form class="locate" id="stForm" autocomplete="off">
+          <input id="stZip" type="text" inputmode="text" placeholder="ZIP code or city, like 73102 or Oklahoma City" aria-label="ZIP code or city">
+          <button class="btn" type="submit">Show stores</button>
+          <button class="btn ghost" type="button" id="stGeo">Use my location</button>
+        </form>
+        <p class="spec" id="stNote">Your location stays in your browser. It is only sent to Google Maps to draw the map.</p>
+        <div class="map-wrap"><iframe id="stMap" title="Map of computer stores near you" loading="lazy" referrerpolicy="no-referrer-when-downgrade" hidden></iframe><div class="map-empty" id="stMapEmpty"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4a11 11 0 0 0-11 11c0 8 11 21 11 21s11-13 11-21A11 11 0 0 0 20 4z" fill="#4a3ae0"/><circle cx="20" cy="15" r="4.5" fill="#a394ff"/></svg><p>Enter a ZIP code or tap <b>Use my location</b> to see computer stores near you.</p></div></div>
+        <h3 class="lbl">Stores that sell PC parts</h3>
+        <div class="stores" id="stChains"></div>
+        <h3 class="lbl">Buy each part online</h3>
+        <div id="stParts"></div>
+      </div>
     </section>
   </div>
 
@@ -166,7 +215,7 @@
 
   <footer class="site-foot">
     <p>&copy; 2026 TechByte &middot; Built by Kwinton McVay</p>
-    <p id="footPrices">Prices checked December 2, 2026. Check the live price before you buy.</p>
+    <p id="footPrices">Prices are checked every day. Check the live price before you buy.</p>
   </footer>
 </div>
 <script src="parts.js"></script>

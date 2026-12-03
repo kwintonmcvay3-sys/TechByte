@@ -16,7 +16,7 @@ USE_CHIPS = [["Gaming", "gaming"], ["School", "school"], ["Office work", "office
              ["Streaming", "streaming"], ["Programming", "programming"], ["Small business", "my small business"], ["Family PC", "a family pc"]]
 START_CHIPS = [["Build me a PC", "I need a new PC"], ["$500 PC", "build me a $500 pc for everyday use"], ["Gaming PC, $1,500", "gaming pc around $1500"],
                ["Is DDR4 OK with B650?", "can I use DDR4 with a B650 board?"], ["My PC won't turn on", "my pc won't turn on"], ["I deleted a file", "I deleted a file"]]
-AFTER_CHIPS = [["Build summary", "show the build summary"], ["Cheaper", "make it cheaper"], ["Step it up", "step it up"], ["Why these parts?", "why these parts?"], ["Add Wi-Fi", "add wifi"]]
+AFTER_CHIPS = [["Build summary", "show the build summary"], ["Cheaper", "make it cheaper"], ["Step it up", "step it up"], ["Why these parts?", "why these parts?"], ["Add Wi-Fi", "add wifi"], ["Where to buy", "where can I buy these parts?"]]
 ISSUE_CHIPS = [["That fixed it", "that fixed it"], ["Still not working", "still not working"], ["Start over", "start over"]]
 
 INFO = {
@@ -38,6 +38,36 @@ INFO = {
     "psu": "The PSU, or power supply, turns wall power into the power the parts use. It needs about 30 percent more watts than the parts use, plus the right cables for the graphics card.",
     "cooler": "A cooler pulls heat off the processor. Some processors come with one in the box. The ones that do not need a separate cooler, or they overheat.",
     "case": "The case holds everything. It has to fit the motherboard size, the length of the graphics card, the height of the cooler, and any hard drives.",
+}
+
+
+# Plain answers to common beginner questions. Each entry: (pattern, key). Dynamic ones are handled in _do_advice.
+ADVICE = [
+    (r"\b(how (do|to|can|would) (i |you |we )?(build|assemble|put together|install)|build (it|a pc|one) (myself|yourself|on my own)|put (it|this|everything) together|assembly guide|step.?by.?step)\b", "assemble"),
+    (r"\b(amd|ryzen)\b.*\b(intel|core)\b|\b(intel|core)\b.*\b(amd|ryzen)\b", "amd_intel"),
+    (r"\b(nvidia|geforce|rtx)\b.*\b(amd|radeon|rx)\b|\b(amd|radeon|rx)\b.*\b(nvidia|geforce|rtx)\b", "nvidia_amd"),
+    (r"\b(is|are|would) \d+ ?gb( of)?( ram| memory)? (enough|good|ok|okay|fine)|how much (ram|memory)|(ram|memory) (do|should) i (need|get)", "ram_enough"),
+    (r"\bhow (many|much) (watts|wattage|power)|what (size|wattage|kind of) (power supply|psu)|(power supply|psu) (size|wattage)|watts do i need", "watts"),
+    (r"\b(do i (need|have to get)|should i get|is) (wi-?fi|wireless)|\bethernet\b|wi-?fi card", "wifi_need"),
+    (r"\b(my |an |the )?(old|current|existing|own) (monitor|screen|display|tv)\b|use (a|my) tv|which monitor|what monitor", "monitor"),
+    (r"\b(difference|diff|better|vs|versus)\b.*\b(ssd|hdd|hard drive)\b.*\b(ssd|hdd|hard drive)\b", "ssd_hdd"),
+    (r"\b(windows|operating system|\bos\b|license key)\b", "windows"),
+    (r"\b(prebuilt|pre-built|pre built|laptop|buy one already built|already built)\b", "prebuilt"),
+    (r"\b(how long|how much time).*(build|take|last)", "time"),
+    (r"\b(keyboard|mouse|headset|speakers|webcam|peripherals|accessories)\b", "peripherals"),
+]
+ADVICE_TEXT = {
+    "assemble": "Building it yourself takes about 2 to 3 hours. Here is the order most builders use:\n1. Put the processor in the motherboard (match the gold triangle), then the cooler if it needs one.\n2. Click the memory sticks into the slots the board manual marks first.\n3. Screw the SSD into the M.2 slot.\n4. Put the motherboard in the case on its standoff screws.\n5. Mount the power supply, then plug in the 24-pin, CPU 8-pin, and graphics card cables.\n6. Slide the graphics card into the top long slot and screw it to the case.\n7. Connect the front panel wires (power button), turn it on, and install Windows from a USB stick.\nTip: build on a table, not carpet, and touch the metal case first to get rid of static.",
+    "amd_intel": "Both are good right now, so let the budget pick. For gaming, AMD's X3D chips (like the Ryzen 7 9800X3D) are the fastest you can buy. For a cheap school or office PC, Intel's Core i5-14400 is a strong value because it has graphics built in. Tell me your budget and what the PC is for, and I will pick the best one for you.",
+    "nvidia_amd": "Both make great graphics cards. Nvidia cards are a little better for streaming tools and AI apps. AMD cards often give more speed and more video memory for the money. I compare them by real gaming speed per dollar when I plan your build.",
+    "ram_enough": "16GB is enough for school, office work, and most games. Get 32GB for video editing, streaming, programming, or if you keep lots of browser tabs open. 64GB is only for heavy 4K editing or big AI models.",
+    "wifi_need": "Only if you cannot run an internet cable to the PC. A cable (ethernet) is faster and steadier. If the PC will sit far from the router, say \"add Wi-Fi\" and I will pick a motherboard with Wi-Fi built in. It costs about $20 to $30 more.",
+    "monitor": "Yes, you can almost always use the monitor or TV you already have. Look at the back for the plug type. HDMI works with nearly everything, and DisplayPort is common on gaming monitors. I include the right cable in every build. If your monitor only has VGA (a blue plug with screws), you will need a $10 adapter.",
+    "ssd_hdd": "An SSD (solid state drive) has no moving parts, so Windows starts in seconds and apps open fast. An HDD (hard disk drive) spins and is much slower, but holds a lot more for the money. Best of both: run Windows on an SSD and keep big files, like photos and videos, on an HDD.",
+    "windows": "A new PC needs Windows. Windows 11 Home is $139 and fine for most people; Windows 11 Pro is $199 and adds business tools like BitLocker drive encryption. You can turn on \"Add Windows\" on the build sheet to include it in the total.",
+    "prebuilt": "A prebuilt PC or laptop is easier, but you usually pay more for the same speed and get cheaper parts you cannot see, like the power supply. Building lets you pick every part and upgrade later. If you want a laptop, I am not the best help, because I only plan desktop builds.",
+    "time": "Most first-time builders finish in 2 to 3 hours, plus about 30 minutes to install Windows. A well-built desktop usually lasts 5 to 7 years, and you can upgrade the graphics card or memory later to keep it going.",
+    "peripherals": "My builds cover the computer itself plus the cable to your monitor. You will also need a keyboard and mouse. A basic set costs about $20 to $30, and any USB or wireless set works.",
 }
 
 
@@ -86,6 +116,28 @@ class Jarvis:
             return "greet"
         if re.fullmatch(r"\s*(thanks|thank you|thx|ty)( jarvis| so much)?[!. ]*", low):
             return "thanks"
+        m = re.fullmatch(r"\s*\$?\s*(\d{3,5}|\d{1,2}(?:\.\d)?k)\s*(dollars|bucks|usd)?[!. ]*", low)
+        if m:
+            v = m.group(1)
+            v = int(float(v[:-1]) * 1000) if v.endswith("k") else int(v)
+            if 150 <= v <= 20000:
+                ents["budget"] = v
+                return "build"
+        if self.build and re.search(r"\b(cheaper|less expensive|lower (the )?(cost|price)|save (some )?money|too expensive|too much money|cut (the )?cost|bring (it|the price) down)\b", low) and not parts:
+            return "cheaper"
+        if self.build and re.search(r"\b(better|upgrade|more powerful|faster|beef(ier)? (it )?up|stronger|step it up|best you can)\b", low) and not parts and not ents.get("budget"):
+            return "better"
+        if self.build and re.search(r"\b(total|how much (is|does|will) (it|this|that|the build|the pc|everything)( all)?( cost| come to)?)\b", low) and not parts:
+            return "total"
+        if re.search(r"\b(cheapest|lowest (cost|price)|as cheap as (possible|you can)|least expensive|bare minimum|tight budget)\b", low) and not ents.get("budget"):
+            ents["cheapest"] = True
+            return "build"
+        if len(parts) == 1 and re.search(r"\b(good|worth|fast|decent|ok|okay|any good|bad)\b", low) and not ents.get("budget"):
+            return "review"
+        for pat, key in ADVICE:
+            if re.search(pat, low) and not (key in ("amd_intel", "nvidia_amd") and len(parts) >= 2) and not (key == "windows" and intent in ("trouble", "files")):
+                ents["advice"] = key
+                return "advice"
         if self.issue and re.search(r"\b(still|didnt|did not|no luck|not working|same problem|didn't)\b", low):
             return "notfixed"
         if self.issue and re.search(r"\b(fixed|works now|it worked|solved|all good)\b", low):
@@ -167,10 +219,48 @@ class Jarvis:
         return ("Fresh start. What can I help you with?", START_CHIPS)
 
     def _do_where(self, text, e):
-        return ("Newegg, Amazon, and B&H ship everything in our parts list. Best Buy has common parts for same day pickup. The closest Micro Center stores are in the Kansas City area (Overland Park, KS) and Dallas, TX. Each part on the build sheet has a link to check today's price, because prices are moving fast this year.", AFTER_CHIPS if self.build else START_CHIPS)
+        chips = [["Find stores near me", "__stores__"]] + (AFTER_CHIPS[:4] if self.build else START_CHIPS[:3])
+        return ("You can buy every part online from Newegg, Amazon, or B&H, and Best Buy carries common parts for same-day pickup. Tap \"Find stores near me\" and I will show computer stores on a map near you, plus a buy link for each part in your build.", chips)
 
     def _do_unknown(self, text, e):
         return ("I did not quite catch that. I can plan a PC, check if parts work together, explain parts, or help fix a problem. What would you like to do?", START_CHIPS)
+
+    def _do_advice(self, text, e):
+        key = e.get("advice")
+        chips = AFTER_CHIPS if self.build else START_CHIPS
+        if key == "watts":
+            if self.build:
+                by = compat.by_cat(self.cat, self._ids())
+                need = compat.power_need(by)
+                psu = by.get("psu")
+                return ("Your build uses about {}W at full load. With a safe 30 percent extra, you want at least {}W, and the {} in your build gives {}W.".format(
+                    need, compat._round50(need * compat.HEADROOM), psu["name"], psu["watts"]), chips)
+            return ("Add up the processor and graphics card watts, add about 75W for everything else, then get a power supply about 30 percent bigger. Most office and school PCs need 450 to 550W, most gaming PCs 650 to 850W. Plan a build with me and I will size it exactly.", chips)
+        return (ADVICE_TEXT[key], chips)
+
+    def _do_total(self, text, e):
+        b = self.build
+        under = (b["budget"] or 0) - b["total"]
+        extra = ""
+        if b.get("budget"):
+            extra = " That is {} {} your {} budget.".format(self._m(abs(under)), "under" if under >= 0 else "over", self._m(b["budget"]).replace(".00", ""))
+        return ("The parts come to {} before tax.{} Add about 8.6 percent sales tax in Oklahoma City, and $139 if you need Windows 11 Home.".format(self._m(b["total"]), extra), AFTER_CHIPS)
+
+    def _do_review(self, text, e):
+        p = self.cat.get(e["parts"][0])
+        c = p["cat"]
+        if c == "gpu" and not p.get("builtin"):
+            tier = lambda v: "excellent" if v >= 85 else "great" if v >= 70 else "good" if v >= 55 else "basic"
+            msg = "The {} is {} for 1080p gaming, {} for 1440p, and {} for 4K. It has {}GB of video memory and costs {}.".format(
+                p["name"], tier(p["p1080"]), tier(p["p1440"]), tier(p["p4k"]), p["vram"], self._m(p["price"]))
+        elif c == "cpu":
+            g, m = p["g"], p["m"]
+            word = lambda v: "one of the best" if v >= 90 else "very good" if v >= 75 else "good" if v >= 55 else "fine for basic use"
+            msg = "The {} is {} for gaming and {} for editing and multitasking. {} It costs {}.".format(
+                p["name"], word(g), word(m), "It has graphics built in." if p.get("igpu") != "none" else "It needs a graphics card, because it has no built-in graphics.", self._m(p["price"]))
+        else:
+            msg = "The {}: {}. It costs {}.".format(p["name"], p["spec"], self._m(p["price"]))
+        return (msg + " Want me to build a PC around it?", [["Build around it", "build me a pc with the " + p["name"]]] + (AFTER_CHIPS if self.build else START_CHIPS[:3]))
 
     # ---------- building ----------
     def _apply(self, e):
@@ -188,10 +278,19 @@ class Jarvis:
     def _do_build(self, text, e):
         self._apply(e)
         n = self.needs
+        if e.get("cheapest") and not n.get("use"):
+            n["cheapest"] = True
         if not n.get("use"):
+            if n.get("budget"):
+                return ("Got it, {} to spend. What will you mostly use this computer for?".format(self._m(n["budget"]).replace(".00", "")), USE_CHIPS)
             return (self._pick(["Happy to build you a PC. First, what will you mostly use it for?",
                                 "Let's build it. What will this computer mostly be used for?"]), USE_CHIPS)
         label = planner.USES[n["use"]]["label"]
+        if e.get("cheapest") or n.get("cheapest"):
+            n.pop("cheapest", None)
+            low = planner.cheapest_possible(self.cat, n)
+            if low:
+                n["budget"] = int(low[1]) + 1
         if not n.get("budget"):
             low = planner.cheapest_possible(self.cat, n)
             hint = " With today's prices, a new PC for that starts around {}.".format(self._m(low[1])) if low else ""
@@ -233,7 +332,7 @@ class Jarvis:
         warn = [c for c in compat.check(self.cat, ids, needs=n) if c["status"] == "warn"]
         if warn:
             msg += "\n\nHeads up: " + warn[0]["text"]
-        msg += "\n\nEvery part passed my compatibility checks. Prices are from {} and move fast, so tap a part's price link before you buy.".format("December 2026")
+        msg += "\n\nEvery part passed my compatibility checks. Prices were checked {} and move fast, so tap a part's price link before you buy.".format(self.cat.checked_label())
         return msg, AFTER_CHIPS
 
     def _title(self, ids):
@@ -292,6 +391,9 @@ class Jarvis:
         if e.get("more_storage"):
             cur = compat.by_cat(self.cat, self._ids())["ssd"]["tb"]
             e["tb"] = 2 if cur < 2 else 4
+        names = {"wifi": "Wi-Fi", "small": "a smaller case", "quiet": "quieter parts", "ram_gb": "{}GB of memory", "tb": "{}TB of storage", "raid": "a mirrored file backup drive",
+                 "res": "{} gaming", "cpu_brand": "an {} processor", "gpu_brand": "an {} graphics card", "no_gpu": "built-in graphics only"}
+        said = [v.format(e[k]) if "{}" in v else v for k, v in names.items() if e.get(k)]
         self._apply(e)
         if not self.needs.get("budget"):
             self.needs["budget"] = self.build["total"]
@@ -299,7 +401,7 @@ class Jarvis:
         if ids is None and t:
             self.needs["budget"] = t
         msg, chips = self._present()
-        return ("Done, I updated your needs. " + msg, chips)
+        return (("Done, I added {}. ".format(" and ".join(said)) if said else "Done, I updated the build. ") + msg, chips)
 
     def _do_why(self, text, e):
         lines = ["{}: {}\n   {}".format(self.cat.cats[self.cat.get(i["id"])["cat"]], self.cat.get(i["id"])["name"], i["why"]) for i in self.build["items"]]
@@ -312,7 +414,7 @@ class Jarvis:
         bad = [c for c in checks if c["status"] == "fail"]
         return ("Build summary: {}\nFor {}.\n\n{}\n\nParts total: {}. Compatibility: {}.\nPrices checked {}. Check today's price before you buy.".format(
             b["title"], b["use_label"], "\n".join(lines), self._m(b["total"]),
-            "{} problem(s) to fix".format(len(bad)) if bad else "all {} checks passed".format(len(checks)), self.cat.checked), [["Open the Summary screen", "__open_summary__"]] + AFTER_CHIPS[1:])
+            "{} problem(s) to fix".format(len(bad)) if bad else "all {} checks passed".format(len(checks)), self.cat.checked_label()), [["Open the Summary screen", "__open_summary__"]] + AFTER_CHIPS[1:])
 
     # ---------- parts questions ----------
     def _do_compat(self, text, e):

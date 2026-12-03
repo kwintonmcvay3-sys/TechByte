@@ -16,10 +16,19 @@ class Catalog:
                 knowledge_json = f.read()
         data = json.loads(parts_json) if isinstance(parts_json, str) else parts_json
         self.checked = data.get("checked", "")
+
         self.cats = data["cats"]
         self.parts = data["parts"]
         kb = json.loads(knowledge_json) if isinstance(knowledge_json, str) else knowledge_json
         self.articles = kb["articles"]
+
+    def checked_label(self):
+        import datetime
+        try:
+            d = datetime.date.fromisoformat(self.checked)
+            return "{} {}, {}".format(d.strftime("%B"), d.day, d.year)
+        except ValueError:
+            return self.checked
 
     def get(self, pid):
         return self.parts.get(pid)

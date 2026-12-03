@@ -9,22 +9,22 @@ const REDUCED=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: red
 
 // Six customers, each harder: less time, faster belt, more tricky parts. Every build was planned by Jarvis with real prices.
 const ORDERS=[
-  {name:"Dana",need:"Office PC",budget:550,time:70,speed:70,look:{skin:"#c68642",hair:"#2b1b10",style:"bun",shirt:"#4a3ae0"},
+  {name:"Dana",need:"Office PC",budget:550,time:70,speed:70,look:{skin:"#c68642",hair:"#2b1b10",style:"bun",shirt:"#4a3ae0",earrings:true},
    say:"I work from home. Email, spreadsheets, video calls. Nothing fancy, and I really do not want a graphics card.",
    ids:["cpu_i5_14400","mb_h610m_g","ram_d4_16","ssd_p300_512","gpu_igpu","psu_a550bn","case_q300l","cable_hdmi"]},
   {name:"Jordan",need:"School PC",budget:650,time:65,speed:80,look:{skin:"#f1c27d",hair:"#7a4a1e",style:"short",shirt:"#22b8f0",glasses:true},
    say:"College starts soon. I need it for essays and research, plus a little Minecraft.",
    ids:["cpu_i5_14400","mb_h610m_g","ram_d4_16","ssd_nv3_1tb","gpu_igpu","psu_a550bn","case_q300l","cable_hdmi"]},
-  {name:"Marcus",need:"1080p gaming PC",budget:1100,time:60,speed:92,look:{skin:"#8d5524",hair:"#111",style:"fade",shirt:"#f08573"},
+  {name:"Marcus",need:"1080p gaming PC",budget:1100,time:60,speed:92,look:{skin:"#8d5524",hair:"#1a1210",style:"fade",shirt:"#f08573",headset:true,beard:true,accent:"#f08573"},
    say:"I saved up for my first gaming PC. Smooth 1080p in Fortnite and Valorant, please.",
    ids:["cpu_i5_14400f","mb_h610m_g","ram_d4_16","ssd_nv3_1tb","gpu_5060","psu_a550bn","case_q300l","cable_dp"]},
-  {name:"Bright Smile Dental",need:"Business PC",budget:1300,time:62,speed:100,look:{skin:"#e0ac69",hair:"#3b2a20",style:"long",shirt:"#5fd08a"},
-   say:"Our front desk PC holds every patient appointment. We can NOT lose those files.",
+  {name:"Dr. Ruiz",need:"Dental office PC",budget:1300,time:62,speed:100,look:{skin:"#e0ac69",hair:"#3b2a20",style:"curly",shirt:"#5fd08a",coat:true},
+   say:"I run Bright Smile Dental. Our front desk PC holds every patient appointment, and we can NOT lose those files.",
    ids:["cpu_i5_14400","mb_h610m_g","ram_d4_32","ssd_nv3_2tb","gpu_igpu","raid_hdd4","psu_a550bn","case_q300l","cable_hdmi"]},
-  {name:"Priya",need:"Video editing PC",budget:1900,time:58,speed:112,look:{skin:"#a0693f",hair:"#1a0f0a",style:"long",shirt:"#a394ff"},
+  {name:"Priya",need:"Video editing PC",budget:1900,time:58,speed:112,look:{skin:"#a0693f",hair:"#1a0f0a",style:"long",shirt:"#a394ff",earrings:true},
    say:"I edit 4K videos for my YouTube channel. Lots of cores and memory, please.",
    ids:["cpu_r9_9950x","cool_pa120se","mb_b650m_gp","ram_d5_32","ssd_nv3_2tb","gpu_b570","psu_a650bn","case_q300l","cable_hdmi"]},
-  {name:"Leo",need:"1440p streaming PC",budget:2300,time:58,speed:124,look:{skin:"#f6d5b8",hair:"#d4a017",style:"spiky",shirt:"#f0a94a",glasses:true},
+  {name:"Leo",need:"1440p streaming PC",budget:2300,time:58,speed:124,look:{skin:"#f6d5b8",hair:"#d4a017",style:"spiky",shirt:"#f0a94a",headset:true,accent:"#22b8f0"},
    say:"I stream at 1440p on Twitch. It has to game and stream at the same time.",
    ids:["cpu_r9_9950x","cool_pa120se","mb_b650m_gp","ram_d5_32","ssd_nv3_1tb","gpu_5070","psu_rm850e","case_q300l","cable_dp"]}
 ];
@@ -60,16 +60,41 @@ const ICON={
 };
 const DEFS='<defs><linearGradient id="rgb" x1="0" x2="1"><stop offset="0" stop-color="#ff5d8f"/><stop offset=".33" stop-color="#a394ff"/><stop offset=".66" stop-color="#22b8f0"/><stop offset="1" stop-color="#5fd08a"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#a394ff" stop-opacity=".5"/><stop offset="1" stop-color="#a394ff" stop-opacity="0"/></radialGradient></defs>';
 function icon(id){const p=P[id]; const key=p.builtin?"igpu":p.cat; return `<svg viewBox="0 0 60 60" aria-hidden="true">${DEFS}${ICON[key]||ICON.case}</svg>`;}
+function shade(hex,amt){const n=parseInt(hex.slice(1),16); const c=v=>Math.max(0,Math.min(255,Math.round(v*(1+amt)))); return "#"+[n>>16,(n>>8)&255,n&255].map(c).map(v=>v.toString(16).padStart(2,"0")).join("");}
+// Customer portrait: a cartoon bust drawn in SVG. look = skin, hair, style, shirt, plus optional glasses, headset, coat, beard, earrings.
 function face(look,mood){
-  const mouth=mood==="happy"?'<path d="M22 42q10 9 20 0" stroke="#3a1d10" stroke-width="3" fill="none" stroke-linecap="round"/>':mood==="mad"?'<path d="M22 46q10-7 20 0" stroke="#3a1d10" stroke-width="3" fill="none" stroke-linecap="round"/>':'<path d="M24 44h16" stroke="#3a1d10" stroke-width="3" stroke-linecap="round"/>';
-  const brows=mood==="mad"?'<path d="M18 22l9 3M46 22l-9 3" stroke="#2b1b10" stroke-width="3" stroke-linecap="round"/>':"";
-  const hair={bun:`<circle cx="32" cy="8" r="7" fill="${look.hair}"/><path d="M12 28q2-18 20-18t20 18q-6-8-20-8t-20 8z" fill="${look.hair}"/>`,
-    short:`<path d="M12 26q0-16 20-16t20 16q-4-6-20-7-16 1-20 7z" fill="${look.hair}"/>`,
-    fade:`<path d="M14 22q2-11 18-11t18 11q-6-3-18-3t-18 3z" fill="${look.hair}"/>`,
-    long:`<path d="M10 46q-4-34 22-35 26 1 22 35l-6-2q2-16-4-22-6 4-24 4-6 6-4 18z" fill="${look.hair}"/>`,
-    spiky:`<path d="M12 24l4-12 5 6 5-9 5 8 6-9 4 9 5-6 3 12q-8-5-19-5t-18 6z" fill="${look.hair}"/>`}[look.style]||"";
-  const glasses=look.glasses?'<g fill="none" stroke="#1a1a2e" stroke-width="2"><circle cx="24" cy="30" r="6"/><circle cx="40" cy="30" r="6"/><path d="M30 30h4"/></g>':"";
-  return `<circle cx="32" cy="32" r="30" fill="#161433"/><path d="M8 64q4-14 24-14t24 14z" fill="${look.shirt}"/><circle cx="32" cy="32" r="18" fill="${look.skin}"/>${hair}<circle cx="25" cy="31" r="2.4" fill="#1a1a2e"/><circle cx="39" cy="31" r="2.4" fill="#1a1a2e"/>${brows}${glasses}${mouth}`;
+  const sk=look.skin, skD=shade(sk,-.18), hr=look.hair, hrL=shade(hr,.35), sh=look.shirt, ink="#2a1a14";
+  const bg=`<defs><clipPath id="fclip"><circle cx="32" cy="32" r="31"/></clipPath><radialGradient id="fbg" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="${shade(sh,-.25)}"/><stop offset="1" stop-color="#0b0a26"/></radialGradient></defs><circle cx="32" cy="32" r="31" fill="url(#fbg)"/>`;
+  const backHair={long:`<path d="M13 30Q11 9 32 9Q53 9 51 30L54 52Q47 56 43 47H21Q17 56 10 52Z" fill="${hr}"/>`,
+    bun:`<circle cx="32" cy="9" r="7.5" fill="${hr}"/><circle cx="30" cy="7" r="2.5" fill="${hrL}" opacity=".5"/>`,
+    curly:`<g fill="${hr}">${[[14,26],[16,17],[22,11],[31,8],[40,10],[47,16],[50,25],[13,36],[51,36]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7"/>`).join("")}</g>`}[look.style]||"";
+  const frontHair={bun:`<path d="M15 29Q14 13 32 13Q50 13 49 29Q45 19 32 19Q20 19 15 29Z" fill="${hr}"/>`,
+    short:`<path d="M15 28Q13 11 32 11Q51 11 49 28Q47 20 41 18Q35 23 26 20Q19 21 15 28Z" fill="${hr}"/><path d="M27 14q6-2 13 1" stroke="${hrL}" stroke-width="1.5" fill="none" opacity=".6"/>`,
+    fade:`<path d="M16 25Q17 12 32 12Q47 12 48 25Q45 18 32 18Q19 18 16 25Z" fill="${hr}"/><path d="M16 25q-1 4 0 7M48 25q1 4 0 7" stroke="${hr}" stroke-width="2.5" opacity=".55"/>`,
+    long:`<path d="M15 29Q15 12 32 12Q49 12 49 29Q43 18 33 19Q30 25 22 24Q18 25 15 29Z" fill="${hr}"/>`,
+    spiky:`<path d="M15 27L13 15L20 18L21 8L27 15L32 6L37 15L43 8L44 18L51 15L49 27Q44 19 32 19Q20 19 15 27Z" fill="${hr}"/>`,
+    curly:`<g fill="${hr}">${[[19,17],[26,13],[33,12],[40,14],[46,19]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5.5"/>`).join("")}</g>`}[look.style]||"";
+  const body=`<path d="M4 66Q6 47 32 46Q58 47 60 66Z" fill="${sh}"/><path d="M4 66Q6 47 32 46Q58 47 60 66" fill="none" stroke="${shade(sh,.25)}" stroke-width="1" opacity=".6"/>`
+    +(look.coat?`<path d="M12 66Q14 50 27 47L32 60L37 47Q50 50 52 66Z" fill="#f4f6ff"/><path d="M27 47L32 60L37 47" fill="none" stroke="#c9cde6" stroke-width="1.5"/><rect x="40" y="56" width="7" height="2" rx="1" fill="#22b8f0"/>`:`<path d="M26 47L32 54L38 47" fill="${shade(sh,-.3)}"/>`);
+  const neck=`<path d="M27 38h10v10q-5 4-10 0z" fill="${skD}"/>`;
+  const ears=`<circle cx="15.5" cy="32" r="3.6" fill="${sk}"/><circle cx="48.5" cy="32" r="3.6" fill="${sk}"/><circle cx="15.5" cy="32" r="1.6" fill="${skD}"/><circle cx="48.5" cy="32" r="1.6" fill="${skD}"/>`
+    +(look.earrings?`<circle cx="15.5" cy="37" r="1.6" fill="#f0c94a"/><circle cx="48.5" cy="37" r="1.6" fill="#f0c94a"/>`:"");
+  const head=`<ellipse cx="32" cy="30" rx="16" ry="17.5" fill="${sk}"/><ellipse cx="32" cy="41" rx="10" ry="5" fill="${skD}" opacity=".18"/>`;
+  const beard=look.beard?`<path d="M18 34Q19 47 32 48Q45 47 46 34Q42 41 32 41Q22 41 18 34Z" fill="${hr}" opacity=".9"/>`:"";
+  const eye=(x)=>mood==="happy"?`<path d="M${x-3.4} 30.5q3.4-3.6 6.8 0" stroke="${ink}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`
+    :`<g class="eye"><ellipse cx="${x}" cy="30" rx="3.3" ry="${mood==="mad"?2.8:3.7}" fill="#fff"/><circle cx="${x+.4}" cy="30.6" r="2.1" fill="${ink}"/><circle cx="${x+1.1}" cy="29.6" r=".8" fill="#fff"/></g>`;
+  const brow=mood==="mad"?`<path d="M20.5 23.5l8 2.6M43.5 23.5l-8 2.6" stroke="${shade(hr,-.1)}" stroke-width="2.6" stroke-linecap="round"/>`
+    :mood==="worried"?`<path d="M21 24.5l7-1.8M43 24.5l-7-1.8" stroke="${shade(hr,-.1)}" stroke-width="2.2" stroke-linecap="round"/>`
+    :`<path d="M21 23.5q4-2.2 8 0M35 23.5q4-2.2 8 0" stroke="${shade(hr,-.1)}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  const nose=`<path d="M32 31.5q-2 5 .8 5.6" stroke="${skD}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+  const cheeks=`<circle cx="22" cy="37" r="3" fill="#ff7a8a" opacity="${mood==="happy"?.38:.16}"/><circle cx="42" cy="37" r="3" fill="#ff7a8a" opacity="${mood==="happy"?.38:.16}"/>`;
+  const mouth=mood==="happy"?`<path d="M25 40q7 8 14 0z" fill="#5a1f1a"/><path d="M28 43.5q4 2.6 8 0" fill="#ff8f8f"/><path d="M25 40h14" stroke="#5a1f1a" stroke-width="1.4" stroke-linecap="round"/>`
+    :mood==="mad"?`<path d="M26 44q6-5 12 0" stroke="${ink}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`
+    :mood==="worried"?`<path d="M27 43q2.5-2 5 0t5 0" stroke="${ink}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`
+    :`<path d="M27 41.5q5 3.4 10 0" stroke="${ink}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  const glasses=look.glasses?`<g fill="rgba(170,210,255,.18)" stroke="#1d1b3a" stroke-width="1.8"><rect x="19.5" y="25.5" width="10.5" height="9" rx="3.5"/><rect x="34" y="25.5" width="10.5" height="9" rx="3.5"/></g><path d="M30 29.5h4M19.5 29l-3.5-1.2M44.5 29l3.5-1.2" stroke="#1d1b3a" stroke-width="1.8" stroke-linecap="round"/>`:"";
+  const headset=look.headset?`<path d="M14 31Q13 9 32 9Q51 9 50 31" stroke="#1b1b2e" stroke-width="3.4" fill="none"/><rect x="10.5" y="26" width="7" height="12" rx="3.5" fill="#1b1b2e"/><rect x="46.5" y="26" width="7" height="12" rx="3.5" fill="#1b1b2e"/><rect x="11.8" y="28" width="2" height="8" rx="1" fill="${look.accent||"#5fd08a"}"/><path d="M14 37q2 8 10 7.5" stroke="#1b1b2e" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="24.5" cy="44.3" r="1.8" fill="#1b1b2e"/>`:"";
+  return bg+`<g clip-path="url(#fclip)">${backHair}${body}${neck}${ears}${head}${beard}${frontHair}${brow}${eye(25.5)}${eye(38.5)}${glasses}${nose}${cheeks}${mouth}${headset}</g><circle cx="32" cy="32" r="31" fill="none" stroke="${shade(sh,.1)}" stroke-width="2" opacity=".8"/>`;
 }
 function fan(cx,cy,r,cls){return `<g class="${cls||"fan"}" style="transform-origin:${cx}px ${cy}px"><circle cx="${cx}" cy="${cy}" r="${r}" fill="#0d0e1a" stroke="#2c2f4a" stroke-width="2"/>${[0,72,144,216,288].map(a=>`<path d="M${cx} ${cy} L${cx} ${cy-r+3} A${r-3} ${r-3} 0 0 1 ${cx+r*0.62} ${cy-r*0.62} Z" fill="#3b3f63" transform="rotate(${a} ${cx} ${cy})"/>`).join("")}<circle cx="${cx}" cy="${cy}" r="${r*0.22}" fill="#7f8cff"/></g>`;}
 function drawPC(booting){
@@ -167,9 +192,15 @@ function spawn(){
   const belt=$("gBelt"); belt.appendChild(el);
   G.cards.push({id,el,x:belt.clientWidth+10});
 }
+function setMood(mood,hold){
+  const O=ORDERS[G.level]; G.mood=mood; $("gFace").innerHTML=face(O.look,mood);
+  const f=$("gFace"); f.classList.remove("react-happy","react-mad"); void f.getBoundingClientRect();
+  if(mood==="happy"||mood==="mad") f.classList.add("react-"+mood);
+  clearTimeout(G.moodT); G.moodHold=false; if(hold){ G.moodHold=true; G.moodT=setTimeout(()=>{G.moodHold=false; if(G.phase==="play") setMood("neutral");},hold); }
+}
 function renderHud(mood){
   const O=ORDERS[G.level];
-  $("gFace").innerHTML=face(O.look,mood);
+  setMood(mood);
   $("gName").textContent=`${O.name}`; $("gNeed").textContent=`Customer ${G.level+1} of ${ORDERS.length}: ${O.need}`;
   $("gHearts").innerHTML=Array.from({length:HEARTS},(_,i)=>`<span class="heart ${i<G.hearts?"on":""}">&#9829;</span>`).join("");
   $("gScore").textContent=G.score; $("gCombo").textContent=G.combo>=2?`COMBO x${Math.min(5,G.combo)}`:"";
@@ -193,14 +224,14 @@ function pick(card){
     toast(`<b>Nice!</b> ${esc(P[card.id].name.replace(" (inside the processor)",""))} installed.`,"good");
     if(G.step>=G.steps.length){ finishOrder(); return; }
     buildPool(); G.cards.forEach(c=>{ if(P[c.id].cat!==G.steps[G.step].cat && c.id!==G.steps[G.step].id && Math.random()<0.5){ c.el.remove(); c.dead=true; } }); G.cards=G.cards.filter(c=>!c.dead);
-    renderHud("neutral"); drawPC(false);
+    renderHud("neutral"); setMood("happy",900); drawPC(false);
   } else {
     const why=reasonWrong(card.id)||"That part does not fit this build.";
     G.combo=0; G.hearts--; SFX.bad();
     card.el.classList.add("wrong"); setTimeout(()=>card.el.remove(),400); G.cards=G.cards.filter(c=>c!==card);
     toast(`<b>Wrong part!</b> ${esc(why)}`,"bad"); G.paused=1.4;
     $("game").classList.add("hurt"); setTimeout(()=>$("game").classList.remove("hurt"),300);
-    renderHud("mad");
+    renderHud("neutral"); setMood("mad",1400);
     if(G.hearts<=0) endGame(false);
   }
 }
@@ -228,6 +259,7 @@ function loop(t){
     const O=ORDERS[G.level];
     G.timeLeft-=dt; const pct=Math.max(0,G.timeLeft/O.time*100);
     $("gTime").style.width=pct+"%"; $("gTime").className=pct<25?"low":pct<50?"mid":"";
+    const want=pct<25?"worried":"neutral"; if(G.mood!==want&&!G.moodHold){ G.mood=want; $("gFace").innerHTML=face(O.look,want); }
     if(G.timeLeft<=0){ timeUp(); }
     else if(G.paused>0){ G.paused-=dt; }
     else {
@@ -264,6 +296,6 @@ $("gBelt").addEventListener("click",e=>{const el=e.target.closest(".bcard"); if(
 muteLabel();
 $("gBestStart").textContent=G.best?`Best score: ${G.best}`:"";
 // start-screen art: a finished, glowing PC
-window.BuildRush={onRoute(v){ G.visible=v; if(v) run(); }, _state:G, _orders:ORDERS, _pick:id=>{const c=G.cards.find(x=>x.id===id); if(c) pick(c); return !!c;}, _reason:reasonWrong, _spawnNow:()=>{spawn();}};
+window.BuildRush={onRoute(v){ G.visible=v; if(v) run(); }, _state:G, _orders:ORDERS, _pick:id=>{const c=G.cards.find(x=>x.id===id); if(c) pick(c); return !!c;}, _reason:reasonWrong, _spawnNow:()=>{spawn();}, _face:face};
 if(window.TBApp) window.TBApp.route();
 })();

@@ -35,11 +35,46 @@ function totalsHtml(ids,osId){
   return `<span>Parts${osId?" and Windows":""}</span><span>${money(sub)}</span><span>Sales tax (${state.tax}%)</span><span>${money(tax)}</span><span class="grand">Total</span><span class="grand">${money(sub+tax)}</span>`;
 }
 
+// ================= Intro =================
+(function intro(){
+  const el=$("intro"); if(!el) return;
+  const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let seen=false; try{seen=sessionStorage.getItem("tb_intro")==="1";}catch(_){}
+  if(seen||reduced||/[?&]nointro\b/.test(location.search)){ el.remove(); document.body.classList.add("ready"); return; }
+  document.body.classList.add("intro-on");
+  const words=["Starting Jarvis","Loading 60 parts with real prices","Warming up 14 compatibility checks","Ready"];
+  let i=0; const t=setInterval(()=>{ i=Math.min(i+1,words.length-1); const b=$("introBoot"); if(b) b.textContent=words[i]; },620);
+  const done=()=>{ clearInterval(t); if(el.classList.contains("out")) return; el.classList.add("out"); document.body.classList.remove("intro-on"); document.body.classList.add("ready");
+    try{sessionStorage.setItem("tb_intro","1");}catch(_){} setTimeout(()=>el.remove(),700); };
+  setTimeout(done,2700); $("introSkip").onclick=done; el.addEventListener("click",e=>{ if(e.target!==$("introSkip")) done(); });
+  document.addEventListener("keydown",function k(e){ if(e.key==="Escape"||e.key==="Enter"||e.key===" "){ done(); document.removeEventListener("keydown",k);} });
+})();
+
 // ================= Home =================
 $("uses").innerHTML=USES.map(([l,send,svg])=>`<button type="button" class="use" data-use="${esc(send)}"><svg viewBox="0 0 40 40" aria-hidden="true">${svg}</svg><span>${esc(l)}</span></button>`).join("");
 $("uses").addEventListener("click",e=>{const b=e.target.closest("[data-use]"); if(!b) return; location.hash="jarvis"; ask("I need a PC for "+b.dataset.use);});
 $("heroAsk").addEventListener("submit",e=>{e.preventDefault(); const v=$("heroQ").value.trim(); $("heroQ").value=""; location.hash="jarvis"; if(v) ask(v);});
-$("priceNote").textContent=`Prices on ${Object.keys(P).length} parts were checked ${new Date(window.TB.checked+"T12:00:00").toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"})}, mostly from Tom's Hardware price trackers and retailer listings. Every part links to its source and to today's price.`;
+const checkedLabel=new Date(window.TB.checked+"T12:00:00").toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"});
+$("priceNote").textContent=`Prices on all ${Object.keys(P).length} parts are updated every day. Last update: ${checkedLabel}. Every part links to where its price came from and to today's live price.`;
+$("footPrices").textContent=`Prices updated ${checkedLabel}. Check the live price before you buy.`;
+const GUIDE=[["cpu","Processor (CPU)","The brain. It runs every program. More cores help with editing; faster cores help with games."],
+  ["gpu","Graphics card (GPU)","Draws the picture on your screen. The most important part for games. Office and school PCs can skip it and use graphics built into the processor."],
+  ["ram","Memory (RAM)","Short-term memory for the apps you have open. 16GB is enough for most people; 32GB for editing or streaming."],
+  ["ssd","Storage (SSD)","Where Windows, apps, and your files live. An SSD is fast because it has no moving parts."],
+  ["board","Motherboard","The main board every part plugs into. It must match the processor and the memory type."],
+  ["psu","Power supply (PSU)","Turns power from the wall into power the parts can use. It needs a little extra room above what the parts draw."],
+  ["case","Case","The box that holds and protects everything and keeps air flowing through."],
+  ["cooler","CPU cooler","Keeps the processor from overheating. Some processors come with one in the box."]];
+$("guideGrid").innerHTML=GUIDE.map(([c,t,d])=>`<div class="gitem"><span class="gicon">${partIcon(c)}</span><div><b>${esc(t)}</b><p>${esc(d)}</p></div></div>`).join("");
+function partIcon(c){const I={cpu:'<rect x="9" y="9" width="22" height="22" rx="3" fill="#4a3ae0"/><rect x="14" y="14" width="12" height="12" rx="2" fill="#a394ff"/><path d="M14 5v4M20 5v4M26 5v4M14 31v4M20 31v4M26 31v4M5 14h4M5 20h4M5 26h4M31 14h4M31 20h4M31 26h4" stroke="#a394ff" stroke-width="2"/>',
+  gpu:'<rect x="4" y="11" width="32" height="17" rx="3" fill="#2c2f4a"/><circle cx="14" cy="19.5" r="5.5" fill="#4a3ae0"/><circle cx="26" cy="19.5" r="5.5" fill="#4a3ae0"/><path d="M6 28v4h10v-4" fill="#f0c94a"/>',
+  ram:'<rect x="4" y="13" width="32" height="12" rx="2" fill="#13544f"/><path d="M8 16h5v6H8zM15 16h5v6h-5zM22 16h5v6h-5zM29 16h4v6h-4z" fill="#5fd08a"/><path d="M6 25v4M10 25v4M14 25v4M18 25v4M22 25v4M26 25v4M30 25v4M34 25v4" stroke="#f0c94a" stroke-width="1.6"/>',
+  ssd:'<rect x="4" y="15" width="32" height="10" rx="2" fill="#163a2e" stroke="#5fd08a"/><rect x="8" y="18" width="10" height="4" fill="#5fd08a"/><circle cx="32" cy="20" r="1.6" fill="#5fd08a"/>',
+  board:'<rect x="5" y="5" width="30" height="30" rx="3" fill="#13544f"/><rect x="11" y="11" width="10" height="10" fill="#0b2f2c"/><path d="M26 9v14M29 9v14M9 27h22" stroke="#0b2f2c" stroke-width="2.4"/>',
+  psu:'<rect x="5" y="9" width="30" height="22" rx="3" fill="#2a2a38"/><circle cx="17" cy="20" r="7" fill="#151520" stroke="#4a4a60"/><path d="M28 15l-3 6h4l-3 6" stroke="#f0c94a" stroke-width="2" fill="none"/>',
+  case:'<rect x="10" y="4" width="20" height="32" rx="3" fill="#2c2f4a"/><rect x="13" y="8" width="14" height="18" rx="1" fill="#4a3ae0" opacity=".5"/><circle cx="20" cy="31" r="2" fill="#a394ff"/>',
+  cooler:'<circle cx="20" cy="20" r="15" fill="#2c2f4a"/><g fill="#4a3ae0">'+[0,72,144,216,288].map(a=>`<path d="M20 20L20 7A13 13 0 0 1 30 13Z" transform="rotate(${a} 20 20)"/>`).join("")+'</g><circle cx="20" cy="20" r="3.5" fill="#a394ff"/>'};
+  return `<svg viewBox="0 0 40 40" aria-hidden="true">${I[c]||""}</svg>`;}
 
 // ================= Jarvis (Python in the browser) =================
 let py=null, jarvisReady=null, busy=false; const queue=[];
@@ -73,6 +108,7 @@ function setChips(list){$("chips").innerHTML=""; (list||[]).forEach(([label,send
 async function ask(text){
   text=String(text||"").trim(); if(!text) return;
   if(text==="__open_summary__"){location.hash="summary"; return;}
+  if(text==="__stores__"){location.hash="stores"; return;}
   if(busy){queue.push(text); return;}
   busy=true; $("send").disabled=true;
   addMsg("user",text); setChips([]);
@@ -115,23 +151,28 @@ function renderBuild(){
     <div class="opts"><h4>Options</h4><label><input type="checkbox" id="optOS" ${state.os?"checked":""}><span><b>Add Windows 11 ${b.use==="business"?"Pro ($199)":"Home ($139)"}</b><small>A new PC needs an operating system. Skip it if you already have a license.</small></span></label>
     <div class="taxrow"><label for="taxIn">Sales tax %</label><input id="taxIn" type="number" min="0" max="15" step="0.001" value="${state.tax}"><small>Set to the Oklahoma City rate. Change it for your city.</small></div></div>
     <div class="checks"><h4>Compatibility checks: ${fails?`${fails} problem${fails>1?"s":""}`:"all passed"}${warns?`, ${warns} heads-up`:""}</h4><ul>${b.checks.map(checkHtml).join("")}</ul></div>
-    <div class="row" style="margin-top:14px"><a class="btn" href="#summary">Build summary</a><a class="btn ghost" href="#check">Full check</a><button class="btn ghost" type="button" id="toPicker">Edit in Parts Picker</button></div>`;
+    <div class="row" style="margin-top:14px"><a class="btn" href="#summary">Build summary</a><a class="btn ghost" href="#check">Full check</a><button class="btn ghost" type="button" id="toPicker">Edit in Parts Picker</button><a class="btn ghost" href="#stores">Where to buy</a></div>`;
   $("optOS").onchange=e=>{state.os=e.target.checked; renderBuild();};
   $("taxIn").oninput=e=>{const v=parseFloat(e.target.value); state.tax=isFinite(v)&&v>=0?v:0; renderBuild();};
   $("toPicker").onclick=()=>{pkFrom(ids); location.hash="picker";};
   setCurrent("Jarvis",b.title,b.use_label,ids,whys,b.budget);
 }
-function mindEmpty(){return `<div class="empty"><h3>How Jarvis thinks</h3><p>Send a message and this panel shows what Jarvis understood: the intent its classifier picked, how sure it was, and the details it pulled out, like budget and use. Jarvis is written in Python and runs right here in your browser. It does not send your messages to any outside AI.</p></div>`;}
+function mindEmpty(){return `<div class="empty"><h3>What Jarvis understood</h3><p>Send a message and this panel shows what Jarvis took from it: what you asked for, how sure it was, and details like your budget and what the PC is for. Jarvis runs right here in your browser and does not send your messages to any outside AI.</p></div>`;}
+const INTENT_LABEL={build:"Plan a PC",budget:"Set a budget",use:"What the PC is for",cheaper:"Make it cheaper",better:"Make it better",add:"Change the build",why:"Explain the picks",summary:"Show the summary",
+  compat:"Check if parts work together",compat_ask:"Check parts",price:"Look up a price",info:"Explain a part",compare:"Compare two parts",where:"Where to buy",trouble:"Fix a computer problem",files:"Fix a file problem",
+  fixed:"Problem solved",notfixed:"Still broken",greet:"Say hi",thanks:"Say thanks",bye:"Say goodbye",identity:"Who is Jarvis",capability:"What Jarvis can do",reset:"Start over",advice:"Answer a question",total:"Total cost",review:"Is this part good?",unknown:"Not sure",empty:"Nothing typed"};
+const KEY_LABEL={use:"Used for",budget:"Budget",res:"Screen",wifi:"Wi-Fi",small:"Small case",quiet:"Quiet",ram_gb:"Memory (GB)",tb:"Storage (TB)",more_ram:"More memory",more_storage:"More storage",raid:"File mirror",monitors:"Monitors",no_gpu:"No graphics card",cpu_brand:"Processor brand",gpu_brand:"Graphics brand",cheapest:"Lowest cost",advice:"Topic"};
+const val=(k,v)=>k==="budget"?money(v).replace(".00",""):v===true?"Yes":String(v);
 function showMind(r){
   const ent=Object.entries(r.entities||{}).filter(([k])=>k!=="parts");
   const parts=(r.entities&&r.entities.parts)||[];
   const needs=Object.entries(r.needs||{});
   const pct=Math.round((r.confidence||0)*100);
-  $("mindView").innerHTML=`<h4 class="lbl">Intent</h4><div class="mind-intent"><b>${esc(r.intent)}</b><div class="meter"><div style="width:${pct}%"></div></div><span class="spec">${pct}% sure</span></div>
-   <h4 class="lbl">Details pulled from your message</h4><div class="tags">${ent.map(([k,v])=>`<span class="tagc">${esc(k)}: ${esc(v)}</span>`).join("")||'<span class="spec">None</span>'}</div>
+  $("mindView").innerHTML=`<h4 class="lbl">You asked Jarvis to</h4><div class="mind-intent"><b>${esc(INTENT_LABEL[r.intent]||r.intent)}</b><div class="meter"><div style="width:${pct}%"></div></div><span class="spec">${pct}% sure</span></div>
+   <h4 class="lbl">Details it picked up</h4><div class="tags">${ent.map(([k,v])=>`<span class="tagc">${esc(KEY_LABEL[k]||k)}: ${esc(val(k,v))}</span>`).join("")||'<span class="spec">None</span>'}</div>
    <h4 class="lbl">Parts it recognized</h4><div class="tags">${parts.map(id=>`<span class="tagc">${esc(P[id]?P[id].name:id)}</span>`).join("")||'<span class="spec">None</span>'}</div>
-   <h4 class="lbl">What Jarvis remembers</h4><div class="tags">${needs.map(([k,v])=>`<span class="tagc">${esc(k)}: ${esc(v)}</span>`).join("")||'<span class="spec">Nothing yet</span>'}</div>
-   <p class="foot">Jarvis understands messages with a Naive Bayes classifier trained on example questions, plans builds by searching thousands of part combinations, and checks every build with 14 rules. It runs in Python in your browser.</p>`;
+   <h4 class="lbl">What Jarvis remembers about you</h4><div class="tags">${needs.map(([k,v])=>`<span class="tagc">${esc(KEY_LABEL[k]||k)}: ${esc(val(k,v))}</span>`).join("")||'<span class="spec">Nothing yet</span>'}</div>
+   <p class="foot">How it works: Jarvis was trained on hundreds of example questions so it can tell what you are asking. To plan a build, it tries thousands of part combinations from the parts list, keeps only the ones that pass all 14 compatibility checks, and picks the best one for your budget. It is written in Python and runs in your browser.</p>`;
 }
 function renderCatalog(){
   const groups={}; Object.entries(P).forEach(([id,p])=>{(groups[p.cat]=groups[p.cat]||[]).push([id,p]);});
@@ -206,7 +247,7 @@ function renderSummary(){
     <div class="totals">${totalsHtml(c.ids,null)}${c.budget?`<span>Budget</span><span>${money(c.budget)}</span>`:""}</div>
     ${notes.join("")}
     <div class="checks"><h4>Compatibility checks</h4><ul>${res.map(checkHtml).join("")}</ul></div>
-    ${bad.length?`<div class="row" style="margin-top:12px"><a class="btn" href="#check">Fix the problems</a></div>`:""}
+    <div class="row" style="margin-top:12px">${bad.length?`<a class="btn" href="#check">Fix the problems</a>`:`<a class="btn" href="#stores">Where to buy these parts</a>`}</div>
     <p class="foot">Prices were checked ${esc(window.TB.checked)} from the sources listed under each part. Prices are moving fast this year, so check today's price before you buy.</p>`;
 }
 function summaryPlain(){const c=state.current; const t=total(c.ids);
@@ -215,15 +256,55 @@ async function copyText(btn,txt,label){try{await navigator.clipboard.writeText(t
 $("smCopy").onclick=()=>{if(state.current) copyText($("smCopy"),summaryPlain(),"Copy summary");};
 $("smEdit").onclick=()=>{if(!state.current) return; pkFrom(state.current.ids); location.hash="picker";};
 
+// ================= Where to buy =================
+const CHAINS=[
+  {name:"Best Buy",q:"Best Buy",what:"Graphics cards, SSDs, memory, power supplies, and Windows. Many parts can be picked up the same day."},
+  {name:"Micro Center",q:"Micro Center",what:"The biggest selection of PC parts in a store, with build help at the counter. Stores are only in some big cities, so it may be a drive."},
+  {name:"Walmart",q:"Walmart Supercenter",what:"Cables, keyboards, mice, and some SSDs and memory. Most parts are online-only, with free pickup."},
+  {name:"Staples and Office Depot",q:"Staples Office Depot",what:"Cables, keyboards, monitors, and storage drives. Good for the small stuff."},
+  {name:"Local computer shops",q:"computer store",what:"Independent shops near you. They often sell used and new parts and can put the PC together for a fee."},
+  {name:"Computer repair",q:"computer repair",what:"If you would rather not build it yourself, a repair shop can assemble your parts and install Windows."}];
+const SHOPS=[["Newegg",q=>`https://www.newegg.com/p/pl?d=${q}`],["Amazon",q=>`https://www.amazon.com/s?k=${q}`],["Best Buy",q=>`https://www.bestbuy.com/site/searchpage.jsp?st=${q}`],["Micro Center",q=>`https://www.microcenter.com/search/search_results.aspx?Ntt=${q}`]];
+const stState={where:null,label:"",got:{}};
+function mapsLink(q){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q+(stState.where?" near "+stState.where:" near me"));}
+function renderStores(){
+  $("stChains").innerHTML=CHAINS.map(c=>`<article class="store"><h4>${esc(c.name)}</h4><p>${esc(c.what)}</p><a class="btn ghost" href="${esc(mapsLink(c.q))}" target="_blank" rel="noopener">Find the nearest</a></article>`).join("");
+  const c=state.current;
+  if(!c||!c.ids.length){ $("stParts").innerHTML=`<div class="empty small"><p>Ask Jarvis for a build or pick parts, and a buy list for each part shows up here.</p><div class="row" style="justify-content:center"><a class="btn" href="#jarvis">Ask Jarvis</a><a class="btn ghost" href="#picker">Open the Parts Picker</a></div></div>`; return; }
+  const items=c.ids.filter(id=>!P[id].builtin);
+  const left=items.filter(id=>!stState.got[id]).reduce((s,id)=>s+P[id].price,0);
+  $("stParts").innerHTML=`<p class="spec">Shopping list for <b>${esc(c.title)}</b>. Tick each part when you have it.</p><ul class="buylist">${items.map(id=>{const p=P[id]; const q=encodeURIComponent(p.name.replace(/\(.*?\)/g,"").trim());
+    return `<li class="${stState.got[id]?"got":""}"><label class="buy-check"><input type="checkbox" data-got="${id}" ${stState.got[id]?"checked":""}><span class="cat">${esc(CATS[p.cat])}</span></label><div class="buy-name"><b>${esc(p.name)}</b><span class="spec">About ${money(p.price)}</span></div><div class="buy-links">${SHOPS.map(([n,f])=>`<a href="${esc(f(q))}" target="_blank" rel="noopener">${esc(n)}</a>`).join("")}${p.live?`<a class="cmp" href="${esc(p.live)}" target="_blank" rel="noopener">Compare prices</a>`:""}</div></li>`;}).join("")}</ul>
+    <div class="totals"><span>Still to buy</span><span>${money(left)}</span></div>`;
+}
+$("stParts").addEventListener("change",e=>{const b=e.target.closest("[data-got]"); if(!b) return; stState.got[b.dataset.got]=b.checked; renderStores();});
+function showMap(where,label){
+  stState.where=where; stState.label=label;
+  $("stMap").src="https://maps.google.com/maps?q="+encodeURIComponent("computer parts store near "+where)+"&z=11&output=embed";
+  $("stMap").hidden=false; $("stMapEmpty").hidden=true;
+  $("stNote").textContent=`Showing computer stores near ${label}. Your location stays in your browser except for this map.`;
+  renderStores();
+}
+$("stForm").addEventListener("submit",e=>{e.preventDefault(); const v=$("stZip").value.trim(); if(v) showMap(v,v);});
+$("stGeo").onclick=()=>{
+  if(!navigator.geolocation){ $("stNote").textContent="This browser cannot share your location. Type a ZIP code instead."; return; }
+  $("stNote").textContent="Finding your location...";
+  navigator.geolocation.getCurrentPosition(pos=>{const {latitude:a,longitude:b}=pos.coords; showMap(a.toFixed(3)+","+b.toFixed(3),"your location");},
+    ()=>{ $("stNote").textContent="Location is turned off or blocked. Type a ZIP code or city instead."; },{timeout:10000,maximumAge:600000});
+};
+
 // ================= Navigation =================
-const VIEWS=["home","jarvis","picker","check","summary","game"];
+const VIEWS=["home","jarvis","picker","check","summary","stores","game"];
+let lastView=null;
 function route(){
   const h=location.hash.slice(1); const v=VIEWS.includes(h)?h:"home";
   VIEWS.forEach(x=>{$("view-"+x).hidden=x!==v; $("nav-"+x).setAttribute("aria-current",x===v?"page":"false");});
+  if(lastView!==v){ const el=$("view-"+v); el.classList.remove("enter"); void el.offsetWidth; el.classList.add("enter"); lastView=v; }
   if(v==="jarvis") startJarvis().catch(()=>{});
   if(v==="check") renderCheck();
   if(v==="summary") renderSummary();
   if(v==="picker") renderPickerChecks();
+  if(v==="stores") renderStores();
   if(window.BuildRush) window.BuildRush.onRoute(v==="game");
   const nav=$("nav-"+v); if(nav&&nav.scrollIntoView&&window.innerWidth<700) nav.scrollIntoView({block:"nearest",inline:"center"});
   window.scrollTo(0,0);
@@ -231,4 +312,7 @@ function route(){
 window.addEventListener("hashchange",route);
 window.TBApp={route};
 renderCatalog(); renderBuild(); renderPicker(); greet(); $("mindView").innerHTML=mindEmpty(); route();
+// Reveal home sections as they scroll into view
+if("IntersectionObserver" in window){ const io=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target);} }),{threshold:.12});
+  document.querySelectorAll(".reveal").forEach(el=>io.observe(el)); } else document.querySelectorAll(".reveal").forEach(el=>el.classList.add("in"));
 })();

@@ -113,7 +113,7 @@ def t_files():
 
 def t_price():
     r = J.respond("how much is the rtx 5070")
-    assert "$799.00" in r["reply"]
+    assert J.cat.money(J.cat.get("gpu_5070")["price"]) in r["reply"], r["reply"]
 
 
 def t_compare():
@@ -124,6 +124,45 @@ def t_compare():
 def t_stays_on_topic():
     r = J.respond("what's the weather like")
     assert r["intent"] == "unknown"
+
+
+def t_beginner_questions():
+    for q, key in [("is 16gb ram enough", "16GB is enough"), ("how do i build it myself", "2 to 3 hours"), ("can i use my old monitor", "monitor or TV"),
+                   ("should i get amd or intel", "let the budget pick"), ("do i need wifi", "ethernet")]:
+        J.reset()
+        r = J.respond(q)
+        assert r["intent"] == "advice" and key in r["reply"], (q, r["reply"][:120])
+
+
+def t_cheapest():
+    J.respond("whats the cheapest computer you can make")
+    r = J.respond("school")
+    assert r["build"] and r["build"]["total"] <= 500, r["reply"][:200]
+
+
+def t_bare_budget():
+    r = J.respond("1500")
+    assert J.needs.get("budget") == 1500, r["reply"]
+
+
+def t_better_and_total():
+    J.respond("gaming pc 900")
+    t0 = J.build["total"]
+    r = J.respond("make it better")
+    assert r["intent"] == "better" and J.build["total"] > t0, r["reply"][:120]
+    r = J.respond("what's the total")
+    assert r["intent"] == "total" and "before tax" in r["reply"]
+
+
+def t_where_to_buy():
+    J.respond("gaming pc 1200")
+    r = J.respond("where can i buy these parts")
+    assert any(c[1] == "__stores__" for c in r["chips"]), r["chips"]
+
+
+def t_part_review():
+    r = J.respond("is the 9800x3d good for gaming")
+    assert r["intent"] == "review" and "best for gaming" in r["reply"], r["reply"]
 
 
 for name, fn in list(globals().items()):

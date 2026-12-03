@@ -9,10 +9,11 @@ Built by Kwinton McVay.
 | Screen | What it does |
 |---|---|
 | **Home** | Type what you need or tap what the PC is for. |
-| **Jarvis** | The AI assistant. Plans a PC for any use and any budget with real prices, checks every part, explains every choice, and helps fix computer and file problems. The "How Jarvis thinks" tab shows what it understood. |
+| **Jarvis** | The AI assistant. Plans a PC for any use and any budget with real prices, checks every part, explains every choice, and helps fix computer and file problems. The "What Jarvis understood" tab shows what it took from each message. |
 | **Parts Picker** | Pick each part yourself, with a warning the moment two parts do not work together. |
 | **Check** | All 14 compatibility checks in plain words, with one-click fixes. |
 | **Summary** | The full parts list with price, source, and reason for each part. Copy it anywhere. |
+| **Where to Buy** | A map of computer stores near a ZIP code or your location, plus a shopping list with buy links for every part. |
 | **Build Rush** | Arcade game: grab the right parts off a moving belt and build six customers' PCs against the clock. |
 
 ## Jarvis
@@ -43,7 +44,7 @@ The website (`engine.js`) and Jarvis (`compat.py`) run the same checks. `tests/t
 
 ## Prices
 
-Every price in `data/parts.json` is real and lists its source and date (checked December 2, 2026, mostly from Tom's Hardware price trackers and retailer listings). Each part also links to today's price. A website cannot update prices by itself, so update the JSON file and rebuild when prices change.
+Every price in `data/parts.json` is real and lists its source and date. Each part also links to today's price. Prices are refreshed once a day by a scheduled job that looks up current prices and runs `python tools/update_prices.py prices.json`. That script skips any single-day jump over 35 percent unless it is confirmed, rebuilds the website files, and runs the tests, so a bad lookup cannot break the site.
 
 ## Run it
 

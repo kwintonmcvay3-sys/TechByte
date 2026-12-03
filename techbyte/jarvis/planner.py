@@ -18,7 +18,7 @@ USES = {
     "creator": {"label": "video and photo editing", "w": {"cpu_m": .40, "gpu": .25, "ram": .25, "storage": .10}, "min_ram": 32, "min_tb": 1},
     "streaming": {"label": "gaming and streaming", "w": {"gpu": .45, "cpu_m": .25, "cpu_g": .15, "ram": .15}, "need_gpu": True, "min_ram": 32, "min_tb": 1},
     "coding": {"label": "programming", "w": {"cpu_m": .45, "ram": .35, "storage": .20}, "igpu_ok": True, "min_ram": 32},
-    "ai": {"label": "running AI models", "w": {"vram": .45, "gpu": .20, "ram": .25, "cpu_m": .10}, "need_gpu": True, "min_ram": 32},
+    "ai": {"label": "running AI models", "w": {"vram": .45, "gpu": .20, "ram": .25, "cpu_m": .10}, "need_gpu": True, "min_ram": 32, "min_tb": 1},
     "business": {"label": "a small business that cannot lose its files", "w": {"cpu_m": .45, "ram": .30, "storage": .25}, "igpu_ok": True, "raid": True},
     "home": {"label": "a family PC for photos, movies, and homework", "w": {"cpu_m": .35, "ram": .25, "storage": .40}, "igpu_ok": True},
 }
