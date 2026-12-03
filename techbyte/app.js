@@ -17,7 +17,7 @@ const USES=[["Gaming","gaming",'<path d="M10 22h20a6 6 0 0 1 6 7l-1 4a3 3 0 0 1-
   ["Small business","my small business",'<path d="M6 16h28l-2-7H8z" fill="currentColor"/><rect x="8" y="18" width="24" height="13" fill="currentColor" opacity=".7"/>'],
   ["Family PC","a family pc for photos and homework",'<circle cx="14" cy="14" r="4" fill="currentColor"/><circle cx="27" cy="16" r="3" fill="currentColor"/><path d="M6 31c0-6 4-10 8-10s8 4 8 10zM21 31c0-5 3-8 6-8s6 3 6 8z" fill="currentColor"/>']];
 const SAMPLES=[
-  {title:"Dana's office PC ($550 budget)",use:"office work",budget:550,ids:["cpu_i5_14400","mb_h610m_g","ram_d4_16","ssd_p300_512","gpu_igpu","psu_a550bn","case_q300l","cable_hdmi"]},
+  {title:"Dana's office PC ($550 budget)",use:"office work",budget:550,ids:["cpu_i3_14100","mb_h610m_g","ram_d4_16","ssd_p300_512","gpu_igpu","psu_a550bn","case_q300l","cable_hdmi"]},
   {title:"Marcus's 1080p gaming PC ($1,100 budget)",use:"gaming",budget:1100,ids:["cpu_i5_14400f","mb_h610m_g","ram_d4_16","ssd_nv3_1tb","gpu_5060","psu_a550bn","case_q300l","cable_dp"]},
   {title:"Bright Smile Dental front desk ($1,300 budget)",use:"a small business that cannot lose its files",budget:1300,ids:["cpu_i5_14400","mb_h610m_g","ram_d4_32","ssd_nv3_2tb","gpu_igpu","raid_hdd4","psu_a550bn","case_q300l","cable_hdmi"]}];
 let sampleIdx=0;

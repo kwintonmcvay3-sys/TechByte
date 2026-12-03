@@ -13,7 +13,7 @@ const REDUCED=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: red
 const ORDERS=[
   {name:"Dana",need:"Office PC",budget:550,time:70,speed:70,look:{skin:"#c68642",hair:"#2b1b10",style:"bun",shirt:"#4a3ae0",earrings:true},
    say:"I work from home. Email, spreadsheets, video calls. Nothing fancy, and I really do not want a graphics card.",
-   ids:["cpu_i5_14400","mb_h610m_g","ram_d4_16","ssd_p300_512","gpu_igpu","psu_a550bn","case_q300l","cable_hdmi"]},
+   ids:["cpu_i3_14100","mb_h610m_g","ram_d4_16","ssd_p300_512","gpu_igpu","psu_a550bn","case_q300l","cable_hdmi"]},
   {name:"Jordan",need:"School PC",budget:650,time:65,speed:80,look:{skin:"#f1c27d",hair:"#7a4a1e",style:"short",shirt:"#22b8f0",glasses:true},
    say:"College starts soon. I need it for essays and research, plus a little Minecraft.",
    ids:["cpu_i5_14400","mb_h610m_g","ram_d4_16","ssd_nv3_1tb","gpu_igpu","psu_a550bn","case_q300l","cable_hdmi"]},

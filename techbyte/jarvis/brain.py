@@ -405,6 +405,18 @@ class Jarvis:
             if total is None:
                 return ("I could not find any build in our parts list that meets all of those needs together. Try removing one, like the small case or a brand preference.", USE_CHIPS[:4])
             over = total - n["budget"]
+            if over <= max(15, n["budget"] * 0.02):
+                ids, total2, s2 = planner.plan(self.cat, n, total)
+                if ids:
+                    asked = n["budget"]
+                    n["budget"] = total2
+                    msg, chips = self._present(text)
+                    n["budget"] = asked
+                    self.build["budget"] = asked
+                    B, A = self._m(total2).replace(".00", ""), self._m(asked).replace(".00", "")
+                    for pre in ("at ", "a ", "on "):
+                        msg = msg.replace(pre + B + " budget", pre + A + " budget").replace(pre + B + ":", pre + A + ":").replace(pre + B + ".", pre + A + ".")
+                    return ("With today's real prices, the closest I can get is {} over your {} budget, so here it is.\n\n".format(self._m(total2 - asked), A) + msg.replace(", right at your budget", ""), chips)
             cheapest = planner.cheapest_possible(self.cat, n)
             self._set_build(cheapest[0], "Lowest cost build for " + label, n["budget"])
             return ("Straight answer: with today's prices, the lowest cost new PC for {} that passes every check is {}, which is {} over your {} budget. Memory and graphics card prices are very high right now.\n\nI put that build on the sheet so you can see it. You could raise the budget, or drop a need like Wi-Fi or a graphics card to lower it.".format(

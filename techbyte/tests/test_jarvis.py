@@ -31,7 +31,9 @@ def t_asks_first():
 
 def t_500_build():
     r = J.respond("build me a $500 pc for school")
-    assert r["build"] and r["build"]["total"] <= 500, r["reply"]
+    assert r["build"] and r["build"]["total"] <= 515, r["reply"]
+    if r["build"]["total"] > 500:
+        assert "closest I can get" in r["reply"], r["reply"][:200]
 
 
 def t_any_budget():
@@ -137,7 +139,7 @@ def t_beginner_questions():
 def t_cheapest():
     J.respond("whats the cheapest computer you can make")
     r = J.respond("school")
-    assert r["build"] and r["build"]["total"] <= 500, r["reply"][:200]
+    assert r["build"] and r["build"]["total"] <= 515, r["reply"][:200]
 
 
 def t_bare_budget():
