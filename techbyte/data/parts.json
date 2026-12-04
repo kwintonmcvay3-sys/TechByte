@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-03",
+ "checked": "2026-12-04",
  "cats": {
   "cpu": "Processor",
   "cooler": "Cooler",
@@ -20,7 +20,7 @@
    "price": 119,
    "spec": "4 cores, 8 threads, built-in graphics, cooler in the box",
    "src": "Tom's Hardware CPU price index",
-   "date": "2026-11-29",
+   "date": "2026-12-04",
    "url": "https://www.tomshardware.com/gift-guides-seasonal-sales/lowest-cpu-prices-2026",
    "socket": "LGA1700",
    "mem": [
@@ -47,7 +47,7 @@
    "price": 95,
    "spec": "4 cores, 8 threads, no built-in graphics, cooler in the box",
    "src": "Tom's Hardware CPU price index",
-   "date": "2026-11-29",
+   "date": "2026-12-04",
    "url": "https://www.tomshardware.com/gift-guides-seasonal-sales/lowest-cpu-prices-2026",
    "socket": "LGA1700",
    "mem": [
@@ -101,7 +101,7 @@
    "price": 169,
    "spec": "10 cores, 16 threads, built-in graphics, cooler in the box",
    "src": "Tom's Hardware CPU price index",
-   "date": "2026-11-29",
+   "date": "2026-12-04",
    "url": "https://www.tomshardware.com/gift-guides-seasonal-sales/lowest-cpu-prices-2026",
    "socket": "LGA1700",
    "mem": [
@@ -128,7 +128,7 @@
    "price": 92,
    "spec": "6 cores, 12 threads, no built-in graphics, cooler in the box",
    "src": "Tom's Hardware CPU price index",
-   "date": "2026-11-29",
+   "date": "2026-12-04",
    "url": "https://www.tomshardware.com/gift-guides-seasonal-sales/lowest-cpu-prices-2026",
    "socket": "AM4",
    "mem": [
@@ -154,7 +154,7 @@
    "price": 138,
    "spec": "6 cores, 12 threads, no built-in graphics, cooler in the box",
    "src": "Tom's Hardware CPU price index",
-   "date": "2026-11-29",
+   "date": "2026-12-04",
    "url": "https://www.tomshardware.com/gift-guides-seasonal-sales/lowest-cpu-prices-2026",
    "socket": "AM4",
    "mem": [
@@ -180,7 +180,7 @@
    "price": 188,
    "spec": "8 cores, 16 threads, no built-in graphics, no cooler in the box",
    "src": "Tom's Hardware CPU price index",
-   "date": "2026-11-29",
+   "date": "2026-12-04",
    "url": "https://www.tomshardware.com/gift-guides-seasonal-sales/lowest-cpu-prices-2026",
    "socket": "AM4",
    "mem": [
@@ -232,7 +232,7 @@
    "price": 157,
    "spec": "6 cores, 12 threads, basic built-in graphics, no cooler in the box",
    "src": "Tom's Hardware CPU price index",
-   "date": "2026-11-29",
+   "date": "2026-12-04",
    "url": "https://www.tomshardware.com/gift-guides-seasonal-sales/lowest-cpu-prices-2026",
    "socket": "AM5",
    "mem": [
@@ -258,7 +258,7 @@
    "price": 169,
    "spec": "6 cores, 12 threads, basic built-in graphics, no cooler in the box",
    "src": "Tom's Hardware CPU price index",
-   "date": "2026-11-29",
+   "date": "2026-12-04",
    "url": "https://www.tomshardware.com/gift-guides-seasonal-sales/lowest-cpu-prices-2026",
    "socket": "AM5",
    "mem": [
@@ -284,7 +284,7 @@
    "price": 209,
    "spec": "8 cores, 16 threads, basic built-in graphics, no cooler in the box",
    "src": "Tom's Hardware CPU price index",
-   "date": "2026-11-29",
+   "date": "2026-12-04",
    "url": "https://www.tomshardware.com/gift-guides-seasonal-sales/lowest-cpu-prices-2026",
    "socket": "AM5",
    "mem": [
@@ -310,7 +310,7 @@
    "price": 254,
    "spec": "8 cores, 16 threads, basic built-in graphics, no cooler in the box",
    "src": "Tom's Hardware CPU price index",
-   "date": "2026-11-29",
+   "date": "2026-12-04",
    "url": "https://www.tomshardware.com/gift-guides-seasonal-sales/lowest-cpu-prices-2026",
    "socket": "AM5",
    "mem": [
@@ -336,7 +336,7 @@
    "price": 319,
    "spec": "12 cores, 24 threads, basic built-in graphics, no cooler in the box",
    "src": "Tom's Hardware CPU price index",
-   "date": "2026-11-29",
+   "date": "2026-12-04",
    "url": "https://www.tomshardware.com/gift-guides-seasonal-sales/lowest-cpu-prices-2026",
    "socket": "AM5",
    "mem": [
@@ -362,7 +362,7 @@
    "price": 339,
    "spec": "8 cores, extra game cache, basic built-in graphics, no cooler in the box",
    "src": "Tom's Hardware CPU price index",
-   "date": "2026-11-29",
+   "date": "2026-12-04",
    "url": "https://www.tomshardware.com/gift-guides-seasonal-sales/lowest-cpu-prices-2026",
    "socket": "AM5",
    "mem": [
@@ -388,7 +388,7 @@
    "price": 410,
    "spec": "8 cores, extra game cache, the fastest gaming chip here, no cooler in the box",
    "src": "Tom's Hardware CPU price index",
-   "date": "2026-11-29",
+   "date": "2026-12-04",
    "url": "https://www.tomshardware.com/gift-guides-seasonal-sales/lowest-cpu-prices-2026",
    "socket": "AM5",
    "mem": [
@@ -414,7 +414,7 @@
    "price": 489,
    "spec": "16 cores, 32 threads, basic built-in graphics, no cooler in the box",
    "src": "Tom's Hardware CPU price index",
-   "date": "2026-11-29",
+   "date": "2026-12-04",
    "url": "https://www.tomshardware.com/gift-guides-seasonal-sales/lowest-cpu-prices-2026",
    "socket": "AM5",
    "mem": [
@@ -654,8 +654,8 @@
    "price": 104,
    "spec": "DDR4, two sticks",
    "src": "Tom's Hardware RAM price index",
-   "date": "2026-11-23",
-   "url": "https://www.tomshardware.com/pc-components/ram/ram-price-index-2026-lowest-price-on-ddr5-and-ddr4-memory-of-all-capacities",
+   "date": "2026-12-04",
+   "url": "https://tomshardware.com/gift-guides-seasonal-sales/ram-price-tracking-2026-lowest-price-on-ddr5-and-ddr4-memory-of-all-capacities",
    "mem": "DDR4",
    "gb": 16,
    "sticks": 2,
@@ -673,8 +673,8 @@
    "price": 189,
    "spec": "DDR4, two sticks",
    "src": "Tom's Hardware RAM price index",
-   "date": "2026-11-23",
-   "url": "https://www.tomshardware.com/pc-components/ram/ram-price-index-2026-lowest-price-on-ddr5-and-ddr4-memory-of-all-capacities",
+   "date": "2026-12-04",
+   "url": "https://tomshardware.com/gift-guides-seasonal-sales/ram-price-tracking-2026-lowest-price-on-ddr5-and-ddr4-memory-of-all-capacities",
    "mem": "DDR4",
    "gb": 32,
    "sticks": 2,
@@ -692,8 +692,8 @@
    "price": 239,
    "spec": "DDR5, two sticks",
    "src": "Tom's Hardware RAM price index",
-   "date": "2026-11-23",
-   "url": "https://www.tomshardware.com/pc-components/ram/ram-price-index-2026-lowest-price-on-ddr5-and-ddr4-memory-of-all-capacities",
+   "date": "2026-12-04",
+   "url": "https://tomshardware.com/gift-guides-seasonal-sales/ram-price-tracking-2026-lowest-price-on-ddr5-and-ddr4-memory-of-all-capacities",
    "mem": "DDR5",
    "gb": 16,
    "sticks": 2,
@@ -711,8 +711,8 @@
    "price": 439,
    "spec": "DDR5, two sticks",
    "src": "Tom's Hardware RAM price index",
-   "date": "2026-11-23",
-   "url": "https://www.tomshardware.com/pc-components/ram/ram-price-index-2026-lowest-price-on-ddr5-and-ddr4-memory-of-all-capacities",
+   "date": "2026-12-04",
+   "url": "https://tomshardware.com/gift-guides-seasonal-sales/ram-price-tracking-2026-lowest-price-on-ddr5-and-ddr4-memory-of-all-capacities",
    "mem": "DDR5",
    "gb": 32,
    "sticks": 2,
@@ -730,8 +730,8 @@
    "price": 947,
    "spec": "DDR5, two sticks",
    "src": "Tom's Hardware RAM price index",
-   "date": "2026-11-23",
-   "url": "https://www.tomshardware.com/pc-components/ram/ram-price-index-2026-lowest-price-on-ddr5-and-ddr4-memory-of-all-capacities",
+   "date": "2026-12-04",
+   "url": "https://tomshardware.com/gift-guides-seasonal-sales/ram-price-tracking-2026-lowest-price-on-ddr5-and-ddr4-memory-of-all-capacities",
    "mem": "DDR5",
    "gb": 64,
    "sticks": 2,
@@ -765,10 +765,10 @@
   "ssd_nv3_1tb": {
    "cat": "ssd",
    "name": "Kingston NV3 1TB NVMe SSD",
-   "price": 159,
+   "price": 158.96,
    "spec": "M.2 NVMe, PCIe 4.0",
-   "src": "Tom's Hardware SSD deals",
-   "date": "2026-12-01",
+   "src": "Tom's Hardware SSD deals (Amazon)",
+   "date": "2026-12-04",
    "url": "https://www.tomshardware.com/pc-components/ssds/best-ssd-deals-discounts-2026-deal",
    "iface": "M.2",
    "tb": 1,
@@ -784,11 +784,11 @@
   "ssd_nv3_2tb": {
    "cat": "ssd",
    "name": "Kingston NV3 2TB NVMe SSD",
-   "price": 265,
+   "price": 279.99,
    "spec": "M.2 NVMe, PCIe 4.0",
-   "src": "Tom's Hardware SSD deals",
-   "date": "2026-12-01",
-   "url": "https://www.tomshardware.com/pc-components/ssds/best-ssd-deals-discounts-2026-deal",
+   "src": "B&H listing (listofdisks tracker)",
+   "date": "2026-12-04",
+   "url": "https://listofdisks.com/products/kingston-nv3-2tb-snv3s-2000g-8e1a58?offers=all",
    "iface": "M.2",
    "tb": 2,
    "drives": 1,
@@ -803,10 +803,10 @@
   "ssd_990evo_2tb": {
    "cat": "ssd",
    "name": "Samsung 990 EVO Plus 2TB NVMe SSD",
-   "price": 379,
+   "price": 379.9,
    "spec": "M.2 NVMe, PCIe 4.0, faster and longer warranty",
-   "src": "Tom's Hardware SSD deals",
-   "date": "2026-12-01",
+   "src": "Tom's Hardware SSD deals (Amazon)",
+   "date": "2026-12-04",
    "url": "https://www.tomshardware.com/pc-components/ssds/best-ssd-deals-discounts-2026-deal",
    "iface": "M.2",
    "tb": 2,
@@ -822,11 +822,11 @@
   "ssd_990pro_4tb": {
    "cat": "ssd",
    "name": "Samsung 990 Pro 4TB NVMe SSD",
-   "price": 700,
+   "price": 699.99,
    "spec": "M.2 NVMe, PCIe 4.0, top speed, 4TB",
-   "src": "Tom's Hardware best SSDs",
-   "date": "2026-11-24",
-   "url": "https://www.tomshardware.com/reviews/best-ssds,3891.html",
+   "src": "Tom's Hardware SSD deals (Amazon)",
+   "date": "2026-12-04",
+   "url": "https://www.tomshardware.com/pc-components/ssds/best-ssd-deals-discounts-2026-deal",
    "iface": "M.2",
    "tb": 4,
    "drives": 1,
@@ -862,10 +862,10 @@
   "raid_ssd1": {
    "cat": "raid",
    "name": "2 x Kingston NV3 1TB SSDs (RAID 1 mirror)",
-   "price": 318,
+   "price": 317.92,
    "spec": "Two matching M.2 NVMe drives, uses 2 M.2 slots",
-   "src": "Tom's Hardware SSD deals ($159 each)",
-   "date": "2026-12-01",
+   "src": "Tom's Hardware SSD deals (Amazon, $158.96 each)",
+   "date": "2026-12-04",
    "url": "https://www.tomshardware.com/pc-components/ssds/best-ssd-deals-discounts-2026-deal",
    "iface": "M.2",
    "tb": 1,
@@ -933,8 +933,8 @@
    "price": 419,
    "spec": "Entry 1080p card, 8GB, about 130 watts, one 8-pin cable",
    "src": "Tom's Hardware GPU price index",
-   "date": "2026-12-01",
-   "url": "https://www.tomshardware.com/pc-components/gpus/lowest-gpu-prices-tracking",
+   "date": "2026-12-04",
+   "url": "https://www.tomshardware.com/news/lowest-gpu-prices",
    "outputs": [
     "HDMI",
     "DisplayPort"
@@ -961,8 +961,8 @@
    "price": 449,
    "spec": "Solid 1080p card with DLSS, 8GB, about 145 watts, one 8-pin cable",
    "src": "Tom's Hardware GPU price index",
-   "date": "2026-12-01",
-   "url": "https://www.tomshardware.com/pc-components/gpus/lowest-gpu-prices-tracking",
+   "date": "2026-12-04",
+   "url": "https://www.tomshardware.com/news/lowest-gpu-prices",
    "outputs": [
     "HDMI",
     "DisplayPort"
@@ -989,8 +989,8 @@
    "price": 519,
    "spec": "Fast 1080p card with DLSS, 8GB, about 180 watts, one 8-pin cable",
    "src": "Tom's Hardware GPU price index",
-   "date": "2026-12-01",
-   "url": "https://www.tomshardware.com/pc-components/gpus/lowest-gpu-prices-tracking",
+   "date": "2026-12-04",
+   "url": "https://www.tomshardware.com/news/lowest-gpu-prices",
    "outputs": [
     "HDMI",
     "DisplayPort"
@@ -1017,8 +1017,8 @@
    "price": 539,
    "spec": "Fast 1080p card, 8GB, about 160 watts, one 8-pin cable",
    "src": "Tom's Hardware GPU price index",
-   "date": "2026-12-01",
-   "url": "https://www.tomshardware.com/pc-components/gpus/lowest-gpu-prices-tracking",
+   "date": "2026-12-04",
+   "url": "https://www.tomshardware.com/news/lowest-gpu-prices",
    "outputs": [
     "HDMI",
     "DisplayPort"
@@ -1045,8 +1045,8 @@
    "price": 699,
    "spec": "Strong 1440p card, 12GB, about 220 watts, two 8-pin cables",
    "src": "Tom's Hardware GPU price index",
-   "date": "2026-12-01",
-   "url": "https://www.tomshardware.com/pc-components/gpus/lowest-gpu-prices-tracking",
+   "date": "2026-12-04",
+   "url": "https://www.tomshardware.com/news/lowest-gpu-prices",
    "outputs": [
     "HDMI",
     "DisplayPort"
@@ -1073,8 +1073,8 @@
    "price": 739,
    "spec": "1080p and 1440p card with 16GB, about 160 watts, one 8-pin cable",
    "src": "Tom's Hardware GPU price index",
-   "date": "2026-12-01",
-   "url": "https://www.tomshardware.com/pc-components/gpus/lowest-gpu-prices-tracking",
+   "date": "2026-12-04",
+   "url": "https://www.tomshardware.com/news/lowest-gpu-prices",
    "outputs": [
     "HDMI",
     "DisplayPort"
@@ -1101,8 +1101,8 @@
    "price": 799,
    "spec": "Strong 1440p card with DLSS 4, 12GB, about 250 watts, 16-pin power",
    "src": "Tom's Hardware GPU price index",
-   "date": "2026-12-01",
-   "url": "https://www.tomshardware.com/pc-components/gpus/lowest-gpu-prices-tracking",
+   "date": "2026-12-04",
+   "url": "https://www.tomshardware.com/news/lowest-gpu-prices",
    "outputs": [
     "HDMI",
     "DisplayPort"
@@ -1129,8 +1129,8 @@
    "price": 919,
    "spec": "Strong 1440p card, 16GB, about 220 watts, two 8-pin cables",
    "src": "Tom's Hardware GPU price index",
-   "date": "2026-12-01",
-   "url": "https://www.tomshardware.com/pc-components/gpus/lowest-gpu-prices-tracking",
+   "date": "2026-12-04",
+   "url": "https://www.tomshardware.com/news/lowest-gpu-prices",
    "outputs": [
     "HDMI",
     "DisplayPort"
@@ -1157,8 +1157,8 @@
    "price": 999,
    "spec": "1440p max settings, 4K with upscaling, 16GB, about 304 watts, two 8-pin cables",
    "src": "Tom's Hardware GPU price index",
-   "date": "2026-12-01",
-   "url": "https://www.tomshardware.com/pc-components/gpus/lowest-gpu-prices-tracking",
+   "date": "2026-12-04",
+   "url": "https://www.tomshardware.com/news/lowest-gpu-prices",
    "outputs": [
     "HDMI",
     "DisplayPort"
@@ -1185,8 +1185,8 @@
    "price": 1479,
    "spec": "High end 1440p and 4K card, 16GB, about 300 watts, 16-pin power",
    "src": "Tom's Hardware GPU price index",
-   "date": "2026-12-01",
-   "url": "https://www.tomshardware.com/pc-components/gpus/lowest-gpu-prices-tracking",
+   "date": "2026-12-04",
+   "url": "https://www.tomshardware.com/news/lowest-gpu-prices",
    "outputs": [
     "HDMI",
     "DisplayPort"
@@ -1210,11 +1210,11 @@
   "gpu_5080": {
    "cat": "gpu",
    "name": "Nvidia RTX 5080 16GB",
-   "price": 1649,
+   "price": 2149.0,
    "spec": "4K gaming card, 16GB, about 360 watts, 16-pin power",
-   "src": "Tom's Hardware best PC builds",
-   "date": "2026-10-14",
-   "url": "https://www.tomshardware.com/best-picks/best-pc-builds-gaming",
+   "src": "Tom's Hardware GPU price index",
+   "date": "2026-12-04",
+   "url": "https://www.tomshardware.com/news/lowest-gpu-prices",
    "outputs": [
     "HDMI",
     "DisplayPort"
