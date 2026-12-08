@@ -55,6 +55,7 @@
 .g-toast.show{opacity:1;transform:none}
 .g-toast.good{border-color:var(--good)} .g-toast.good b{color:var(--good)}
 .g-toast.bad{border-color:var(--bad)} .g-toast.bad b{color:var(--bad)}
+.g-toast.level{border-color:#f0a94a} .g-toast.level b{color:#f0a94a}
 .g-belt{position:relative;height:150px;border-radius:12px;background:repeating-linear-gradient(90deg,#141235 0 38px,#100e2c 38px 76px);border:1px solid var(--line);overflow:hidden}
 .g-belt-track{position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(90deg,#3a3896 0 12px,#1f1d5c 12px 24px)}
 @media (prefers-reduced-motion: no-preference){.g-belt-track{animation:belt 1s linear infinite}}

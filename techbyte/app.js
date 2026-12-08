@@ -1,11 +1,12 @@
 (function(){
 "use strict";
 const $=id=>document.getElementById(id);
-const {P,CATS,check,suggestFix,money,total,ROLE,photo,photoPage,MATCH}=window.TB;
+const {P,CATS,check,suggestFix,money,total,ROLE,photo,cutout,photoPage,MATCH}=window.TB;
+const cutClass=id=>cutout(id)?"is-cut":"not-cut";
 // Small photo button; tap it to see the big photo, what it shows, and who took it
 function thumb(id,size){const u=photo(id,size>100?480:200); const p=P[id];
   if(!u) return `<span class="thumb none" aria-hidden="true">${p&&p.builtin?"Built in":""}</span>`;
-  return `<button type="button" class="thumb" data-photo="${id}" title="See a photo of the ${esc(p.name)}"><img src="${u}" alt="${esc(p.name)}" loading="lazy" crossorigin="anonymous" data-cut onerror="this.parentNode.classList.add('none');this.remove()"></button>`;}
+  return `<button type="button" class="thumb" data-photo="${id}" title="See a photo of the ${esc(p.name)}"><img class="${cutClass(id)}" src="${u}" alt="${esc(p.name)}" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('none');this.remove()"></button>`;}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const PYODIDE_BASE=window.PYODIDE_BASE||"https://cdn.jsdelivr.net/pyodide/v0.26.4/full/";
 const USES=[["Gaming","gaming",'<path d="M10 22h20a6 6 0 0 1 6 7l-1 4a3 3 0 0 1-5 1l-4-4H14l-4 4a3 3 0 0 1-5-1l-1-4a6 6 0 0 1 6-7z" fill="currentColor"/>'],
@@ -51,7 +52,7 @@ $("uses").addEventListener("click",e=>{const b=e.target.closest("[data-use]"); i
 const BENCH_LABEL={gpu:"Graphics card",ssd:"SSD",psu:"Power supply"};
 const BENCH=[["mb_b850_tomahawk",{l:4,t:6,w:46,r:-3},{l:15,t:3}],["gpu_9070xt",{l:42,t:37,w:54,r:2},{l:89,t:58}],["cpu_r9_9950x",{l:58,t:7,w:17,r:6},{l:66,t:30}],
   ["ram_d5_32",{l:78,t:6,w:19,r:-8},{l:85,t:32}],["ssd_990pro_4tb",{l:60,t:72,w:25,r:-4},{l:72,t:89}],["cool_pa120se",{l:30,t:52,w:17,r:3},{l:39,t:45}],["psu_rm850e",{l:6,t:58,w:21,r:-2},{l:16,t:84}]];
-$("bench").innerHTML=BENCH.filter(([id])=>P[id]&&photo(id)).map(([id,b,tg],i)=>`<button type="button" class="bp" data-photo="${id}" style="left:${b.l}%;top:${b.t}%;width:${b.w}%;--i:${i};--r0:${b.r}deg;transform:rotate(${b.r}deg)" title="${esc(P[id].name)}"><img src="${photo(id,500)}" alt="" crossorigin="anonymous" data-cut></button>`).join("")
+$("bench").innerHTML=BENCH.filter(([id])=>P[id]&&photo(id)).map(([id,b,tg],i)=>`<button type="button" class="bp" data-photo="${id}" style="left:${b.l}%;top:${b.t}%;width:${b.w}%;--i:${i};--r0:${b.r}deg;transform:rotate(${b.r}deg)" title="${esc(P[id].name)}"><img class="${cutClass(id)}" src="${photo(id,500)}" alt="" decoding="async"></button>`).join("")
   +BENCH.filter(([id])=>P[id]&&photo(id)).map(([id,b,tg],i)=>`<span class="tag" style="left:${tg.l}%;top:${tg.t}%"><span>${esc(BENCH_LABEL[P[id].cat]||CATS[P[id].cat])}</span><b>${money(P[id].price)}</b></span>`).join("");
 requestAnimationFrame(()=>$("bench").classList.add("go"));
 $("heroAsk").addEventListener("submit",e=>{e.preventDefault(); const v=$("heroQ").value.trim(); $("heroQ").value=""; location.hash="jarvis"; if(v) ask(v);});
@@ -67,7 +68,7 @@ const GUIDE=[["cpu","Processor (CPU)","The brain. It runs every program. More co
   ["case","Case","The box that holds and protects everything and keeps air flowing through."],
   ["cooler","CPU cooler","Keeps the processor from overheating. Some processors come with one in the box."]];
 const GUIDE_PHOTO={cpu:"cpu_r9_9950x",gpu:"gpu_5070ti",ram:"ram_d5_32",ssd:"ssd_990pro_4tb",board:"mb_a520m_k",psu:"psu_rm850e",case:"case_tg3",cooler:"cool_pa120se"};
-$("guideGrid").innerHTML=GUIDE.map(([c,t,d])=>`<div class="gitem"><button type="button" class="gphoto" data-photo="${GUIDE_PHOTO[c]}" title="See a bigger photo"><img src="${photo(GUIDE_PHOTO[c],480)}" alt="A ${esc(t.toLowerCase())}" loading="lazy" crossorigin="anonymous" data-cut onerror="this.replaceWith(document.createRange().createContextualFragment(window.TBIcon('${c}')))"></button><div><b>${esc(t)}</b><p>${esc(d)}</p></div></div>`).join("")
+$("guideGrid").innerHTML=GUIDE.map(([c,t,d])=>`<div class="gitem"><button type="button" class="gphoto" data-photo="${GUIDE_PHOTO[c]}" title="See a bigger photo"><img class="${cutClass(GUIDE_PHOTO[c])}" src="${photo(GUIDE_PHOTO[c],480)}" alt="A ${esc(t.toLowerCase())}" loading="lazy" decoding="async" onerror="this.replaceWith(document.createRange().createContextualFragment(window.TBIcon('${c}')))"></button><div><b>${esc(t)}</b><p>${esc(d)}</p></div></div>`).join("")
   +`<p class="foot gcredit">Real photos from Wikimedia Commons. Tap a photo to see it larger and who took it.</p>`;
 window.TBIcon=partIcon;
 function partIcon(c){const I={cpu:'<rect x="9" y="9" width="22" height="22" rx="3" fill="#5B3FE0"/><rect x="14" y="14" width="12" height="12" rx="2" fill="#B9AEF5"/><path d="M14 5v4M20 5v4M26 5v4M14 31v4M20 31v4M26 31v4M5 14h4M5 20h4M5 26h4M31 14h4M31 20h4M31 26h4" stroke="#B9AEF5" stroke-width="2"/>',
@@ -192,6 +193,8 @@ async function ask(text,shown){
     await new Promise(r=>setTimeout(r,30));
     const r=JSON.parse(py.globals.get("ask")(text));
     typing.remove(); const m=addMsg("bot",r.reply); setChips(r.chips); showMind(r);
+    if(r.sources&&r.sources.length){ const d=document.createElement("div"); d.className="cites"; d.append("Sources: ");
+      r.sources.forEach(([name,url],i)=>{ const a=document.createElement("a"); a.href=url; a.target="_blank"; a.rel="noopener"; a.textContent=name; if(i) d.append(", "); d.append(a); }); m.appendChild(d); }
     if(r.lookup){
       m.classList.add("typing");
       let ans=null; try{ ans=await lookup(r.lookup,r.lookup_q); }catch(_){}
@@ -478,5 +481,4 @@ window.addEventListener("hashchange",()=>{ if(openShared()) {} route(); });
 window.TBApp={route};
 renderCatalog(); renderBuild(); renderPicker(); greet(); $("mindView").innerHTML=mindEmpty(); openShared(); route();
 // Cut the plain background out of part photos as they appear, so each part sits on the page
-if(window.TBCutout){ window.TBCutout.apply(); new MutationObserver(()=>window.TBCutout.apply()).observe(document.body,{childList:true,subtree:true}); }
 })();

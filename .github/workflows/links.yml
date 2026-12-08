@@ -1,0 +1,19 @@
+name: Check links
+# Checks every link the site shows (page links, price sources, store links, Jarvis's cited sources).
+# Runs every Monday and can be run by hand.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 14 * * 1"
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: techbyte
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python tools/check_links.py

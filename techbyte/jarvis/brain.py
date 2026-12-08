@@ -243,6 +243,11 @@ class Jarvis:
             if 150 <= v <= 20000:
                 ents["budget"] = v
                 return "build"
+        # "what is a Chromebook?" or "Mac or PC?" is a question to explain, not a shopping request
+        define = re.match(r"\s*(what('?s| is| are)|whats|explain|tell me about|difference between)\b", low)
+        compare = re.search(r"\b(vs|versus|or)\b", low)
+        if (define or compare) and not ents.get("budget") and self._learn_hit(text, 0.4 if define else 0.6):
+            return "learn"
         if not re.search(TROUBLE_WORDS, low) and intent not in ("trouble", "files"):
             if re.search(r"\b(laptops?|notebook|chromebook|macbook|ultrabook|2-in-1|two-in-one)\b", low):
                 return "laptop"
@@ -334,7 +339,8 @@ class Jarvis:
         shown = {k: v for k, v in ents.items() if k != "uses" and v}
         lk, self.lookup = getattr(self, "lookup", None), None
         lq, self.lookup_q = getattr(self, "lookup_q", None), None
-        return {"reply": reply, "chips": chips, "build": b, "lookup": lk, "lookup_q": lq, "learned": None, "intent": intent, "confidence": round(conf, 2), "entities": shown,
+        srcs, self.sources = getattr(self, "sources", None) or [], []
+        return {"reply": reply, "chips": chips, "build": b, "lookup": lk, "lookup_q": lq, "learned": None, "sources": srcs, "intent": intent, "confidence": round(conf, 2), "entities": shown,
                 "needs": {k: v for k, v in self.needs.items() if v}}
 
     # ---------- small talk ----------
@@ -873,6 +879,7 @@ class Jarvis:
             return self._do_unknown(text, e)
         a = hits[0][1]
         msg = "{}\n\n{}\n\n".format(a["title"], a["body"]) + "\n".join("- " + p for p in a["points"])
+        self.sources = a.get("sources") or []
         chips = []
         for s, b in hits[1:]:
             if s > hits[0][0] * 0.5:

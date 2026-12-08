@@ -2,12 +2,12 @@
 (function(){
 "use strict";
 const $=id=>document.getElementById(id);
-const {P,CATS,check,money,photo}=window.TB;
+const {P,CATS,check,money,photo,cutout}=window.TB;
 // Real part photos on the belt cards. Preload them so cards never show up blank.
 // Part photos for the belt: loaded ahead of time with the background cut away, so each part sits on the card.
 const PRE={}; function preload(ids){ ids.forEach(id=>{ const u=photo(id,200); if(u&&!PRE[id]){ PRE[id]={src:u,ready:false,cut:false};
   const done=c=>{ PRE[id].src=c; PRE[id].cut=c!==u; PRE[id].ready=true; };
-  if(window.TBCutout) window.TBCutout.cutout(u).then(done); else { const im=new Image(); im.onload=()=>done(u); im.src=u; } } }); }
+  const im=new Image(); im.onload=()=>{ done(u); PRE[id].cut=!!cutout(id); }; im.src=u; } }); }
 const an=w=>(/^[aeiou]/i.test(w)?"an ":"a ")+w;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const REDUCED=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -35,6 +35,15 @@ const ORDERS=[
 ];
 const STEP_ORDER=["cpu","cooler","board","ram","ssd","raid","gpu","psu","cable"];
 const HEARTS=3;
+// Difficulty: every level the belt is about 16 percent faster, each part gets less time, and decoys show up more.
+// After the six customers the shift goes into Overtime: the same customers come back, faster, until the hearts run out.
+const order=()=>ORDERS[G.level%ORDERS.length];
+function diff(L){
+  const steps=Math.max(1,(G.steps||[]).length||8);
+  const perPart=Math.max(2.3,5.0*Math.pow(0.88,L));        // seconds allowed per part: 5.0, 4.4, 3.9, 3.4, 3.0 ... 2.3
+  return {time:Math.round(steps*perPart+4), speed:Math.min(380,Math.round(110*Math.pow(1.16,L))),   // belt px/s: 110, 128, 148, 171, 199, 231 ...
+    rightChance:Math.max(0.18,0.5-0.05*L), mult:1+0.25*L};
+}
 const G={phase:"start",level:0,step:0,hearts:HEARTS,score:0,combo:0,best:0,installed:[],steps:[],timeLeft:0,cards:[],spawnIn:0,paused:0,raf:null,last:0,served:[],muted:false,visible:false,pool:[]};
 try{G.best=+localStorage.getItem("tb_rush_best")||0; G.muted=localStorage.getItem("tb_rush_mute")==="1";}catch(_){}
 
@@ -105,7 +114,7 @@ function face(look,mood){
 }
 function fan(cx,cy,r,cls){return `<g class="${cls||"fan"}" style="transform-origin:${cx}px ${cy}px"><circle cx="${cx}" cy="${cy}" r="${r}" fill="#0d0e1a" stroke="#2c2f4a" stroke-width="2"/>${[0,72,144,216,288].map(a=>`<path d="M${cx} ${cy} L${cx} ${cy-r+3} A${r-3} ${r-3} 0 0 1 ${cx+r*0.62} ${cy-r*0.62} Z" fill="#3b3f63" transform="rotate(${a} ${cx} ${cy})"/>`).join("")}<circle cx="${cx}" cy="${cy}" r="${r*0.22}" fill="#7f8cff"/></g>`;}
 function drawPC(booting){
-  const O=ORDERS[G.level]; const has=cat=>G.installed.find(id=>P[id].cat===cat);
+  const O=order(); const has=cat=>G.installed.find(id=>P[id].cat===cat);
   const need=G.steps[G.step]; const glow=cat=>need&&need.cat===cat&&!booting;
   const slot=(cat,x,y,w,h,label)=>glow(cat)?`<rect class="slotglow" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/><text x="${x+w/2}" y="${y+h/2+5}" class="slotlabel">${label}</text>`:(!has(cat)&&cat!=="cooler"&&cat!=="raid"?`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="none" stroke="#27267c" stroke-dasharray="6 6"/>`:"");
   const cpuId=has("cpu"), gpuId=has("gpu"), board=has("board"), cable=has("cable");
@@ -151,16 +160,18 @@ function drawPC(booting){
 
 // ---------- order and steps ----------
 function startOrder(){
-  const O=ORDERS[G.level];
+  const O=order();
   G.installed=["case_q300l"].filter(id=>O.ids.includes(id));
   G.steps=STEP_ORDER.filter(c=>O.ids.some(id=>P[id].cat===c)).map(c=>({cat:c,id:O.ids.find(id=>P[id].cat===c)}));
-  G.step=0; G.timeLeft=O.time; G.cards=[]; G.spawnIn=0; G.paused=0; G.combo=0;
+  G.step=0; G.D=diff(G.level); G.timeLeft=G.D.time; G.cards=[]; G.spawnIn=0; G.paused=0; G.combo=0;
   $("gBelt").querySelectorAll(".bcard").forEach(n=>n.remove());
-  buildPool(); renderHud("neutral"); drawPC(false); toast("");
+  buildPool(); renderHud("neutral"); drawPC(false);
+  if(G.level===0) toast("");
+  else toast(`<span><b>Level ${G.level+1}${G.level>=ORDERS.length?" (Overtime)":""}.</b> Belt ${Math.round(G.D.speed/110*100)}% speed, ${G.D.time} seconds.</span>`,"level");
 }
 // A wrong part always has a reason: wrong slot, does not fit, over budget, or not what the customer needs.
 function reasonWrong(id){
-  const O=ORDERS[G.level]; const st=G.steps[G.step]; const p=P[id];
+  const O=order(); const st=G.steps[G.step]; const p=P[id];
   if(p.cat!==st.cat){
     if(st.cat==="raid"&&p.cat==="ssd") return "That is still one drive. If it dies, every file is gone. This business needs two drives in a RAID 1 mirror.";
     return `That is ${/^[aeiou]/i.test(CATS[p.cat])?"an":"a"} ${CATS[p.cat].toLowerCase()}. The glowing slot needs ${/^[aeiou]/i.test(CATS[st.cat])?"an":"a"} ${CATS[st.cat].toLowerCase()} right now.`;
@@ -188,7 +199,7 @@ function buildPool(){
 function nextCardId(){
   const st=G.steps[G.step];
   const hasRight=G.cards.some(c=>c.id===st.id);
-  if(!hasRight&&Math.random()<(G.cards.length>=2?0.9:0.4)) return st.id;
+  if(!hasRight&&(G.cards.length>=3||Math.random()<G.D.rightChance)) return st.id;
   const pool=Math.random()<0.72&&G.pool.same.length?G.pool.same:G.pool.other.length?G.pool.other:G.pool.same;
   return pool.length?pool[Math.floor(Math.random()*pool.length)][0]:st.id;
 }
@@ -200,15 +211,15 @@ function spawn(){
   G.cards.push({id,el,x:belt.clientWidth+10});
 }
 function setMood(mood,hold){
-  const O=ORDERS[G.level]; G.mood=mood; $("gFace").innerHTML=face(O.look,mood);
+  const O=order(); G.mood=mood; $("gFace").innerHTML=face(O.look,mood);
   const f=$("gFace"); f.classList.remove("react-happy","react-mad"); void f.getBoundingClientRect();
   if(mood==="happy"||mood==="mad") f.classList.add("react-"+mood);
   clearTimeout(G.moodT); G.moodHold=false; if(hold){ G.moodHold=true; G.moodT=setTimeout(()=>{G.moodHold=false; if(G.phase==="play") setMood("neutral");},hold); }
 }
 function renderHud(mood){
-  const O=ORDERS[G.level];
+  const O=order();
   setMood(mood);
-  $("gName").textContent=`${O.name}`; $("gNeed").textContent=`Customer ${G.level+1} of ${ORDERS.length}: ${O.need}`;
+  $("gName").textContent=`${O.name}`; $("gNeed").textContent=`Level ${G.level+1}${G.level>=ORDERS.length?" (Overtime)":""}: ${O.need}`;
   $("gHearts").innerHTML=Array.from({length:HEARTS},(_,i)=>`<span class="heart ${i<G.hearts?"on":""}">&#9829;</span>`).join("");
   $("gScore").textContent=G.score; $("gCombo").textContent=G.combo>=2?`COMBO x${Math.min(5,G.combo)}`:"";
   $("gSay").textContent=O.say;
@@ -224,7 +235,7 @@ function pick(card){
   if(G.phase!=="play"||G.busy) return;
   const st=G.steps[G.step];
   if(card.id===st.id){
-    G.combo++; const mult=Math.min(5,G.combo); const pts=100*mult; G.score+=pts; SFX.good();
+    G.combo++; const mult=Math.min(5,G.combo); const pts=Math.round(100*mult*G.D.mult); G.score+=pts; SFX.good();
     G.installed.push(card.id); G.step++;
     card.el.classList.add("grab"); setTimeout(()=>card.el.remove(),250); G.cards=G.cards.filter(c=>c!==card);
     pop(`+${pts}`,card.el);
@@ -244,33 +255,34 @@ function pick(card){
 }
 function pop(text,el){const r=el.getBoundingClientRect(), g=$("game").getBoundingClientRect(); const d=document.createElement("div"); d.className="popup"; d.textContent=text; d.style.left=(r.left-g.left+r.width/2)+"px"; d.style.top=(r.top-g.top)+"px"; $("game").appendChild(d); setTimeout(()=>d.remove(),900);}
 function finishOrder(){
-  const O=ORDERS[G.level]; G.busy=true;
-  const bonus=200+Math.round(G.timeLeft)*10; G.score+=bonus; SFX.win();
-  G.served.push({name:O.name,need:O.need,ok:true,pts:bonus,time:Math.round(O.time-G.timeLeft)});
+  const O=order(); G.busy=true;
+  const bonus=Math.round((200+Math.round(G.timeLeft)*10)*G.D.mult); G.score+=bonus; SFX.win();
+  G.served.push({level:G.level+1,name:O.name,need:O.need,ok:true,pts:bonus,time:Math.round(G.D.time-G.timeLeft)});
+  const heal=(G.level+1)%3===0&&G.hearts<HEARTS; if(heal) G.hearts++;
   renderHud("happy"); drawPC(true);
-  toast(`<b>${esc(O.name)}'s PC boots up!</b> +${bonus} (200 plus ${Math.round(G.timeLeft)} seconds left x 10)`,"good");
+  toast(`<b>${esc(O.name)}'s PC boots up!</b> +${bonus}${heal?" and a heart back":""}.${G.level+1===ORDERS.length?" Shift complete. Overtime starts: it only gets faster.":""}`,"good");
   G.cards.forEach(c=>c.el.remove()); G.cards=[];
-  setTimeout(()=>{ G.busy=false; if(G.phase!=="play") return; G.level++; if(G.level>=ORDERS.length) endGame(true); else startOrder(); },REDUCED?1200:2600);
+  setTimeout(()=>{ G.busy=false; if(G.phase!=="play") return; G.level++; startOrder(); },REDUCED?1200:2200);
 }
 function timeUp(){
-  const O=ORDERS[G.level]; G.hearts--; G.combo=0; SFX.lose(); G.busy=true;
-  G.served.push({name:O.name,need:O.need,ok:false,pts:0,time:O.time});
+  const O=order(); G.hearts--; G.combo=0; SFX.lose(); G.busy=true;
+  G.served.push({level:G.level+1,name:O.name,need:O.need,ok:false,pts:0,time:G.D.time});
   renderHud("mad"); toast(`<b>${esc(O.name)} ran out of patience</b> and left the shop.`,"bad");
   G.cards.forEach(c=>c.el.remove()); G.cards=[];
-  setTimeout(()=>{ G.busy=false; if(G.phase!=="play") return; if(G.hearts<=0){endGame(false);return;} G.level++; if(G.level>=ORDERS.length) endGame(true); else startOrder(); },1800);
+  setTimeout(()=>{ G.busy=false; if(G.phase!=="play") return; if(G.hearts<=0){endGame(false);return;} G.level++; startOrder(); },1800);
 }
 function loop(t){
   G.raf=null; if(G.phase!=="play"||!G.visible) return;
   const dt=Math.min(0.05,(t-(G.last||t))/1000); G.last=t;
   if(!G.busy){
-    const O=ORDERS[G.level];
-    G.timeLeft-=dt; const pct=Math.max(0,G.timeLeft/O.time*100);
+    const O=order();
+    G.timeLeft-=dt; const pct=Math.max(0,G.timeLeft/G.D.time*100);
     $("gTime").style.width=pct+"%"; $("gTime").className=pct<25?"low":pct<50?"mid":"";
     const want=pct<25?"worried":"neutral"; if(G.mood!==want&&!G.moodHold){ G.mood=want; $("gFace").innerHTML=face(O.look,want); }
     if(G.timeLeft<=0){ timeUp(); }
     else if(G.paused>0){ G.paused-=dt; }
     else {
-      const speed=O.speed*(window.innerWidth<600?0.75:1);
+      const speed=G.D.speed*(window.innerWidth<600?0.75:1);
       G.cards.forEach(c=>{ c.x-=speed*dt; c.el.style.transform=`translateX(${c.x}px)`; });
       G.cards.filter(c=>c.x<-170).forEach(c=>c.el.remove()); G.cards=G.cards.filter(c=>c.x>=-170);
       G.spawnIn-=dt; if(G.spawnIn<=0){ spawn(); G.spawnIn=(window.innerWidth<600?150:168)/speed; }
@@ -288,11 +300,12 @@ function endGame(won){
   G.phase="end"; if(G.raf) cancelAnimationFrame(G.raf); G.raf=null;
   const served=G.served.filter(s=>s.ok).length;
   if(G.score>G.best){ G.best=G.score; try{localStorage.setItem("tb_rush_best",String(G.best));}catch(_){} }
-  $("gEndTitle").textContent=won?(served===ORDERS.length?"PERFECT SHIFT":"SHIFT COMPLETE"):"SHIFT OVER";
-  $("gEndSub").textContent=won?`You served ${served} of ${ORDERS.length} customers. Every PC you built passed TechByte's compatibility checks.`:`You ran out of hearts after ${served} happy ${served===1?"customer":"customers"}. Every wrong part told you why, so you will be faster next shift.`;
+  const reached=G.level+1;
+  $("gEndTitle").textContent=reached>ORDERS.length?"OVERTIME HERO":served>=ORDERS.length?"SHIFT COMPLETE":"SHIFT OVER";
+  $("gEndSub").textContent=`You reached level ${reached} and built ${served} ${served===1?"PC":"PCs"} that passed every compatibility check.${reached>ORDERS.length?" Overtime belts run up to 3 times faster than level 1.":" Every wrong part told you why, so you will be faster next shift."}`;
   $("gFinal").textContent=G.score; $("gBest").textContent=G.best;
   $("gRank").textContent=G.score>=15000?"Master Builder":G.score>=10000?"Pro Builder":G.score>=5000?"Shop Tech":G.score>=2000?"Apprentice":"Rookie";
-  $("gTable").innerHTML=`<thead><tr><th>Customer</th><th>Wanted</th><th>Result</th><th>Bonus</th></tr></thead><tbody>${ORDERS.map(o=>{const r=G.served.find(s=>s.name===o.name); return `<tr><td>${esc(o.name)}</td><td>${esc(o.need)}</td><td>${r?(r.ok?`<span class="pill good">Built in ${r.time}s</span>`:`<span class="pill bad">Walked out</span>`):`<span class="pill note">Not reached</span>`}</td><td class="mono">${r?r.pts:0}</td></tr>`;}).join("")}</tbody>`;
+  $("gTable").innerHTML=`<thead><tr><th>Level</th><th>Customer</th><th>Wanted</th><th>Result</th><th>Bonus</th></tr></thead><tbody>${G.served.map(r=>`<tr><td class="mono">${r.level}</td><td>${esc(r.name)}</td><td>${esc(r.need)}</td><td>${r.ok?`<span class="pill good">Built in ${r.time}s</span>`:`<span class="pill bad">Walked out</span>`}</td><td class="mono">${r.pts}</td></tr>`).join("")}</tbody>`;
   won?SFX.win():SFX.lose();
   show("end");
 }
