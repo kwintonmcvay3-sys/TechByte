@@ -5,7 +5,7 @@ const {P,CATS,check,suggestFix,money,total,ROLE,photo,photoPage,MATCH}=window.TB
 // Small photo button; tap it to see the big photo, what it shows, and who took it
 function thumb(id,size){const u=photo(id,size>100?480:200); const p=P[id];
   if(!u) return `<span class="thumb none" aria-hidden="true">${p&&p.builtin?"Built in":""}</span>`;
-  return `<button type="button" class="thumb" data-photo="${id}" title="See a photo of the ${esc(p.name)}"><img src="${u}" alt="${esc(p.name)}" loading="lazy" onerror="this.parentNode.classList.add('none');this.remove()"></button>`;}
+  return `<button type="button" class="thumb" data-photo="${id}" title="See a photo of the ${esc(p.name)}"><img src="${u}" alt="${esc(p.name)}" loading="lazy" crossorigin="anonymous" data-cut onerror="this.parentNode.classList.add('none');this.remove()"></button>`;}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const PYODIDE_BASE=window.PYODIDE_BASE||"https://cdn.jsdelivr.net/pyodide/v0.26.4/full/";
 const USES=[["Gaming","gaming",'<path d="M10 22h20a6 6 0 0 1 6 7l-1 4a3 3 0 0 1-5 1l-4-4H14l-4 4a3 3 0 0 1-5-1l-1-4a6 6 0 0 1 6-7z" fill="currentColor"/>'],
@@ -23,7 +23,12 @@ const SAMPLES=[
 let sampleIdx=0;
 
 // The build the Check and Summary screens show: the last one from Jarvis or the Parts Picker
-const state={current:null,jb:null,lastMind:null,tax:8.625,os:false};
+// Business settings and the customer on the current quote. Saved in this browser only.
+const BIZ_DEFAULT={name:"",phone:"",email:"",addr:"",web:"",labor:0,markup:0,tax:8.625,valid:14,terms:"Prices are estimates based on current retail listings and may change before parts are ordered. Parts carry the maker's warranty."};
+const LS={get(k,d){try{const v=localStorage.getItem(k); return v?JSON.parse(v):d;}catch(_){return d;}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(_){}}};
+const biz=Object.assign({},BIZ_DEFAULT,LS.get("tb_biz",{}));
+const cust=Object.assign({name:"",email:"",phone:"",notes:"",os:false},LS.get("tb_cust",{}));
+const state={current:null,jb:null,lastMind:null,get tax(){return +biz.tax||0;},set tax(v){biz.tax=v; LS.set("tb_biz",biz);},os:false};
 function whyFor(id){const p=P[id]; return (ROLE[p.cat]||"")+" "+p.spec+".";}
 function setCurrent(from,title,useLabel,ids,whys,budget){state.current={from,title,useLabel,ids:ids.slice(),whys:whys||{},budget:budget||null};}
 function sourceLine(p){
@@ -39,27 +44,19 @@ function totalsHtml(ids,osId){
   return `<span>Parts${osId?" and Windows":""}</span><span>${money(sub)}</span><span>Sales tax (${state.tax}%)</span><span>${money(tax)}</span><span class="grand">Total</span><span class="grand">${money(sub+tax)}</span>`;
 }
 
-// ================= Intro =================
-(function intro(){
-  const el=$("intro"); if(!el) return;
-  const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let seen=false; try{seen=sessionStorage.getItem("tb_intro")==="1";}catch(_){}
-  if(seen||reduced||/[?&]nointro\b/.test(location.search)){ el.remove(); document.body.classList.add("ready"); return; }
-  document.body.classList.add("intro-on");
-  const words=["Starting Jarvis","Loading 60 parts with real prices","Warming up 14 compatibility checks","Ready"];
-  let i=0; const t=setInterval(()=>{ i=Math.min(i+1,words.length-1); const b=$("introBoot"); if(b) b.textContent=words[i]; },620);
-  const done=()=>{ clearInterval(t); if(el.classList.contains("out")) return; el.classList.add("out"); document.body.classList.remove("intro-on"); document.body.classList.add("ready");
-    try{sessionStorage.setItem("tb_intro","1");}catch(_){} setTimeout(()=>el.remove(),700); };
-  setTimeout(done,2700); $("introSkip").onclick=done; el.addEventListener("click",e=>{ if(e.target!==$("introSkip")) done(); });
-  document.addEventListener("keydown",function k(e){ if(e.key==="Escape"||e.key==="Enter"||e.key===" "){ done(); document.removeEventListener("keydown",k);} });
-})();
-
 // ================= Home =================
 $("uses").innerHTML=USES.map(([l,send,svg])=>`<button type="button" class="use" data-use="${esc(send)}"><svg viewBox="0 0 40 40" aria-hidden="true">${svg}</svg><span>${esc(l)}</span></button>`).join("");
 $("uses").addEventListener("click",e=>{const b=e.target.closest("[data-use]"); if(!b) return; location.hash="jarvis"; ask("I need a PC for "+b.dataset.use);});
+// The workbench in the hero: real photos of parts from the list, with today's price on each tag
+const BENCH_LABEL={gpu:"Graphics card",ssd:"SSD",psu:"Power supply"};
+const BENCH=[["mb_b850_tomahawk",{l:4,t:7,w:46,r:-3},{l:15,t:4}],["gpu_9070xt",{l:44,t:40,w:54,r:2},{l:76,t:86}],["cpu_r9_9950x",{l:58,t:8,w:17,r:6},{l:66,t:31}],
+  ["ram_d5_32",{l:78,t:6,w:19,r:-8},{l:85,t:33}],["ssd_990pro_4tb",{l:6,t:63,w:26,r:-4},{l:17,t:86}],["cool_pa120se",{l:29,t:52,w:17,r:3},{l:38,t:44}],["psu_rm850e",{l:5,t:42,w:21,r:-2},{l:15,t:59}]];
+$("bench").innerHTML=BENCH.filter(([id])=>P[id]&&photo(id)).map(([id,b,tg],i)=>`<button type="button" class="bp" data-photo="${id}" style="left:${b.l}%;top:${b.t}%;width:${b.w}%;--i:${i};--r0:${b.r}deg;transform:rotate(${b.r}deg)" title="${esc(P[id].name)}"><img src="${photo(id,500)}" alt="" crossorigin="anonymous" data-cut></button>`).join("")
+  +BENCH.filter(([id])=>P[id]&&photo(id)).map(([id,b,tg],i)=>`<span class="tag" style="left:${tg.l}%;top:${tg.t}%"><span>${esc(BENCH_LABEL[P[id].cat]||CATS[P[id].cat])}</span><b>${money(P[id].price)}</b></span>`).join("");
+requestAnimationFrame(()=>$("bench").classList.add("go"));
 $("heroAsk").addEventListener("submit",e=>{e.preventDefault(); const v=$("heroQ").value.trim(); $("heroQ").value=""; location.hash="jarvis"; if(v) ask(v);});
 const checkedLabel=new Date(window.TB.checked+"T12:00:00").toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"});
-$("priceNote").textContent=`Prices on all ${Object.keys(P).length} parts are updated every day. Last update: ${checkedLabel}. Every part links to where its price came from and to today's live price.`;
+$("priceNote").textContent=`Prices on all ${Object.keys(P).length} parts are updated every day from public retailer listings. Last update: ${checkedLabel}. Each part links to its price source and to a live price check.`;
 $("footPrices").textContent=`Prices updated ${checkedLabel}. Check the live price before you buy.`;
 const GUIDE=[["cpu","Processor (CPU)","The brain. It runs every program. More cores help with editing; faster cores help with games."],
   ["gpu","Graphics card (GPU)","Draws the picture on your screen. The most important part for games. Office and school PCs can skip it and use graphics built into the processor."],
@@ -70,17 +67,17 @@ const GUIDE=[["cpu","Processor (CPU)","The brain. It runs every program. More co
   ["case","Case","The box that holds and protects everything and keeps air flowing through."],
   ["cooler","CPU cooler","Keeps the processor from overheating. Some processors come with one in the box."]];
 const GUIDE_PHOTO={cpu:"cpu_r9_9950x",gpu:"gpu_5070ti",ram:"ram_d5_32",ssd:"ssd_990pro_4tb",board:"mb_a520m_k",psu:"psu_rm850e",case:"case_tg3",cooler:"cool_pa120se"};
-$("guideGrid").innerHTML=GUIDE.map(([c,t,d])=>`<div class="gitem"><button type="button" class="gphoto" data-photo="${GUIDE_PHOTO[c]}" title="See a bigger photo"><img src="${photo(GUIDE_PHOTO[c],480)}" alt="A ${esc(t.toLowerCase())}" loading="lazy" onerror="this.replaceWith(document.createRange().createContextualFragment(window.TBIcon('${c}')))"></button><div><b>${esc(t)}</b><p>${esc(d)}</p></div></div>`).join("")
-  +`<p class="foot gcredit">Real photos from Wikimedia Commons. Tap a photo to see it bigger and who took it.</p>`;
+$("guideGrid").innerHTML=GUIDE.map(([c,t,d])=>`<div class="gitem"><button type="button" class="gphoto" data-photo="${GUIDE_PHOTO[c]}" title="See a bigger photo"><img src="${photo(GUIDE_PHOTO[c],480)}" alt="A ${esc(t.toLowerCase())}" loading="lazy" crossorigin="anonymous" data-cut onerror="this.replaceWith(document.createRange().createContextualFragment(window.TBIcon('${c}')))"></button><div><b>${esc(t)}</b><p>${esc(d)}</p></div></div>`).join("")
+  +`<p class="foot gcredit">Real photos from Wikimedia Commons. Tap a photo to see it larger and who took it.</p>`;
 window.TBIcon=partIcon;
-function partIcon(c){const I={cpu:'<rect x="9" y="9" width="22" height="22" rx="3" fill="#4a3ae0"/><rect x="14" y="14" width="12" height="12" rx="2" fill="#a394ff"/><path d="M14 5v4M20 5v4M26 5v4M14 31v4M20 31v4M26 31v4M5 14h4M5 20h4M5 26h4M31 14h4M31 20h4M31 26h4" stroke="#a394ff" stroke-width="2"/>',
-  gpu:'<rect x="4" y="11" width="32" height="17" rx="3" fill="#2c2f4a"/><circle cx="14" cy="19.5" r="5.5" fill="#4a3ae0"/><circle cx="26" cy="19.5" r="5.5" fill="#4a3ae0"/><path d="M6 28v4h10v-4" fill="#f0c94a"/>',
+function partIcon(c){const I={cpu:'<rect x="9" y="9" width="22" height="22" rx="3" fill="#5B3FE0"/><rect x="14" y="14" width="12" height="12" rx="2" fill="#B9AEF5"/><path d="M14 5v4M20 5v4M26 5v4M14 31v4M20 31v4M26 31v4M5 14h4M5 20h4M5 26h4M31 14h4M31 20h4M31 26h4" stroke="#B9AEF5" stroke-width="2"/>',
+  gpu:'<rect x="4" y="11" width="32" height="17" rx="3" fill="#2c2f4a"/><circle cx="14" cy="19.5" r="5.5" fill="#5B3FE0"/><circle cx="26" cy="19.5" r="5.5" fill="#5B3FE0"/><path d="M6 28v4h10v-4" fill="#f0c94a"/>',
   ram:'<rect x="4" y="13" width="32" height="12" rx="2" fill="#13544f"/><path d="M8 16h5v6H8zM15 16h5v6h-5zM22 16h5v6h-5zM29 16h4v6h-4z" fill="#5fd08a"/><path d="M6 25v4M10 25v4M14 25v4M18 25v4M22 25v4M26 25v4M30 25v4M34 25v4" stroke="#f0c94a" stroke-width="1.6"/>',
   ssd:'<rect x="4" y="15" width="32" height="10" rx="2" fill="#163a2e" stroke="#5fd08a"/><rect x="8" y="18" width="10" height="4" fill="#5fd08a"/><circle cx="32" cy="20" r="1.6" fill="#5fd08a"/>',
   board:'<rect x="5" y="5" width="30" height="30" rx="3" fill="#13544f"/><rect x="11" y="11" width="10" height="10" fill="#0b2f2c"/><path d="M26 9v14M29 9v14M9 27h22" stroke="#0b2f2c" stroke-width="2.4"/>',
   psu:'<rect x="5" y="9" width="30" height="22" rx="3" fill="#2a2a38"/><circle cx="17" cy="20" r="7" fill="#151520" stroke="#4a4a60"/><path d="M28 15l-3 6h4l-3 6" stroke="#f0c94a" stroke-width="2" fill="none"/>',
-  case:'<rect x="10" y="4" width="20" height="32" rx="3" fill="#2c2f4a"/><rect x="13" y="8" width="14" height="18" rx="1" fill="#4a3ae0" opacity=".5"/><circle cx="20" cy="31" r="2" fill="#a394ff"/>',
-  cooler:'<circle cx="20" cy="20" r="15" fill="#2c2f4a"/><g fill="#4a3ae0">'+[0,72,144,216,288].map(a=>`<path d="M20 20L20 7A13 13 0 0 1 30 13Z" transform="rotate(${a} 20 20)"/>`).join("")+'</g><circle cx="20" cy="20" r="3.5" fill="#a394ff"/>'};
+  case:'<rect x="10" y="4" width="20" height="32" rx="3" fill="#2c2f4a"/><rect x="13" y="8" width="14" height="18" rx="1" fill="#5B3FE0" opacity=".5"/><circle cx="20" cy="31" r="2" fill="#B9AEF5"/>',
+  cooler:'<circle cx="20" cy="20" r="15" fill="#2c2f4a"/><g fill="#5B3FE0">'+[0,72,144,216,288].map(a=>`<path d="M20 20L20 7A13 13 0 0 1 30 13Z" transform="rotate(${a} 20 20)"/>`).join("")+'</g><circle cx="20" cy="20" r="3.5" fill="#B9AEF5"/>'};
   return `<svg viewBox="0 0 40 40" aria-hidden="true">${I[c]||""}</svg>`;}
 
 // ================= Jarvis (Python in the browser) =================
@@ -115,6 +112,24 @@ function startJarvis(){
   })().catch(err=>{ setStatus("Offline",false); jarvisReady=null; throw err; });
   return jarvisReady;
 }
+// Live lookup: when Jarvis has no notes on a tech question, it reads the encyclopedia entry itself and cites it.
+// Answers are remembered in this browser, so a second ask is instant and works offline.
+const TECH=/\b(computer|computing|software|hardware|processor|cpu|gpu|graphics|semiconductor|electronic|microcontroller|circuit|network|internet|protocol|data|digital|memory|storage|disk|drive|interface|standard|chip|operating system|firmware|programming|technology|device|encryption|wireless|bus|port|display|monitor|server|cloud|algorithm|machine learning|artificial intelligence|video game|console|laptop|smartphone|usb|cable|connector|battery|power supply|cooling|ssd|ram)(s|es)?\b/i;
+async function lookup(topic){
+  const memo=store.get("tb_lookups",{}); if(memo[topic]) return memo[topic];
+  const api="https://en.wikipedia.org/w/api.php?action=query&list=search&srlimit=4&format=json&origin=*&srsearch="+encodeURIComponent(topic);
+  const sr=await (await fetch(api)).json();
+  for(const hit of ((sr.query||{}).search||[])){
+    const sum=await (await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(hit.title.replace(/ /g,"_")))).json();
+    if(!sum.extract||sum.type==="disambiguation") continue;
+    if(!TECH.test((sum.description||"")+" "+sum.extract)) continue;
+    const sentences=sum.extract.match(/[^.!?]+[.!?]+(\s|$)/g)||[sum.extract];
+    const ans={title:sum.title, text:sentences.slice(0,3).join("").trim(), url:(sum.content_urls&&sum.content_urls.desktop.page)||("https://en.wikipedia.org/wiki/"+encodeURIComponent(sum.title))};
+    memo[topic]=ans; const keys=Object.keys(memo); if(keys.length>150) delete memo[keys[0]]; store.set("tb_lookups",memo);
+    return ans;
+  }
+  return null;
+}
 function addMsg(who,text,cls){const d=document.createElement("div"); d.className="msg "+who+(cls?" "+cls:""); d.textContent=text; $("log").appendChild(d); $("log").scrollTop=$("log").scrollHeight; return d;}
 function setChips(list){$("chips").innerHTML=""; (list||[]).forEach(([label,send])=>{const b=document.createElement("button"); b.type="button"; b.className="chip"; b.textContent=label; b.onclick=()=>ask(send); $("chips").appendChild(b);});}
 async function ask(text){
@@ -129,7 +144,19 @@ async function ask(text){
     await startJarvis();
     await new Promise(r=>setTimeout(r,30));
     const r=JSON.parse(py.globals.get("ask")(text));
-    typing.remove(); addMsg("bot",r.reply); setChips(r.chips); showMind(r);
+    typing.remove(); const m=addMsg("bot",r.reply); setChips(r.chips); showMind(r);
+    if(r.lookup){
+      m.classList.add("typing");
+      let ans=null; try{ ans=await lookup(r.lookup); }catch(_){}
+      m.classList.remove("typing");
+      if(ans){
+        m.textContent=ans.title+"\n\n"+ans.text+"\n\n";
+        const a=document.createElement("a"); a.href=ans.url; a.target="_blank"; a.rel="noopener"; a.className="cite"; a.textContent="Source: Wikipedia, "+ans.title; m.appendChild(a);
+      }else{
+        m.textContent="I could not find a computer topic called \""+r.lookup+"\". I can plan a PC, compare prebuilt PCs and laptops, check if parts work together, explain parts, or help fix a problem. Could you say it another way?";
+      }
+      $("log").scrollTop=$("log").scrollHeight;
+    }
     if(r.build){ state.jb=r.build; renderBuild(); if(r.needs&&r.needs.use&&r.needs.budget) store.set("tb_memory",{use:r.needs.use,budget:r.needs.budget,title:r.build.title,total:r.build.total,at:new Date().toISOString().slice(0,10)}); }
     if(r.learned){ const L=store.get("tb_learned",[]); L.push(r.learned); store.set("tb_learned",L.slice(-200)); }
   }catch(err){
@@ -168,10 +195,10 @@ function renderBuild(){
     <ul class="rows">${ids.map(id=>rowHtml(id,whys[id])).join("")}${osId?rowHtml(osId,P[osId].spec+"."):""}</ul>
     <div class="totals">${totalsHtml(ids,osId)}</div>
     <div class="opts"><h4>Options</h4><label><input type="checkbox" id="optOS" ${state.os?"checked":""}><span><b>Add Windows 11 ${b.use==="business"?"Pro ($199)":"Home ($139)"}</b><small>A new PC needs an operating system. Skip it if you already have a license.</small></span></label>
-    <div class="taxrow"><label for="taxIn">Sales tax %</label><input id="taxIn" type="number" min="0" max="15" step="0.001" value="${state.tax}"><small>Set to the Oklahoma City rate. Change it for your city.</small></div></div>
+    <div class="taxrow"><label for="taxIn">Sales tax %</label><input id="taxIn" type="number" min="0" max="15" step="0.001" value="${state.tax}"><small>Saved with your quote settings. The default is the Oklahoma City rate.</small></div></div>
     <div class="checks"><h4>Compatibility checks: ${fails?`${fails} problem${fails>1?"s":""}`:"all passed"}${warns?`, ${warns} heads-up`:""}</h4><ul>${b.checks.map(checkHtml).join("")}</ul></div>
-    <div class="row" style="margin-top:14px"><a class="btn" href="#summary">Build summary</a><a class="btn ghost" href="#check">Full check</a><button class="btn ghost" type="button" id="toPicker">Edit in Parts Picker</button><a class="btn ghost" href="#stores">Where to buy</a></div>`;
-  $("optOS").onchange=e=>{state.os=e.target.checked; renderBuild();};
+    <div class="row" style="margin-top:14px"><a class="btn" href="#summary">Make a quote</a><a class="btn ghost" href="#check">Full check</a><button class="btn ghost" type="button" id="toPicker">Edit in Parts Picker</button><a class="btn ghost" href="#stores">Where to buy</a></div>`;
+  $("optOS").onchange=e=>{state.os=e.target.checked; cust.os=state.os; LS.set("tb_cust",cust); renderBuild();};
   $("taxIn").oninput=e=>{const v=parseFloat(e.target.value); state.tax=isFinite(v)&&v>=0?v:0; renderBuild();};
   $("toPicker").onclick=()=>{pkFrom(ids); location.hash="picker";};
   setCurrent("Jarvis",b.title,b.use_label,ids,whys,b.budget);
@@ -179,7 +206,7 @@ function renderBuild(){
 function mindEmpty(){return `<div class="empty"><h3>What Jarvis understood</h3><p>Send a message and this panel shows what Jarvis took from it: what you asked for, how sure it was, and details like your budget and what the PC is for. Jarvis runs right here in your browser and does not send your messages to any outside AI.</p></div>`;}
 const INTENT_LABEL={build:"Plan a PC",budget:"Set a budget",use:"What the PC is for",cheaper:"Make it cheaper",better:"Make it better",add:"Change the build",why:"Explain the picks",summary:"Show the summary",
   compat:"Check if parts work together",compat_ask:"Check parts",price:"Look up a price",info:"Explain a part",compare:"Compare two parts",where:"Where to buy",trouble:"Fix a computer problem",files:"Fix a file problem",
-  fixed:"Problem solved",notfixed:"Still broken",greet:"Say hi",thanks:"Say thanks",bye:"Say goodbye",identity:"Who is Jarvis",capability:"What Jarvis can do",reset:"Start over",advice:"Answer a question",prebuilt:"Pick a prebuilt PC",laptop:"Pick a laptop",total:"Total cost",review:"Is this part good?",unknown:"Not sure",empty:"Nothing typed"};
+  fixed:"Problem solved",notfixed:"Still broken",greet:"Say hi",thanks:"Say thanks",bye:"Say goodbye",identity:"Who is Jarvis",capability:"What Jarvis can do",reset:"Start over",advice:"Answer a question",prebuilt:"Pick a prebuilt PC",learn:"Explain a topic",laptop:"Pick a laptop",total:"Total cost",review:"Is this part good?",unknown:"Not sure",empty:"Nothing typed"};
 const KEY_LABEL={use:"Used for",budget:"Budget",res:"Screen",wifi:"Wi-Fi",small:"Small case",quiet:"Quiet",ram_gb:"Memory (GB)",tb:"Storage (TB)",more_ram:"More memory",more_storage:"More storage",raid:"File mirror",monitors:"Monitors",no_gpu:"No graphics card",cpu_brand:"Processor brand",gpu_brand:"Graphics brand",cheapest:"Lowest cost",advice:"Topic"};
 const val=(k,v)=>k==="budget"?money(v).replace(".00",""):v===true?"Yes":String(v);
 function showMind(r){
@@ -252,30 +279,70 @@ function renderCheck(){
 }
 $("ckList").addEventListener("click",e=>{const b=e.target.closest("[data-fix]"); if(!b||!state.current) return; const id=b.dataset.fix; const ids=state.current.ids.filter(i=>P[i].cat!==P[id].cat).concat([id]); pkFrom(ids); setCurrent("Parts Picker",state.current.title,state.current.useLabel,ids,state.current.whys,state.current.budget); renderCheck();});
 
-// ================= Summary =================
-function renderSummary(){
-  const c=state.current;
-  if(!c||!c.ids.length){ $("smBody").innerHTML=`<div class="empty"><h3>No build yet</h3><p>Ask Jarvis for a build, or pick parts yourself. The summary lists every part, its real price, and the reason it was picked.</p><div class="row" style="justify-content:center"><a class="btn" href="#jarvis">Ask Jarvis</a><a class="btn ghost" href="#picker">Open the Parts Picker</a></div></div>`; $("smCopy").disabled=true; $("smEdit").disabled=true; return; }
-  $("smCopy").disabled=false; $("smEdit").disabled=false;
-  const res=check(c.ids,false); const bad=res.filter(x=>x.status==="fail");
-  const ps=c.ids.map(i=>P[i]); const raid=ps.find(p=>p.cat==="raid"), cable=ps.find(p=>p.cat==="cable"), ssd=ps.find(p=>p.cat==="ssd"), gpu=ps.find(p=>p.cat==="gpu");
-  const notes=[];
-  if(ssd) notes.push(`<div class="note-box"><b>Storage: SSD${raid&&raid.iface==="SATA"?" plus hard drives":""}.</b> ${raid&&raid.iface==="SATA"?"A solid state drive (SSD) runs Windows and programs fast, and two hard disk drives (HDD) hold the files because they store more for less money.":"A solid state drive (SSD) instead of a hard disk drive (HDD), because it has no moving parts and opens everything in seconds."}</div>`);
-  if(raid) notes.push(`<div class="note-box"><b>File protection: ${esc(raid.raid)}.</b> Every file is saved on both drives at once, so if one fails the other still has everything. RAID 1 is not a backup, so keep a cloud copy too.</div>`);
-  if(cable) notes.push(`<div class="note-box"><b>Display cable: ${esc(cable.port)}.</b> Plug it into the ${gpu&&!gpu.builtin?"graphics card":"motherboard, because the picture comes from the processor's built-in graphics"}.</div>`);
-  $("smBody").innerHTML=`<div class="ticket-top"><div><h3>${esc(c.title)}</h3><p>For ${esc(c.useLabel)}. From ${esc(c.from)}.</p></div><span class="pill ${bad.length?"bad":"good"}">${bad.length?`${bad.length} problem${bad.length>1?"s":""} to fix`:"Everything works together"}</span></div>
-    <ul class="rows">${c.ids.map(id=>rowHtml(id,c.whys[id]||whyFor(id))).join("")}</ul>
-    <div class="totals">${totalsHtml(c.ids,null)}${c.budget?`<span>Budget</span><span>${money(c.budget)}</span>`:""}</div>
-    ${notes.join("")}
-    <div class="checks"><h4>Compatibility checks</h4><ul>${res.map(checkHtml).join("")}</ul></div>
-    <div class="row" style="margin-top:12px">${bad.length?`<a class="btn" href="#check">Fix the problems</a>`:`<a class="btn" href="#stores">Where to buy these parts</a>`}</div>
-    <p class="foot">Prices were checked ${esc(window.TB.checked)} from the sources listed under each part. Prices are moving fast this year, so check today's price before you buy.</p>`;
+// ================= Quote =================
+// The current build as a customer quote: the business's name, labor, markup, and tax, ready to print, export, or share.
+function fillForm(form,obj){[...form.elements].forEach(el=>{ if(!el.name||!(el.name in obj)) return; if(el.type==="checkbox") el.checked=!!obj[el.name]; else el.value=obj[el.name]; });}
+fillForm($("qBiz"),biz); fillForm($("qCust"),cust); state.os=!!cust.os;
+$("qBiz").addEventListener("input",e=>{const el=e.target; if(!el.name) return; biz[el.name]=el.type==="number"?(parseFloat(el.value)||0):el.value; LS.set("tb_biz",biz); renderSummary();});
+$("qCust").addEventListener("input",e=>{const el=e.target; if(!el.name) return; cust[el.name]=el.type==="checkbox"?el.checked:el.value; if(el.name==="os") state.os=el.checked; LS.set("tb_cust",cust); renderSummary();});
+$("qClearCust").onclick=()=>{Object.assign(cust,{name:"",email:"",phone:"",notes:""}); LS.set("tb_cust",cust); fillForm($("qCust"),cust); renderSummary();};
+const cents=n=>Math.round(n*100)/100;
+function quoteData(){
+  const c=state.current; if(!c||!c.ids.length) return null;
+  const mk=1+(+biz.markup||0)/100;
+  const ids=c.ids.filter(id=>!P[id].builtin);
+  const osId=state.os?(/business|office|files/i.test(c.useLabel||"")?"os_pro":"os_home"):null;
+  const lines=ids.concat(osId?[osId]:[]).map(id=>({id,cat:CATS[P[id].cat]||"Software",name:P[id].name,spec:P[id].spec,cost:P[id].price,sell:cents(P[id].price*mk)}));
+  const parts=cents(lines.reduce((s,l)=>s+l.sell,0)), labor=cents(+biz.labor||0), tax=cents(parts*(+biz.tax||0)/100);
+  const now=new Date(), ymd=now.toISOString().slice(0,10).replace(/-/g,"");
+  let h=0; (c.ids.join(",")+"|"+cust.name).split("").forEach(ch=>h=(h*31+ch.charCodeAt(0))%997);
+  const until=new Date(now.getTime()+(+biz.valid||14)*864e5);
+  const fmt=d=>d.toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"});
+  return {c,lines,parts,labor,tax,total:cents(parts+labor+tax),no:`TB-${ymd}-${String(h).padStart(3,"0")}`,date:fmt(now),until:fmt(until),cost:cents(lines.reduce((s,l)=>s+l.cost,0))};
 }
-function summaryPlain(){const c=state.current; const t=total(c.ids);
-  return `TechByte build summary: ${c.title}\nFor ${c.useLabel}\n\n`+c.ids.map((id,i)=>`${i+1}. ${CATS[P[id].cat]}: ${P[id].name}, ${money(P[id].price)} (${P[id].src}, ${P[id].date})\n   Why: ${c.whys[id]||whyFor(id)}`).join("\n")+`\n\nParts total: ${money(t)} before tax.\nCheck today's prices before you buy.`;}
+function renderSummary(){
+  const q=quoteData();
+  ["qPrint","qCsv","qLink","smCopy","smEdit"].forEach(id=>$(id).disabled=!q);
+  if(!q){ $("smBody").innerHTML=`<div class="empty"><h3>No build to quote yet</h3><p>Ask Jarvis for a build or pick parts yourself. The quote fills in here with your business details, labor, and tax.</p><div class="row" style="justify-content:center"><a class="btn" href="#jarvis">Ask Jarvis</a><a class="btn ghost" href="#picker">Open the parts picker</a></div></div>`; return; }
+  const c=q.c, res=check(c.ids,false), bad=res.filter(x=>x.status==="fail");
+  const contact=[biz.phone,biz.email,biz.web].filter(Boolean).map(esc).join("&ensp;");
+  $("smBody").innerHTML=`<article class="quote">
+    <div class="q-head"><div class="q-biz"><b>${esc(biz.name||"TechByte")}</b>${biz.addr?`<span>${esc(biz.addr)}</span>`:""}${contact?`<span>${contact}</span>`:""}</div>
+      <div class="q-meta"><b>Quote ${q.no}</b>${q.date}<br>Good until ${q.until}</div></div>
+    <div class="q-for"><div><span>Prepared for</span><br><b>${esc(cust.name||"Customer name")}</b>${cust.email||cust.phone?`<br>${[cust.email,cust.phone].filter(Boolean).map(esc).join("&ensp;")}`:""}</div><div><span>Build</span><br><b>${esc(c.title)}</b><br>For ${esc(c.useLabel)}</div></div>
+    <table class="q-table"><thead><tr><th class="q-noprint"></th><th>Item</th><th>Part</th><th class="amt">Price</th></tr></thead><tbody>
+      ${q.lines.map(l=>`<tr><td class="q-noprint qt">${thumb(l.id)}</td><td>${esc(l.cat)}</td><td>${esc(l.name)}<span class="spec">${esc(l.spec)}</span></td><td class="amt">${money(l.sell)}</td></tr>`).join("")}
+      ${q.labor?`<tr><td class="q-noprint"></td><td>Labor</td><td>Assembly, setup, and testing</td><td class="amt">${money(q.labor)}</td></tr>`:""}
+    </tbody></table>
+    <div class="q-sum"><span>Parts</span><span>${money(q.parts)}</span>${q.labor?`<span>Labor</span><span>${money(q.labor)}</span>`:""}<span>Sales tax (${+biz.tax||0}% on parts)</span><span>${money(q.tax)}</span><span class="grand">Total</span><span class="grand">${money(q.total)}</span></div>
+    <div class="q-notes">${cust.notes?`<div><h4>Notes</h4><p>${esc(cust.notes)}</p></div>`:""}${biz.terms?`<div><h4>Terms</h4><p>${esc(biz.terms)}</p></div>`:""}
+      <p class="fine">Part prices from public retailer listings, checked ${esc(checkedLabel)}. ${bad.length?"":"All 14 compatibility checks passed."}</p></div>
+  </article>
+  <div class="q-noprint q-ok">${bad.length?`<div class="alert bad"><b>${bad.length} compatibility problem${bad.length>1?"s":""}.</b> Fix ${bad.length>1?"them":"it"} before sending this quote. <a href="#check">See the fix</a></div>`:`<div class="alert good"><b>Ready to send.</b> Every part works together.${biz.markup?` Your parts cost is ${money(q.cost)}; margin on parts is ${money(cents(q.parts-q.cost))}.`:""}</div>`}
+  ${!biz.name?`<p class="fine">Add your business name and fees on the right. They are saved on this device for every quote.</p>`:""}</div>`;
+}
+function summaryPlain(){const q=quoteData(); if(!q) return "";
+  return `${biz.name||"TechByte"} quote ${q.no}\n${q.date}, good until ${q.until}\nPrepared for: ${cust.name||"Customer"}\nBuild: ${q.c.title} (for ${q.c.useLabel})\n\n`
+    +q.lines.map((l,i)=>`${i+1}. ${l.cat}: ${l.name}  ${money(l.sell)}`).join("\n")
+    +(q.labor?`\nLabor: assembly, setup, and testing  ${money(q.labor)}`:"")
+    +`\n\nParts: ${money(q.parts)}\n${q.labor?`Labor: ${money(q.labor)}\n`:""}Sales tax (${+biz.tax||0}%): ${money(q.tax)}\nTotal: ${money(q.total)}`
+    +(cust.notes?`\n\nNotes: ${cust.notes}`:"")+(biz.terms?`\n\nTerms: ${biz.terms}`:"");}
+function quoteCSV(){const q=quoteData(); const cell=v=>{v=String(v); return /[",\n]/.test(v)?`"${v.replace(/"/g,'""')}"`:v;};
+  const rows=[["Quote",q.no],["Date",q.date],["Customer",cust.name],[],["Item","Part","Qty","Price","Your cost"]]
+    .concat(q.lines.map(l=>[l.cat,l.name,1,l.sell.toFixed(2),l.cost.toFixed(2)]));
+  if(q.labor) rows.push(["Labor","Assembly, setup, and testing",1,q.labor.toFixed(2),""]);
+  rows.push([],["Parts","","",q.parts.toFixed(2)],["Sales tax","","",q.tax.toFixed(2)],["Total","","",q.total.toFixed(2)]);
+  return rows.map(r=>r.map(cell).join(",")).join("\r\n");}
 async function copyText(btn,txt,label){try{await navigator.clipboard.writeText(txt); btn.textContent="Copied";}catch(_){btn.textContent="Copy blocked here";} setTimeout(()=>{btn.textContent=label;},1800);}
-$("smCopy").onclick=()=>{if(state.current) copyText($("smCopy"),summaryPlain(),"Copy summary");};
+$("smCopy").onclick=()=>{if(state.current) copyText($("smCopy"),summaryPlain(),"Copy as text");};
 $("smEdit").onclick=()=>{if(!state.current) return; pkFrom(state.current.ids); location.hash="picker";};
+$("qPrint").onclick=()=>window.print();
+$("qCsv").onclick=()=>{const q=quoteData(); if(!q) return; const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([quoteCSV()],{type:"text/csv"})); a.download=q.no+".csv"; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},500);};
+// A share link carries only the part list, never the customer's details or your prices.
+$("qLink").onclick=()=>{if(!state.current) return; copyText($("qLink"),location.origin+location.pathname+"#q="+state.current.ids.join(","),"Copy share link");};
+function openShared(){const m=location.hash.match(/^#q=([a-z0-9_,]+)$/i); if(!m) return false;
+  const ids=m[1].split(",").filter(id=>P[id]); if(!ids.length) return false;
+  pkFrom(ids); setCurrent("a shared link","Shared build","a shared build",ids,{},null); history.replaceState(null,"","#summary"); return true;}
 
 // ================= Where to buy =================
 const CHAINS=[
@@ -318,8 +385,8 @@ $("stGeo").onclick=()=>{
 function openPhoto(id){const p=P[id]; if(!p||!p.photo) return; const lb=$("lightbox");
   $("lbImg").src=photo(id,960); $("lbImg").alt=p.name; $("lbName").textContent=p.name;
   $("lbMatch").textContent=MATCH[p.photo.match]||""; $("lbMatch").className="pill "+(p.photo.match==="exact"?"good":"note");
-  $("lbNote").textContent=p.photo.match==="exact"&&p.photo.note==="This exact model."?"":p.photo.note; $("lbSpec").textContent=`${CATS[p.cat]} · ${p.spec} · ${money(p.price)}`;
-  $("lbCredit").innerHTML=`${esc(p.photo.credit)}. <a href="${esc(photoPage(id))}" target="_blank" rel="noopener">Photo page and license</a>${p.live?` · <a href="${esc(p.live)}" target="_blank" rel="noopener">Check today's price</a>`:""}`;
+  $("lbNote").textContent=p.photo.match==="exact"&&p.photo.note==="This exact model."?"":p.photo.note; $("lbSpec").textContent=`${CATS[p.cat]}. ${p.spec}. ${money(p.price)}.`;
+  $("lbCredit").innerHTML=`${esc(p.photo.credit)}. <a href="${esc(photoPage(id))}" target="_blank" rel="noopener">Photo page and license</a>${p.live?`. <a href="${esc(p.live)}" target="_blank" rel="noopener">Check today's price</a>`:""}`;
   lb.hidden=false; requestAnimationFrame(()=>lb.classList.add("open")); $("lbClose").focus();}
 function closePhoto(){const lb=$("lightbox"); lb.classList.remove("open"); setTimeout(()=>{lb.hidden=true; $("lbImg").src="";},200);}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-photo]"); if(b){e.preventDefault(); openPhoto(b.dataset.photo);} });
@@ -329,6 +396,11 @@ $("creditsLink").onclick=e=>{e.preventDefault(); const seen=new Map(); Object.en
   $("crList").innerHTML=[...seen.values()].map(([id,c])=>`<li><a href="${esc(photoPage(id))}" target="_blank" rel="noopener">${esc(decodeURIComponent(P[id].photo.file).replace(/_/g," "))}</a><br><span class="spec">${esc(c.replace(/^Photo: /,""))}</span></li>`).join("");
   $("credits").hidden=false; };
 $("crClose").onclick=()=>{$("credits").hidden=true;};
+$("credits").addEventListener("click",e=>{if(e.target.id==="credits") $("credits").hidden=true;});
+document.querySelectorAll("[data-policy]").forEach(a=>a.onclick=e=>{e.preventDefault(); $("policy").hidden=false; const s=$("po-"+a.dataset.policy); if(s) s.scrollIntoView({block:"start"}); $("poClose").focus();});
+$("poClose").onclick=()=>{$("policy").hidden=true;};
+$("policy").addEventListener("click",e=>{if(e.target.id==="policy") $("policy").hidden=true;});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){ $("policy").hidden=true; $("credits").hidden=true; }});
 
 // ================= Navigation =================
 const VIEWS=["home","jarvis","picker","check","summary","stores","game"];
@@ -339,17 +411,16 @@ function route(){
   if(lastView!==v){ const el=$("view-"+v); el.classList.remove("enter"); void el.offsetWidth; el.classList.add("enter"); lastView=v; }
   if(v==="jarvis") startJarvis().catch(()=>{});
   if(v==="check") renderCheck();
-  if(v==="summary") renderSummary();
+  if(v==="summary"){ fillForm($("qBiz"),biz); renderSummary(); }
   if(v==="picker") renderPickerChecks();
   if(v==="stores") renderStores();
   if(window.BuildRush) window.BuildRush.onRoute(v==="game");
   const nav=$("nav-"+v); if(nav&&nav.scrollIntoView&&window.innerWidth<700) nav.scrollIntoView({block:"nearest",inline:"center"});
   window.scrollTo(0,0);
 }
-window.addEventListener("hashchange",route);
+window.addEventListener("hashchange",()=>{ if(openShared()) {} route(); });
 window.TBApp={route};
-renderCatalog(); renderBuild(); renderPicker(); greet(); $("mindView").innerHTML=mindEmpty(); route();
-// Reveal home sections as they scroll into view
-if("IntersectionObserver" in window){ const io=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target);} }),{threshold:.12});
-  document.querySelectorAll(".reveal").forEach(el=>io.observe(el)); } else document.querySelectorAll(".reveal").forEach(el=>el.classList.add("in"));
+renderCatalog(); renderBuild(); renderPicker(); greet(); $("mindView").innerHTML=mindEmpty(); openShared(); route();
+// Cut the plain background out of part photos as they appear, so each part sits on the page
+if(window.TBCutout){ window.TBCutout.apply(); new MutationObserver(()=>window.TBCutout.apply()).observe(document.body,{childList:true,subtree:true}); }
 })();

@@ -190,6 +190,26 @@ def t_learns_new_wording():
     assert r["intent"] == "build", r["intent"]
 
 
+def t_explains_tech_topics():
+    for q, want in [("what is pcie", "PCIe"), ("ddr4 vs ddr5", "DDR4 vs DDR5"), ("do I need thermal paste", "Thermal paste"),
+                    ("what is a ups", "UPS"), ("what does tpm mean", "TPM"), ("1080p or 1440p", "1440p"),
+                    ("should my business use a nas", "NAS"), ("how many cores do I need", "Cores")]:
+        J.reset()
+        r = J.respond(q)
+        assert r["intent"] == "learn" and want in r["reply"].split("\n")[0], (q, r["intent"], r["reply"][:80])
+    J.reset()
+    assert J.respond("what is a gpu")["intent"] == "info"
+    assert J.respond("my pc won't turn on")["intent"] == "trouble"
+
+
+def t_looks_up_unknown_topics():
+    J.reset()
+    r = J.respond("what is a raspberry pi")
+    assert r["lookup"] == "raspberry pi", r
+    r = J.respond("asdfgh")
+    assert r["lookup"] is None and r["intent"] == "unknown"
+
+
 for name, fn in list(globals().items()):
     if name.startswith("t_"):
         test(name[2:], fn)

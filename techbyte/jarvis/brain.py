@@ -16,7 +16,25 @@ USE_CHIPS = [["Gaming", "gaming"], ["School", "school"], ["Office work", "office
              ["Streaming", "streaming"], ["Programming", "programming"], ["Small business", "my small business"], ["Family PC", "a family pc"]]
 START_CHIPS = [["Build me a PC", "I need a new PC"], ["$500 PC", "build me a $500 pc for everyday use"], ["Gaming PC, $1,500", "gaming pc around $1500"],
                ["Is DDR4 OK with B650?", "can I use DDR4 with a B650 board?"], ["My PC won't turn on", "my pc won't turn on"], ["I deleted a file", "I deleted a file"]]
-AFTER_CHIPS = [["Build summary", "show the build summary"], ["Cheaper", "make it cheaper"], ["Step it up", "step it up"], ["Why these parts?", "why these parts?"], ["Add Wi-Fi", "add wifi"], ["Where to buy", "where can I buy these parts?"]]
+AFTER_CHIPS = [["Make a quote", "__open_summary__"], ["Cheaper", "make it cheaper"], ["Step it up", "step it up"], ["Why these parts?", "why these parts?"], ["Add Wi-Fi", "add wifi"], ["Where to buy", "where can I buy these parts?"]]
+QUESTION = re.compile(r"(\?|^\s*(what|whats|what's|how|why|when|which|is|are|should|does|do|can|explain|tell me|difference|meaning of|define)\b|\b(vs|versus|difference|mean|means|explain|worth it|do i need)\b)")
+LOOKUP_STRIP = re.compile(r"^\s*(hey |ok |so )?(jarvis[, ]+)?(can you |could you |please )?(tell me |explain |define |describe )?(what|whats|what's|who|whos|who's|how|why|where)?\s*(is|are|was|were|does|do|did)?\s*(a|an|the)?\s*(meaning of|definition of)?\s*")
+
+
+def lookup_topic(text):
+    """Turns a question Jarvis has no notes on into a short topic it can look up, or None if it is not a question."""
+    low = text.strip().lower()
+    if not QUESTION.search(low) or len(low) > 120:
+        return None
+    t = LOOKUP_STRIP.sub("", low)
+    t = re.sub(r"\b(mean|means|stand for|work|works|used for|do)\s*\??$", "", t)
+    t = re.sub(r"[?.!]+$", "", t).strip(" ,")
+    words = t.split()
+    if not words or len(words) > 6:
+        return None
+    return t
+
+
 def _cap(t):
     return t[:1].upper() + t[1:]
 
@@ -173,6 +191,8 @@ class Jarvis:
             return "notfixed"
         if self.issue and re.search(r"\b(fixed|works now|it worked|solved|all good)\b", low):
             return "fixed"
+        if (QUESTION.search(low) or len(low.split()) <= 4) and not (parts and re.search(r"\b(work|works|fit|fits|compatible|use|using|with|pair|enough)\b", low)) and not ents.get("budget") and not re.search(TROUBLE_WORDS, low) and intent not in ("trouble", "files") and self._learn_hit(text, 0.42):
+            return "learn"
         if (intent == "compare" or re.search(r"\b(vs|versus|compare|or the|which is better)\b", low)) and len(parts) >= 2:
             return "compare"
         if re.search(r"\b(summary|sum it up|full list|final build)\b", low) and self.build:
@@ -213,6 +233,8 @@ class Jarvis:
         if intent in ("budget", "use"):
             return "build"
         if conf < 0.30 or known == 0:
+            if self._learn_hit(text, 0.40):
+                return "learn"
             hits = self.kb.search(text)
             if hits and hits[0][0] > 0.45:
                 return "files" if hits[0][1]["type"] == "files" else "trouble"
@@ -225,7 +247,8 @@ class Jarvis:
             b = dict(self.build)
             b["checks"] = compat.check(self.cat, [i["id"] for i in self.build["items"]], needs=self.needs)
         shown = {k: v for k, v in ents.items() if k != "uses" and v}
-        return {"reply": reply, "chips": chips, "build": b, "intent": intent, "confidence": round(conf, 2), "entities": shown,
+        lk, self.lookup = getattr(self, "lookup", None), None
+        return {"reply": reply, "chips": chips, "build": b, "lookup": lk, "intent": intent, "confidence": round(conf, 2), "entities": shown,
                 "needs": {k: v for k, v in self.needs.items() if v}}
 
     # ---------- small talk ----------
@@ -240,7 +263,7 @@ class Jarvis:
         return ("Good luck with your build. Come back anytime, and remember to check today's prices before you buy.", START_CHIPS)
 
     def _do_identity(self, text, e):
-        return ("I am Jarvis, TechByte's own AI assistant, built in Python by Kwinton McVay. I understand what you type with a classifier I trained on example questions, I plan builds by searching thousands of part combinations from our parts list, and I check every build with 14 compatibility rules. I only help with PC parts and computer support.", START_CHIPS)
+        return ("I am Jarvis, TechByte's own AI assistant, built in Python by Kwinton McVay. I understand what you type with a classifier I trained on example questions, I plan builds by searching thousands of part combinations from our parts list, and I check every build with 14 compatibility rules. I keep my own notes on more than 60 computer topics, and when a question is not in my notes I look it up in the encyclopedia and show you the source. I only help with computers.", START_CHIPS)
 
     def _do_capability(self, text, e):
         return ("Here is what I can do:\n1. Plan a full PC for any use and any budget, like a $500 school PC or a $2,000 streaming rig.\n2. Check if parts work together, and offer a part that does if they do not.\n3. Explain any part in plain words.\n4. Help you pick a prebuilt PC or a laptop if you would rather not build.\n5. Walk you through fixing computer problems and file problems.\nTry: \"gaming PC around $1,200 with Wi-Fi\".", START_CHIPS)
@@ -254,6 +277,10 @@ class Jarvis:
         return ("You can buy every part online from Newegg, Amazon, or B&H, and Best Buy carries common parts for same-day pickup. Tap \"Find stores near me\" and I will show computer stores on a map near you, plus a buy link for each part in your build.", chips)
 
     def _do_unknown(self, text, e):
+        topic = lookup_topic(text)
+        if topic:
+            self.lookup = topic
+            return ("That one is not in my notes yet. Let me look it up for you.", START_CHIPS)
         return ("I did not quite catch that. Could you say it another way, or tap one of these? I learn from how you rephrase it. I can plan a PC, compare prebuilt PCs and laptops, check if parts work together, explain parts, or help fix a problem.", START_CHIPS)
 
     def _do_advice(self, text, e):
@@ -521,7 +548,7 @@ class Jarvis:
         bad = [c for c in checks if c["status"] == "fail"]
         return ("Build summary: {}\nFor {}.\n\n{}\n\nParts total: {}. Compatibility: {}.\nPrices checked {}. Check today's price before you buy.".format(
             b["title"], b["use_label"], "\n".join(lines), self._m(b["total"]),
-            "{} problem(s) to fix".format(len(bad)) if bad else "all {} checks passed".format(len(checks)), self.cat.checked_label()), [["Open the Summary screen", "__open_summary__"]] + AFTER_CHIPS[1:])
+            "{} problem(s) to fix".format(len(bad)) if bad else "all {} checks passed".format(len(checks)), self.cat.checked_label()), [["Open the quote", "__open_summary__"]] + AFTER_CHIPS[1:])
 
     # ---------- parts questions ----------
     def _do_compat(self, text, e):
@@ -621,6 +648,23 @@ class Jarvis:
         val = "better value" if (win[key] / win["price"]) >= (lose[key] / lose["price"]) else "faster, but the other is better value"
         return ("For {}, the {} is about {:.0f}% faster than the {}. Prices: {} vs {}. The {} is the {}.".format(
             what, win["name"], pct, lose["name"], self._m(win["price"]), self._m(lose["price"]), win["name"], val), START_CHIPS)
+
+    def _learn_hit(self, text, floor):
+        hits = self.kb.search(text, "learn", top=2)
+        self._lhits = hits
+        return bool(hits) and hits[0][0] >= floor
+
+    def _do_learn(self, text, e):
+        hits = getattr(self, "_lhits", None) or self.kb.search(text, "learn", top=2)
+        if not hits:
+            return self._do_unknown(text, e)
+        a = hits[0][1]
+        msg = "{}\n\n{}\n\n".format(a["title"], a["body"]) + "\n".join("- " + p for p in a["points"])
+        chips = []
+        for s, b in hits[1:]:
+            if s > hits[0][0] * 0.5:
+                chips.append(["Also: " + b["title"], b["keywords"][0]])
+        return (msg, chips + (AFTER_CHIPS[:3] if self.build else START_CHIPS[:3]))
 
     def _do_info(self, text, e):
         low = text.lower()

@@ -1,6 +1,6 @@
 {
  "name": "TechByte help desk knowledge file",
- "version": "2.0",
+ "version": "3.0",
  "articles": [
   {
    "id": "no-power",
@@ -697,6 +697,724 @@
    ],
    "open": true,
    "source": "CompTIA A+ Core 1, Hardware"
+  },
+  {
+   "id": "learn-pcie",
+   "type": "learn",
+   "title": "PCIe slots and versions",
+   "keywords": [
+    "pcie",
+    "pci express",
+    "pci-e",
+    "pcie 4",
+    "pcie 5",
+    "gen 4",
+    "gen 5",
+    "x16 slot",
+    "expansion slot",
+    "lanes"
+   ],
+   "body": "PCIe (PCI Express) is the connection that graphics cards and NVMe SSDs use to talk to the processor. The long x16 slot is for the graphics card; M.2 slots also run on PCIe.",
+   "points": [
+    "Each new version roughly doubles the speed: PCIe 3.0, 4.0, then 5.0.",
+    "Parts work in any version slot; they just run at the slower of the two speeds.",
+    "Today's graphics cards lose almost no speed on PCIe 4.0, so PCIe 5.0 is not worth paying extra for yet."
+   ]
+  },
+  {
+   "id": "learn-nvme-sata",
+   "type": "learn",
+   "title": "NVMe vs SATA SSDs",
+   "keywords": [
+    "nvme vs sata",
+    "sata ssd",
+    "nvme ssd",
+    "m.2",
+    "m2",
+    "2.5 inch ssd",
+    "sata vs nvme",
+    "nvme",
+    "sata"
+   ],
+   "body": "Both are solid state drives with no moving parts. NVMe drives plug straight into an M.2 slot and are about 5 to 10 times faster than SATA SSDs, which use a cable and the 2.5-inch shape.",
+   "points": [
+    "For a new build, an NVMe drive usually costs about the same as SATA, so pick NVMe.",
+    "SATA SSDs are still great for adding storage to an older PC.",
+    "Some M.2 slots only take SATA M.2 drives, so check the motherboard manual."
+   ]
+  },
+  {
+   "id": "learn-ddr4-ddr5",
+   "type": "learn",
+   "title": "DDR4 vs DDR5 memory",
+   "keywords": [
+    "ddr4 vs ddr5",
+    "ddr5 vs ddr4",
+    "ddr4",
+    "ddr5",
+    "memory generation"
+   ],
+   "body": "DDR5 is the newer, faster memory used by AMD AM5 and most new Intel boards. DDR4 is older and used by AM4 and many LGA1700 boards. They are not interchangeable: the notch is in a different place, so a stick only fits the type its board supports.",
+   "points": [
+    "A motherboard supports DDR4 or DDR5, never both.",
+    "DDR5 helps most in editing and in some games; DDR4 is still fine for office and school PCs.",
+    "Memory prices rose sharply in 2026, which is why budget builds still use DDR4."
+   ]
+  },
+  {
+   "id": "learn-xmp",
+   "type": "learn",
+   "title": "XMP and EXPO memory speed",
+   "keywords": [
+    "xmp",
+    "expo",
+    "docp",
+    "memory speed",
+    "ram speed",
+    "ram running slow",
+    "6000 mhz",
+    "mt/s"
+   ],
+   "body": "Memory ships running at a safe default speed. XMP (Intel) or EXPO (AMD) is a one-click setting in the BIOS that turns on the faster speed printed on the box.",
+   "points": [
+    "Enter the BIOS (usually the Delete key at startup), find XMP or EXPO, set it to Profile 1, then save and restart.",
+    "If the PC will not start after turning it on, clear the BIOS settings and try again, or update the BIOS.",
+    "On AMD Ryzen 7000 and 9000, DDR5-6000 is the sweet spot."
+   ]
+  },
+  {
+   "id": "learn-dual-channel",
+   "type": "learn",
+   "title": "Why two memory sticks beat one",
+   "keywords": [
+    "dual channel",
+    "single channel",
+    "two sticks",
+    "one stick",
+    "2 sticks",
+    "which slots"
+   ],
+   "body": "Most desktop boards read memory over two channels at once. Two matching sticks fill both channels and can make games and built-in graphics much faster than one stick of the same total size.",
+   "points": [
+    "Use the two slots the manual marks first, usually the 2nd and 4th from the processor.",
+    "Buy memory as one kit, so the sticks are matched.",
+    "Every TechByte build uses a two-stick kit for this reason."
+   ]
+  },
+  {
+   "id": "learn-bottleneck",
+   "type": "learn",
+   "title": "Bottlenecks: balancing the processor and graphics card",
+   "keywords": [
+    "bottleneck",
+    "bottlenecking",
+    "cpu bottleneck",
+    "gpu bottleneck",
+    "balanced build"
+   ],
+   "body": "A bottleneck is the part that holds the rest back. In games, a very cheap processor can hold back an expensive graphics card, or the other way around.",
+   "points": [
+    "For gaming, spend roughly twice as much on the graphics card as on the processor.",
+    "At 1440p and 4K the graphics card does most of the work, so a mid-range processor is fine.",
+    "Jarvis balances every build automatically for what you said the PC is for."
+   ]
+  },
+  {
+   "id": "learn-refresh-rate",
+   "type": "learn",
+   "title": "Monitor refresh rate (Hz)",
+   "keywords": [
+    "refresh rate",
+    "hz",
+    "144hz",
+    "165hz",
+    "240hz",
+    "60hz",
+    "fps vs hz",
+    "frames per second"
+   ],
+   "body": "Refresh rate is how many times a second the monitor draws a new picture. 60Hz is standard for office work; 144Hz or higher makes games feel much smoother.",
+   "points": [
+    "Use a DisplayPort cable, or HDMI 2.1, to get the full refresh rate.",
+    "Turn on the higher rate in Windows: Settings, System, Display, Advanced display.",
+    "FreeSync and G-Sync stop screen tearing when the frame rate and refresh rate do not match."
+   ]
+  },
+  {
+   "id": "learn-resolution",
+   "type": "learn",
+   "title": "1080p, 1440p, and 4K",
+   "keywords": [
+    "1080p",
+    "1440p",
+    "4k",
+    "resolution",
+    "2k",
+    "qhd",
+    "uhd"
+   ],
+   "body": "Resolution is how many pixels the screen has. 1080p is 1920 x 1080, 1440p is 2560 x 1440, and 4K is 3840 x 2160. More pixels look sharper but need a faster graphics card in games.",
+   "points": [
+    "24-inch monitors look sharp at 1080p; 27-inch monitors look best at 1440p.",
+    "1440p is the best balance for most gamers right now.",
+    "For office work, more screen space helps more than more pixels, so two monitors can beat one 4K screen."
+   ]
+  },
+  {
+   "id": "learn-panels",
+   "type": "learn",
+   "title": "IPS, VA, and OLED monitors",
+   "keywords": [
+    "ips",
+    "va panel",
+    "tn panel",
+    "oled",
+    "mini led",
+    "panel type",
+    "which monitor"
+   ],
+   "body": "The panel type decides how the picture looks. IPS has the best colors and viewing angles, VA has deeper blacks, and OLED has perfect blacks and very fast response but costs more.",
+   "points": [
+    "IPS is the safe choice for work and gaming.",
+    "OLED can show image burn-in if the same thing stays on screen for many hours a day, so it is less ideal for office dashboards.",
+    "Look for at least 250 nits of brightness for a normal room."
+   ]
+  },
+  {
+   "id": "learn-psu-rating",
+   "type": "learn",
+   "title": "Power supply efficiency (80 Plus)",
+   "keywords": [
+    "80 plus",
+    "bronze",
+    "gold",
+    "platinum",
+    "efficiency rating",
+    "psu rating",
+    "psu tier"
+   ],
+   "body": "The 80 Plus rating shows how much wall power turns into usable power instead of heat. Bronze is at least 82 percent efficient, Gold about 87 to 90 percent, Platinum about 89 to 92 percent.",
+   "points": [
+    "Efficiency is not the same as quality, so pick a well-reviewed model from a known brand.",
+    "Gold saves a little electricity and usually runs quieter.",
+    "Never use a no-name power supply; a failing one can damage other parts."
+   ]
+  },
+  {
+   "id": "learn-modular",
+   "type": "learn",
+   "title": "Modular power supplies",
+   "keywords": [
+    "modular",
+    "semi modular",
+    "non modular",
+    "fully modular",
+    "psu cables"
+   ],
+   "body": "A modular power supply lets you plug in only the cables you need, which keeps the case tidy and airflow clear. Non-modular units have every cable permanently attached and cost less.",
+   "points": [
+    "Never mix cables from different power supply brands or models: the pin layouts differ and can destroy parts.",
+    "Semi-modular attaches the main cables and lets you add the rest.",
+    "Non-modular is fine in budget builds with a little cable tidying."
+   ]
+  },
+  {
+   "id": "learn-12v-2x6",
+   "type": "learn",
+   "title": "The 16-pin graphics card power connector",
+   "keywords": [
+    "12vhpwr",
+    "12v-2x6",
+    "16 pin",
+    "16-pin",
+    "melting connector",
+    "atx 3.0",
+    "atx 3.1"
+   ],
+   "body": "Many new Nvidia cards use one 16-pin power plug (12V-2x6) instead of several 8-pin plugs. ATX 3.0 and 3.1 power supplies have this cable built in.",
+   "points": [
+    "Push the plug in until it clicks and no gap shows; a loose plug can overheat.",
+    "Do not bend the cable sharply right at the plug.",
+    "An adapter from 8-pin plugs works, but a native cable is better."
+   ]
+  },
+  {
+   "id": "learn-form-factor",
+   "type": "learn",
+   "title": "ATX, micro ATX, and Mini-ITX",
+   "keywords": [
+    "atx",
+    "micro atx",
+    "matx",
+    "mini itx",
+    "itx",
+    "form factor",
+    "board size"
+   ],
+   "body": "These are motherboard sizes. ATX is full size with the most slots, micro ATX is shorter with fewer slots, and Mini-ITX is tiny with one slot. A case lists the sizes it fits.",
+   "points": [
+    "Big cases fit smaller boards, but small cases do not fit bigger boards.",
+    "Micro ATX is the best value for most home and office PCs.",
+    "Mini-ITX builds look great but cost more and are harder to cool."
+   ]
+  },
+  {
+   "id": "learn-thermal-paste",
+   "type": "learn",
+   "title": "Thermal paste",
+   "keywords": [
+    "thermal paste",
+    "thermal compound",
+    "paste",
+    "repaste",
+    "pea sized"
+   ],
+   "body": "Thermal paste fills tiny gaps between the processor and the cooler so heat moves across. Most coolers come with paste already applied.",
+   "points": [
+    "If you apply it yourself, a pea-sized dot in the middle is enough.",
+    "Replace it whenever you remove the cooler.",
+    "Old, dried paste is a common cause of an older PC running hot."
+   ]
+  },
+  {
+   "id": "learn-airflow",
+   "type": "learn",
+   "title": "Case airflow and fans",
+   "keywords": [
+    "airflow",
+    "case fans",
+    "intake",
+    "exhaust",
+    "fan direction",
+    "running hot",
+    "temperatures"
+   ],
+   "body": "Good airflow pulls cool air in the front and pushes hot air out the back and top. The side of a fan with the label or frame struts is the side air comes out of.",
+   "points": [
+    "Two front intake fans and one rear exhaust suit most builds.",
+    "Mesh front panels breathe much better than solid glass fronts.",
+    "Clean dust filters every few months, more often with pets."
+   ]
+  },
+  {
+   "id": "learn-aio",
+   "type": "learn",
+   "title": "Air coolers vs liquid (AIO) coolers",
+   "keywords": [
+    "aio",
+    "liquid cooler",
+    "water cooling",
+    "air cooler vs aio",
+    "radiator",
+    "240mm",
+    "360mm"
+   ],
+   "body": "An AIO (all-in-one) liquid cooler moves heat to a radiator with fans; an air cooler uses a metal heatsink and fan. A good dual-tower air cooler matches most 240mm AIOs and lasts longer.",
+   "points": [
+    "Air coolers have nothing to leak and only a fan to wear out.",
+    "AIOs look clean and help in small cases or with very hot processors.",
+    "Check the case's height limit for air coolers and radiator size limit for AIOs."
+   ]
+  },
+  {
+   "id": "learn-bios-update",
+   "type": "learn",
+   "title": "Updating the BIOS",
+   "keywords": [
+    "bios update",
+    "update bios",
+    "flash bios",
+    "bios flashback",
+    "firmware update"
+   ],
+   "body": "A BIOS update is new firmware for the motherboard. It can add support for newer processors, fix bugs, and improve memory compatibility.",
+   "points": [
+    "Download the update only from the motherboard maker's support page for your exact board and revision.",
+    "Never turn off the PC during an update; a power cut can break the board.",
+    "Many boards have a BIOS Flashback button that updates from a USB stick without a processor installed."
+   ]
+  },
+  {
+   "id": "learn-install-windows",
+   "type": "learn",
+   "title": "Installing Windows on a new PC",
+   "keywords": [
+    "install windows",
+    "windows usb",
+    "media creation tool",
+    "activate windows",
+    "windows key",
+    "product key",
+    "fresh install"
+   ],
+   "body": "Make a Windows 11 install USB on another PC with Microsoft's free Media Creation Tool (an 8GB or larger stick), boot the new PC from it, and follow the steps.",
+   "points": [
+    "Install chipset and graphics drivers from AMD, Intel, or Nvidia afterwards, then run Windows Update.",
+    "Buy Windows from Microsoft or a major store; very cheap keys from marketplaces are often grey-market and can be deactivated.",
+    "Windows can be installed before you activate it, so you can test the PC first."
+   ]
+  },
+  {
+   "id": "learn-drivers",
+   "type": "learn",
+   "title": "Drivers",
+   "keywords": [
+    "driver",
+    "drivers",
+    "graphics driver",
+    "chipset driver",
+    "update drivers",
+    "nvidia app",
+    "adrenalin"
+   ],
+   "body": "A driver is the software that lets Windows use a part. The graphics card driver matters most for games and video apps.",
+   "points": [
+    "Nvidia cards: get drivers from the Nvidia App. AMD cards: AMD Software Adrenalin Edition. Intel Arc: Intel's Arc driver page.",
+    "Install the chipset driver from AMD or Intel for your motherboard.",
+    "Avoid driver-updater programs; they often bundle junk software."
+   ]
+  },
+  {
+   "id": "learn-overclock",
+   "type": "learn",
+   "title": "Overclocking",
+   "keywords": [
+    "overclock",
+    "overclocking",
+    "oc",
+    "undervolt",
+    "pbo",
+    "precision boost"
+   ],
+   "body": "Overclocking runs a part faster than its stock speed. Modern processors already boost themselves close to their limit, so manual overclocking gains little and adds heat.",
+   "points": [
+    "Memory XMP or EXPO is the safe, worthwhile speed-up.",
+    "Undervolting a graphics card can cut heat and noise with almost no speed loss.",
+    "For business PCs, leave everything at stock settings for stability."
+   ]
+  },
+  {
+   "id": "learn-ups",
+   "type": "learn",
+   "title": "Battery backup (UPS)",
+   "keywords": [
+    "ups",
+    "battery backup",
+    "uninterruptible",
+    "power outage",
+    "surge protector",
+    "brownout",
+    "power flicker"
+   ],
+   "body": "A UPS (uninterruptible power supply) is a battery box that keeps a PC running for a few minutes when the power goes out, so you can save work and shut down safely.",
+   "points": [
+    "For a business PC, a 600 to 900VA UPS covers a desktop and monitor.",
+    "A UPS with AVR (automatic voltage regulation) also handles brownouts.",
+    "At minimum, use a real surge protector, not a basic power strip."
+   ]
+  },
+  {
+   "id": "learn-nas",
+   "type": "learn",
+   "title": "Network storage (NAS)",
+   "keywords": [
+    "nas",
+    "network attached storage",
+    "file server",
+    "shared drive",
+    "synology",
+    "qnap"
+   ],
+   "body": "A NAS is a small box of hard drives on your network that everyone in an office can save to. It can mirror drives (RAID 1) and run automatic backups.",
+   "points": [
+    "A NAS is not a backup by itself; keep a second copy offsite or in the cloud.",
+    "Use NAS-rated drives like WD Red Plus or Seagate IronWolf.",
+    "Turn on automatic updates and strong passwords; NAS boxes are a common ransomware target."
+   ]
+  },
+  {
+   "id": "learn-security",
+   "type": "learn",
+   "title": "Security basics for any PC",
+   "keywords": [
+    "security",
+    "antivirus",
+    "virus protection",
+    "malware",
+    "hacked",
+    "password manager",
+    "two factor",
+    "2fa",
+    "mfa",
+    "phishing"
+   ],
+   "body": "Windows Security (built in and free) is enough antivirus for most people. The bigger risks are weak passwords, skipped updates, and phishing emails.",
+   "points": [
+    "Turn on automatic Windows Update and app updates.",
+    "Use a password manager and turn on two-step sign-in (MFA) for email, banking, and work accounts.",
+    "Do not open unexpected attachments or links, even from people you know; call to check.",
+    "Keep regular backups so ransomware cannot hold your files hostage."
+   ]
+  },
+  {
+   "id": "learn-business-pc",
+   "type": "learn",
+   "title": "What a business PC needs",
+   "keywords": [
+    "business pc",
+    "office computer",
+    "work computer",
+    "company computer",
+    "for my business",
+    "for my office",
+    "employees"
+   ],
+   "body": "A business PC should be reliable, secure, and easy to replace, more than fast. TechByte's business builds add Windows 11 Pro, extra storage protection, and parts with long warranties.",
+   "points": [
+    "Windows 11 Pro adds BitLocker drive encryption, remote desktop hosting, and easier management.",
+    "Mirror important data (RAID 1) and back it up offsite with the 3-2-1 rule.",
+    "Keep a list of every PC, its parts, purchase date, and warranty end date.",
+    "Buy from retailers that offer business invoices and easy returns."
+   ]
+  },
+  {
+   "id": "learn-backup-rule",
+   "type": "learn",
+   "title": "The 3-2-1 backup rule",
+   "keywords": [
+    "3-2-1",
+    "321 backup",
+    "backup rule",
+    "offsite backup",
+    "cloud backup",
+    "backup plan"
+   ],
+   "body": "Keep 3 copies of important files, on 2 different kinds of storage, with 1 copy offsite (for example, in the cloud).",
+   "points": [
+    "Example: the files on your PC, a copy on an external drive, and a copy in OneDrive or Backblaze.",
+    "Test a restore once in a while; an untested backup may not work.",
+    "RAID 1 protects against a drive failing, but not against deleting a file or ransomware."
+   ]
+  },
+  {
+   "id": "learn-warranty",
+   "type": "learn",
+   "title": "Warranties and returns",
+   "keywords": [
+    "warranty",
+    "rma",
+    "return policy",
+    "returns",
+    "guarantee",
+    "defective"
+   ],
+   "body": "Most parts carry a 1 to 5 year warranty from the maker, and stores usually allow returns for 15 to 30 days.",
+   "points": [
+    "Keep receipts and photos of serial numbers.",
+    "If a part is dead on arrival, the store return is usually faster than the maker's warranty (an RMA).",
+    "Power supplies and SSDs often have the longest warranties; a long warranty is a good sign of quality."
+   ]
+  },
+  {
+   "id": "learn-wifi-standards",
+   "type": "learn",
+   "title": "Wi-Fi 6, 6E, and 7",
+   "keywords": [
+    "wifi 6",
+    "wifi 6e",
+    "wifi 7",
+    "wi-fi 6",
+    "wi-fi 7",
+    "802.11ax",
+    "802.11be",
+    "wireless standard"
+   ],
+   "body": "Wi-Fi 6 is the current baseline; Wi-Fi 6E adds the less crowded 6 GHz band; Wi-Fi 7 is faster still. You only get the newer speeds if the router supports them too.",
+   "points": [
+    "Wi-Fi 6 is plenty for most homes and offices.",
+    "Walls block 6 GHz signals more, so 6E and 7 help most in the same room as the router.",
+    "A wired connection is still faster and steadier."
+   ]
+  },
+  {
+   "id": "learn-ethernet",
+   "type": "learn",
+   "title": "Wired internet (Ethernet)",
+   "keywords": [
+    "ethernet",
+    "lan cable",
+    "cat6",
+    "cat 6",
+    "cat5e",
+    "wired connection",
+    "2.5g",
+    "network cable"
+   ],
+   "body": "Ethernet is the wired network cable. It is faster and more reliable than Wi-Fi and is best for desktops, gaming, and office PCs.",
+   "points": [
+    "Cat 6 cables handle up to 10 gigabit over short runs and are cheap.",
+    "Most new motherboards have 2.5 gigabit ports, faster than most home internet.",
+    "If running a cable is hard, powerline or MoCA adapters can carry the network over power or coax lines."
+   ]
+  },
+  {
+   "id": "learn-tpm",
+   "type": "learn",
+   "title": "TPM and Secure Boot (Windows 11 requirements)",
+   "keywords": [
+    "tpm",
+    "tpm 2.0",
+    "secure boot",
+    "windows 11 requirements",
+    "fTPM",
+    "ptt",
+    "bitlocker",
+    "encryption",
+    "encrypt drive"
+   ],
+   "body": "Windows 11 requires TPM 2.0, a security chip feature, and Secure Boot. Every current processor and motherboard has them built in.",
+   "points": [
+    "On AMD boards the setting is called fTPM; on Intel boards it is PTT. Both are usually on by default.",
+    "TPM is what lets BitLocker encrypt the drive without a password at every start.",
+    "Older PCs that fail the Windows 11 check often just need TPM turned on in the BIOS."
+   ]
+  },
+  {
+   "id": "learn-cores-threads",
+   "type": "learn",
+   "title": "Cores and threads",
+   "keywords": [
+    "cores",
+    "threads",
+    "core count",
+    "how many cores",
+    "6 core",
+    "8 core",
+    "hyperthreading",
+    "smt"
+   ],
+   "body": "A core is a processor inside the processor; more cores let it work on more tasks at once. Threads let each core juggle two tasks.",
+   "points": [
+    "6 cores is plenty for gaming and office work.",
+    "8 to 16 cores help with video editing, 3D, and programming builds.",
+    "For games, fast cores and large cache (like AMD's X3D chips) matter more than core count."
+   ]
+  },
+  {
+   "id": "learn-igpu",
+   "type": "learn",
+   "title": "Built-in graphics",
+   "keywords": [
+    "integrated graphics",
+    "built in graphics",
+    "igpu",
+    "apu",
+    "onboard graphics",
+    "no graphics card"
+   ],
+   "body": "Many processors have graphics built in, so they can run a monitor without a graphics card. That is enough for office work, school, video, and light games.",
+   "points": [
+    "Plug the monitor into the motherboard's video port when using built-in graphics.",
+    "Processors with an F in the name (like the i5-14400F) have no built-in graphics.",
+    "AMD's G chips (like the Ryzen 5 8600G) have the strongest built-in graphics."
+   ]
+  },
+  {
+   "id": "learn-ssd-life",
+   "type": "learn",
+   "title": "How long SSDs last",
+   "keywords": [
+    "ssd lifespan",
+    "ssd life",
+    "tbw",
+    "ssd wear",
+    "ssd health",
+    "how long does an ssd last"
+   ],
+   "body": "A modern SSD is rated to write hundreds of terabytes (its TBW rating), which takes most people well over 10 years. SSDs usually outlast the PC they are in.",
+   "points": [
+    "Check health with the maker's free tool, like Samsung Magician or Crucial Storage Executive.",
+    "Keep about 10 to 20 percent of the drive free so it stays fast.",
+    "SSDs can fail without warning, so keep backups anyway."
+   ]
+  },
+  {
+   "id": "learn-cable-management",
+   "type": "learn",
+   "title": "Cable management",
+   "keywords": [
+    "cable management",
+    "messy cables",
+    "tidy cables",
+    "zip ties",
+    "velcro"
+   ],
+   "body": "Routing cables behind the motherboard tray keeps the case tidy, helps airflow, and makes upgrades easier.",
+   "points": [
+    "Plan the cable routes before plugging things in.",
+    "Use reusable hook-and-loop ties instead of zip ties.",
+    "Leave a little slack at each plug so nothing is under tension."
+   ]
+  },
+  {
+   "id": "learn-static",
+   "type": "learn",
+   "title": "Static electricity safety",
+   "keywords": [
+    "static",
+    "esd",
+    "anti static",
+    "wrist strap",
+    "grounding"
+   ],
+   "body": "A static shock you cannot even feel can damage parts. Building on a hard table, not carpet, and touching bare metal on the case first is usually enough.",
+   "points": [
+    "Hold parts by their edges, never by the gold contacts or chips.",
+    "Keep parts in their bags until you install them.",
+    "An anti-static wrist strap is cheap extra insurance."
+   ]
+  },
+  {
+   "id": "learn-ai-pc",
+   "type": "learn",
+   "title": "AI PCs and NPUs",
+   "keywords": [
+    "ai pc",
+    "npu",
+    "copilot plus",
+    "copilot+",
+    "neural processing unit",
+    "tops",
+    "npu"
+   ],
+   "body": "An AI PC has an NPU, a small chip for AI features that use little power, such as live captions and background blur. Microsoft's Copilot+ PCs need an NPU of at least 40 TOPS, 16GB of memory, and a 256GB SSD.",
+   "points": [
+    "Copilot+ PCs today are mostly laptops.",
+    "For running AI models yourself, the graphics card and its video memory matter far more than the NPU.",
+    "Jarvis can plan a desktop for local AI: say 'AI PC' with your budget."
+   ]
+  },
+  {
+   "id": "learn-monitor-ports",
+   "type": "learn",
+   "title": "HDMI vs DisplayPort",
+   "keywords": [
+    "hdmi vs displayport",
+    "displayport vs hdmi",
+    "which cable",
+    "hdmi 2.1",
+    "dp 1.4",
+    "usb-c monitor",
+    "hdmi",
+    "displayport",
+    "display port"
+   ],
+   "body": "Both carry picture and sound. DisplayPort is the usual choice for high refresh rate PC monitors; HDMI is universal and needed for TVs.",
+   "points": [
+    "HDMI 2.1 and DisplayPort 1.4 both handle 1440p at 144Hz and more.",
+    "Some monitors take video over USB-C and can charge a laptop at the same time.",
+    "Plug into the graphics card, not the motherboard, when the PC has one."
+   ]
   }
  ],
  "market": {

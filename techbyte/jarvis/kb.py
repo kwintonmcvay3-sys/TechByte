@@ -16,7 +16,7 @@ class KnowledgeBase:
         self.articles = articles
         docs = []
         for a in articles:
-            text = " ".join([a["title"], a["title"], " ".join(a.get("keywords", [])) * 2, " ".join(a.get("steps", []))])
+            text = " ".join([a["title"], a["title"], " ".join(a.get("keywords", [])) * 2, " ".join(a.get("steps", [])), a.get("body", ""), " ".join(a.get("points", []))])
             docs.append(_terms(text))
         n = len(docs)
         df = {}
@@ -34,12 +34,14 @@ class KnowledgeBase:
         norm = math.sqrt(sum(x * x for x in v.values())) or 1
         return {w: x / norm for w, x in v.items()}
 
-    def search(self, text, kind=None, top=3):
+    def search(self, text, kind=None, top=3, learn=False):
         q = self._vec(_terms(text))
         low = " " + re.sub(r"[^a-z0-9 ]+", " ", text.lower().replace("'", "")) + " "
         res = []
         for a, v in zip(self.articles, self.vecs):
             if kind and a["type"] != kind:
+                continue
+            if not kind and a["type"] == "learn" and not learn:
                 continue
             s = sum(q.get(w, 0) * x for w, x in v.items())
             for k in a.get("keywords", []):

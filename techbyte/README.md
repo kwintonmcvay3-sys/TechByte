@@ -12,7 +12,7 @@ Built by Kwinton McVay.
 | **Jarvis** | The AI assistant. Plans a PC for any use and any budget with real prices, compares prebuilt PCs and laptops, checks every part, explains every choice, and helps fix computer and file problems. It learns new wordings when you rephrase something it missed, and remembers your last build in your browser. The "What Jarvis understood" tab shows what it took from each message. |
 | **Parts Picker** | Pick each part yourself, with a warning the moment two parts do not work together. |
 | **Check** | All 14 compatibility checks in plain words, with one-click fixes. |
-| **Summary** | The full parts list with price, source, and reason for each part. Copy it anywhere. |
+| **Quote** | Turns any build into a customer quote with your business name, assembly fee, parts markup, and sales tax. Print or save as PDF, download a CSV, or copy a share link. Settings and customer details stay in the browser. |
 | **Where to Buy** | A map of computer stores near a ZIP code or your location, plus a shopping list with buy links for every part. |
 | **Build Rush** | Arcade game: grab the right parts off a moving belt and build six customers' PCs against the clock. |
 
@@ -67,7 +67,9 @@ Every price in `data/parts.json` is real and lists its source and date. Each par
 ```
 techbyte/
   index.html, styles.css    Page layout and look
-  app.js                    Home, Jarvis chat, Parts Picker, Check, Summary
+  app.js                    Home, Jarvis chat, Parts Picker, Check, Quote
+  cutout.js                 Removes plain photo backgrounds in the browser
+  game.css                  Build Rush styles
   engine.js                 Compatibility checks for the website
   game.js                   Build Rush
   data/parts.json           Parts list with real prices and sources

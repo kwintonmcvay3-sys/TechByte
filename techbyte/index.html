@@ -3,99 +3,127 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TechByte | Jarvis AI PC Parts &amp; Support</title>
-<meta name="description" content="TechByte: meet Jarvis, an AI assistant that plans a PC for any use and any budget with real prices, checks that every part works together, and helps fix computer problems.">
-<meta name="theme-color" content="#02010A">
+<title>TechByte: plan, check, and quote a PC</title>
+<meta name="description" content="TechByte plans a PC for any use and budget with current prices, checks that every part works together, and turns the build into a customer quote. Jarvis, its assistant, runs in your browser.">
+<meta name="theme-color" content="#FFFFFF">
 <meta property="og:type" content="website">
-<meta property="og:title" content="TechByte | Jarvis AI PC Parts &amp; Support">
-<meta property="og:description" content="Plan a PC for any budget with real prices, check parts work together, and play Build Rush.">
+<meta property="og:title" content="TechByte: plan, check, and quote a PC">
+<meta property="og:description" content="Plan a PC for any budget with current prices, check that the parts work together, and print a quote for your customer.">
 <meta property="og:image" content="assets/logo.png">
 <link rel="icon" type="image/png" href="assets/logo.png">
 <link rel="apple-touch-icon" href="assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="game.css">
 </head>
 <body>
-<div class="intro" id="intro" aria-hidden="true">
-  <svg class="intro-circuit" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
-    <g fill="none" stroke="#4a3ae0" stroke-width="2" stroke-linecap="round">
-      <path d="M0 160H260l40 40h180"/><path d="M1200 140H930l-40 40H720"/><path d="M0 520H300l50-50h140"/><path d="M1200 560H900l-50-50H710"/>
-      <path d="M600 0v150"/><path d="M600 700V560"/><path d="M0 340h180"/><path d="M1200 360h-170"/>
-    </g>
-    <g fill="#a394ff"><circle cx="480" cy="200" r="5"/><circle cx="720" cy="180" r="5"/><circle cx="490" cy="470" r="5"/><circle cx="710" cy="510" r="5"/><circle cx="600" cy="150" r="5"/><circle cx="600" cy="560" r="5"/><circle cx="180" cy="340" r="5"/><circle cx="1030" cy="360" r="5"/></g>
-  </svg>
-  <div class="intro-core">
-    <div class="intro-logo"><span class="ring"></span><span class="ring r2"></span><img src="assets/logo.png" alt="" width="132" height="132"></div>
-    <div class="intro-word">TECHBYTE</div>
-    <p class="intro-tag">AI PC Parts &amp; Support</p>
-    <div class="intro-bar"><i></i></div>
-    <p class="intro-boot" id="introBoot">Starting Jarvis</p>
-  </div>
-  <button class="intro-skip" id="introSkip" type="button">Skip intro</button>
-</div>
-<div class="app">
-  <header>
-    <a class="brand" href="#home">
-      <img src="assets/logo.png" alt="TechByte logo" width="52" height="52">
-      <div><h1>TECHBYTE</h1><p class="tag">AI PC Parts &amp; Support</p></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#home" aria-label="TechByte home">
+      <img src="assets/logo.png" alt="" width="34" height="34">
+      <span>TechByte</span>
     </a>
-    <nav class="nav" aria-label="Screens">
+    <nav class="nav" aria-label="Main">
       <a href="#home" id="nav-home">Home</a>
       <a href="#jarvis" id="nav-jarvis">Jarvis</a>
-      <a href="#picker" id="nav-picker">Parts Picker</a>
+      <a href="#picker" id="nav-picker">Parts picker</a>
       <a href="#check" id="nav-check">Check</a>
-      <a href="#summary" id="nav-summary">Summary</a>
-      <a href="#stores" id="nav-stores">Where to Buy</a>
+      <a href="#summary" id="nav-summary">Quote</a>
+      <a href="#stores" id="nav-stores">Where to buy</a>
       <a href="#game" id="nav-game">Build Rush</a>
     </nav>
-  </header>
+    <a class="btn top-cta" href="#jarvis">Plan a PC</a>
+  </div>
+</header>
 
-  <main id="main">
+<main id="main">
   <!-- Home -->
   <div class="view" id="view-home">
     <section class="hero">
-      <div>
-        <p class="kicker">Meet Jarvis, the TechByte AI</p>
-        <h2 class="hero-title">The right PC for anyone, at any budget.</h2>
-        <p class="hero-sub">Tell Jarvis what you need, like a $500 school PC, a gaming rig, or a computer for your shop. Jarvis plans the whole build with real prices, checks that every part works together, and explains each choice in plain words.</p>
+      <div class="hero-copy">
+        <h1>Plan, check, and quote a PC in minutes.</h1>
+        <p class="hero-sub">Tell Jarvis what the computer is for and what you want to spend. You get a full parts list at today's prices, checked for fit, ready to print as a quote.</p>
         <form class="hero-ask" id="heroAsk" autocomplete="off">
-          <input id="heroQ" type="text" placeholder="Try: gaming PC around $1,200 with Wi-Fi" aria-label="Ask Jarvis">
+          <label class="sr" for="heroQ">Ask Jarvis</label>
+          <input id="heroQ" type="text" placeholder="Quiet office PC with Wi-Fi, about $700">
           <button class="btn big" type="submit">Ask Jarvis</button>
         </form>
+        <div class="uses" id="uses" aria-label="Start with a common build"></div>
       </div>
-      <div class="hero-art" aria-hidden="true"><img src="assets/logo.png" alt="" width="170" height="170"></div>
+      <div class="bench" id="bench" aria-hidden="true"></div>
     </section>
-    <div class="how reveal">
-      <div class="how-step"><span class="num">1</span><div><b>Tell Jarvis what you need</b><p>What the computer is for and how much you want to spend. Plain words are fine.</p></div></div>
-      <div class="how-step"><span class="num">2</span><div><b>Get a full build that fits</b><p>Every part, its real price, and why it was picked. Every part is checked to work together.</p></div></div>
-      <div class="how-step"><span class="num">3</span><div><b>Find where to buy it</b><p>See computer stores near you on a map, or order each part online.</p></div></div>
-    </div>
-    <h3 class="lbl reveal">What will you use it for?</h3>
-    <div class="uses reveal" id="uses"></div>
-    <h3 class="lbl reveal">More ways to build</h3>
-    <div class="cards reveal">
-      <article class="card"><h4>Parts Picker</h4><p>Choose every part yourself. A warning shows the moment two parts do not work together.</p><a class="btn ghost" href="#picker">Open the Parts Picker</a></article>
-      <article class="card"><h4>Compatibility Check</h4><p>14 checks in plain words: socket, memory, drives, case size, cooler, power, cables, and more.</p><a class="btn ghost" href="#check">See the checks</a></article>
-      <article class="card"><h4>Where to Buy</h4><p>See computer stores near you on a map, plus a buy link for every part in your build.</p><a class="btn ghost" href="#stores">Find stores</a></article>
-      <article class="card"><h4>Build Rush</h4><p>A fast arcade game. Grab the right parts off the belt before the customer runs out of patience.</p><a class="btn ghost" href="#game">Play Build Rush</a></article>
-    </div>
-    <details class="guide reveal">
-      <summary><span>New to PCs?</span> What each part does, in plain words</summary>
+
+    <section class="band steps-band">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><b>Describe the job</b><p>"School PC under $600" or "video editing, quiet, lots of storage." Plain words are fine.</p></li>
+        <li><b>Get a checked build</b><p>Every part, its price and source, and why it was picked. 14 checks cover socket, memory, power, size, and cables.</p></li>
+        <li><b>Quote it or buy it</b><p>Print a quote with your labor and tax, or get a shopping list with nearby stores.</p></li>
+      </ol>
+    </section>
+
+    <section class="band tools-band">
+      <h2>Tools</h2>
+      <ul class="tools">
+        <li><a href="#jarvis"><b>Jarvis</b><span>Ask for a build, compare parts, or get help with a PC that will not start.</span></a></li>
+        <li><a href="#picker"><b>Parts picker</b><span>Choose every part yourself and see conflicts the moment you make them.</span></a></li>
+        <li><a href="#check"><b>Compatibility check</b><span>Each problem comes with a one-click fix from the parts list.</span></a></li>
+        <li><a href="#summary"><b>Quote</b><span>Your shop name, labor, markup, and tax on a printable quote.</span></a></li>
+        <li><a href="#stores"><b>Where to buy</b><span>A store map and buy links for every part, with a checklist.</span></a></li>
+        <li><a href="#game"><b>Build Rush</b><span>A short game that teaches which part goes where.</span></a></li>
+      </ul>
+    </section>
+
+    <section class="band biz" id="business">
+      <div class="biz-copy">
+        <h2>For repair shops and IT techs</h2>
+        <p>Use TechByte at the counter. Build what the customer asks for, check it, and hand them a quote with your name on it.</p>
+        <ul class="ticks">
+          <li><b>Your quote, your brand.</b> Shop name, phone, address, and terms on every page.</li>
+          <li><b>Your pricing.</b> Assembly fee, parts markup, and local sales tax, worked out for you.</li>
+          <li><b>Print, PDF, or CSV.</b> Save a PDF, export lines for your books, or send a link.</li>
+          <li><b>Nothing to install.</b> No account. Settings and customer details stay on this device.</li>
+        </ul>
+        <a class="btn" href="#summary">Set up quotes</a>
+      </div>
+      <figure class="biz-sample" aria-label="Sample quote">
+        <div class="paper">
+          <div class="paper-top"><b>Northside PC Repair</b><span>Quote TB-20261208-417</span></div>
+          <p class="paper-for">Prepared for Bright Smile Dental</p>
+          <div class="paper-lines">
+            <span>Intel Core i5-14400</span><span>$186.00</span>
+            <span>32GB DDR4 memory kit</span><span>$207.90</span>
+            <span>2TB NVMe SSD</span><span>$307.99</span>
+            <span>Two 4TB NAS drives, mirrored</span><span>$428.98</span>
+            <span>Board, power supply, case, cable</span><span>$251.96</span>
+            <span>Assembly and setup</span><span>$120.00</span>
+            <span>Sales tax, 8.625%</span><span>$119.27</span>
+          </div>
+          <div class="paper-total"><span>Total</span><b>$1,622.10</b></div>
+        </div>
+        <figcaption>Sample quote for a made-up shop</figcaption>
+      </figure>
+    </section>
+
+    <section class="band guide-band">
+      <h2>New to PCs? What each part does</h2>
       <div class="guide-grid" id="guideGrid"></div>
-    </details>
-    <p class="foot" id="priceNote"></p>
+    </section>
+
+    <p class="price-note" id="priceNote"></p>
   </div>
 
   <!-- Jarvis -->
   <div class="cols" id="view-jarvis" hidden>
     <section class="panel" aria-label="Chat with Jarvis">
-      <div class="panel-head"><h2><span class="jdot"></span>Jarvis</h2><div class="row"><span class="status" id="status"><i></i><span id="statusText">Starting up</span></span><button class="btn ghost" id="reset" type="button">Start over</button></div></div>
+      <div class="panel-head"><h2>Jarvis</h2><div class="row"><span class="status" id="status"><i></i><span id="statusText">Starting up</span></span><button class="btn ghost" id="reset" type="button">Start over</button></div></div>
       <div id="log" aria-live="polite"></div>
       <div class="chips" id="chips"></div>
       <form class="ask" id="ask" autocomplete="off">
-        <input id="q" type="text" placeholder="Ask Jarvis anything about PC parts" aria-label="Your message">
+        <input id="q" type="text" placeholder="Ask about a build, a part, or a problem" aria-label="Your message">
         <button class="btn" id="send" type="submit">Send</button>
       </form>
     </section>
@@ -125,7 +153,7 @@
         <div id="pkAlert" role="alert"></div>
         <div class="checks" style="margin-top:0"><ul id="pkChecks"></ul></div>
         <div class="totals" id="pkTotals"></div>
-        <div class="row" style="margin-top:14px"><a class="btn" href="#check">Full check</a><a class="btn ghost" href="#summary">Build summary</a></div>
+        <div class="row" style="margin-top:14px"><a class="btn" href="#check">Full check</a><a class="btn ghost" href="#summary">Make a quote</a></div>
       </div>
     </section>
   </div>
@@ -141,18 +169,50 @@
     </section>
   </div>
 
-  <!-- Summary -->
-  <div class="cols one" id="view-summary" hidden>
-    <section class="panel" aria-label="Build summary">
-      <div class="panel-head"><h2>Build summary</h2><div class="row"><button class="btn ghost" id="smCopy" type="button">Copy summary</button><button class="btn ghost" id="smEdit" type="button">Edit parts</button></div></div>
-      <div class="scroll" id="smBody"></div>
+  <!-- Quote -->
+  <div class="cols quote-cols" id="view-summary" hidden>
+    <section class="panel" aria-label="Quote">
+      <div class="panel-head"><h2>Quote</h2>
+        <div class="row">
+          <button class="btn" id="qPrint" type="button">Print or save PDF</button>
+          <button class="btn ghost" id="qCsv" type="button">Download CSV</button>
+          <button class="btn ghost" id="qLink" type="button">Copy share link</button>
+          <button class="btn ghost" id="smCopy" type="button">Copy as text</button>
+          <button class="btn ghost" id="smEdit" type="button">Edit parts</button>
+        </div>
+      </div>
+      <div class="scroll"><div id="smBody"></div></div>
     </section>
+    <aside class="panel qside" aria-label="Quote details">
+      <div class="scroll">
+        <form id="qCust" autocomplete="off">
+          <h3>Customer</h3>
+          <label>Name<input name="name" type="text" placeholder="Customer or company"></label>
+          <label>Email<input name="email" type="email"></label>
+          <label>Phone<input name="phone" type="tel"></label>
+          <label>Notes on the quote<textarea name="notes" rows="2" placeholder="Pickup Friday. Keeps old hard drive."></textarea></label>
+          <label class="inline"><input name="os" type="checkbox"> Include Windows 11</label>
+          <button class="btn ghost small" type="button" id="qClearCust">Clear customer</button>
+        </form>
+        <form id="qBiz" autocomplete="off">
+          <h3>Your business</h3>
+          <label>Business name<input name="name" type="text" placeholder="TechByte"></label>
+          <div class="two"><label>Phone<input name="phone" type="tel"></label><label>Email<input name="email" type="email"></label></div>
+          <label>Address<input name="addr" type="text"></label>
+          <label>Website<input name="web" type="text"></label>
+          <div class="two"><label>Assembly fee ($)<input name="labor" type="number" min="0" step="1"></label><label>Parts markup (%)<input name="markup" type="number" min="0" max="100" step="0.5"></label></div>
+          <div class="two"><label>Sales tax (%)<input name="tax" type="number" min="0" max="15" step="0.001"></label><label>Quote good for (days)<input name="valid" type="number" min="1" max="90" step="1"></label></div>
+          <label>Terms<textarea name="terms" rows="3"></textarea></label>
+          <p class="fine">Saved on this device only. Nothing is sent anywhere.</p>
+        </form>
+      </div>
+    </aside>
   </div>
 
   <!-- Where to buy -->
   <div class="cols one" id="view-stores" hidden>
     <section class="panel" aria-label="Where to buy">
-      <div class="panel-head"><h2>Where to buy</h2><a class="btn ghost" href="#summary">Back to summary</a></div>
+      <div class="panel-head"><h2>Where to buy</h2><a class="btn ghost" href="#summary">Back to quote</a></div>
       <div class="scroll">
         <p class="lead">Find computer stores near you, or order each part online. Call a store first to check that the part is in stock.</p>
         <form class="locate" id="stForm" autocomplete="off">
@@ -161,10 +221,10 @@
           <button class="btn ghost" type="button" id="stGeo">Use my location</button>
         </form>
         <p class="spec" id="stNote">Your location stays in your browser. It is only sent to Google Maps to draw the map.</p>
-        <div class="map-wrap"><iframe id="stMap" title="Map of computer stores near you" loading="lazy" referrerpolicy="no-referrer-when-downgrade" hidden></iframe><div class="map-empty" id="stMapEmpty"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4a11 11 0 0 0-11 11c0 8 11 21 11 21s11-13 11-21A11 11 0 0 0 20 4z" fill="#4a3ae0"/><circle cx="20" cy="15" r="4.5" fill="#a394ff"/></svg><p>Enter a ZIP code or tap <b>Use my location</b> to see computer stores near you.</p></div></div>
-        <h3 class="lbl">Stores that sell PC parts</h3>
+        <div class="map-wrap"><iframe id="stMap" title="Map of computer stores near you" loading="lazy" referrerpolicy="no-referrer-when-downgrade" hidden></iframe><div class="map-empty" id="stMapEmpty"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4a11 11 0 0 0-11 11c0 8 11 21 11 21s11-13 11-21A11 11 0 0 0 20 4z" fill="#5B3FE0"/><circle cx="20" cy="15" r="4.5" fill="#fff"/></svg><p>Enter a ZIP code or tap <b>Use my location</b> to see computer stores near you.</p></div></div>
+        <h3 class="sub">Stores that sell PC parts</h3>
         <div class="stores" id="stChains"></div>
-        <h3 class="lbl">Buy each part online</h3>
+        <h3 class="sub">Buy each part online</h3>
         <div id="stParts"></div>
       </div>
     </section>
@@ -211,13 +271,21 @@
       </div>
     </div>
   </div>
-  </main>
+</main>
 
-  <footer class="site-foot">
-    <p>&copy; 2026 TechByte &middot; Built by Kwinton McVay &middot; <a href="#" id="creditsLink">Photo credits</a></p>
-    <p id="footPrices">Prices are checked every day. Check the live price before you buy.</p>
-  </footer>
-</div>
+<footer class="foot-site">
+  <div class="foot-in">
+    <div><b>TechByte</b><p>Built by Kwinton McVay. Jarvis runs in your browser; your messages are not sent to an outside AI service.</p></div>
+    <nav aria-label="Site">
+      <a href="#" data-policy="privacy">Privacy</a>
+      <a href="#" data-policy="terms">Terms</a>
+      <a href="#" data-policy="contact">Contact</a>
+      <a href="#" id="creditsLink">Photo credits</a>
+    </nav>
+    <p class="fine" id="footPrices">Prices are checked every day. Check the live price before you buy.</p>
+  </div>
+</footer>
+
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lbName">
   <figure class="lb-card">
     <button class="lb-close" id="lbClose" type="button" aria-label="Close photo">&times;</button>
@@ -226,11 +294,24 @@
   </figure>
 </div>
 <div class="lightbox" id="credits" hidden role="dialog" aria-modal="true" aria-labelledby="crTitle">
-  <div class="lb-card cr-card"><button class="lb-close" id="crClose" type="button" aria-label="Close">&times;</button><h3 id="crTitle">Photo credits</h3><p class="spec">All part photos are real photos from Wikimedia Commons, used under the free licenses listed. Each part says whether its photo is the exact model or a similar part.</p><ul id="crList"></ul></div>
+  <div class="lb-card cr-card"><button class="lb-close" id="crClose" type="button" aria-label="Close">&times;</button><h3 id="crTitle">Photo credits</h3><p class="spec">Part photos are real photos from Wikimedia Commons, used under the free licenses listed. Each part says whether its photo is the exact model or a similar one.</p><ul id="crList"></ul></div>
+</div>
+<div class="lightbox" id="policy" hidden role="dialog" aria-modal="true" aria-labelledby="poTitle">
+  <div class="lb-card cr-card"><button class="lb-close" id="poClose" type="button" aria-label="Close">&times;</button>
+    <h3 id="poTitle">Privacy, terms, and contact</h3>
+    <section id="po-privacy"><h4>Privacy</h4>
+      <p>TechByte has no accounts and no server of its own. Your chats with Jarvis, your builds, quote settings, and customer details are stored only in this browser (local storage). Clear your browser data to remove them.</p>
+      <p>Some features contact other services directly from your browser: Python loads from the jsDelivr CDN, part photos load from Wikimedia Commons, Jarvis reads Wikipedia for topics it has no notes on, and the store map loads from Google Maps with the ZIP code or location you enter. Buy links open the store's own website.</p></section>
+    <section id="po-terms"><h4>Terms</h4>
+      <p>Prices are estimates from public retailer listings, checked daily, and can change at any time. Always confirm the price and stock with the seller before you buy or quote. Compatibility checks cover common problems but cannot promise that every combination works; check each maker's support list for your exact parts. TechByte is not responsible for purchases made from its suggestions. Part photos belong to their photographers and are used under the licenses in Photo credits. Product names are trademarks of their owners.</p></section>
+    <section id="po-contact"><h4>Contact</h4>
+      <p>TechByte is made by Kwinton McVay. For questions, bug reports, or business use, open an issue on <a href="https://github.com/kwintonmcvay3-sys/TechByte/issues" target="_blank" rel="noopener">GitHub</a>.</p></section>
+  </div>
 </div>
 <script src="parts.js"></script>
 <script src="knowledge.js"></script>
 <script src="engine.js"></script>
+<script src="cutout.js"></script>
 <script src="jarvis-bundle.js"></script>
 <script src="app.js"></script>
 <script src="game.js"></script>
