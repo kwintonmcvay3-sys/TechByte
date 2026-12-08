@@ -167,6 +167,17 @@ def extract(text, catalog=None):
         e["more_storage"] = True
     if re.search(r"\b(cannot lose|cant lose|can not lose|dont want to lose|never lose|raid|mirror|backup drives?)\b", low):
         e["raid"] = True
+    m = re.search(r"\b(two|2|three|3|four|4|dual)\s+(?:(?:[0-9]+\s?tb|nvme|m\.?2|pcie|gen\s?[345]|ssd)\s+)*(?:nvme|m\.?2)\s*(?:ssds?|drives?|sticks?)?\b|\b(two|2|three|3|four|4)\s+(?:nvme|m\.?2)?\s*ssds?\b", low)
+    if m:
+        w = (m.group(1) or m.group(2))
+        e["m2_count"] = {"two": 2, "dual": 2, "three": 3, "four": 4}.get(w, None) or int(w)
+    # What the budget has to cover besides the parts
+    if re.search(r"\b(with|include|includes|including|plus|and|also|add|need)\s+(a\s+|the\s+)?(windows|operating system|os)\b|\bwindows (included|too|as well)\b", low):
+        e["with_os"] = True
+    if re.search(r"\b(with|include|includes|including|plus|and|also|add|need)\s+(a\s+|the\s+)?(monitor|screen|display)\b|\bmonitor (included|too|as well)\b", low):
+        e["with_monitor"] = True
+    if re.search(r"\b(including|include|with|after|plus)\s+(sales\s+)?tax\b|\btax(es)? included\b|\bout the door\b", low):
+        e["with_tax"] = True
     if re.search(r"\b(two|2|dual) monitors?\b", low):
         e["monitors"] = 2
     if re.search(r"\bno (graphics card|gpu|video card)\b|without a (graphics card|gpu)", low):

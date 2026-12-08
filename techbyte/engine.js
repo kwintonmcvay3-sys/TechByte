@@ -11,7 +11,16 @@ const num = n => NUM[n] !== undefined ? NUM[n] : String(n);
 const round50 = x => Math.ceil(x/50)*50;
 
 function byCat(ids){ const out={}; ids.forEach(id=>{ const p=P[id]; if(p && p.cat!=="os") out[p.cat]=p; }); return out; }
-function powerNeed(by){ return (by.cpu?by.cpu.watts:0) + (by.gpu?by.gpu.watts:0) + BASE_WATTS; }
+const TYPICAL_CPU_WATTS = 125;  // used when there is a graphics card but no processor yet
+// Peak draw: processor + graphics card + about 75 W for board, memory, drives, and fans
+function powerNeed(by){ return (by.cpu?by.cpu.watts:TYPICAL_CPU_WATTS) + (by.gpu&&!by.gpu.builtin?by.gpu.watts:0) + BASE_WATTS; }
+// The one power supply rule (same as compat.psu_required): the larger of the card maker's official minimum
+// for the whole PC and peak draw + 30 percent, rounded UP to the next 50 W.
+function psuRequired(by){ const draw=powerNeed(by), maker=by.gpu&&!by.gpu.builtin?(by.gpu.psu_rec||0):0; return [Math.max(maker,round50(draw*HEADROOM)),draw,maker]; }
+function psuReason(by){ const [req,draw,maker]=psuRequired(by); const g=by.gpu;
+  const room="The extra room covers the short power spikes graphics cards make and keeps the supply cool, quiet, and efficient";
+  if(maker && maker>=round50(draw*HEADROOM)) return `the parts draw up to about ${draw} watts, but ${g.name.includes("Nvidia")?"Nvidia":(g.name.includes("AMD")||g.name.includes("Radeon"))?"AMD":"the card maker"} says to use at least ${maker} watts for the whole PC with the ${g.name}. ${room}`;
+  return `the parts draw up to about ${draw} watts, and a supply should have about 30 percent more. ${room}`; }
 function videoSource(by){
   const {cpu,gpu,board}=by;
   if(gpu && !gpu.builtin) return [gpu.outputs||[], "the "+gpu.name];
@@ -29,7 +38,7 @@ function check(ids, partial, needs){
   const {cpu,board,ram,ssd,raid,gpu,psu,cooler,cable} = by; const kase = by["case"];
   const out=[]; const add=(key,label,cats,status,text)=>out.push({key,label,cats,status,text});
   const missing = REQUIRED.filter(c=>!by[c]);
-  if(missing.length && !partial) add("missing","All 7 parts plus a case",missing,"fail",`The build is missing: ${missing.map(c=>CATS[c].toLowerCase()).join(", ")}. Every PC needs a motherboard, processor, memory, storage, power supply, video, a display cable, and a case.`);
+  if(missing.length && !partial) add("missing","All 7 parts plus a case",missing,"fail",`The build is missing: ${missing.map(c=>CATS[c].toLowerCase()).join(", ")}. Every PC needs a motherboard, processor, memory, storage, power supply, graphics (a card or built into the processor), a display cable, and a case.`);
   if(cpu && board){
     const ok = cpu.socket===board.socket;
     add("socket","Processor fits the motherboard",["cpu","board"],ok?"ok":"fail", ok?`Both use the ${cpu.socket} socket, so the processor fits.`:`The ${cpu.name} uses the ${cpu.socket} socket, but the ${board.name} has an ${board.socket} socket. The pins do not line up, so it will not fit.`);
@@ -80,10 +89,9 @@ function check(ids, partial, needs){
     if(ports){ const ok=ports.includes(cable.port); add("cable","Display cable matches the ports",["cable",gpu&&!gpu.builtin?"gpu":"board"],ok?"ok":"fail", ok?`The ${cable.port} cable plugs into ${where}.`:`The picture comes from ${where}, which has ${ports.join(" and ")} ports but no ${cable.port} port. Use a ${ports.join(" or ")} cable instead.`); }
   }
   if(psu && (cpu || (gpu && !gpu.builtin))){
-    const need=powerNeed(by), rec=need*HEADROOM; const cats=["psu"].concat(cpu?["cpu"]:[]).concat(gpu&&!gpu.builtin?["gpu"]:[]);
-    if(psu.watts>=rec) add("watts","Power supply is strong enough",cats,"ok",`The parts use up to about ${need} watts. The ${psu.watts} watt supply leaves safe room.`);
-    else if(psu.watts>=need*1.1) add("watts","Power supply is strong enough",cats,"warn",`The parts use up to about ${need} watts. ${psu.watts} watts works, but it is tight. About ${round50(rec)} watts is safer.`);
-    else add("watts","Power supply is strong enough",cats,"fail",`The parts use up to about ${need} watts, so the ${psu.watts} watt supply is too weak and the PC could shut off under load. Use at least ${round50(rec)} watts.`);
+    const [req]=psuRequired(by), why=psuReason(by); const cats=["psu"].concat(cpu?["cpu"]:[]).concat(gpu&&!gpu.builtin?["gpu"]:[]);
+    if(psu.watts>=req) add("watts","Power supply is strong enough",cats,"ok",`This build needs at least ${req} watts: ${why}. The ${psu.watts} watt supply covers it.`);
+    else add("watts","Power supply is strong enough",cats,"fail",`This build needs at least ${req} watts: ${why}. The ${psu.watts} watt supply is too small, so the PC could shut off under load. Use a supply rated ${req} watts or more.`);
   }
   if(psu && gpu && !gpu.builtin){
     if(gpu.pin16){
@@ -123,5 +131,5 @@ function photo(id,w){const p=P[id]; if(!p||!p.photo) return null; const ph=p.pho
   return "https://upload.wikimedia.org/wikipedia/commons/thumb/"+ph.h+"/"+f+"/"+(/\.tiff?$/i.test(ph.file)?"lossy-page1-"+size+"px-"+f+".jpg":size+"px-"+f);}
 function photoPage(id){const p=P[id]; return p&&p.photo?COMMONS+"File:"+encodeURIComponent(p.photo.file):null;}
 const MATCH={exact:"This exact model",kind:"Same kind of part",similar:"Similar part"};
-root.TB = {P, CATS, REQUIRED, check, suggestFix, byCat, powerNeed, money, total, ROLE, checked: DB.checked, photo, photoPage, MATCH};
+root.TB = {P, CATS, REQUIRED, check, suggestFix, byCat, powerNeed, psuRequired, money, total, ROLE, checked: DB.checked, photo, photoPage, MATCH};
 })(typeof window!=="undefined"?window:globalThis);

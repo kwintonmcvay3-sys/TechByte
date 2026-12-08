@@ -7,11 +7,12 @@
   "ram": "Memory",
   "ssd": "Storage (SSD)",
   "raid": "File protection (RAID)",
-  "gpu": "Video",
+  "gpu": "Graphics card",
   "psu": "Power supply",
   "case": "Case",
   "cable": "Display cable",
-  "os": "Windows"
+  "os": "Windows",
+  "monitor": "Monitor"
  },
  "parts": {
   "cpu_i3_14100": {
@@ -962,7 +963,9 @@
     "match": "similar",
     "note": "Shown: a dual-fan RTX 5060 Ti. The Arc B570 is a dual-fan card of about the same size.",
     "credit": "Photo: FreeMediaKid!, CC BY-SA 4.0, via Wikimedia Commons"
-   }
+   },
+   "psu_rec": 450,
+   "psu_rec_src": "Intel partner cards (Intel lists 150 W board power)"
   },
   "gpu_5050": {
    "cat": "gpu",
@@ -991,7 +994,9 @@
     "match": "similar",
     "note": "Shown: RTX 5060 Ti (PNY). RTX 5050 cards look similar; bigger models are longer and often have three fans.",
     "credit": "Photo: FreeMediaKid!, CC BY-SA 4.0, via Wikimedia Commons"
-   }
+   },
+   "psu_rec": 550,
+   "psu_rec_src": "Nvidia required system power"
   },
   "gpu_5060": {
    "cat": "gpu",
@@ -1020,7 +1025,9 @@
     "match": "similar",
     "note": "Shown: RTX 5060 Ti (PNY). The RTX 5060 from PNY uses the same design.",
     "credit": "Photo: FreeMediaKid!, CC BY-SA 4.0, via Wikimedia Commons"
-   }
+   },
+   "psu_rec": 550,
+   "psu_rec_src": "Nvidia required system power"
   },
   "gpu_5060ti8": {
    "cat": "gpu",
@@ -1049,7 +1056,9 @@
     "match": "exact",
     "note": "This model (PNY version, 16GB shown). The 8GB card looks the same.",
     "credit": "Photo: FreeMediaKid!, CC BY-SA 4.0, via Wikimedia Commons"
-   }
+   },
+   "psu_rec": 600,
+   "psu_rec_src": "Nvidia required system power"
   },
   "gpu_9060xt8": {
    "cat": "gpu",
@@ -1078,7 +1087,9 @@
     "match": "similar",
     "note": "Shown: Radeon RX 9070 XT (Sapphire Pulse). RX 9060 XT cards look similar; smaller models are shorter.",
     "credit": "Photo: Chaddy, CC BY-SA 4.0, via Wikimedia Commons"
-   }
+   },
+   "psu_rec": 450,
+   "psu_rec_src": "AMD minimum PSU recommendation"
   },
   "gpu_9070gre": {
    "cat": "gpu",
@@ -1107,7 +1118,9 @@
     "match": "similar",
     "note": "Shown: Radeon RX 9070 XT (Sapphire Pulse). RX 9070 GRE cards look similar; smaller models are shorter.",
     "credit": "Photo: Chaddy, CC BY-SA 4.0, via Wikimedia Commons"
-   }
+   },
+   "psu_rec": 650,
+   "psu_rec_src": "AMD minimum PSU recommendation"
   },
   "gpu_9060xt16": {
    "cat": "gpu",
@@ -1136,7 +1149,9 @@
     "match": "similar",
     "note": "Shown: Radeon RX 9070 XT (Sapphire Pulse). RX 9060 XT cards look similar; smaller models are shorter.",
     "credit": "Photo: Chaddy, CC BY-SA 4.0, via Wikimedia Commons"
-   }
+   },
+   "psu_rec": 450,
+   "psu_rec_src": "AMD minimum PSU recommendation"
   },
   "gpu_5070": {
    "cat": "gpu",
@@ -1165,7 +1180,9 @@
     "match": "similar",
     "note": "Shown: RTX 5060 Ti (PNY). RTX 5070 cards look similar; bigger models are longer and often have three fans.",
     "credit": "Photo: FreeMediaKid!, CC BY-SA 4.0, via Wikimedia Commons"
-   }
+   },
+   "psu_rec": 650,
+   "psu_rec_src": "Nvidia required system power"
   },
   "gpu_9070": {
    "cat": "gpu",
@@ -1194,7 +1211,9 @@
     "match": "similar",
     "note": "Shown: Radeon RX 9070 XT (Sapphire Pulse). RX 9070 cards look similar; smaller models are shorter.",
     "credit": "Photo: Chaddy, CC BY-SA 4.0, via Wikimedia Commons"
-   }
+   },
+   "psu_rec": 650,
+   "psu_rec_src": "AMD minimum PSU recommendation"
   },
   "gpu_9070xt": {
    "cat": "gpu",
@@ -1223,7 +1242,9 @@
     "match": "exact",
     "note": "This model (Sapphire Pulse version). Other brands use different coolers.",
     "credit": "Photo: Chaddy, CC BY-SA 4.0, via Wikimedia Commons"
-   }
+   },
+   "psu_rec": 750,
+   "psu_rec_src": "AMD minimum PSU recommendation"
   },
   "gpu_5070ti": {
    "cat": "gpu",
@@ -1252,7 +1273,9 @@
     "match": "similar",
     "note": "Shown: RTX 5060 Ti (PNY). RTX 5070 Ti cards look similar; bigger models are longer and often have three fans.",
     "credit": "Photo: FreeMediaKid!, CC BY-SA 4.0, via Wikimedia Commons"
-   }
+   },
+   "psu_rec": 750,
+   "psu_rec_src": "Nvidia required system power"
   },
   "gpu_5080": {
    "cat": "gpu",
@@ -1281,7 +1304,9 @@
     "match": "similar",
     "note": "Shown: RTX 5060 Ti (PNY). RTX 5080 cards look similar; bigger models are longer and often have three fans.",
     "credit": "Photo: FreeMediaKid!, CC BY-SA 4.0, via Wikimedia Commons"
-   }
+   },
+   "psu_rec": 850,
+   "psu_rec_src": "Nvidia required system power"
   },
   "psu_a550bn": {
    "cat": "psu",
@@ -1483,6 +1508,33 @@
    "date": "2026-12",
    "url": "https://www.microsoft.com/en-us/windows/get-windows-11",
    "live": "https://www.microsoft.com/en-us/windows/get-windows-11"
+  },
+  "mon_acer24": {
+   "cat": "monitor",
+   "name": "Acer SH242Y 24-inch 1080p monitor",
+   "spec": "24 inch, 1920 x 1080, 100Hz IPS, HDMI and VGA",
+   "price": 79.99,
+   "src": "knowledgelib.io 24-inch monitor guide (about $80)",
+   "date": "2026-12-08",
+   "url": "https://knowledgelib.io/consumer-electronics/monitors/24-inch-monitors/2026",
+   "live": "https://www.google.com/search?tbm=shop&q=Acer+SH242Y+Ebmihx",
+   "ports": [
+    "HDMI"
+   ]
+  },
+  "mon_dell24": {
+   "cat": "monitor",
+   "name": "Dell SE2426HGS 24-inch 1080p gaming monitor",
+   "spec": "23.8 inch, 1920 x 1080, up to 240Hz IPS, HDMI and DisplayPort",
+   "price": 139.99,
+   "src": "Dell U.S. list price via itechguides.com",
+   "date": "2026-12-08",
+   "url": "https://www.itechguides.com/?p=688851",
+   "live": "https://www.google.com/search?tbm=shop&q=Dell+SE2426HGS",
+   "ports": [
+    "HDMI",
+    "DisplayPort"
+   ]
   }
  }
 }

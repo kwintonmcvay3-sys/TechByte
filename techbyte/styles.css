@@ -281,6 +281,9 @@ main{max-width:var(--wrap);margin:0 auto;padding:24px 20px 48px}
 .q-notes h4{font-size:14px;margin-bottom:2px}
 .q-notes p{color:var(--graphite);white-space:pre-wrap}
 .q-ok{margin-top:16px}
+.q-draft{margin:0 0 12px;padding:8px 12px;border:2px dashed var(--fail);border-radius:6px;color:var(--fail);font-weight:700;text-align:center}
+.quote.is-draft{opacity:.8}
+.q-blockmsg ul{margin:6px 0 10px}
 .note-box{margin-top:12px;padding:10px 14px;background:var(--bench);border-radius:8px;font-size:14.5px}
 
 /* Where to buy */

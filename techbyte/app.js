@@ -112,33 +112,80 @@ function startJarvis(){
   })().catch(err=>{ setStatus("Offline",false); jarvisReady=null; throw err; });
   return jarvisReady;
 }
-// Live lookup: when Jarvis has no notes on a tech question, it reads the encyclopedia entry itself and cites it.
-// Answers are remembered in this browser, so a second ask is instant and works offline.
-const TECH=/\b(computer|computing|software|hardware|processor|cpu|gpu|graphics|semiconductor|electronic|microcontroller|circuit|network|internet|protocol|data|digital|memory|storage|disk|drive|interface|standard|chip|operating system|firmware|programming|technology|device|encryption|wireless|bus|port|display|monitor|server|cloud|algorithm|machine learning|artificial intelligence|video game|console|laptop|smartphone|usb|cable|connector|battery|power supply|cooling|ssd|ram)(s|es)?\b/i;
-async function lookup(topic){
-  const memo=store.get("tb_lookups",{}); if(memo[topic]) return memo[topic];
-  const api="https://en.wikipedia.org/w/api.php?action=query&list=search&srlimit=4&format=json&origin=*&srsearch="+encodeURIComponent(topic);
-  const sr=await (await fetch(api)).json();
+// Live lookup, used only when Jarvis has no notes of its own. Sources are tried in order of how much they can be trusted
+// for the kind of question, every answer names its source and links to it, and anything that is not about computers is rejected.
+//   Windows and Microsoft questions: Microsoft Learn, Microsoft's official documentation.
+//   How-to and fix questions: Super User (Stack Exchange's computer Q&A). Only a closely matching thread with an accepted answer
+//   that has 3+ votes, shown as a link to read (it is about someone else's PC), never quoted as Jarvis's answer.
+//   "What is" questions: Wikipedia, only when the article is about a computer topic.
+// Answers are remembered in this browser. A source that is down or blocked is skipped.
+const TECH=/\b(computer|computing|software|hardware|processor|cpu|gpu|graphics|semiconductor|electronic|microcontroller|circuit|network|internet|protocol|data storage|digital|memory|storage|disk|drive|interface|standard|chip|operating system|firmware|programming|technology|device|encryption|wireless|bus|port|display|monitor|server|cloud|algorithm|machine learning|artificial intelligence|video game|console|laptop|smartphone|usb|cable|connector|battery|power supply|cooling|ssd|ram|single-board)(s|es)?\b/i;
+const getJSON=async u=>{const r=await fetch(u); if(!r.ok) throw new Error(r.status); return r.json();};
+const plain=html=>{const d=document.createElement("div"); d.innerHTML=html.replace(/<pre[\s\S]*?<\/pre>/g," ").replace(/<(br|p|li)[^>]*>/g," "); return d.textContent.replace(/\s+/g," ").trim();};
+const firstSentences=(t,n)=>((t.match(/[^.!?]+[.!?]+(\s|$)/g)||[t]).slice(0,n).join("").trim());
+const FILLER=/\b(why|how|what|whats|when|does|do|did|is|are|can|could|should|would|will|i|my|me|it|its|the|a|an|to|of|for|on|in|keep|keeps|please|help|jarvis)\b/gi;
+async function fromSuperUser(q){
+  const SE="https://api.stackexchange.com/2.3/";
+  const terms=q.replace(/[?!.,']/g," ").replace(FILLER," ").replace(/\s+/g," ").trim();
+  if(terms.split(" ").length<2) return null;
+  const s=await getJSON(SE+"search/advanced?order=desc&sort=relevance&accepted=True&site=superuser&pagesize=8&q="+encodeURIComponent(terms));
+  const qs=(s.items||[]).filter(i=>i.accepted_answer_id&&i.score>=1).slice(0,5);
+  if(!qs.length) return null;
+  const ans=(await getJSON(SE+"answers/"+qs.map(i=>i.accepted_answer_id).join(";")+"?site=superuser&filter=withbody")).items||[];
+  // keep the most relevant thread whose accepted answer the community also voted up (3 or more votes)
+  // relevance: the thread title must contain at least half of the question's key words (plural or not)
+  // words like "pc" or "computer" match almost every thread, so they do not count toward relevance
+  const stem=w=>w.toLowerCase().replace(/(es|s)$/,""); const GENERIC=new Set(["pc","computer","laptop","desktop","time","work","working","new","problem","issue"].map(stem));
+  const keys=terms.split(" ").map(stem).filter(k=>!GENERIC.has(k)&&!/^\d+$/.test(k));
+  if(!keys.length) return null;
+  const relevant=t=>{const tw=new Set(plain(t).toLowerCase().replace(/[^a-z0-9 ]/g," ").split(/\s+/).map(stem)); const hits=keys.filter(k=>tw.has(k)).length; return hits>=Math.ceil(keys.length*2/3)&&hits>=Math.min(2,keys.length);};
+  for(const qi of qs){ const a=ans.find(x=>x.answer_id===qi.accepted_answer_id); if(a&&a.score>=3&&relevant(qi.title))
+    // A forum answer is about one person's PC, so it is shown as a related solved thread to read, never as Jarvis's own answer
+    return {title:"A related solved question", text:`I do not have notes on this yet. The closest solved thread on Super User, a community Q&A site for computer questions, is "${plain(qi.title)}". Its accepted answer has ${a.score} votes. It is about someone else's PC, so check that it matches what you are seeing before you follow it.`, url:qi.link, source:`Super User thread, accepted answer with ${a.score} votes`}; }
+  return null;
+}
+async function fromMicrosoft(q){
+  const r=await getJSON("https://learn.microsoft.com/api/search?locale=en-us&$top=5&search="+encodeURIComponent(q));
+  const hit=(r.results||[]).find(x=>x.description&&!/documentation|overview of|resources$/i.test(x.title)&&/[.!?]/.test(x.description)&&!/^(Get started|Skip to)/i.test(x.description));
+  if(!hit) return null;
+  // Microsoft's snippets join pieces with "..." and can cut a word off; keep only whole sentences
+  const whole=hit.description.split("...").flatMap(seg=>seg.match(/[A-Z][^.!?]*[.!?](?=\s|$)/g)||[]).map(x=>x.trim()).filter(x=>x.split(" ").length>4&&!/,\.$/.test(x)&&!/^(How|What|Why|When|Can|Do|Does|Is)\b/.test(x));
+  if(!whole.length) return null;
+  const text=whole.slice(0,3).join(" ").slice(0,500);
+  return {title:hit.title, text, url:hit.url, source:"Microsoft Learn (official Microsoft documentation)"};
+}
+async function fromWikipedia(topic){
+  const sr=await getJSON("https://en.wikipedia.org/w/api.php?action=query&list=search&srlimit=4&format=json&origin=*&srsearch="+encodeURIComponent(topic));
   for(const hit of ((sr.query||{}).search||[])){
-    const sum=await (await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(hit.title.replace(/ /g,"_")))).json();
+    const sum=await getJSON("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(hit.title.replace(/ /g,"_")));
     if(!sum.extract||sum.type==="disambiguation") continue;
-    if(!TECH.test((sum.description||"")+" "+sum.extract)) continue;
-    const sentences=sum.extract.match(/[^.!?]+[.!?]+(\s|$)/g)||[sum.extract];
-    const ans={title:sum.title, text:sentences.slice(0,3).join("").trim(), url:(sum.content_urls&&sum.content_urls.desktop.page)||("https://en.wikipedia.org/wiki/"+encodeURIComponent(sum.title))};
-    memo[topic]=ans; const keys=Object.keys(memo); if(keys.length>150) delete memo[keys[0]]; store.set("tb_lookups",memo);
-    return ans;
+    // judge the article by its short description (or first sentence), not the whole text, so "weather" never passes as tech
+    if(!TECH.test(sum.description||firstSentences(sum.extract,1))) continue;
+    return {title:sum.title, text:firstSentences(sum.extract,3), url:(sum.content_urls&&sum.content_urls.desktop.page)||("https://en.wikipedia.org/wiki/"+encodeURIComponent(sum.title)), source:"Wikipedia"};
   }
   return null;
 }
+async function lookup(topic,question){
+  const key=(question||topic).toLowerCase(); const memo=store.get("tb_lookups2",{}); if(memo[key]) return memo[key];
+  const q=question||topic;
+  const howTo=/^\s*(how|why|my|i |can'?t|cannot|won'?t|should|is it|fix)/i.test(q);
+  const microsoft=/\b(windows|bitlocker|microsoft|office|outlook|excel|word|teams|onedrive|defender|powershell|edge|xbox|surface|copilot|activation|product key)\b/i.test(q);
+  // Most reliable source for the kind of question goes first; each one is only used if it has a real answer.
+  const order=microsoft?[()=>fromMicrosoft(q),()=>fromSuperUser(q),()=>fromWikipedia(topic)]
+    :howTo?[()=>fromSuperUser(q),()=>fromMicrosoft(q),()=>fromWikipedia(topic)]
+    :[()=>fromWikipedia(topic),()=>fromSuperUser(q)];
+  for(const src of order){ try{ const ans=await src(); if(ans){ memo[key]=ans; const ks=Object.keys(memo); if(ks.length>150) delete memo[ks[0]]; store.set("tb_lookups2",memo); return ans; } }catch(_){ /* source down or blocked: try the next */ } }
+  return null;
+}
 function addMsg(who,text,cls){const d=document.createElement("div"); d.className="msg "+who+(cls?" "+cls:""); d.textContent=text; $("log").appendChild(d); $("log").scrollTop=$("log").scrollHeight; return d;}
-function setChips(list){$("chips").innerHTML=""; (list||[]).forEach(([label,send])=>{const b=document.createElement("button"); b.type="button"; b.className="chip"; b.textContent=label; b.onclick=()=>ask(send); $("chips").appendChild(b);});}
-async function ask(text){
+function setChips(list){$("chips").innerHTML=""; (list||[]).forEach(([label,send])=>{const b=document.createElement("button"); b.type="button"; b.className="chip"; b.textContent=label; b.onclick=()=>ask(send,label); $("chips").appendChild(b);});}
+async function ask(text,shown){
   text=String(text||"").trim(); if(!text) return;
   if(text==="__open_summary__"){location.hash="summary"; return;}
   if(text==="__stores__"){location.hash="stores"; return;}
   if(busy){queue.push(text); return;}
   busy=true; $("send").disabled=true;
-  addMsg("user",text); setChips([]);
+  addMsg("user",text.startsWith("__")&&shown?shown:text); setChips([]);
   const typing=addMsg("bot",jarvisReady&&py?"...":"Jarvis is starting up. The first time takes a few seconds while Python loads in your browser.","typing");
   try{
     await startJarvis();
@@ -147,13 +194,13 @@ async function ask(text){
     typing.remove(); const m=addMsg("bot",r.reply); setChips(r.chips); showMind(r);
     if(r.lookup){
       m.classList.add("typing");
-      let ans=null; try{ ans=await lookup(r.lookup); }catch(_){}
+      let ans=null; try{ ans=await lookup(r.lookup,r.lookup_q); }catch(_){}
       m.classList.remove("typing");
       if(ans){
         m.textContent=ans.title+"\n\n"+ans.text+"\n\n";
-        const a=document.createElement("a"); a.href=ans.url; a.target="_blank"; a.rel="noopener"; a.className="cite"; a.textContent="Source: Wikipedia, "+ans.title; m.appendChild(a);
+        const a=document.createElement("a"); a.href=ans.url; a.target="_blank"; a.rel="noopener"; a.className="cite"; a.textContent="Source: "+ans.source+(ans.source==="Wikipedia"?", "+ans.title:""); m.appendChild(a);
       }else{
-        m.textContent="I could not find a computer topic called \""+r.lookup+"\". I can plan a PC, compare prebuilt PCs and laptops, check if parts work together, explain parts, or help fix a problem. Could you say it another way?";
+        m.textContent="I could not find a trusted computer source for \""+r.lookup+"\", so I will not guess. If it is a computer question, try saying it another way. I can also plan a PC, compare prebuilt PCs and laptops, check parts, or help fix a problem.";
       }
       $("log").scrollTop=$("log").scrollHeight;
     }
@@ -161,6 +208,7 @@ async function ask(text){
     if(r.learned){ const L=store.get("tb_learned",[]); L.push(r.learned); store.set("tb_learned",L.slice(-200)); }
   }catch(err){
     typing.remove();
+    if(py){ addMsg("bot","Something went wrong showing that answer, so nothing was changed. Please try again or say it another way."); setChips([["Try again",text]]); return; }
     addMsg("bot","I could not start up. Jarvis needs an internet connection the first time to load Python. Check your connection and try again, or use the Parts Picker in the meantime.");
     setChips([["Try again",text]]);
   }finally{
@@ -188,13 +236,14 @@ function renderBuild(){
   const b=state.jb;
   if(!b){ $("buildView").innerHTML=`<div class="empty"><h3>No build yet</h3><p>Jarvis asks what the computer is for and your budget, then puts a full build here: every part, its real price and source, the reason it was picked, and every compatibility check.</p></div>`; return; }
   const ids=b.items.map(i=>i.id); const whys={}; b.items.forEach(i=>whys[i.id]=i.why);
-  const osId=state.os?(b.use==="business"?"os_pro":"os_home"):null;
+  const hasOS=ids.some(id=>P[id].cat==="os");
+  const osId=state.os&&!hasOS?(b.use==="business"?"os_pro":"os_home"):null;
   const fails=b.checks.filter(c=>c.status==="fail").length, warns=b.checks.filter(c=>c.status==="warn").length;
   const under=b.budget?b.budget-b.total:null;
   $("buildView").innerHTML=`<div class="ticket-top"><div><h3>${esc(b.title)}</h3><p>For ${esc(b.use_label)}.</p></div><span class="pill ${under==null?"note":under>=0?"good":"bad"}">${under==null?"No budget":under>=0?`${money(under)} under ${money(b.budget).replace(".00","")}`:`${money(-under)} over ${money(b.budget).replace(".00","")}`}</span></div>
     <ul class="rows">${ids.map(id=>rowHtml(id,whys[id])).join("")}${osId?rowHtml(osId,P[osId].spec+"."):""}</ul>
     <div class="totals">${totalsHtml(ids,osId)}</div>
-    <div class="opts"><h4>Options</h4><label><input type="checkbox" id="optOS" ${state.os?"checked":""}><span><b>Add Windows 11 ${b.use==="business"?"Pro ($199)":"Home ($139)"}</b><small>A new PC needs an operating system. Skip it if you already have a license.</small></span></label>
+    <div class="opts"><h4>Options</h4><label ${hasOS?"hidden":""}><input type="checkbox" id="optOS" ${state.os?"checked":""}><span><b>Add Windows 11 ${b.use==="business"?"Pro ($199)":"Home ($139)"}</b><small>A new PC needs an operating system. Skip it if you already have a license.</small></span></label>
     <div class="taxrow"><label for="taxIn">Sales tax %</label><input id="taxIn" type="number" min="0" max="15" step="0.001" value="${state.tax}"><small>Saved with your quote settings. The default is the Oklahoma City rate.</small></div></div>
     <div class="checks"><h4>Compatibility checks: ${fails?`${fails} problem${fails>1?"s":""}`:"all passed"}${warns?`, ${warns} heads-up`:""}</h4><ul>${b.checks.map(checkHtml).join("")}</ul></div>
     <div class="row" style="margin-top:14px"><a class="btn" href="#summary">Make a quote</a><a class="btn ghost" href="#check">Full check</a><button class="btn ghost" type="button" id="toPicker">Edit in Parts Picker</button><a class="btn ghost" href="#stores">Where to buy</a></div>`;
@@ -206,7 +255,7 @@ function renderBuild(){
 function mindEmpty(){return `<div class="empty"><h3>What Jarvis understood</h3><p>Send a message and this panel shows what Jarvis took from it: what you asked for, how sure it was, and details like your budget and what the PC is for. Jarvis runs right here in your browser and does not send your messages to any outside AI.</p></div>`;}
 const INTENT_LABEL={build:"Plan a PC",budget:"Set a budget",use:"What the PC is for",cheaper:"Make it cheaper",better:"Make it better",add:"Change the build",why:"Explain the picks",summary:"Show the summary",
   compat:"Check if parts work together",compat_ask:"Check parts",price:"Look up a price",info:"Explain a part",compare:"Compare two parts",where:"Where to buy",trouble:"Fix a computer problem",files:"Fix a file problem",
-  fixed:"Problem solved",notfixed:"Still broken",greet:"Say hi",thanks:"Say thanks",bye:"Say goodbye",identity:"Who is Jarvis",capability:"What Jarvis can do",reset:"Start over",advice:"Answer a question",prebuilt:"Pick a prebuilt PC",learn:"Explain a topic",laptop:"Pick a laptop",total:"Total cost",review:"Is this part good?",unknown:"Not sure",empty:"Nothing typed"};
+  fixed:"Problem solved",notfixed:"Still broken",greet:"Say hi",thanks:"Say thanks",bye:"Say goodbye",identity:"Who is Jarvis",capability:"What Jarvis can do",reset:"Start over",advice:"Answer a question",prebuilt:"Pick a prebuilt PC",learn:"Explain a topic",offtopic:"Not a computer topic",ack:"Okay",psu_size:"Size the power supply",slots:"Count drive slots",error:"Something went wrong",laptop:"Pick a laptop",total:"Total cost",review:"Is this part good?",unknown:"Not sure",empty:"Nothing typed"};
 const KEY_LABEL={use:"Used for",budget:"Budget",res:"Screen",wifi:"Wi-Fi",small:"Small case",quiet:"Quiet",ram_gb:"Memory (GB)",tb:"Storage (TB)",more_ram:"More memory",more_storage:"More storage",raid:"File mirror",monitors:"Monitors",no_gpu:"No graphics card",cpu_brand:"Processor brand",gpu_brand:"Graphics brand",cheapest:"Lowest cost",advice:"Topic"};
 const val=(k,v)=>k==="budget"?money(v).replace(".00",""):v===true?"Yes":String(v);
 function showMind(r){
@@ -291,8 +340,10 @@ function quoteData(){
   const c=state.current; if(!c||!c.ids.length) return null;
   const mk=1+(+biz.markup||0)/100;
   const ids=c.ids.filter(id=>!P[id].builtin);
-  const osId=state.os?(/business|office|files/i.test(c.useLabel||"")?"os_pro":"os_home"):null;
-  const lines=ids.concat(osId?[osId]:[]).map(id=>({id,cat:CATS[P[id].cat]||"Software",name:P[id].name,spec:P[id].spec,cost:P[id].price,sell:cents(P[id].price*mk)}));
+  const hasOS=c.ids.some(id=>P[id]&&P[id].cat==="os");
+  const osId=state.os&&!hasOS?(/business|office|files/i.test(c.useLabel||"")?"os_pro":"os_home"):null;
+  const ORDER=Object.keys(CATS);
+  const lines=ids.concat(osId?[osId]:[]).sort((a,b)=>ORDER.indexOf(P[a].cat)-ORDER.indexOf(P[b].cat)).map(id=>({id,cat:CATS[P[id].cat]||"Software",name:P[id].name,spec:P[id].spec,cost:P[id].price,sell:cents(P[id].price*mk)}));
   const parts=cents(lines.reduce((s,l)=>s+l.sell,0)), labor=cents(+biz.labor||0), tax=cents(parts*(+biz.tax||0)/100);
   const now=new Date(), ymd=now.toISOString().slice(0,10).replace(/-/g,"");
   let h=0; (c.ids.join(",")+"|"+cust.name).split("").forEach(ch=>h=(h*31+ch.charCodeAt(0))%997);
@@ -302,11 +353,15 @@ function quoteData(){
 }
 function renderSummary(){
   const q=quoteData();
-  ["qPrint","qCsv","qLink","smCopy","smEdit"].forEach(id=>$(id).disabled=!q);
+  const blocking=q?check(q.c.ids,false).filter(x=>x.status==="fail"):[];
+  // A quote with compatibility problems is a draft: it can be edited, not printed, exported, copied, or shared
+  ["qPrint","qCsv","qLink","smCopy"].forEach(id=>{ $(id).disabled=!q||blocking.length>0; $(id).title=blocking.length?"Fix the compatibility problems first":""; });
+  $("smEdit").disabled=!q;
   if(!q){ $("smBody").innerHTML=`<div class="empty"><h3>No build to quote yet</h3><p>Ask Jarvis for a build or pick parts yourself. The quote fills in here with your business details, labor, and tax.</p><div class="row" style="justify-content:center"><a class="btn" href="#jarvis">Ask Jarvis</a><a class="btn ghost" href="#picker">Open the parts picker</a></div></div>`; return; }
   const c=q.c, res=check(c.ids,false), bad=res.filter(x=>x.status==="fail");
   const contact=[biz.phone,biz.email,biz.web].filter(Boolean).map(esc).join("&ensp;");
-  $("smBody").innerHTML=`<article class="quote">
+  const budgetNote=c.budget?(()=>{const d=cents(q.total-c.budget); return d>0.005?`<div class="alert warnb"><b>Over the customer's budget.</b> This quote is ${money(q.total)}, which is ${money(d)} over their ${money(c.budget)} budget (parts, labor, and tax${q.lines.some(l=>P[l.id].cat==="os")?", Windows":""}${q.lines.some(l=>P[l.id].cat==="monitor")?", monitor":""}). Tell them before sending, or ask Jarvis for a cheaper build.</div>`:`<div class="alert good"><b>Within the customer's budget.</b> ${money(q.total)} of their ${money(c.budget)}, everything included.</div>`;})():"";
+  $("smBody").innerHTML=(bad.length?`<div class="alert bad q-blockmsg"><b>This quote cannot be sent yet: ${bad.length} compatibility problem${bad.length>1?"s":""}.</b><ul>${bad.map(x=>`<li>${esc(x.text)}</li>`).join("")}</ul>Printing, PDF, CSV, copying, and share links unlock once every problem is fixed. <a class="btn small" href="#check">Fix the problems</a></div>`:"")+`<article class="quote${bad.length?" is-draft":""}">${bad.length?`<p class="q-draft">Draft. Not a valid quote: this build has compatibility problems.</p>`:""}
     <div class="q-head"><div class="q-biz"><b>${esc(biz.name||"TechByte")}</b>${biz.addr?`<span>${esc(biz.addr)}</span>`:""}${contact?`<span>${contact}</span>`:""}</div>
       <div class="q-meta"><b>Quote ${q.no}</b>${q.date}<br>Good until ${q.until}</div></div>
     <div class="q-for"><div><span>Prepared for</span><br><b>${esc(cust.name||"Customer name")}</b>${cust.email||cust.phone?`<br>${[cust.email,cust.phone].filter(Boolean).map(esc).join("&ensp;")}`:""}</div><div><span>Build</span><br><b>${esc(c.title)}</b><br>For ${esc(c.useLabel)}</div></div>
@@ -318,7 +373,7 @@ function renderSummary(){
     <div class="q-notes">${cust.notes?`<div><h4>Notes</h4><p>${esc(cust.notes)}</p></div>`:""}${biz.terms?`<div><h4>Terms</h4><p>${esc(biz.terms)}</p></div>`:""}
       <p class="fine">Part prices from public retailer listings, checked ${esc(checkedLabel)}. ${bad.length?"":"All 14 compatibility checks passed."}</p></div>
   </article>
-  <div class="q-noprint q-ok">${bad.length?`<div class="alert bad"><b>${bad.length} compatibility problem${bad.length>1?"s":""}.</b> Fix ${bad.length>1?"them":"it"} before sending this quote. <a href="#check">See the fix</a></div>`:`<div class="alert good"><b>Ready to send.</b> Every part works together.${biz.markup?` Your parts cost is ${money(q.cost)}; margin on parts is ${money(cents(q.parts-q.cost))}.`:""}</div>`}
+  <div class="q-noprint q-ok">${budgetNote}${bad.length?"":`<div class="alert good"><b>Ready to send.</b> Every part works together.${biz.markup?` Your parts cost is ${money(q.cost)}; margin on parts is ${money(cents(q.parts-q.cost))}.`:""}</div>`}
   ${!biz.name?`<p class="fine">Add your business name and fees on the right. They are saved on this device for every quote.</p>`:""}</div>`;
 }
 function summaryPlain(){const q=quoteData(); if(!q) return "";
@@ -334,12 +389,13 @@ function quoteCSV(){const q=quoteData(); const cell=v=>{v=String(v); return /[",
   rows.push([],["Parts","","",q.parts.toFixed(2)],["Sales tax","","",q.tax.toFixed(2)],["Total","","",q.total.toFixed(2)]);
   return rows.map(r=>r.map(cell).join(",")).join("\r\n");}
 async function copyText(btn,txt,label){try{await navigator.clipboard.writeText(txt); btn.textContent="Copied";}catch(_){btn.textContent="Copy blocked here";} setTimeout(()=>{btn.textContent=label;},1800);}
-$("smCopy").onclick=()=>{if(state.current) copyText($("smCopy"),summaryPlain(),"Copy as text");};
+$("smCopy").onclick=()=>{if(state.current&&!quoteBlocked()) copyText($("smCopy"),summaryPlain(),"Copy as text");};
 $("smEdit").onclick=()=>{if(!state.current) return; pkFrom(state.current.ids); location.hash="picker";};
-$("qPrint").onclick=()=>window.print();
-$("qCsv").onclick=()=>{const q=quoteData(); if(!q) return; const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([quoteCSV()],{type:"text/csv"})); a.download=q.no+".csv"; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},500);};
+const quoteBlocked=()=>{const q=quoteData(); return !q||check(q.c.ids,false).some(x=>x.status==="fail");};
+$("qPrint").onclick=()=>{ if(!quoteBlocked()) window.print(); };
+$("qCsv").onclick=()=>{const q=quoteData(); if(!q||quoteBlocked()) return; const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([quoteCSV()],{type:"text/csv"})); a.download=q.no+".csv"; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},500);};
 // A share link carries only the part list, never the customer's details or your prices.
-$("qLink").onclick=()=>{if(!state.current) return; copyText($("qLink"),location.origin+location.pathname+"#q="+state.current.ids.join(","),"Copy share link");};
+$("qLink").onclick=()=>{if(!state.current||quoteBlocked()) return; copyText($("qLink"),location.origin+location.pathname+"#q="+state.current.ids.join(","),"Copy share link");};
 function openShared(){const m=location.hash.match(/^#q=([a-z0-9_,]+)$/i); if(!m) return false;
   const ids=m[1].split(",").filter(id=>P[id]); if(!ids.length) return false;
   pkFrom(ids); setCurrent("a shared link","Shared build","a shared build",ids,{},null); history.replaceState(null,"","#summary"); return true;}

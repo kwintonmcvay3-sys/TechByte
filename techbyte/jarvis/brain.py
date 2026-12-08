@@ -17,6 +17,45 @@ USE_CHIPS = [["Gaming", "gaming"], ["School", "school"], ["Office work", "office
 START_CHIPS = [["Build me a PC", "I need a new PC"], ["$500 PC", "build me a $500 pc for everyday use"], ["Gaming PC, $1,500", "gaming pc around $1500"],
                ["Is DDR4 OK with B650?", "can I use DDR4 with a B650 board?"], ["My PC won't turn on", "my pc won't turn on"], ["I deleted a file", "I deleted a file"]]
 AFTER_CHIPS = [["Make a quote", "__open_summary__"], ["Cheaper", "make it cheaper"], ["Step it up", "step it up"], ["Why these parts?", "why these parts?"], ["Add Wi-Fi", "add wifi"], ["Where to buy", "where can I buy these parts?"]]
+# Intents that change or describe the current build. Without a build they get a clear answer, never a crash.
+NEEDS_BUILD = {"cheaper", "better", "why", "summary", "total"}
+NO_BUILD_REPLY = {
+    "cheaper": "There is no build yet to make cheaper. Tell me what the PC is for and your budget, and I will plan the lowest cost one that works.",
+    "better": "There is no build yet to step up. Tell me what the PC is for and your budget, and I will plan one.",
+    "why": "I have not picked any parts yet. Tell me what the PC is for and your budget, and I will explain every pick.",
+    "summary": "There is no build to summarize yet. Tell me what the PC is for and your budget, and I will plan one.",
+    "total": "There is no build yet, so there is no total. Tell me what the PC is for and your budget.",
+    "add": "Let's plan the build first. What will the PC be used for, and what is your budget?",
+}
+NO_BUILD_CHIPS = [["Gaming PC, $1,200", "gaming pc around $1200"], ["School PC, $500", "build me a $500 pc for school"], ["Office PC, $700", "office pc around $700"], ["Small business PC", "pc for my small business around $1300"]]
+
+# Words that only come up when talking about computers. Learning is allowed only for wordings that contain one,
+# so an off-topic message (weather, sports) can never be saved as a computer request.
+DOMAIN_WORDS = set("""pc pcs computer computers laptop laptops desktop desktops notebook chromebook macbook build builds building rig setup tower
+part parts cpu cpus processor processors gpu gpus graphics card cards video ram memory ssd ssds hdd nvme m2 sata drive drives storage
+motherboard board mobo psu power supply watts wattage cooler cooling fan fans case cable cables hdmi displayport monitor monitors screen
+keyboard mouse wifi bluetooth ethernet router windows bios driver drivers boot booting usb port ports intel amd ryzen nvidia geforce rtx radeon
+arc core i3 i5 i7 i9 ddr4 ddr5 socket gaming fps 1080p 1440p 4k raid backup files file virus malware slow freezing overheating crash crashes
+upgrade upgrades prebuilt specs spec benchmark stream streaming editing render server nas ups printer software install reinstall""".split())
+OFF_TOPIC = re.compile(r"\b(weather|forecast|temperature outside|rain|snow|score|scores|who won|nfl|nba|mlb|super bowl|recipe|cook|dinner|lunch|movie|movies|song|lyrics|joke|jokes|news|president|election|horoscope|dating|girlfriend|boyfriend|homework|math problem|what time is it|time is it|stock price|bitcoin price)\b")
+
+
+def a_or_an(n):
+    """'an 850 watt', 'an 800 watt', 'a 650 watt': the article depends on how the number sounds."""
+    return "an" if str(n)[0] == "8" or str(n).startswith("11") or str(n).startswith("18") else "a"
+
+
+def on_topic(text, catalog=None):
+    """True when the text is about computers: it has a computer word or names a part from the list."""
+    words = set(re.findall(r"[a-z0-9]+", text.lower().replace(".", "")))
+    if words & DOMAIN_WORDS:
+        return True
+    return bool(catalog is not None and extract(text, catalog).get("parts"))
+
+
+TAX_RATE = 8.625  # Oklahoma City sales tax, the same default the quote screen uses
+BUDGET_EXTRAS = ("with_os", "with_monitor", "with_tax")
+
 QUESTION = re.compile(r"(\?|^\s*(what|whats|what's|how|why|when|which|is|are|should|does|do|can|explain|tell me|difference|meaning of|define)\b|\b(vs|versus|difference|mean|means|explain|worth it|do i need)\b)")
 LOOKUP_STRIP = re.compile(r"^\s*(hey |ok |so )?(jarvis[, ]+)?(can you |could you |please )?(tell me |explain |define |describe )?(what|whats|what's|who|whos|who's|how|why|where)?\s*(is|are|was|were|does|do|did)?\s*(a|an|the)?\s*(meaning of|definition of)?\s*")
 
@@ -113,6 +152,9 @@ class Jarvis:
         self.turn = 0
         self.last_score = None
         self.last_unknown = None
+        self.pending_learn = None
+        if not hasattr(self, "errors"):
+            self.errors = []
         if not hasattr(self, "learned"):
             self.learned = []
 
@@ -128,24 +170,52 @@ class Jarvis:
         text = (text or "").strip()
         if not text:
             return self._out("Go ahead, I am listening. Tell me what the computer is for, or what is going wrong.", START_CHIPS, "empty", 1.0, {})
+        if text in ("__learn_yes__", "__learn_no__"):
+            pend, self.pending_learn, self.last_unknown = getattr(self, "pending_learn", None), None, None
+            if text == "__learn_yes__" and pend and self.learn(*pend):
+                out = self._out("Got it. Next time, \"{}\" will mean {}.".format(pend[0], LABELS[pend[1]]), AFTER_CHIPS if self.build else START_CHIPS, "learn_confirm", 1.0, {})
+                out["learned"] = pend
+                return out
+            return self._out("Okay, I will not save that.", AFTER_CHIPS if self.build else START_CHIPS, "learn_confirm", 1.0, {})
         ents = extract(text, self.cat)
         intent, conf, known = self.nb.predict(text)
         intent = self._route(text, intent, conf, known, ents)
-        handler = getattr(self, "_do_" + intent, self._do_unknown)
-        reply, chips = handler(text, ents)
+        if intent in NEEDS_BUILD and not self.build:
+            reply, chips = NO_BUILD_REPLY.get(intent, NO_BUILD_REPLY["add"]), NO_BUILD_CHIPS
+            if intent == "add":
+                self._remember_needs(ents)
+        else:
+            handler = getattr(self, "_do_" + intent, self._do_unknown)
+            try:
+                reply, chips = handler(text, ents)
+            except Exception as err:  # a bug must never take Jarvis down: answer safely and report it
+                self.errors.append("{}: {}: {}".format(intent, type(err).__name__, err))
+                intent = "error"
+                reply, chips = ("Something went wrong on my side with that one, so I did not change anything. Could you try it another way? You can also tap one of these.", AFTER_CHIPS if self.build else START_CHIPS)
+        # Learning: when a message was not understood and the next one was, ASK whether they meant the same thing.
+        # Nothing is saved unless the user taps "Yes, remember that". Off-topic wordings are never offered (see on_topic).
+        self.pending_learn = None
+        if (self.last_unknown and intent in LABELS and intent in self.nb.counts and self.last_unknown.lower() != text.lower()
+                and on_topic(self.last_unknown, self.cat) and not OFF_TOPIC.search(self.last_unknown.lower())):
+            self.pending_learn = [self.last_unknown, intent]
+            reply += "\n\nEarlier you said \"{}\". Did that mean the same thing ({})?".format(self.last_unknown, LABELS[intent])
+            chips = [["Yes, remember that", "__learn_yes__"], ["No, it meant something else", "__learn_no__"]] + list(chips)[:4]
         learned = None
-        # Learning: if the last message was not understood and this one was, remember that the old wording means this intent.
-        if self.last_unknown and intent in LABELS and intent in self.nb.counts and self.last_unknown.lower() != text.lower():
-            if self.learn(self.last_unknown, intent):
-                learned = [self.last_unknown, intent]
-                reply += "\n\n(I learned something: next time, \"{}\" will mean {}.)".format(self.last_unknown, LABELS[intent])
         self.last_unknown = text if intent == "unknown" else None
         out = self._out(reply, chips, intent, conf, ents)
         out["learned"] = learned
         return out
 
+    def _remember_needs(self, ents):
+        for k in ("use", "budget", "wifi", "small", "quiet", "ram_gb", "tb", "res", "raid", "cpu_brand", "gpu_brand", "no_gpu"):
+            if ents.get(k):
+                self.needs[k] = ents[k]
+
     def learn(self, text, label):
-        """Teach Jarvis that a wording means an intent. The website saves these and replays them on the next visit."""
+        """Teach Jarvis that a wording means an intent. The website saves these and replays them on the next visit.
+        Refuses off-topic text, so old bad entries saved by an earlier version are dropped on replay."""
+        if label not in LABELS or not on_topic(text, self.cat) or OFF_TOPIC.search(text.lower()):
+            return False
         ok = self.nb.learn(text, label)
         if ok:
             self.learned.append([text, label])
@@ -160,6 +230,11 @@ class Jarvis:
             return "greet"
         if re.fullmatch(r"\s*(thanks|thank you|thx|ty)( jarvis| so much)?[!. ]*", low):
             return "thanks"
+        if re.fullmatch(r"\s*(ok|okay|k|yes|yeah|yep|sure|cool|nice|great|got it|sounds good|alright|no|nope|nah)[!. ]*", low):
+            return "ack"
+        # Clearly off-topic (weather, sports, news) with no computer word: say so, never guess a build from it
+        if OFF_TOPIC.search(low) and not on_topic(text, self.cat):
+            return "offtopic"
         m = re.fullmatch(r"\s*\$?\s*(\d{3,5}|\d{1,2}(?:\.\d)?k)\s*(dollars|bucks|usd)?[!. ]*", low)
         if m:
             v = m.group(1)
@@ -176,13 +251,20 @@ class Jarvis:
             return "cheaper"
         if self.build and re.search(r"\b(better|upgrade|more powerful|faster|beef(ier)? (it )?up|stronger|step it up|best you can)\b", low) and not parts and not ents.get("budget"):
             return "better"
-        if self.build and re.search(r"\b(total|how much (is|does|will) (it|this|that|the build|the pc|everything)( all)?( cost| come to)?)\b", low) and not parts:
+        if re.search(r"\b(total|how much (is|does|will) (it|this|that|the build|the pc|everything)( all)?( cost| come to)?)\b", low) and not parts and not ents.get("budget"):
             return "total"
         if re.search(r"\b(cheapest|lowest (cost|price)|as cheap as (possible|you can)|least expensive|bare minimum|tight budget)\b", low) and not ents.get("budget"):
             ents["cheapest"] = True
             return "build"
         if len(parts) == 1 and re.search(r"\b(good|worth|fast|decent|ok|okay|any good|bad)\b", low) and not ents.get("budget"):
             return "review"
+        if re.search(r"\b(psu|power supply|power supplies|watts?|wattage|\d{3,4}\s?w)\b", low) and re.search(r"\b(what|which|how (big|many|much)|need|enough|size|should)\b", low) \
+                and not [p for p in parts if self.cat.get(p)["cat"] == "psu"] and (any(self.cat.get(p)["cat"] == "gpu" for p in parts) or self.build):
+            return "psu_size"
+        if ents.get("m2_count") and (any(self.cat.get(p)["cat"] == "board" for p in parts) or self.build):
+            return "slots"
+        if any(ents.get(k) for k in BUDGET_EXTRAS) and (self.build or ents.get("budget") or ents.get("use")):
+            return "add" if self.build else "build"
         for pat, key in ADVICE:
             if re.search(pat, low) and not (key in ("amd_intel", "nvidia_amd") and len(parts) >= 2) and not (key == "windows" and intent in ("trouble", "files")):
                 ents["advice"] = key
@@ -224,7 +306,7 @@ class Jarvis:
                 if keep:
                     self.needs["budget"] = keep
             return "build"
-        need_keys = ("wifi", "small", "quiet", "ram_gb", "more_ram", "tb", "more_storage", "res", "cpu_brand", "gpu_brand", "no_gpu", "raid")
+        need_keys = ("wifi", "small", "quiet", "ram_gb", "more_ram", "tb", "more_storage", "res", "cpu_brand", "gpu_brand", "no_gpu", "raid") + BUDGET_EXTRAS
         if self.build and any(k in ents for k in need_keys) and intent not in ("trouble", "files"):
             return "add"
         if ents.get("budget") or ents.get("use"):
@@ -238,6 +320,8 @@ class Jarvis:
             hits = self.kb.search(text)
             if hits and hits[0][0] > 0.45:
                 return "files" if hits[0][1]["type"] == "files" else "trouble"
+            if OFF_TOPIC.search(low) and not on_topic(text, self.cat):
+                return "offtopic"
             return "unknown"
         return intent
 
@@ -248,7 +332,8 @@ class Jarvis:
             b["checks"] = compat.check(self.cat, [i["id"] for i in self.build["items"]], needs=self.needs)
         shown = {k: v for k, v in ents.items() if k != "uses" and v}
         lk, self.lookup = getattr(self, "lookup", None), None
-        return {"reply": reply, "chips": chips, "build": b, "lookup": lk, "intent": intent, "confidence": round(conf, 2), "entities": shown,
+        lq, self.lookup_q = getattr(self, "lookup_q", None), None
+        return {"reply": reply, "chips": chips, "build": b, "lookup": lk, "lookup_q": lq, "learned": None, "intent": intent, "confidence": round(conf, 2), "entities": shown,
                 "needs": {k: v for k, v in self.needs.items() if v}}
 
     # ---------- small talk ----------
@@ -276,11 +361,21 @@ class Jarvis:
         chips = [["Find stores near me", "__stores__"]] + (AFTER_CHIPS[:4] if self.build else START_CHIPS[:3])
         return ("You can buy every part online from Newegg, Amazon, or B&H, and Best Buy carries common parts for same-day pickup. Tap \"Find stores near me\" and I will show computer stores on a map near you, plus a buy link for each part in your build.", chips)
 
+    def _do_ack(self, text, e):
+        if self.build:
+            return ("Okay. Want to change anything, see the quote, or find where to buy the parts?", AFTER_CHIPS)
+        return ("Okay. What would you like to do? I can plan a PC, check parts, or help fix a problem.", START_CHIPS)
+
+    def _do_offtopic(self, text, e):
+        return ("That is outside what I do. I am TechByte's computer assistant, so I stick to computers: planning a PC, prebuilt PCs and laptops, checking parts, explaining parts, and fixing computer problems. What can I help you with on that side?", START_CHIPS)
+
     def _do_unknown(self, text, e):
+        if OFF_TOPIC.search(text.lower()) and not on_topic(text, self.cat):
+            return self._do_offtopic(text, e)
         topic = lookup_topic(text)
         if topic:
-            self.lookup = topic
-            return ("That one is not in my notes yet. Let me look it up for you.", START_CHIPS)
+            self.lookup, self.lookup_q = topic, text
+            return ("That one is not in my notes yet. Let me check trusted sources.", START_CHIPS)
         return ("I did not quite catch that. Could you say it another way, or tap one of these? I learn from how you rephrase it. I can plan a PC, compare prebuilt PCs and laptops, check if parts work together, explain parts, or help fix a problem.", START_CHIPS)
 
     def _do_advice(self, text, e):
@@ -288,13 +383,70 @@ class Jarvis:
         chips = AFTER_CHIPS if self.build else START_CHIPS
         if key == "watts":
             if self.build:
-                by = compat.by_cat(self.cat, self._ids())
-                need = compat.power_need(by)
-                psu = by.get("psu")
-                return ("Your build uses about {}W at full load. With a safe 30 percent extra, you want at least {}W, and the {} in your build gives {}W.".format(
-                    need, compat._round50(need * compat.HEADROOM), psu["name"], psu["watts"]), chips)
-            return ("Add up the processor and graphics card watts, add about 75W for everything else, then get a power supply about 30 percent bigger. Most office and school PCs need 450 to 550W, most gaming PCs 650 to 850W. Plan a build with me and I will size it exactly.", chips)
+                return self._do_psu_size(text, e)
+            return ("Size it two ways and use the bigger number: the graphics card maker's minimum for the whole PC (for example, Nvidia says 850W for an RTX 5080), and the processor plus graphics card watts plus about 75W, with 30 percent extra on top. Most office and school PCs need 450 to 550W, most gaming PCs 650 to 850W. Name your graphics card and I will give you the exact number.", chips)
         return (ADVICE_TEXT[key], chips)
+
+    def _psu_for(self, by):
+        """Cheapest power supply that meets the one wattage rule and has the cables the graphics card needs."""
+        req = compat.psu_required(by)[0]
+        gpu = by.get("gpu")
+        fits = sorted((p["price"], pid) for pid, p in self.cat.of("psu") if p["watts"] >= req and (
+            not gpu or gpu.get("builtin") or (p.get("pin16") if gpu.get("pin16") else p["pins8"] >= gpu["pins8"])))
+        return fits[0][1] if fits else None
+
+    def _do_psu_size(self, text, e):
+        """How big a power supply? Uses compat.psu_required, the same rule as every check and the planner."""
+        chips = AFTER_CHIPS if self.build else START_CHIPS
+        named = [p for p in e.get("parts", []) if self.cat.get(p)["cat"] in ("gpu", "cpu")]
+        base = self._ids() if self.build else []
+        ids = [i for i in base if self.cat.get(i)["cat"] not in [self.cat.get(p)["cat"] for p in named]] + named
+        by = compat.by_cat(self.cat, ids)
+        if not by.get("gpu") and not by.get("cpu"):
+            return self._do_advice(text, dict(e, advice="watts")) if not self.build else ("Tell me the graphics card and I will size the power supply.", chips)
+        req, draw, maker = compat.psu_required(by)
+        cpu_note = "" if by.get("cpu") else " I assumed a typical processor of about {} watts.".format(compat.TYPICAL_CPU_WATTS)
+        asked = re.search(r"\b(\d{3,4})\s?(?:w|watts?)\b", text.lower())
+        if asked and 300 <= int(asked.group(1)) <= 2000:
+            w = int(asked.group(1))
+            verdict = "Yes, {} watts is enough.".format(w) if w >= req else "No, {} watts is not enough.".format(w)
+            msg = "{} This needs at least {} {} watt power supply. {}.{}".format(verdict, a_or_an(req), req, _cap(compat.psu_reason(by)), cpu_note)
+        else:
+            msg = "Get at least {} {} watt power supply. {}.{}".format(a_or_an(req), req, _cap(compat.psu_reason(by)), cpu_note)
+        if maker and maker < req:
+            msg += " That is more than the maker's {} watt minimum because of the rest of the parts.".format(maker)
+        gpu = by.get("gpu")
+        if gpu and not gpu.get("builtin"):
+            msg += " The card needs {}.".format("one 16-pin (12V-2x6) cable, so an ATX 3.1 supply with that cable built in is best" if gpu.get("pin16") else "{} 8-pin PCIe cable{}".format(compat.num(gpu["pins8"]), "s" if gpu["pins8"] > 1 else ""))
+        alt = self._psu_for(by)
+        if alt:
+            p = self.cat.get(alt)
+            msg += "\n\nFrom our parts list: {} ({}).".format(p["name"], self._m(p["price"]))
+        cur = by.get("psu")
+        if cur:
+            msg += " Your build's {} {}.".format(cur["name"], "is big enough" if cur["watts"] >= req else "is too small, so swap it")
+        return (msg, chips)
+
+    def _do_slots(self, text, e):
+        """Can this board hold N M.2 (NVMe) drives? Counts slots from the board's spec, never guesses."""
+        n = e["m2_count"]
+        boards = [p for p in e.get("parts", []) if self.cat.get(p)["cat"] == "board"]
+        bid = boards[0] if boards else next((i for i in self._ids() if self.cat.get(i)["cat"] == "board"), None)
+        b = self.cat.get(bid)
+        chips = AFTER_CHIPS if self.build else START_CHIPS
+        if n <= b["m2"]:
+            return ("Yes. The {} has {} M.2 slot{}, so {} NVMe drive{} fit.".format(b["name"], compat.num(b["m2"]), "s" if b["m2"] > 1 else "", compat.num(n), "s" if n > 1 else ""), chips)
+        bigger = sorted((p["price"], pid) for pid, p in self.cat.of("board") if p["socket"] == b["socket"] and p["m2"] >= n and set(p["mem"]) & set(b["mem"]))
+        msg = "No. The {} has only {} M.2 slot{}, so {} NVMe drives will not fit.".format(b["name"], compat.num(b["m2"]), "s" if b["m2"] != 1 else "", compat.num(n))
+        opts = []
+        if bigger:
+            p = self.cat.get(bigger[0][1])
+            opts.append("use a board with {} M.2 slots, like the {} ({}), which takes the same processors".format(compat.num(p["m2"]), p["name"], self._m(p["price"])))
+        if b.get("sata"):
+            opts.append("put the extra drive on one of its {} SATA ports as a 2.5 inch SATA SSD or a hard drive".format(compat.num(b["sata"])))
+        opts.append("use one larger NVMe drive instead of two")
+        msg += " You can " + ", or ".join(opts) + "."
+        return (msg, chips)
 
     # ---------- prebuilt PCs and laptops ----------
     def _tier(self, budget, use):
@@ -311,8 +463,11 @@ class Jarvis:
         self._apply({k: v for k, v in e.items() if k in ("use", "budget")})
         n, mk = self.needs, self.cat.market
         use, budget = n.get("use") or "gaming", n.get("budget")
+        assumed = not n.get("use")
+        if assumed and budget:
+            n["use"] = use  # the comparison build below needs a use; say that gaming was assumed
         label = planner.USES[use]["label"]
-        msg = "Yes, you can buy a PC that comes already built. " + mk.get("note", "")
+        msg = ("I assumed this is for gaming; tell me if it is for something else. " if assumed else "") + "Yes, you can buy a PC that comes already built. " + mk.get("note", "")
         chips = [["Find stores near me", "__stores__"], ["Show me laptops", "i want a laptop"]]
         if use in ("gaming", "streaming", "creator", "ai"):
             picks = sorted(mk.get("prebuilts", []), key=lambda x: x["price"])
@@ -387,7 +542,7 @@ class Jarvis:
     # ---------- building ----------
     def _apply(self, e):
         changed = False
-        for k in ("use", "budget", "res", "wifi", "small", "quiet", "ram_gb", "tb", "raid", "cpu_brand", "gpu_brand", "no_gpu"):
+        for k in ("use", "budget", "res", "wifi", "small", "quiet", "ram_gb", "tb", "raid", "cpu_brand", "gpu_brand", "no_gpu") + BUDGET_EXTRAS:
             if k in e and self.needs.get(k) != e[k]:
                 self.needs[k] = e[k]
                 changed = True
@@ -407,7 +562,7 @@ class Jarvis:
                 return ("Got it, {} to spend. What will you mostly use this computer for?".format(self._m(n["budget"]).replace(".00", "")), USE_CHIPS)
             return (self._pick(["Happy to build you a PC. First, what will you mostly use it for?",
                                 "Let's build it. What will this computer mostly be used for?"]), USE_CHIPS)
-        label = planner.USES[n["use"]]["label"]
+        label = planner.USES[n.get("use") or "everyday"]["label"]
         if e.get("cheapest") or n.get("cheapest"):
             n.pop("cheapest", None)
             low = planner.cheapest_possible(self.cat, n)
@@ -424,9 +579,67 @@ class Jarvis:
         base = max(500, int(round(low / 50.0)) * 50)
         return [base, base + 300, base + 800]
 
+    def _extras(self):
+        """Windows and a monitor, when the budget has to cover them."""
+        n, out = self.needs, []
+        if n.get("with_os"):
+            out.append("os_pro" if n.get("use") == "business" else "os_home")
+        if n.get("with_monitor"):
+            out.append("mon_dell24" if n.get("use") in ("gaming", "streaming") else "mon_acer24")
+        return out
+
     def _present(self, text=""):
+        """Plans the build and says exactly what the budget covers. If the budget must also pay for Windows, a monitor,
+        or sales tax, those come out first and the parts get what is left. Any shortfall is stated before quoting."""
         n = self.needs
-        label = planner.USES[n["use"]]["label"]
+        asked = n["budget"]
+        extras = self._extras()
+        ex_cost = sum(self.cat.get(i)["price"] for i in extras)
+        rate = TAX_RATE / 100
+        taxed = bool(n.get("with_tax"))
+        parts_budget = round((asked / (1 + rate) if taxed else asked) - ex_cost, 2)
+        covers = [self.cat.get(i)["name"] + " (" + self._m(self.cat.get(i)["price"]) + ")" for i in extras] + (["{}% sales tax".format(TAX_RATE)] if taxed else [])
+        and_list = lambda xs: xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+        A = self._m(asked).replace(".00", "")
+        if not extras and not taxed:
+            msg, chips = self._present_parts(text)
+            if self.build:
+                t = self.build["total"]
+                with_tax = round(t * (1 + rate), 2)
+                msg += "\n\nWhat your {} covers: the parts only. With {}% sales tax the parts come to {}{}. Windows (from $139) and a monitor are extra. Say \"include Windows and a monitor\" or \"including tax\" and I will fit them into the {}.".format(
+                    A, TAX_RATE, self._m(with_tax), ", which is {} over".format(self._m(with_tax - asked)) if with_tax > asked else "", A)
+            return msg, chips
+        cheapest = planner.cheapest_possible(self.cat, n)
+        low = cheapest[1] if cheapest and cheapest[1] else None
+        if low is None or parts_budget < low:
+            need = round(((low or 0) + ex_cost) * (1 + rate if taxed else 1), 2)
+            if low is not None:
+                self._set_build(cheapest[0] + extras, "Lowest cost build with " + and_list([c.split(" (")[0] for c in covers]), asked)
+            return ("Straight answer: {} cannot cover all of this. After {} you would have {} left for the PC parts, but the lowest cost PC for {} that passes every check is {}. Everything together comes to at least {}, which is {} short.\n\nI put that lowest cost version on the sheet so you can see it. You could raise the budget, skip the monitor for now, or use a Windows license you already have.".format(
+                A, and_list(covers), self._m(max(parts_budget, 0)), planner.USES[n.get("use") or "everyday"]["label"], self._m(low or 0), self._m(need), self._m(need - asked)), AFTER_CHIPS)
+        n["budget"] = parts_budget
+        try:
+            msg, chips = self._present_parts(text)
+        finally:
+            n["budget"] = asked
+        b = self.build
+        ids = [i["id"] for i in b["items"] if self.cat.get(i["id"])["cat"] not in ("os", "monitor")] + extras
+        self._set_build(ids, b["title"], asked)
+        parts_total = sum(self.cat.get(i)["price"] for i in ids if self.cat.get(i)["cat"] not in ("os", "monitor"))
+        sub = parts_total + ex_cost
+        grand = round(sub * (1 + rate), 2) if taxed else sub
+        head = "Your {} has to cover {}, which leaves {} for the PC parts.\n\n".format(A, and_list(covers), self._m(parts_budget))
+        tail = "\n\nEverything together: parts {}{}{} = {}, {}.".format(
+            self._m(parts_total), "".join(" + " + self.cat.get(i)["name"].split(" 24")[0] + " " + self._m(self.cat.get(i)["price"]) for i in extras),
+            " + tax {}".format(self._m(grand - sub)) if taxed else "", self._m(grand),
+            "within your {}".format(A) if grand <= asked + 0.005 else "{} over your {}".format(self._m(grand - asked), A))
+        if not taxed:
+            tail += " Sales tax ({}%) adds about {}.".format(TAX_RATE, self._m(round(sub * rate, 2)))
+        return head + msg + tail, chips
+
+    def _present_parts(self, text=""):
+        n = self.needs
+        label = planner.USES[n.get("use") or "everyday"]["label"]
         ids, total, s = planner.plan(self.cat, n, n["budget"])
         if ids is None:
             if total is None:
@@ -437,7 +650,7 @@ class Jarvis:
                 if ids:
                     asked = n["budget"]
                     n["budget"] = total2
-                    msg, chips = self._present(text)
+                    msg, chips = self._present_parts(text)
                     n["budget"] = asked
                     self.build["budget"] = asked
                     B, A = self._m(total2).replace(".00", ""), self._m(asked).replace(".00", "")
@@ -471,7 +684,7 @@ class Jarvis:
 
     def _title(self, ids):
         by = compat.by_cat(self.cat, ids)
-        use = self.needs["use"]
+        use = self.needs.get("use") or "everyday"
         gpu = by["gpu"]
         names = {"gaming": "Gaming PC", "streaming": "Streaming PC", "creator": "Creator PC", "coding": "Developer PC", "ai": "AI Workstation",
                  "business": "Business PC", "school": "School PC", "home": "Family PC", "office": "Office PC", "everyday": "Everyday PC"}
@@ -482,7 +695,7 @@ class Jarvis:
     def _headline(self, ids):
         by = compat.by_cat(self.cat, ids)
         cpu, gpu, ram = by["cpu"], by["gpu"], by["ram"]
-        use = self.needs["use"]
+        use = self.needs.get("use") or "everyday"
         if use in ("gaming", "streaming"):
             return "Most of the money goes to the {} because the graphics card matters most for games. The {} keeps up with it, and {}GB of memory is enough for today's games.".format(gpu["name"], cpu["name"], ram["gb"])
         if use in ("creator", "coding", "ai"):
@@ -525,16 +738,19 @@ class Jarvis:
         if e.get("more_storage"):
             cur = compat.by_cat(self.cat, self._ids())["ssd"]["tb"]
             e["tb"] = 2 if cur < 2 else 4
-        names = {"wifi": "Wi-Fi", "small": "a smaller case", "quiet": "quieter parts", "ram_gb": "{}GB of memory", "tb": "{}TB of storage", "raid": "a mirrored file backup drive",
+        names = {"with_os": "Windows", "with_monitor": "a monitor", "with_tax": "sales tax", "wifi": "Wi-Fi", "small": "a smaller case", "quiet": "quieter parts", "ram_gb": "{}GB of memory", "tb": "{}TB of storage", "raid": "a mirrored file backup drive",
                  "res": "{} gaming", "cpu_brand": "an {} processor", "gpu_brand": "an {} graphics card", "no_gpu": "built-in graphics only"}
         said = [v.format(e[k]) if "{}" in v else v for k, v in names.items() if e.get(k)]
         self._apply(e)
         if not self.needs.get("budget"):
             self.needs["budget"] = self.build["total"]
-        ids, t, s = planner.plan(self.cat, self.needs, self.needs["budget"])
-        if ids is None and t:
-            self.needs["budget"] = t
+        if not any(e.get(k) for k in BUDGET_EXTRAS):  # Windows, monitor, and tax must fit the budget the user gave, never raise it
+            ids, t, s = planner.plan(self.cat, self.needs, self.needs["budget"])
+            if ids is None and t:
+                self.needs["budget"] = t
         msg, chips = self._present()
+        if msg.startswith("Straight answer"):
+            return ("With {} included: ".format(" and ".join(said)) + msg[len("Straight answer: "):], chips)
         return (("Done, I added {}. ".format(" and ".join(said)) if said else "Done, I updated the build. ") + msg, chips)
 
     def _do_why(self, text, e):
@@ -563,12 +779,6 @@ class Jarvis:
         combined = [i for i in base if self.cat.get(i)["cat"] not in req_cats] + req
         res = compat.check(self.cat, combined, partial=True, needs=self.needs)
         by = compat.by_cat(self.cat, combined)
-        if by.get("psu") and by.get("gpu") and not by["gpu"].get("builtin") and not by.get("cpu"):
-            need = by["gpu"]["watts"] + 120 + compat.BASE_WATTS
-            if by["psu"]["watts"] < need * compat.HEADROOM:
-                res = [r for r in res if r["key"] != "watts"]
-                res.append({"key": "watts", "label": "Power supply is strong enough", "cats": ["psu", "gpu"], "status": "fail",
-                            "text": "With a typical processor (about 120 watts), the parts use up to about {} watts. The {} watt supply is too small, so the PC could shut off in a game. Use at least {} watts.".format(need, by["psu"]["watts"], compat._round50(need * compat.HEADROOM))})
         mine = [r for r in res if any(c in req_cats for c in r["cats"])]
         fails = [r for r in mine if r["status"] == "fail"]
         names = " and ".join(self.cat.get(p)["name"] for p in req)
@@ -588,10 +798,8 @@ class Jarvis:
                     if c in seen or len(offers) >= 2:
                         continue
                     alt = "cool_pa120se" if c == "cooler" else compat.suggest_fix(self.cat, combined, f, c)
-                    if c == "psu" and f["key"] == "watts" and not by.get("cpu"):
-                        need = by["gpu"]["watts"] + 120 + compat.BASE_WATTS
-                        fits = sorted((p["price"], pid) for pid, p in self.cat.of("psu") if p["watts"] >= need * compat.HEADROOM and (p.get("pin16") or not by["gpu"].get("pin16")) and p["pins8"] >= by["gpu"]["pins8"])
-                        alt = fits[0][1] if fits else alt
+                    if c == "psu" and f["key"] in ("watts", "connector"):
+                        alt = self._psu_for(by) or alt
                     if not alt:
                         continue
                     seen.add(c)
@@ -629,6 +837,10 @@ class Jarvis:
         return ("Which parts should I check? Name them, like \"Ryzen 5 9600X with a B650 board\" or \"RTX 5070 with a 650W power supply\".", START_CHIPS)
 
     def _do_price(self, text, e):
+        if not e.get("parts"):
+            if self.build:
+                return self._do_total(text, e)
+            return ("Which part? Name it, like \"price of the RTX 5070\", or tell me what the PC is for and your budget and I will price a whole build.", NO_BUILD_CHIPS)
         lines = [self.cat.price_line(p) for p in e["parts"]]
         return ("\n".join(lines) + "\n\nPrices this year change week to week, so use the price link on each part to check today's number.", AFTER_CHIPS if self.build else START_CHIPS)
 

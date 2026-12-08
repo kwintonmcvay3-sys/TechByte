@@ -62,13 +62,19 @@ def main(path):
         json.dump(db, f, indent=1, ensure_ascii=False)
         f.write("\n")
     subprocess.run([sys.executable, os.path.join(HERE, "build_web.py")], check=True, cwd=ROOT)
-    tests = subprocess.run([sys.executable, os.path.join(ROOT, "tests", "test_jarvis.py")], cwd=ROOT, capture_output=True, text=True)
+    # New prices change which parts the planner picks, so run the conversation, rule, and parity tests before saving.
+    code, out = 0, []
+    for t in ("test_jarvis.py", "test_rules.py", "test_parity.py"):
+        r = subprocess.run([sys.executable, os.path.join(ROOT, "tests", t)], cwd=ROOT, capture_output=True, text=True)
+        code = code or r.returncode
+        out.append(("ok   " if r.returncode == 0 else "FAIL ") + t + ": " + ((r.stdout.strip().splitlines() or [r.stderr[-300:]])[-1]))
+    tests = type("T", (), {"stdout": "\n".join(out), "stderr": "", "returncode": code})
     print("Prices changed: {}".format(len(changed)))
     for pid, old, new in changed:
         print("  {}: {} -> {}".format(pid, old, new))
     for pid, why in skipped:
         print("  skipped {}: {}".format(pid, why))
-    print(tests.stdout.strip().splitlines()[-1] if tests.stdout.strip() else tests.stderr[-500:])
+    print(tests.stdout)
     return tests.returncode
 
 

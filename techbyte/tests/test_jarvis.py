@@ -124,8 +124,66 @@ def t_compare():
 
 
 def t_stays_on_topic():
-    r = J.respond("what's the weather like")
-    assert r["intent"] == "unknown"
+    for q in ["what's the weather like", "who won the game last night", "tell me a joke"]:
+        J.reset()
+        r = J.respond(q)
+        assert r["intent"] == "offtopic" and r["lookup"] is None and r["build"] is None, (q, r["intent"])
+
+
+# ---------- Advisor's report, Dec 8 2026: each bug gets a test so it cannot come back ----------
+def t_bug1_build_commands_before_a_build_do_not_crash():
+    for q in ["make it cheaper", "show the build summary", "step it up", "why these parts?", "how much is it total", "add wifi", "summary"]:
+        J.reset()
+        r = J.respond(q)
+        assert J.errors == [] and r["intent"] != "error" and r["reply"].strip(), (q, J.errors, r["reply"])
+        assert r["build"] is None, q
+
+
+def t_bug2_rtx_5080_needs_850_watts_everywhere():
+    r = J.respond("what power supply do i need for a 5080")
+    assert "850 watt" in r["reply"] and "700" not in r["reply"], r["reply"]
+    J.reset()
+    r = J.respond("is a 650w psu enough for an rtx 5080")
+    assert r["reply"].startswith("No") and "850" in r["reply"], r["reply"]
+    assert "650" not in r["reply"].split("Here is what does work")[-1].split("Instead of")[-1].split("use the")[-1][:40], r["reply"]
+    J.reset()
+    J.respond("4k gaming pc for $3500")
+    by = compat.by_cat(J.cat, ids())
+    if by["gpu"]["id"] if "id" in by["gpu"] else False:
+        pass
+    assert by["psu"]["watts"] >= compat.psu_required(by)[0]
+
+
+def t_bug3_two_nvme_drives_on_a_one_slot_board():
+    r = J.respond("can i use two nvme drives on the h610m")
+    assert r["reply"].startswith("No") and "one M.2 slot" in r["reply"], r["reply"]
+    J.reset()
+    r = J.respond("can i run two m.2 ssds on the b850")
+    assert r["reply"].startswith("Yes"), r["reply"]
+
+
+def t_bug4_off_topic_is_never_learned():
+    J.respond("whats the weather")
+    r = J.respond("I need a new PC")
+    assert r["learned"] is None, r["learned"]
+    J.reset()
+    r = J.respond("whats the weather")
+    assert r["intent"] == "offtopic", r["intent"]
+    assert J.learn("whats the weather", "build") is False and J.learn("who won the game", "trouble") is False
+
+
+def t_prebuilt_after_a_bare_budget():
+    # found by tests/test_robust.py: a budget with no use, then a prebuilt question, crashed
+    J.respond("$800")
+    r = J.respond("should i buy a prebuilt pc?")
+    assert J.errors == [] and r["intent"] == "prebuilt" and "assumed" in r["reply"], (J.errors, r["reply"][:100])
+
+
+def t_psu_answers_match_the_rule():
+    for q, w in [("is 750w enough for a 5070 ti", "Yes"), ("will a 550w power supply work with the 5060", "Yes"), ("is 650w enough for a 9070 xt", "No")]:
+        J.reset()
+        r = J.respond(q)
+        assert r["reply"].startswith(w), (q, r["reply"][:120])
 
 
 def t_beginner_questions():
@@ -181,13 +239,47 @@ def t_prebuilt_and_laptop():
     assert r["intent"] == "trouble", r["intent"]
 
 
-def t_learns_new_wording():
+def t_learns_new_wording_only_after_confirming():
     J.respond("sort me out with a decent setup")
     r = J.respond("I need a new PC")
+    assert r["learned"] is None and ["Yes, remember that", "__learn_yes__"] in r["chips"], (r["learned"], r["chips"])
+    r = J.respond("__learn_yes__")
     assert r["learned"] == ["sort me out with a decent setup", "build"], r["learned"]
     J.reset()
     r = J.respond("sort me out with a decent setup")
     assert r["intent"] == "build", r["intent"]
+
+
+def t_saying_no_saves_nothing():
+    J.respond("hook me up with a decent setup please")
+    J.respond("I need a new PC")
+    r = J.respond("__learn_no__")
+    assert r["learned"] is None and not any(t == "hook me up with a decent setup please" for t, l in J.learned)
+
+
+def t_weather_then_monitor_question_is_not_learned():
+    # Cam's report: "what's the weather" was saved as a computer problem after a separate monitor question
+    J.respond("what's the weather")
+    r = J.respond("my monitor is black")
+    assert r["learned"] is None and "__learn_yes__" not in [c[1] for c in r["chips"]], r["chips"]
+
+
+def t_budget_says_what_it_covers():
+    r = J.respond("build me a $500 pc for school")
+    assert "covers: the parts only" in r["reply"] and "sales tax" in r["reply"], r["reply"][-400:]
+    J.reset()
+    r = J.respond("school pc for $500 with windows and a monitor")
+    assert "cannot cover" in r["reply"] and "short" in r["reply"], r["reply"]
+    J.reset()
+    r = J.respond("school pc $800 with windows and a monitor including tax")
+    items = [i["id"] for i in r["build"]["items"]]
+    assert "os_home" in items and any(i.startswith("mon_") for i in items), items
+    total = round(sum(J.cat.get(i)["price"] for i in items) * (1 + 0.08625), 2)
+    assert total <= 800, total
+    J.reset()
+    J.respond("build me a $500 pc for school")
+    r = J.respond("include windows and a monitor")
+    assert r["intent"] == "add" and "short" in r["reply"], (r["intent"], r["reply"][:200])
 
 
 def t_explains_tech_topics():

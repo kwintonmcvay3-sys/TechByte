@@ -60,7 +60,17 @@ Every price in `data/parts.json` is real and lists its source and date. Each par
 
 1. Edit `data/parts.json` (parts and prices) or `data/knowledge.json` (help articles), or Jarvis's Python files.
 2. Run `python tools/build_web.py` to rebuild `parts.js`, `knowledge.js`, and `jarvis-bundle.js`.
-3. Run the tests: `python tests/test_jarvis.py` and `python tests/test_parity.py`.
+3. Run all the tests: `python tests/run_all.py`. GitHub also runs them on every push (the Tests check on each commit).
+
+### How mistakes are kept out
+| Test | What it proves |
+|---|---|
+| `tests/test_jarvis.py` | Conversations, including a test for every bug found in review (build commands before a build, RTX 5080 power, two NVMe drives on a one-slot board, off-topic learning, budgets with Windows, monitor, and tax). |
+| `tests/test_rules.py` | Checks each rule against every combination in the parts list: every processor and graphics card with every power supply, every board with 1 to 4 NVMe drives, and about 200 planner builds. |
+| `tests/test_parity.py` | The website and Jarvis give the same answer for 3,000 random builds and for every power supply combination, including the fix button. |
+| `tests/test_robust.py` | Hundreds of random conversations in random order. Fails on any error, empty reply, or off-topic wording being learned. |
+
+**Power supply rule (one rule, used everywhere):** the larger of the graphics card maker's official minimum for the whole PC (Nvidia "required system power", AMD "minimum PSU recommendation") and the parts' peak draw plus 30 percent, rounded up to the next 50 W. Anything below it fails the check. It is never rated "tight but fine".
 
 ## Project files
 

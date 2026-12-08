@@ -80,10 +80,10 @@ def complete(cat, core, needs):
     ids = list(core)
     if not cpu["cooler"]:
         ids.append("cool_pa120se")
-    need = compat.power_need(by)
+    need = compat.psu_required(by)[0]
 
     def psu_ok(pid, p):
-        if p["watts"] < need * compat.HEADROOM:
+        if p["watts"] < need:
             return False
         if gpu.get("builtin"):
             return True

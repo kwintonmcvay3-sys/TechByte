@@ -23,9 +23,45 @@ def by_cat(cat_db, ids):
     return out
 
 
+TYPICAL_CPU_WATTS = 125  # used when a question names a graphics card but no processor
+
+
+def _round50(x):
+    """Round UP to the next 50 W step. Never round down: a power supply sized below the need is a failure."""
+    return int(-(-x // 50) * 50)
+
+
 def power_need(by):
+    """Peak draw of the parts in watts: processor + graphics card + about 75 W for board, memory, drives, and fans."""
     gpu = by.get("gpu")
-    return (by["cpu"]["watts"] if by.get("cpu") else 0) + (gpu["watts"] if gpu else 0) + BASE_WATTS
+    cpu_w = by["cpu"]["watts"] if by.get("cpu") else TYPICAL_CPU_WATTS
+    gpu_w = gpu["watts"] if gpu and not gpu.get("builtin") else 0
+    return cpu_w + gpu_w + BASE_WATTS
+
+
+def psu_required(by):
+    """The smallest power supply this build should use, in watts. This is the one rule every screen uses.
+
+    It is the larger of:
+      1. the graphics card maker's official minimum for the whole PC (Nvidia "required system power",
+         AMD "minimum PSU recommendation"), stored as psu_rec on each graphics card, and
+      2. the peak draw of the parts plus 30 percent, rounded up to the next 50 W.
+    Returns (required_watts, peak_draw, maker_minimum)."""
+    gpu = by.get("gpu")
+    draw = power_need(by)
+    maker = gpu.get("psu_rec", 0) if gpu and not gpu.get("builtin") else 0
+    return max(maker, _round50(draw * HEADROOM)), draw, maker
+
+
+def psu_reason(by):
+    """One plain sentence explaining where the required wattage comes from."""
+    req, draw, maker = psu_required(by)
+    gpu = by.get("gpu")
+    room = "The extra room covers the short power spikes graphics cards make and keeps the supply cool, quiet, and efficient"
+    if maker and maker >= _round50(draw * HEADROOM):
+        return "the parts draw up to about {} watts, but {} says to use at least {} watts for the whole PC with the {}. {}".format(
+            draw, "Nvidia" if "Nvidia" in gpu["name"] else "AMD" if "AMD" in gpu["name"] or "Radeon" in gpu["name"] else "the card maker", maker, gpu["name"], room)
+    return "the parts draw up to about {} watts, and a supply should have about 30 percent more. {}".format(draw, room)
 
 
 def video_source(by):
@@ -52,7 +88,7 @@ def check(cat_db, ids, partial=False, needs=None):
     if missing and not partial:
         names = ", ".join(cat_db.cats[c].lower() for c in missing)
         add("missing", "All 7 parts plus a case", missing, "fail",
-            "The build is missing: {}. Every PC needs a motherboard, processor, memory, storage, power supply, video, a display cable, and a case.".format(names))
+            "The build is missing: {}. Every PC needs a motherboard, processor, memory, storage, power supply, graphics (a card or built into the processor), a display cable, and a case.".format(names))
 
     if cpu and board:
         ok = cpu["socket"] == board["socket"]
@@ -145,18 +181,15 @@ def check(cat_db, ids, partial=False, needs=None):
                 "The picture comes from {}, which has {} ports but no {} port. Use a {} cable instead.".format(where, " and ".join(ports), cable["port"], " or ".join(ports)))
 
     if psu and (cpu or (gpu and not gpu.get("builtin"))):
-        need = power_need(by)
-        rec = need * HEADROOM
+        req, draw, maker = psu_required(by)
         cats = ["psu"] + (["cpu"] if cpu else []) + (["gpu"] if gpu and not gpu.get("builtin") else [])
-        if psu["watts"] >= rec:
+        why = psu_reason(by)
+        if psu["watts"] >= req:
             add("watts", "Power supply is strong enough", cats, "ok",
-                "The parts use up to about {} watts. The {} watt supply leaves safe room.".format(need, psu["watts"]))
-        elif psu["watts"] >= need * 1.1:
-            add("watts", "Power supply is strong enough", cats, "warn",
-                "The parts use up to about {} watts. {} watts works, but it is tight. About {} watts is safer.".format(need, psu["watts"], _round50(rec)))
+                "This build needs at least {} watts: {}. The {} watt supply covers it.".format(req, why, psu["watts"]))
         else:
             add("watts", "Power supply is strong enough", cats, "fail",
-                "The parts use up to about {} watts, so the {} watt supply is too weak and the PC could shut off under load. Use at least {} watts.".format(need, psu["watts"], _round50(rec)))
+                "This build needs at least {} watts: {}. The {} watt supply is too small, so the PC could shut off under load. Use a supply rated {} watts or more.".format(req, why, psu["watts"], req))
 
     if psu and gpu and not gpu.get("builtin"):
         if gpu.get("pin16"):
@@ -184,10 +217,6 @@ def _bios_applies(cpu, board):
     if board["socket"] == "AM5":
         return " 9" in cpu["name"] and "Ryzen" in cpu["name"]
     return False
-
-
-def _round50(x):
-    return int(-(-x // 50) * 50)
 
 
 def problems(results):

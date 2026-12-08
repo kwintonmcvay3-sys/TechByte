@@ -1,0 +1,31 @@
+name: Tests
+# Runs every Jarvis and website test on each push (including the daily price update) and on pull requests.
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: techbyte
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Website files match the Python sources
+        run: |
+          python tools/build_web.py
+          git diff --exit-code -- parts.js knowledge.js jarvis-bundle.js
+      - name: Conversation tests
+        run: python tests/test_jarvis.py
+      - name: Rule tests (every part combination)
+        run: python tests/test_rules.py
+      - name: Website engine matches Jarvis
+        run: python tests/test_parity.py
+      - name: Stress test (random conversations)
+        run: python tests/test_robust.py
