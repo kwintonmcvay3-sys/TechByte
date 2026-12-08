@@ -1321,11 +1321,11 @@
    "pin16": false,
    "live": "https://pcpartpicker.com/search/?q=MSI+MAG+A550BN+550W+Bronze",
    "photo": {
-    "file": "Be_quiet!_Straight_Power_12_1200W_20240405_HOF1650-HDR_RAW-Export_000105.png",
-    "h": "8/85",
-    "match": "similar",
-    "note": "Shown: a be quiet! ATX power supply from the fan side. Every ATX power supply is this same box shape.",
-    "credit": "Photo: PantheraLeo1359531, CC BY 4.0, via Wikimedia Commons"
+    "file": "Corsair_CX430.JPG",
+    "h": "5/5c",
+    "match": "kind",
+    "note": "A Corsair CX430 power supply. Your power supply is a different model, but it has the same box shape, fan, and cables.",
+    "credit": "Santeri Viinamäki, CC BY 3.0"
    }
   },
   "psu_a650bn": {
@@ -1341,11 +1341,11 @@
    "pin16": true,
    "live": "https://pcpartpicker.com/search/?q=MSI+MAG+A650BN+PCIE5+650W+Bronze",
    "photo": {
-    "file": "Be_quiet!_Straight_Power_12_1200W_20240405_HOF1650-HDR_RAW-Export_000105.png",
-    "h": "8/85",
-    "match": "similar",
-    "note": "Shown: a be quiet! ATX power supply from the fan side. Every ATX power supply is this same box shape.",
-    "credit": "Photo: PantheraLeo1359531, CC BY 4.0, via Wikimedia Commons"
+    "file": "Corsair_CX430.JPG",
+    "h": "5/5c",
+    "match": "kind",
+    "note": "A Corsair CX430 power supply. Your power supply is a different model, but it has the same box shape, fan, and cables.",
+    "credit": "Santeri Viinamäki, CC BY 3.0"
    }
   },
   "psu_rm850e": {
@@ -1361,11 +1361,11 @@
    "pin16": true,
    "live": "https://pcpartpicker.com/search/?q=Corsair+RM850e+850W+Gold",
    "photo": {
-    "file": "Be_quiet!_Straight_Power_12_1200W_20240405_HOF1650-HDR_RAW-Export_000105.png",
-    "h": "8/85",
-    "match": "similar",
-    "note": "Shown: a be quiet! ATX power supply from the fan side. Every ATX power supply is this same box shape.",
-    "credit": "Photo: PantheraLeo1359531, CC BY 4.0, via Wikimedia Commons"
+    "file": "Corsair_CX430.JPG",
+    "h": "5/5c",
+    "match": "kind",
+    "note": "A Corsair CX430 power supply. Your power supply is a different model, but it has the same box shape, fan, and cables.",
+    "credit": "Santeri Viinamäki, CC BY 3.0"
    }
   },
   "psu_leadex1000": {
@@ -1381,11 +1381,11 @@
    "pin16": true,
    "live": "https://pcpartpicker.com/search/?q=Super+Flower+Leadex+VII+XP+Pro+1000W",
    "photo": {
-    "file": "Be_quiet!_Straight_Power_12_1200W_20240405_HOF1650-HDR_RAW-Export_000105.png",
-    "h": "8/85",
-    "match": "similar",
-    "note": "Shown: a be quiet! ATX power supply from the fan side. Every ATX power supply is this same box shape.",
-    "credit": "Photo: PantheraLeo1359531, CC BY 4.0, via Wikimedia Commons"
+    "file": "Corsair_CX430.JPG",
+    "h": "5/5c",
+    "match": "kind",
+    "note": "A Corsair CX430 power supply. Your power supply is a different model, but it has the same box shape, fan, and cables.",
+    "credit": "Santeri Viinamäki, CC BY 3.0"
    }
   },
   "case_q300l": {
