@@ -109,7 +109,7 @@ INFO = {
 
 # Plain answers to common beginner questions. Each entry: (pattern, key). Dynamic ones are handled in _do_advice.
 ADVICE = [
-    (r"\b(how (do|to|can|would) (i |you |we )?(build|assemble|put together|install)|build (it|a pc|one) (myself|yourself|on my own)|put (it|this|everything) together|assembly guide|step.?by.?step)\b", "assemble"),
+    (r"\b(how (do|to|can|would) (i |you |we )?(build|assemble|put together|install(?! (windows|drivers?|an? os|the os|linux)))|build (it|a pc|one) (myself|yourself|on my own)|put (it|this|everything) together|assembly guide|step.?by.?step)\b", "assemble"),
     (r"\b(amd|ryzen)\b.*\b(intel|core)\b|\b(intel|core)\b.*\b(amd|ryzen)\b", "amd_intel"),
     (r"\b(nvidia|geforce|rtx)\b.*\b(amd|radeon|rx)\b|\b(amd|radeon|rx)\b.*\b(nvidia|geforce|rtx)\b", "nvidia_amd"),
     (r"\b(is|are|would) \d+ ?gb( of)?( ram| memory)? (enough|good|ok|okay|fine)|how much (ram|memory)|(ram|memory) (do|should) i (need|get)", "ram_enough"),
@@ -117,7 +117,8 @@ ADVICE = [
     (r"\b(do i (need|have to get)|should i get|is) (wi-?fi|wireless)|\bethernet\b|wi-?fi card", "wifi_need"),
     (r"\b(my |an |the )?(old|current|existing|own) (monitor|screen|display|tv)\b|use (a|my) tv|which monitor|what monitor", "monitor"),
     (r"\b(difference|diff|better|vs|versus)\b.*\b(ssd|hdd|hard drive)\b.*\b(ssd|hdd|hard drive)\b", "ssd_hdd"),
-    (r"\b(windows|operating system|\bos\b|license key)\b", "windows"),
+    # only questions about getting or paying for Windows; "how do I turn on BitLocker in Windows" goes to the topic notes
+    (r"\b(do i need|need|needs|buy|get|cost|costs|price|include|includes|add|which|come with|comes with|license|key)\b[^?.]{0,25}\b(windows|operating system|os)\b|\bwindows\b[^?.]{0,20}\b(cost|price|license|key|home or pro|pro or home|included)\b|\blicense key\b", "windows"),
     (r"\b(how long|how much time).*(build|take|last)", "time"),
     (r"\b(keyboard|mouse|headset|speakers|webcam|peripherals|accessories)\b", "peripherals"),
 ]

@@ -172,6 +172,16 @@ def t_bug4_off_topic_is_never_learned():
     assert J.learn("whats the weather", "build") is False and J.learn("who won the game", "trouble") is False
 
 
+def t_windows_how_to_questions_get_topic_notes():
+    for q, want in [("how do i install windows", "Installing Windows"), ("how do i turn on bitlocker on windows 11 pro", "TPM")]:
+        J.reset()
+        r = J.respond(q)
+        assert r["intent"] == "learn" and want in r["reply"].split("\n")[0], (q, r["intent"], r["reply"][:80])
+    for q in ["do i need windows", "how much does windows cost", "add windows"]:
+        J.reset()
+        assert "Windows 11 Home is $139" in J.respond(q)["reply"], q
+
+
 def t_prebuilt_after_a_bare_budget():
     # found by tests/test_robust.py: a budget with no use, then a prebuilt question, crashed
     J.respond("$800")
