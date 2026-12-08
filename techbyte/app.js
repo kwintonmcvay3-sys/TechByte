@@ -49,8 +49,8 @@ $("uses").innerHTML=USES.map(([l,send,svg])=>`<button type="button" class="use" 
 $("uses").addEventListener("click",e=>{const b=e.target.closest("[data-use]"); if(!b) return; location.hash="jarvis"; ask("I need a PC for "+b.dataset.use);});
 // The workbench in the hero: real photos of parts from the list, with today's price on each tag
 const BENCH_LABEL={gpu:"Graphics card",ssd:"SSD",psu:"Power supply"};
-const BENCH=[["mb_b850_tomahawk",{l:4,t:7,w:46,r:-3},{l:15,t:4}],["gpu_9070xt",{l:44,t:40,w:54,r:2},{l:76,t:86}],["cpu_r9_9950x",{l:58,t:8,w:17,r:6},{l:66,t:31}],
-  ["ram_d5_32",{l:78,t:6,w:19,r:-8},{l:85,t:33}],["ssd_990pro_4tb",{l:6,t:63,w:26,r:-4},{l:17,t:86}],["cool_pa120se",{l:29,t:52,w:17,r:3},{l:38,t:44}],["psu_rm850e",{l:5,t:42,w:21,r:-2},{l:15,t:59}]];
+const BENCH=[["mb_b850_tomahawk",{l:4,t:6,w:46,r:-3},{l:15,t:3}],["gpu_9070xt",{l:42,t:37,w:54,r:2},{l:89,t:58}],["cpu_r9_9950x",{l:58,t:7,w:17,r:6},{l:66,t:30}],
+  ["ram_d5_32",{l:78,t:6,w:19,r:-8},{l:85,t:32}],["ssd_990pro_4tb",{l:60,t:72,w:25,r:-4},{l:72,t:89}],["cool_pa120se",{l:30,t:52,w:17,r:3},{l:39,t:45}],["psu_rm850e",{l:6,t:58,w:21,r:-2},{l:16,t:84}]];
 $("bench").innerHTML=BENCH.filter(([id])=>P[id]&&photo(id)).map(([id,b,tg],i)=>`<button type="button" class="bp" data-photo="${id}" style="left:${b.l}%;top:${b.t}%;width:${b.w}%;--i:${i};--r0:${b.r}deg;transform:rotate(${b.r}deg)" title="${esc(P[id].name)}"><img src="${photo(id,500)}" alt="" crossorigin="anonymous" data-cut></button>`).join("")
   +BENCH.filter(([id])=>P[id]&&photo(id)).map(([id,b,tg],i)=>`<span class="tag" style="left:${tg.l}%;top:${tg.t}%"><span>${esc(BENCH_LABEL[P[id].cat]||CATS[P[id].cat])}</span><b>${money(P[id].price)}</b></span>`).join("");
 requestAnimationFrame(()=>$("bench").classList.add("go"));
