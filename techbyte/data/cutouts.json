@@ -42,18 +42,18 @@
   "w": 720
  },
  "ASUS_TUF_B450-PLUS_GAMING_20181221.jpg": {
-  "fill": 0.211,
-  "h": 567,
-  "model": "isnet-general-use",
+  "fill": 0.903,
+  "h": 609,
+  "model": "birefnet-general",
   "src": "assets/parts/asus-tuf-b450-plus-gaming-20181221-2fbc15.webp",
   "w": 720
  },
  "Be_quiet!_Straight_Power_12_1200W_20240405_HOF1650-HDR_RAW-Export_000105.png": {
-  "fill": 0.383,
-  "h": 641,
-  "model": "isnet-general-use",
+  "fill": 0.705,
+  "h": 719,
+  "model": "birefnet-general",
   "src": "assets/parts/be-quiet-straight-power-12-1200w-20240405-hof1650-hdr-raw-ex-855031.webp",
-  "w": 720
+  "w": 719
  },
  "Corsair_4000D_Airflow_mid-tower_ATX_case.tif": {
   "fill": 0.806,
@@ -105,11 +105,11 @@
   "w": 720
  },
  "SAMSUNG_M.2_NVMe_SSD_990_PRO_4TB.jpg": {
-  "fill": 0.853,
-  "h": 489,
-  "model": "isnet-general-use",
+  "fill": 0.71,
+  "h": 183,
+  "model": "birefnet-general",
   "src": "assets/parts/samsung-m-2-nvme-ssd-990-pro-4tb-464981.webp",
-  "w": 720
+  "w": 546
  },
  "Sapphire_Pulse_Radeon_RX_9070_XT_-_Lüfter_1.jpg": {
   "fill": 0.614,
