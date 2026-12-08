@@ -9,6 +9,10 @@ on:
         description: "Part ids to redo, comma separated (blank = all)"
         required: false
         default: ""
+      model:
+        description: "Background removal model (isnet-general-use or birefnet-general)"
+        required: false
+        default: "isnet-general-use"
 permissions:
   contents: write
 jobs:
@@ -23,7 +27,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install "rembg[cpu]" pillow
-      - run: python tools/make_cutouts.py ${{ github.event.inputs.only && format('--only {0}', github.event.inputs.only) || '' }}
+      - run: python tools/make_cutouts.py --model "${{ github.event.inputs.model || 'isnet-general-use' }}" ${{ github.event.inputs.only && format('--only {0}', github.event.inputs.only) || '' }}
       - name: Commit the cutouts
         run: |
           git config user.name "github-actions[bot]"
