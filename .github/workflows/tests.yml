@@ -49,3 +49,22 @@ jobs:
       - run: python -m playwright install --with-deps chromium webkit
       - run: npm install --no-save axe-core@4
       - run: python tests/test_browsers.py
+
+  html:
+    # The W3C's official Nu HTML Checker (the same one as validator.w3.org) on the page and its style sheets.
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: techbyte
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: npm install --no-save vnu-jar
+      - name: W3C HTML and CSS check
+        run: java -jar node_modules/vnu-jar/build/dist/vnu.jar --also-check-css --format text index.html styles.css game.css
