@@ -15,8 +15,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=7.1">
-<link rel="stylesheet" href="game.css?v=7.1">
+<link rel="stylesheet" href="styles.css?v=7.2">
+<link rel="stylesheet" href="game.css?v=7.2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -52,7 +52,7 @@
           <input id="heroQ" type="text" placeholder="Quiet office PC with Wi-Fi, about $700">
           <button class="btn big" type="submit">Ask Jarvis</button>
         </form>
-        <div class="uses" id="uses" aria-label="Start with a common build"></div>
+        <div class="uses" id="uses" role="group" aria-label="Start with a common build"></div>
       </div>
       <div class="bench" id="bench" role="group" aria-label="Sample parts with today's prices. Select a part to see its photo."></div>
     </section>
@@ -164,7 +164,7 @@
     <section class="panel" aria-label="Compatibility check">
       <div class="panel-head"><h2>Compatibility check</h2><a class="btn ghost" href="#picker">Edit parts</a></div>
       <div class="scroll">
-        <div class="ticket-top"><div><h3 id="ckTitle"></h3><p id="ckSub"></p></div><span class="pill" id="ckVerdict"></span></div>
+        <div class="ticket-top"><div><h3 id="ckTitle">Full check</h3><p id="ckSub"></p></div><span class="pill" id="ckVerdict"></span></div>
         <ul class="cklist" id="ckList"></ul>
       </div>
     </section>
@@ -252,7 +252,7 @@
           <div class="g-stats"><span id="gHearts" class="hearts"></span><span class="g-score"><b id="gScore">0</b> pts</span><span class="g-combo" id="gCombo"></span></div>
         </div>
         <div class="g-timer"><div id="gTime"></div></div>
-        <div class="g-belt" id="gBelt" aria-label="Parts belt"><div class="g-belt-track"></div></div>
+        <div class="g-belt" id="gBelt" role="group" aria-label="Parts belt"><div class="g-belt-track"></div></div>
         <div class="g-main">
           <div class="g-order">
             <p class="bubble" id="gSay"></p>
@@ -290,7 +290,7 @@
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lbName">
   <figure class="lb-card">
     <button class="lb-close" id="lbClose" type="button" aria-label="Close photo">&times;</button>
-    <div class="lb-imgwrap"><img id="lbImg" alt=""></div>
+    <div class="lb-imgwrap"><img id="lbImg" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></div>
     <figcaption><div class="row"><b id="lbName"></b><span class="pill" id="lbMatch"></span></div><p id="lbNote"></p><p class="spec" id="lbSpec"></p><p class="src" id="lbCredit"></p></figcaption>
   </figure>
 </div>
@@ -309,12 +309,12 @@
       <p>TechByte is made by Kwinton McVay. For questions, bug reports, or business use, open an issue on <a href="https://github.com/kwintonmcvay3-sys/TechByte/issues" target="_blank" rel="noopener">GitHub</a>.</p></section>
   </div>
 </div>
-<script src="parts.js?v=7.1"></script>
-<script src="knowledge.js?v=7.1"></script>
-<script src="engine.js?v=7.1"></script>
-<script src="jarvis-bundle.js?v=7.1"></script>
-<script src="brain-config.js?v=7.1"></script>
-<script src="app.js?v=7.1"></script>
-<script src="game.js?v=7.1"></script>
+<script src="parts.js?v=7.2"></script>
+<script src="knowledge.js?v=7.2"></script>
+<script src="engine.js?v=7.2"></script>
+<script src="jarvis-bundle.js?v=7.2"></script>
+<script src="brain-config.js?v=7.2"></script>
+<script src="app.js?v=7.2"></script>
+<script src="game.js?v=7.2"></script>
 </body>
 </html>
