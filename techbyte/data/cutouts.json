@@ -1,4 +1,25 @@
 {
+ "14-ый_провал_Intel_Зачем_появились_14900K,_14700K_и_14600K-00.20.09.616_(Мой_Компьютер).png": {
+  "fill": 0.776,
+  "h": 358,
+  "model": "birefnet-general",
+  "src": "assets/parts/14-intel-14900k-14700k-14600k-00-20-09-616-b5aa23.webp",
+  "w": 305
+ },
+ "2*8Go_DDR4_Corsair_-_2018-05-08.jpg": {
+  "fill": 0.753,
+  "h": 403,
+  "model": "birefnet-general",
+  "src": "assets/parts/2-8go-ddr4-corsair-2018-05-08-9440cd.webp",
+  "w": 720
+ },
+ "2014_Corsair_Dominator_Platinum_2x4GB,_1866MHz.JPG": {
+  "fill": 0.825,
+  "h": 611,
+  "model": "birefnet-general",
+  "src": "assets/parts/2014-corsair-dominator-platinum-2x4gb-1866mhz-35d3db.webp",
+  "w": 720
+ },
  "2023_Dysk_SSD_Kingston_NV2_2TB.jpg": {
   "fill": 0.319,
   "h": 222,
@@ -20,6 +41,62 @@
   "src": "assets/parts/2023-p-yta-g-wna-asrock-a320m-dvs-b6e21a.webp",
   "w": 652
  },
+ "2023_Płyta_główna_Asus_ROG_STRIX_Z690-A_GAMING_WIFI.jpg": {
+  "fill": 0.839,
+  "h": 720,
+  "model": "birefnet-general",
+  "src": "assets/parts/2023-p-yta-g-wna-asus-rog-strix-z690-a-gaming-wifi-b9dd17.webp",
+  "w": 594
+ },
+ "256GB_2230_NVME_SSD_+_256GB_NGFF_SSD.jpg": {
+  "fill": 0.824,
+  "h": 608,
+  "model": "birefnet-general",
+  "src": "assets/parts/256gb-2230-nvme-ssd-256gb-ngff-ssd-5239be.webp",
+  "w": 720
+ },
+ "AMD@4nmCCD(6nmIOD)@Zen5@Granite_Ridge@Ryzen_5_9600X@100-000001405_BY_2429SUY_9AEQ579S40073_DSCx01.jpg": {
+  "fill": 0.912,
+  "h": 720,
+  "model": "birefnet-general",
+  "src": "assets/parts/amd-4nmccd-6nmiod-zen5-granite-ridge-ryzen-5-9600x-100-00000-ac708b.webp",
+  "w": 718
+ },
+ "AMD@5nmCCD(6nmIOD)@Zen4@Raphael@Ryzen_5_7600@100-000001015_BQ_2246SUY_9LS4795W20142_DSC01886-DSC02002.jpg": {
+  "fill": 0.613,
+  "h": 531,
+  "model": "birefnet-general",
+  "src": "assets/parts/amd-5nmccd-6nmiod-zen4-raphael-ryzen-5-7600-100-000001015-bq-a4b49c.webp",
+  "w": 720
+ },
+ "AMD@5nmCCD(6nmIOD)@Zen4@Raphael@Ryzen_5_7600@100-000001015_BQ_2246SUY_9LS4795W20142_DSCx01.jpg": {
+  "fill": 0.913,
+  "h": 720,
+  "model": "birefnet-general",
+  "src": "assets/parts/amd-5nmccd-6nmiod-zen4-raphael-ryzen-5-7600-100-000001015-bq-a0ba07.webp",
+  "w": 718
+ },
+ "AMD@5nmCCD(6nmIOD)@Zen4@Raphael@Ryzen_7_7800X3D@100-000000910_BS_2312PGY_9LW3390030138_DSCx01.jpg": {
+  "fill": 0.914,
+  "h": 720,
+  "model": "birefnet-general",
+  "src": "assets/parts/amd-5nmccd-6nmiod-zen4-raphael-ryzen-7-7800x3d-100-000000910-cdd214.webp",
+  "w": 720
+ },
+ "AMD@7nm(12nmIO)@Zen2@Matisse@Ryzen_5_3600@100-000000031_BF_1923SUT_9HM6935R90062_DSCx1.jpg": {
+  "fill": 0.957,
+  "h": 713,
+  "model": "birefnet-general",
+  "src": "assets/parts/amd-7nm-12nmio-zen2-matisse-ryzen-5-3600-100-000000031-bf-19-f143d5.webp",
+  "w": 720
+ },
+ "AMD_Ryzen_5_5600X.jpg": {
+  "fill": 0.928,
+  "h": 719,
+  "model": "birefnet-general",
+  "src": "assets/parts/amd-ryzen-5-5600x-a2b029.webp",
+  "w": 720
+ },
  "AMD_Ryzen_5_7600_top_IMGP6773_smial_wp.jpg": {
   "fill": 0.76,
   "h": 719,
@@ -34,11 +111,32 @@
   "src": "assets/parts/amd-ryzen-7-5700x-1-a7377d.webp",
   "w": 711
  },
+ "AMD_Ryzen_9_7900X.jpg": {
+  "fill": 0.88,
+  "h": 720,
+  "model": "birefnet-general",
+  "src": "assets/parts/amd-ryzen-9-7900x-a3d3de.webp",
+  "w": 719
+ },
  "AMD_Ryzen_9_9950X.jpg": {
   "fill": 0.891,
   "h": 717,
   "model": "isnet-general-use",
   "src": "assets/parts/amd-ryzen-9-9950x-25916c.webp",
+  "w": 720
+ },
+ "ASUS_PRIME_Z390-A_20190601.jpg": {
+  "fill": 0.638,
+  "h": 484,
+  "model": "birefnet-general",
+  "src": "assets/parts/asus-prime-z390-a-20190601-4c39a4.webp",
+  "w": 720
+ },
+ "ASUS_Prime_X570-P.jpg": {
+  "fill": 0.831,
+  "h": 566,
+  "model": "birefnet-general",
+  "src": "assets/parts/asus-prime-x570-p-aaa3dc.webp",
   "w": 720
  },
  "ASUS_TUF_B450-PLUS_GAMING_20181221.jpg": {
@@ -48,25 +146,67 @@
   "src": "assets/parts/asus-tuf-b450-plus-gaming-20181221-2fbc15.webp",
   "w": 720
  },
- "Corsair_4000D_Airflow_mid-tower_ATX_case.tif": {
-  "fill": 0.806,
-  "h": 720,
-  "model": "isnet-general-use",
-  "src": "assets/parts/corsair-4000d-airflow-mid-tower-atx-case-8519d0.webp",
-  "w": 519
- },
- "Corsair_CX430.JPG": {
-  "fill": 0.425,
-  "h": 619,
+ "Asus_AMD_RX_6600_XT_GPU._With_dual_fan._(52000339764).jpg": {
+  "fill": 0.71,
+  "h": 416,
   "model": "birefnet-general",
-  "src": "assets/parts/corsair-cx430-5c87cc.webp",
+  "src": "assets/parts/asus-amd-rx-6600-xt-gpu-with-dual-fan-52000339764-129522.webp",
   "w": 720
+ },
+ "Asus_AMD_RX_6600_XT_GPU_in_dark_room_(52000081176).jpg": {
+  "fill": 0.6,
+  "h": 432,
+  "model": "birefnet-general",
+  "src": "assets/parts/asus-amd-rx-6600-xt-gpu-in-dark-room-52000081176-bfbd03.webp",
+  "w": 720
+ },
+ "Be_quiet!_Straight_Power_12_1200W_20240405_HOF1650-HDR_RAW-Export_000105.png": {
+  "fill": 0.705,
+  "h": 719,
+  "model": "birefnet-general",
+  "src": "assets/parts/be-quiet-straight-power-12-1200w-20240405-hof1650-hdr-raw-ex-855031.webp",
+  "w": 719
+ },
+ "CHE_TITANO,_MSI_SVELA_LE_RTX_50_CUSTOM!_🔥_(1920p_25fps_VP9_LQ-152kbit_Opus)-00.02.08.800.png": {
+  "fill": 0.629,
+  "h": 370,
+  "model": "birefnet-general",
+  "src": "assets/parts/che-titano-msi-svela-le-rtx-50-custom-1920p-25fps-vp9-lq-152-2aeeda.webp",
+  "w": 687
+ },
+ "CMPSU-620HX.jpg": {
+  "fill": 0.56,
+  "h": 720,
+  "model": "birefnet-general",
+  "src": "assets/parts/cmpsu-620hx-ca420b.webp",
+  "w": 687
+ },
+ "Cooler_Master_Elite_Midnight_Black_Mini-ITX_Case_1_2019-02-16.jpg": {
+  "fill": 0.844,
+  "h": 599,
+  "model": "birefnet-general",
+  "src": "assets/parts/cooler-master-elite-midnight-black-mini-itx-case-1-2019-02-1-b40c98.webp",
+  "w": 713
+ },
+ "Corsair_VS650_(CP-9020172).jpg": {
+  "fill": 0.752,
+  "h": 589,
+  "model": "birefnet-general",
+  "src": "assets/parts/corsair-vs650-cp-9020172-82fe63.webp",
+  "w": 679
  },
  "Crucial_CT20000P3PSSD8_20240302_002_OKcorr02_Kopie.jpg": {
   "fill": 0.805,
   "h": 215,
   "model": "isnet-general-use",
   "src": "assets/parts/crucial-ct20000p3pssd8-20240302-002-okcorr02-kopie-8bcd72.webp",
+  "w": 720
+ },
+ "Czy_nowe_procesory_Intela_to_ULTRA_rozczarowanie¿_(2160p_30fps_VP9_LQ-128kbit_AAC)-00.08.19.600.png": {
+  "fill": 0.506,
+  "h": 405,
+  "model": "birefnet-general",
+  "src": "assets/parts/czy-nowe-procesory-intela-to-ultra-rozczarowanie-2160p-30fps-9e7cab.webp",
   "w": 720
  },
  "DeepCool_AK400_1.jpg": {
@@ -83,12 +223,40 @@
   "src": "assets/parts/displayport-cable-a64240.webp",
   "w": 720
  },
+ "ECCO_FSR_4,_RX_9070_E_9070_XT,_AMD_NON_DEVI_SBAGLIARE!_🚀_(1920p_30fps_VP9_LQ-128kbit_AAC)-00.00.02.654.png": {
+  "fill": 0.762,
+  "h": 360,
+  "model": "birefnet-general",
+  "src": "assets/parts/ecco-fsr-4-rx-9070-e-9070-xt-amd-non-devi-sbagliare-1920p-30-03c97c.webp",
+  "w": 720
+ },
  "HDMI_Cable.JPG": {
   "fill": 0.5,
   "h": 517,
   "model": "isnet-general-use",
   "src": "assets/parts/hdmi-cable-900e37.webp",
   "w": 678
+ },
+ "HyperX_HX432C16FB4AK2_32_Dsc00420_RAW_202107230552crop_cens.jpg": {
+  "fill": 0.67,
+  "h": 492,
+  "model": "birefnet-general",
+  "src": "assets/parts/hyperx-hx432c16fb4ak2-32-dsc00420-raw-202107230552crop-cens-ed857c.webp",
+  "w": 657
+ },
+ "Intel_Arc_Battlemage_B580_Limited_Edition.jpg": {
+  "fill": 0.457,
+  "h": 421,
+  "model": "birefnet-general",
+  "src": "assets/parts/intel-arc-battlemage-b580-limited-edition-97f979.webp",
+  "w": 670
+ },
+ "Intel_CPU_Core_i7_12700K_Alder_Lake_perspective.jpg": {
+  "fill": 0.516,
+  "h": 467,
+  "model": "birefnet-general",
+  "src": "assets/parts/intel-cpu-core-i7-12700k-alder-lake-perspective-bf217f.webp",
+  "w": 720
  },
  "Intel_Core_i5_13600K.jpg": {
   "fill": 0.863,
@@ -97,6 +265,34 @@
   "src": "assets/parts/intel-core-i5-13600k-7038d4.webp",
   "w": 605
  },
+ "Intel_Core_i7_12700K.jpg": {
+  "fill": 0.895,
+  "h": 720,
+  "model": "birefnet-general",
+  "src": "assets/parts/intel-core-i7-12700k-a52d94.webp",
+  "w": 605
+ },
+ "MSI_ATX_desktop_power_supply_A750GF_(51994134781).jpg": {
+  "fill": 0.709,
+  "h": 532,
+  "model": "birefnet-general",
+  "src": "assets/parts/msi-atx-desktop-power-supply-a750gf-51994134781-29d029.webp",
+  "w": 720
+ },
+ "MSI_B550_Tomahawk_19354.jpg": {
+  "fill": 0.869,
+  "h": 609,
+  "model": "birefnet-general",
+  "src": "assets/parts/msi-b550-tomahawk-19354-9bb93e.webp",
+  "w": 720
+ },
+ "NVMe_SSd.jpg": {
+  "fill": 0.806,
+  "h": 221,
+  "model": "birefnet-general",
+  "src": "assets/parts/nvme-ssd-943e92.webp",
+  "w": 720
+ },
  "Nvidia_GeForce_RTX_5060_Ti_16GB,_PNY_Overclocked_Dual_Fan,_front.jpg": {
   "fill": 0.478,
   "h": 480,
@@ -104,12 +300,54 @@
   "src": "assets/parts/nvidia-geforce-rtx-5060-ti-16gb-pny-overclocked-dual-fan-fro-cd3092.webp",
   "w": 720
  },
+ "PC-Gehäuse_Kolink_Observatory_RGB_Midi-Tower_20201120_DSC6134.jpg": {
+  "fill": 0.783,
+  "h": 596,
+  "model": "birefnet-general",
+  "src": "assets/parts/pc-geh-use-kolink-observatory-rgb-midi-tower-20201120-dsc613-5b322d.webp",
+  "w": 304
+ },
+ "PNY_RTX_5060_at_Computex_2025.jpg": {
+  "fill": 0.616,
+  "h": 351,
+  "model": "birefnet-general",
+  "src": "assets/parts/pny-rtx-5060-at-computex-2025-72c6a8.webp",
+  "w": 638
+ },
+ "RTX5070Ti首发评测：性能约等于4080S_(2160p_60fps_VP9-128kbit_AAC)-00.00.27.178.png": {
+  "fill": 0.657,
+  "h": 351,
+  "model": "birefnet-general",
+  "src": "assets/parts/rtx5070ti-4080s-2160p-60fps-vp9-128kbit-aac-00-00-27-178-9183be.webp",
+  "w": 720
+ },
+ "RTX_5080_FE首发评测：赛博工艺品_(2160p_60fps_VP9-128kbit_AAC)-00.02.11.124.png": {
+  "fill": 0.687,
+  "h": 336,
+  "model": "birefnet-general",
+  "src": "assets/parts/rtx-5080-fe-2160p-60fps-vp9-128kbit-aac-00-02-11-124-206dee.webp",
+  "w": 642
+ },
+ "Ryzen_9700X_-_AMD_wpadło_we_własną_pułapkę!-00.03.30.800_(ZMASLO).png": {
+  "fill": 0.507,
+  "h": 285,
+  "model": "birefnet-general",
+  "src": "assets/parts/ryzen-9700x-amd-wpad-o-we-w-asn-pu-apk-00-03-30-800-zmaslo-7c66bd.webp",
+  "w": 290
+ },
  "SAMSUNG_M.2_NVMe_SSD_990_PRO_4TB.jpg": {
   "fill": 0.71,
   "h": 183,
   "model": "birefnet-general",
   "src": "assets/parts/samsung-m-2-nvme-ssd-990-pro-4tb-464981.webp",
   "w": 546
+ },
+ "SSD_Samsung_990_EVO_Plus_2TB,_Model_MZ-V9S2T0-2800.jpg": {
+  "fill": 0.813,
+  "h": 224,
+  "model": "birefnet-general",
+  "src": "assets/parts/ssd-samsung-990-evo-plus-2tb-model-mz-v9s2t0-2800-81bdf5.webp",
+  "w": 720
  },
  "Sapphire_Pulse_Radeon_RX_9070_XT_-_Lüfter_1.jpg": {
   "fill": 0.614,
@@ -137,6 +375,27 @@
   "h": 425,
   "model": "isnet-general-use",
   "src": "assets/parts/usb-c-cable-2017-a-c305eb.webp",
+  "w": 720
+ },
+ "Video_zu_den_AMD_Ryzen_8000-CPUs_(Мой_Компьютер)_22.png": {
+  "fill": 0.671,
+  "h": 238,
+  "model": "birefnet-general",
+  "src": "assets/parts/video-zu-den-amd-ryzen-8000-cpus-22-4d08d5.webp",
+  "w": 249
+ },
+ "Video_über_die_GeForce_RTX_4060_(极客湾Geekerwan)_05.png": {
+  "fill": 0.629,
+  "h": 385,
+  "model": "birefnet-general",
+  "src": "assets/parts/video-ber-die-geforce-rtx-4060-geekerwan-05-531253.webp",
+  "w": 576
+ },
+ "Материнская_плата_форм-фактора_MicroATX.jpg": {
+  "fill": 0.916,
+  "h": 693,
+  "model": "birefnet-general",
+  "src": "assets/parts/microatx-ff076a.webp",
   "w": 720
  }
 }
