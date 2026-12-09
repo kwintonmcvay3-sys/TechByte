@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-08",
+ "checked": "2026-12-09",
  "cats": {
   "cpu": "Processor",
   "cooler": "Cooler",
@@ -819,7 +819,7 @@
    "price": 279.99,
    "spec": "M.2 NVMe, PCIe 4.0",
    "src": "B&H listing (listofdisks tracker)",
-   "date": "2026-12-08",
+   "date": "2026-12-09",
    "url": "https://listofdisks.com/products/kingston-nv3-2tb-snv3s-2000g-8e1a58?offers=all",
    "iface": "M.2",
    "tb": 2,
