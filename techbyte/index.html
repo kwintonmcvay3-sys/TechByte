@@ -15,8 +15,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=7.0">
-<link rel="stylesheet" href="game.css?v=7.0">
+<link rel="stylesheet" href="styles.css?v=7.1">
+<link rel="stylesheet" href="game.css?v=7.1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -26,7 +26,8 @@
       <img src="assets/logo.png" alt="" width="34" height="34">
       <span>TechByte</span>
     </a>
-    <nav class="nav" aria-label="Main">
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav"><span class="bars" aria-hidden="true"></span>Menu</button>
+    <nav class="nav" id="mainNav" aria-label="Main">
       <a href="#home" id="nav-home">Home</a>
       <a href="#jarvis" id="nav-jarvis">Jarvis</a>
       <a href="#picker" id="nav-picker">Parts picker</a>
@@ -53,7 +54,7 @@
         </form>
         <div class="uses" id="uses" aria-label="Start with a common build"></div>
       </div>
-      <div class="bench" id="bench" aria-hidden="true"></div>
+      <div class="bench" id="bench" role="group" aria-label="Sample parts with today's prices. Select a part to see its photo."></div>
     </section>
 
     <section class="band steps-band">
@@ -308,12 +309,12 @@
       <p>TechByte is made by Kwinton McVay. For questions, bug reports, or business use, open an issue on <a href="https://github.com/kwintonmcvay3-sys/TechByte/issues" target="_blank" rel="noopener">GitHub</a>.</p></section>
   </div>
 </div>
-<script src="parts.js?v=7.0"></script>
-<script src="knowledge.js?v=7.0"></script>
-<script src="engine.js?v=7.0"></script>
-<script src="jarvis-bundle.js?v=7.0"></script>
-<script src="brain-config.js?v=7.0"></script>
-<script src="app.js?v=7.0"></script>
-<script src="game.js?v=7.0"></script>
+<script src="parts.js?v=7.1"></script>
+<script src="knowledge.js?v=7.1"></script>
+<script src="engine.js?v=7.1"></script>
+<script src="jarvis-bundle.js?v=7.1"></script>
+<script src="brain-config.js?v=7.1"></script>
+<script src="app.js?v=7.1"></script>
+<script src="game.js?v=7.1"></script>
 </body>
 </html>

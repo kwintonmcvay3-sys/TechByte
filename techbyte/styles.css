@@ -345,8 +345,18 @@ main{max-width:var(--wrap);margin:0 auto;padding:24px 20px 48px}
   .tools-band{grid-template-columns:1fr}
   .top-cta{display:none}
 }
+.menu-btn{display:none}
 @media (max-width:700px){
-  .top-in{gap:12px;height:56px}
+  .top-in{gap:12px;height:56px;justify-content:space-between}
+  /* phones: a Menu button opens the full list instead of a sideways-scrolling row */
+  .menu-btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border:1px solid var(--rule);border-radius:6px;background:var(--paper);font-weight:600;font-size:15px;cursor:pointer}
+  .bars,.bars::before,.bars::after{display:block;width:16px;height:2px;background:var(--ink);border-radius:1px;position:relative}
+  .bars::before,.bars::after{content:"";position:absolute;left:0}
+  .bars::before{top:-5px}.bars::after{top:5px}
+  .nav{display:none;position:absolute;left:0;right:0;top:56px;flex-direction:column;gap:0;background:var(--paper);border-bottom:1px solid var(--rule);box-shadow:0 12px 24px -12px rgba(27,29,35,.3);padding:6px 10px 10px;overflow:visible}
+  .top.open .nav{display:flex}
+  .nav a{padding:12px 10px;font-size:16px;border-radius:6px}
+  .nav a[aria-current=page]{box-shadow:none;background:var(--violet-wash);color:var(--violet-ink)}
   .brand span{display:none}
   main{padding:16px 14px 40px}
   .hero{padding-top:8px}

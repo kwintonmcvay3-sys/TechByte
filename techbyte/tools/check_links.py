@@ -59,7 +59,16 @@ def urls():
     return found
 
 
-def check(u):
+def check(u, retry=True):
+    st = _check(u)
+    if retry and isinstance(st, int) and st >= 500 or st in ("TimeoutError", "URLError", "RemoteDisconnected"):
+        import time
+        time.sleep(6)  # servers have bad moments: one more try before calling a link broken
+        st = _check(u)
+    return st
+
+
+def _check(u):
     for method in ("HEAD", "GET"):
         try:
             req = urllib.request.Request(u, method=method, headers={"User-Agent": UA, "Accept": "text/html,application/pdf,*/*"})
