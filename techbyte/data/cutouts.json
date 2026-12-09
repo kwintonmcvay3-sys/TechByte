@@ -98,11 +98,11 @@
   "w": 720
  },
  "AMD_Ryzen_5_7600_top_IMGP6773_smial_wp.jpg": {
-  "fill": 0.76,
-  "h": 719,
-  "model": "isnet-general-use",
+  "fill": 0.682,
+  "h": 720,
+  "model": "birefnet-general",
   "src": "assets/parts/amd-ryzen-5-7600-top-imgp6773-smial-wp-3d4566.webp",
-  "w": 720
+  "w": 701
  },
  "AMD_Ryzen_7_5700X_1.jpg": {
   "fill": 0.901,
@@ -127,10 +127,10 @@
  },
  "ASUS_PRIME_Z390-A_20190601.jpg": {
   "fill": 0.638,
-  "h": 484,
+  "h": 456,
   "model": "birefnet-general",
   "src": "assets/parts/asus-prime-z390-a-20190601-4c39a4.webp",
-  "w": 720
+  "w": 417
  },
  "ASUS_Prime_X570-P.jpg": {
   "fill": 0.831,
@@ -188,6 +188,20 @@
   "src": "assets/parts/cooler-master-elite-midnight-black-mini-itx-case-1-2019-02-1-b40c98.webp",
   "w": 713
  },
+ "Corsair_4000D_Airflow_mid-tower_ATX_case.tif": {
+  "fill": 0.788,
+  "h": 720,
+  "model": "birefnet-general",
+  "src": "assets/parts/corsair-4000d-airflow-mid-tower-atx-case-8519d0.webp",
+  "w": 519
+ },
+ "Corsair_CX600M_5_2019-05-06.jpg": {
+  "fill": 0.663,
+  "h": 720,
+  "model": "birefnet-general",
+  "src": "assets/parts/corsair-cx600m-5-2019-05-06-6e97d3.webp",
+  "w": 690
+ },
  "Corsair_VS650_(CP-9020172).jpg": {
   "fill": 0.752,
   "h": 589,
@@ -200,13 +214,6 @@
   "h": 215,
   "model": "isnet-general-use",
   "src": "assets/parts/crucial-ct20000p3pssd8-20240302-002-okcorr02-kopie-8bcd72.webp",
-  "w": 720
- },
- "Czy_nowe_procesory_Intela_to_ULTRA_rozczarowanie¿_(2160p_30fps_VP9_LQ-128kbit_AAC)-00.08.19.600.png": {
-  "fill": 0.506,
-  "h": 405,
-  "model": "birefnet-general",
-  "src": "assets/parts/czy-nowe-procesory-intela-to-ultra-rozczarowanie-2160p-30fps-9e7cab.webp",
   "w": 720
  },
  "DeepCool_AK400_1.jpg": {
@@ -272,13 +279,6 @@
   "src": "assets/parts/intel-core-i7-12700k-a52d94.webp",
   "w": 605
  },
- "MSI_ATX_desktop_power_supply_A750GF_(51994134781).jpg": {
-  "fill": 0.709,
-  "h": 532,
-  "model": "birefnet-general",
-  "src": "assets/parts/msi-atx-desktop-power-supply-a750gf-51994134781-29d029.webp",
-  "w": 720
- },
  "MSI_B550_Tomahawk_19354.jpg": {
   "fill": 0.869,
   "h": 609,
@@ -300,19 +300,19 @@
   "src": "assets/parts/nvidia-geforce-rtx-5060-ti-16gb-pny-overclocked-dual-fan-fro-cd3092.webp",
   "w": 720
  },
- "PC-Gehäuse_Kolink_Observatory_RGB_Midi-Tower_20201120_DSC6134.jpg": {
-  "fill": 0.783,
-  "h": 596,
-  "model": "birefnet-general",
-  "src": "assets/parts/pc-geh-use-kolink-observatory-rgb-midi-tower-20201120-dsc613-5b322d.webp",
-  "w": 304
- },
  "PNY_RTX_5060_at_Computex_2025.jpg": {
   "fill": 0.616,
   "h": 351,
   "model": "birefnet-general",
   "src": "assets/parts/pny-rtx-5060-at-computex-2025-72c6a8.webp",
   "w": 638
+ },
+ "RAM_Module_(SDRAM-DDR4).jpg": {
+  "fill": 0.722,
+  "h": 239,
+  "model": "birefnet-general",
+  "src": "assets/parts/ram-module-sdram-ddr4-6c06cc.webp",
+  "w": 720
  },
  "RTX5070Ti首发评测：性能约等于4080S_(2160p_60fps_VP9-128kbit_AAC)-00.00.27.178.png": {
   "fill": 0.657,
@@ -357,9 +357,9 @@
   "w": 720
  },
  "Sapphire_Pulse_Radeon_RX_9070_XT_-_Lüfter_2.jpg": {
-  "fill": 0.618,
+  "fill": 0.704,
   "h": 338,
-  "model": "isnet-general-use",
+  "model": "birefnet-general",
   "src": "assets/parts/sapphire-pulse-radeon-rx-9070-xt-l-fter-2-799a73.webp",
   "w": 720
  },
