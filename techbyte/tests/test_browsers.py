@@ -118,6 +118,9 @@ def run(p, engine, device, fails):
             fail("screen {} has photos that did not load: {}".format(v, broken[:3]))
         if AXE:
             page.add_script_tag(path=AXE)
+            # let fade-ins finish first, so the scan never measures text that is still half transparent
+            page.evaluate("Promise.race([Promise.all(document.getAnimations().map(a=>a.finished.catch(()=>null))), new Promise(r=>setTimeout(r,2500))])")
+            page.wait_for_timeout(150)
             res = page.evaluate("""axe.run('#view-%s',{runOnly:{type:'tag',values:['wcag2a','wcag2aa']}}).then(r=>r.violations.filter(v=>['critical','serious'].includes(v.impact)).map(v=>v.id+' ('+v.nodes.length+')'))""" % v)
             if res:
                 fail("accessibility problems on {}: {}".format(v, res))
