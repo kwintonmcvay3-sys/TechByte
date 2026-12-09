@@ -72,7 +72,7 @@ def main():
             for t in search(q):
                 if t not in titles: titles.append(t)
             time.sleep(0.5)
-        inf = info(titles); cands = [inf[t] for t in titles if t in inf][:16]
+        inf = info(titles); cands = [inf[t] for t in titles if t in inf][:24]
         allc[part] = [{k: v for k, v in c.items() if k != "thumb"} for c in cands]
         if cands: sheet(part, cands)
         print(part, len(cands), flush=True)
