@@ -105,13 +105,29 @@ function startJarvis(){
     py.FS.mkdirTree("/home/pyodide/jarvis");
     for(const [p,src] of Object.entries(window.JARVIS_SRC)) py.FS.writeFile("/home/pyodide/"+p, src);
     py.globals.set("PARTS_JSON", JSON.stringify(window.TB_PARTS)); py.globals.set("KB_JSON", JSON.stringify(window.TB_KNOWLEDGE));
-    await py.runPythonAsync("import sys, json\nsys.path.insert(0,'/home/pyodide')\nfrom jarvis import Jarvis\nJ = Jarvis(PARTS_JSON, KB_JSON)\ndef ask(t):\n    return json.dumps(J.respond(t))\ndef reset():\n    J.reset()\ndef learn(t, l):\n    return J.learn(t, l)\n");
+    await py.runPythonAsync("import sys, json\nsys.path.insert(0,'/home/pyodide')\nfrom jarvis import Jarvis\nJ = Jarvis(PARTS_JSON, KB_JSON)\ndef ask(t):\n    return json.dumps(J.respond(t))\ndef reset():\n    J.reset()\ndef learn(t, l, shared=False):\n    return J.learn(t, l, shared)\ndef shared_count():\n    return len(J.shared)\n");
     // Replay what Jarvis learned on earlier visits, so it keeps understanding those wordings
     const L=store.get("tb_learned",[]); const learnFn=py.globals.get("learn"); L.forEach(([t,l])=>{ try{ learnFn(t,l); }catch(_){} });
+    brain.baked=py.globals.get("shared_count")();
+    // The shared brain: wordings other customers confirmed, newer than the copy built into the site
+    if(BRAIN.url&&BRAIN.key){ fetch(BRAIN.url+"/rest/v1/shared_wordings?select=text,intent",{headers:{apikey:BRAIN.key,Authorization:"Bearer "+BRAIN.key}})
+      .then(r=>r.ok?r.json():[]).then(rows=>{ rows.forEach(w=>{ try{ if(learnFn(w.text,w.intent,true)) brain.live++; }catch(_){} }); }).catch(()=>{}); }
     setStatus("Online",true);
     return true;
   })().catch(err=>{ setStatus("Offline",false); jarvisReady=null; throw err; });
   return jarvisReady;
+}
+// ---- Shared brain: Jarvis learns from every customer, not just this browser ----
+// When a customer taps "Yes, remember that", only that one wording (never the rest of the chat) is sent, with a random
+// visitor number. Jarvis uses a wording for everyone only after two different visitors confirm it, it passes the
+// on-topic and no-personal-information filter, and a nightly job has re-run every test with it.
+const BRAIN=window.TB_BRAIN||{url:"",key:""};
+const brain={baked:0,live:0};
+function visitorId(){ let v=store.get("tb_vid",""); if(!/^[a-f0-9]{24}$/.test(v)){ const a=new Uint8Array(12); crypto.getRandomValues(a); v=[...a].map(b=>b.toString(16).padStart(2,"0")).join(""); store.set("tb_vid",v); } return v; }
+function shareWording(text,intent){
+  if(!BRAIN.url||!BRAIN.key) return;
+  fetch(BRAIN.url+"/rest/v1/wordings",{method:"POST",headers:{apikey:BRAIN.key,Authorization:"Bearer "+BRAIN.key,"Content-Type":"application/json",Prefer:"return=minimal"},
+    body:JSON.stringify({text:String(text).trim().slice(0,160),intent,visitor:visitorId()})}).catch(()=>{});
 }
 // Live lookup, used only when Jarvis has no notes of its own. Sources are tried in order of how much they can be trusted
 // for the kind of question, every answer names its source and links to it, and anything that is not about computers is rejected.
@@ -145,9 +161,13 @@ async function fromSuperUser(q){
     return {title:"A related solved question", text:`I do not have notes on this yet. The closest solved thread on Super User, a community Q&A site for computer questions, is "${plain(qi.title)}". Its accepted answer has ${a.score} votes. It is about someone else's PC, so check that it matches what you are seeing before you follow it.`, url:qi.link, source:`Super User thread, accepted answer with ${a.score} votes`}; }
   return null;
 }
-async function fromMicrosoft(q){
+async function fromMicrosoft(q,topic){
   const r=await getJSON("https://learn.microsoft.com/api/search?locale=en-us&$top=5&search="+encodeURIComponent(q));
-  const hit=(r.results||[]).find(x=>x.description&&!/documentation|overview of|resources$/i.test(x.title)&&/[.!?]/.test(x.description)&&!/^(Get started|Skip to)/i.test(x.description));
+  // the page title must mention the topic, so a loosely related Microsoft page is never passed off as the answer
+  const one=new RegExp("^(?:"+FILLER.source.replace(/^\\b\(|\)\\b$/g,"")+")$","i");
+  const tk=(topic||q).toLowerCase().split(/\s+/).filter(w=>w.length>2&&!one.test(w));
+  const onTopic=t=>!tk.length||tk.some(w=>t.toLowerCase().includes(w));
+  const hit=(r.results||[]).find(x=>x.description&&onTopic(x.title)&&!/documentation|overview of|resources$/i.test(x.title)&&/[.!?]/.test(x.description)&&!/^(Get started|Skip to)/i.test(x.description));
   if(!hit) return null;
   // Microsoft's snippets join pieces with "..." and can cut a word off; keep only whole sentences
   const whole=hit.description.split("...").flatMap(seg=>seg.match(/[A-Z][^.!?]*[.!?](?=\s|$)/g)||[]).map(x=>x.trim()).filter(x=>x.split(" ").length>4&&!/,\.$/.test(x)&&!/^(How|What|Why|When|Can|Do|Does|Is)\b/.test(x));
@@ -162,7 +182,7 @@ async function fromWikipedia(topic){
     if(!sum.extract||sum.type==="disambiguation") continue;
     // judge the article by its short description (or first sentence), not the whole text, so "weather" never passes as tech
     if(!TECH.test(sum.description||firstSentences(sum.extract,1))) continue;
-    return {title:sum.title, text:firstSentences(sum.extract,3), url:(sum.content_urls&&sum.content_urls.desktop.page)||("https://en.wikipedia.org/wiki/"+encodeURIComponent(sum.title)), source:"Wikipedia"};
+    return {title:sum.title, text:firstSentences(sum.extract,3)+"\n\nThis is an encyclopedia summary. For buying, safety, or warranty decisions, check the maker's own site.", url:(sum.content_urls&&sum.content_urls.desktop.page)||("https://en.wikipedia.org/wiki/"+encodeURIComponent(sum.title)), source:"Wikipedia (encyclopedia summary)"};
   }
   return null;
 }
@@ -172,9 +192,10 @@ async function lookup(topic,question){
   const howTo=/^\s*(how|why|my|i |can'?t|cannot|won'?t|should|is it|fix)/i.test(q);
   const microsoft=/\b(windows|bitlocker|microsoft|office|outlook|excel|word|teams|onedrive|defender|powershell|edge|xbox|surface|copilot|activation|product key)\b/i.test(q);
   // Most reliable source for the kind of question goes first; each one is only used if it has a real answer.
-  const order=microsoft?[()=>fromMicrosoft(q),()=>fromSuperUser(q),()=>fromWikipedia(topic)]
-    :howTo?[()=>fromSuperUser(q),()=>fromMicrosoft(q),()=>fromWikipedia(topic)]
-    :[()=>fromWikipedia(topic),()=>fromSuperUser(q)];
+  // Official documentation first; the community Q&A link next for how-to questions; the encyclopedia only as a last resort.
+  const order=microsoft?[()=>fromMicrosoft(q,topic),()=>fromSuperUser(q),()=>fromWikipedia(topic)]
+    :howTo?[()=>fromMicrosoft(q,topic),()=>fromSuperUser(q),()=>fromWikipedia(topic)]
+    :[()=>fromMicrosoft(topic,topic),()=>fromWikipedia(topic),()=>fromSuperUser(q)];
   for(const src of order){ try{ const ans=await src(); if(ans){ memo[key]=ans; const ks=Object.keys(memo); if(ks.length>150) delete memo[ks[0]]; store.set("tb_lookups2",memo); return ans; } }catch(_){ /* source down or blocked: try the next */ } }
   return null;
 }
@@ -201,14 +222,14 @@ async function ask(text,shown){
       m.classList.remove("typing");
       if(ans){
         m.textContent=ans.title+"\n\n"+ans.text+"\n\n";
-        const a=document.createElement("a"); a.href=ans.url; a.target="_blank"; a.rel="noopener"; a.className="cite"; a.textContent="Source: "+ans.source+(ans.source==="Wikipedia"?", "+ans.title:""); m.appendChild(a);
+        const a=document.createElement("a"); a.href=ans.url; a.target="_blank"; a.rel="noopener"; a.className="cite"; a.textContent="Source: "+ans.source+(/^Wikipedia/.test(ans.source)?", "+ans.title:""); m.appendChild(a);
       }else{
         m.textContent="I could not find a trusted computer source for \""+r.lookup+"\", so I will not guess. If it is a computer question, try saying it another way. I can also plan a PC, compare prebuilt PCs and laptops, check parts, or help fix a problem.";
       }
       $("log").scrollTop=$("log").scrollHeight;
     }
     if(r.build){ state.jb=r.build; renderBuild(); if(r.needs&&r.needs.use&&r.needs.budget) store.set("tb_memory",{use:r.needs.use,budget:r.needs.budget,title:r.build.title,total:r.build.total,at:new Date().toISOString().slice(0,10)}); }
-    if(r.learned){ const L=store.get("tb_learned",[]); L.push(r.learned); store.set("tb_learned",L.slice(-200)); }
+    if(r.learned){ const L=store.get("tb_learned",[]); L.push(r.learned); store.set("tb_learned",L.slice(-200)); shareWording(r.learned[0],r.learned[1]); }
   }catch(err){
     typing.remove();
     if(py){ addMsg("bot","Something went wrong showing that answer, so nothing was changed. Please try again or say it another way."); setChips([["Try again",text]]); return; }
@@ -270,7 +291,10 @@ function showMind(r){
    <h4 class="lbl">Details it picked up</h4><div class="tags">${ent.map(([k,v])=>`<span class="tagc">${esc(KEY_LABEL[k]||k)}: ${esc(val(k,v))}</span>`).join("")||'<span class="spec">None</span>'}</div>
    <h4 class="lbl">Parts it recognized</h4><div class="tags">${parts.map(id=>`<span class="tagc">${esc(P[id]?P[id].name:id)}</span>`).join("")||'<span class="spec">None</span>'}</div>
    <h4 class="lbl">What Jarvis remembers about you</h4><div class="tags">${needs.map(([k,v])=>`<span class="tagc">${esc(KEY_LABEL[k]||k)}: ${esc(val(k,v))}</span>`).join("")||'<span class="spec">Nothing yet</span>'}</div>
-   <h4 class="lbl">Wordings Jarvis learned from you</h4><div class="tags">${store.get("tb_learned",[]).slice(-8).map(([t,l])=>`<span class="tagc">"${esc(t)}" = ${esc(INTENT_LABEL[l]||l)}</span>`).join("")||'<span class="spec">None yet. When Jarvis misses something and you say it another way, it learns the first wording.</span>'}</div>
+   <h4 class="lbl">What Jarvis has learned</h4>
+   <p class="spec">How learning works: if Jarvis does not understand a message and you then say it another way, Jarvis asks if both meant the same thing. Tap "Yes, remember that" and Jarvis learns your first message, the one it missed${BRAIN.url?", and shares just that wording so it understands every customer who says it":""}.</p>
+   <p class="spec">${brain.baked+brain.live?`From all TechByte customers: ${brain.baked+brain.live} wording${brain.baked+brain.live===1?"":"s"} confirmed by at least two people.`:"From all TechByte customers: none confirmed yet."}</p>
+   <div class="tags">${store.get("tb_learned",[]).slice(-8).map(([t,l])=>`<span class="tagc">"${esc(t)}" = ${esc(INTENT_LABEL[l]||l)}</span>`).join("")||'<span class="spec">From you: nothing yet.</span>'}</div>
    <p class="foot">How it works: Jarvis was trained on hundreds of example questions so it can tell what you are asking. To plan a build, it tries thousands of part combinations from the parts list, keeps only the ones that pass all 14 compatibility checks, and picks the best one for your budget. It is written in Python and runs in your browser.</p>`;
 }
 function renderCatalog(){

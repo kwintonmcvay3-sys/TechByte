@@ -22,6 +22,11 @@ class Catalog:
         kb = json.loads(knowledge_json) if isinstance(knowledge_json, str) else knowledge_json
         self.articles = kb["articles"]
         self.market = kb.get("market", {})
+        # wordings confirmed by customers on the live site (pulled nightly by tools/sync_brain.py)
+        self.shared_wordings = kb.get("shared_wordings")
+        if self.shared_wordings is None:
+            path = os.path.join(_DATA, "learned_shared.json")
+            self.shared_wordings = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else []
 
     def checked_label(self):
         import datetime

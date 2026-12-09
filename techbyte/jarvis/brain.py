@@ -45,6 +45,16 @@ def a_or_an(n):
     return "an" if str(n)[0] == "8" or str(n).startswith("11") or str(n).startswith("18") else "a"
 
 
+PRIVATE = re.compile(r"@|https?://|www\.|\d{7,}|\d{3}[-. )]\d{3}[-. ]\d{4}|\b(my name is|i am \w+ \w+|password|ssn|social security|address is|card number)\b", re.I)
+
+
+def shareable(text, catalog=None):
+    """A wording may be learned (and shared with every customer) only if it is about computers,
+    is a normal length, and has nothing that looks personal: no emails, links, phone or card numbers, or names."""
+    t = (text or "").strip()
+    return 3 <= len(t) <= 160 and not PRIVATE.search(t) and on_topic(t, catalog) and not OFF_TOPIC.search(t.lower())
+
+
 def on_topic(text, catalog=None):
     """True when the text is about computers: it has a computer word or names a part from the list."""
     words = set(re.findall(r"[a-z0-9]+", text.lower().replace(".", "")))
@@ -144,6 +154,8 @@ class Jarvis:
         self.nb = NaiveBayes(TRAINING)
         self.kb = KnowledgeBase(self.cat.articles)
         self.reset()
+        # The shared brain: wordings that customers confirmed meant the same as a reworded message.
+        self.shared = [w for w in self.cat.shared_wordings if self.learn(w[0], w[1], shared=True)]
 
     # ---------- memory ----------
     def reset(self):
@@ -212,13 +224,14 @@ class Jarvis:
             if ents.get(k):
                 self.needs[k] = ents[k]
 
-    def learn(self, text, label):
-        """Teach Jarvis that a wording means an intent. The website saves these and replays them on the next visit.
-        Refuses off-topic text, so old bad entries saved by an earlier version are dropped on replay."""
-        if label not in LABELS or not on_topic(text, self.cat) or OFF_TOPIC.search(text.lower()):
+    def learn(self, text, label, shared=False):
+        """Teach Jarvis that a wording means an intent. The website saves these and replays them on the next visit,
+        and confirmed ones are shared so Jarvis improves for every customer. Refuses off-topic text and anything that
+        looks like personal information, so a bad or private wording can never enter the brain."""
+        if not shareable(text, self.cat) or label not in LABELS:
             return False
         ok = self.nb.learn(text, label)
-        if ok:
+        if ok and not shared:
             self.learned.append([text, label])
         return ok
 
@@ -592,7 +605,7 @@ class Jarvis:
         if n.get("with_os"):
             out.append("os_pro" if n.get("use") == "business" else "os_home")
         if n.get("with_monitor"):
-            out.append("mon_dell24" if n.get("use") in ("gaming", "streaming") else "mon_acer24")
+            out.append("mon_gaming24" if n.get("use") in ("gaming", "streaming") else "mon_basic24")
         return out
 
     def _present(self, text=""):

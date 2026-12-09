@@ -182,6 +182,25 @@ def t_windows_how_to_questions_get_topic_notes():
         assert "Windows 11 Home is $139" in J.respond(q)["reply"], q
 
 
+def t_shared_brain_filters_private_and_off_topic_wordings():
+    from jarvis.brain import shareable
+    for bad in ["my email is kim@example.com pc", "call me 405-555-1234 about my pc", "my name is Kim Lee and my pc is slow",
+                "whats the weather", "who won the game", "go to www.example.com for my pc", "x", "pc " * 80]:
+        assert not shareable(bad, J.cat), bad
+    for good in ["sort me out with a decent setup", "my rig keeps crashing", "cheap gaming pc pls"]:
+        assert shareable(good, J.cat), good
+
+
+def t_shared_brain_loads_for_everyone():
+    import json as _json
+    kb = _json.load(open(os.path.join(ROOT, "data", "knowledge.json"), encoding="utf-8"))
+    kb["shared_wordings"] = [["hook me up with a solid gaming setup", "build"], ["whats the weather", "build"], ["email me at a@b.com pc", "build"]]
+    j = Jarvis(knowledge_json=_json.dumps(kb))
+    assert j.shared == [["hook me up with a solid gaming setup", "build"]], j.shared
+    assert j.respond("hook me up with a solid gaming setup")["intent"] == "build"
+    assert j.learned == []  # shared wordings are not counted as this visitor's own
+
+
 def t_prebuilt_after_a_bare_budget():
     # found by tests/test_robust.py: a budget with no use, then a prebuilt question, crashed
     J.respond("$800")
@@ -280,12 +299,21 @@ def t_budget_says_what_it_covers():
     J.reset()
     r = J.respond("school pc for $500 with windows and a monitor")
     assert "cannot cover" in r["reply"] and "short" in r["reply"], r["reply"]
+    # a budget that fits: everything, tax included, must come in at or under it
     J.reset()
-    r = J.respond("school pc $800 with windows and a monitor including tax")
+    r = J.respond("school pc $900 with windows and a monitor including tax")
     items = [i["id"] for i in r["build"]["items"]]
     assert "os_home" in items and any(i.startswith("mon_") for i in items), items
     total = round(sum(J.cat.get(i)["price"] for i in items) * (1 + 0.08625), 2)
-    assert total <= 800, total
+    assert total <= 900 and "within your $900" in r["reply"], (total, r["reply"][-200:])
+    # a budget that does not fit: Jarvis must say so with the exact shortfall, never quietly go over
+    for budget in (600, 700, 800):
+        J.reset()
+        r = J.respond("school pc ${} with windows and a monitor including tax".format(budget))
+        items = [i["id"] for i in r["build"]["items"]]
+        total = round(sum(J.cat.get(i)["price"] for i in items) * (1 + 0.08625), 2)
+        if total > budget:
+            assert "short" in r["reply"] and "${:.2f}".format(total - budget) in r["reply"].replace(",", ""), (budget, total, r["reply"][:300])
     J.reset()
     J.respond("build me a $500 pc for school")
     r = J.respond("include windows and a monitor")

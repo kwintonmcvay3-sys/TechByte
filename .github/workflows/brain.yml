@@ -1,0 +1,35 @@
+name: Sync shared brain
+# Every night: pull the wordings customers confirmed, filter them, rebuild Jarvis, run every test,
+# and commit only if everything passes.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 8 * * *"
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: techbyte
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: python tools/sync_brain.py
+      - run: python tools/build_web.py
+      - run: python tests/test_jarvis.py
+      - run: python tests/test_rules.py
+      - run: python tests/test_parity.py
+      - name: Commit the shared brain
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/learned_shared.json knowledge.js
+          git diff --cached --quiet || git commit -m "Shared brain: add wordings confirmed by customers"
+          git push

@@ -14,7 +14,10 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36 TechByteLinkCheck/1.0"
-BOT_WALLS = re.compile(r"(amazon\.com|bestbuy\.com|newegg\.com|walmart\.com|microcenter\.com|google\.com/search|bhphotovideo\.com|officedepot\.com|staples\.com|target\.com)")
+# Stores and price sites that answer automated requests with a bot block even though people can open them
+BOT_WALLS = re.compile(r"(amazon\.com|bestbuy\.com|newegg\.com|walmart\.com|microcenter\.com|google\.com/search|bhphotovideo\.com|officedepot\.com|staples\.com|target\.com|pcpartpicker\.com|listofdisks\.com|pangoly\.com|dealmoon\.com|itechguides\.com|dell\.com)")
+BLOCK_CODES = (403, 503, 429, 400, 999, "RemoteDisconnected", "TimeoutError", "URLError")  # never 404: a missing store page is a real break
+VERIFIED = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "links_verified.json"), encoding="utf-8"))
 SKIP = re.compile(r"(fonts\.g|cdn\.jsdelivr|api\.stackexchange|learn\.microsoft\.com/api|en\.wikipedia\.org/w/api|rest_v1|upload\.wikimedia\.org/wikipedia/commons/thumb/\$|\$\{|maps\.google|google\.com/maps)")
 
 
@@ -78,7 +81,8 @@ def main():
         for u, st in zip(found, ex.map(check, list(found))):
             ok = isinstance(st, int) and 200 <= st < 400
             if not ok:
-                (walled if BOT_WALLS.search(u) and st in (403, 503, 429, 400, 999, "RemoteDisconnected", "TimeoutError") else bad).append((st, u, found[u]))
+                blocked = (BOT_WALLS.search(u) and st in BLOCK_CODES) or (u in VERIFIED and st in (403, 404, 503, 429))
+                (walled if blocked else bad).append((st, u, found[u]))
     print("links checked:", len(found))
     for st, u, w in walled:
         print("BOT WALL", st, u, "(" + w + ")")

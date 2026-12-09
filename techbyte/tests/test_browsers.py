@@ -1,0 +1,154 @@
+"""Browser test: opens the real site in desktop Chrome, desktop Safari (WebKit), an iPhone, and an Android phone,
+and checks every screen the way a visitor uses it.
+
+For each browser it checks: no JavaScript errors, nothing wider than the screen (no sideways scrolling on phones),
+every part photo loads, Jarvis answers, a build can be checked and quoted, the game starts, and (when axe-core is
+installed) no serious accessibility problems.
+
+Run on GitHub (the Tests check) or locally:
+    pip install playwright && python -m playwright install chromium webkit
+    npm install axe-core          # optional, for the accessibility scan
+    python tests/test_browsers.py
+Set BROWSERS=chromium to test one engine. Set PYODIDE_DIR to a local Pyodide copy to work offline."""
+import functools
+import http.server
+import json
+import os
+import sys
+import threading
+
+from playwright.sync_api import sync_playwright
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PORT = 8799
+AXE = next((p for p in [os.path.join(ROOT, "node_modules", "axe-core", "axe.min.js"), os.path.join(os.path.dirname(ROOT), "node_modules", "axe-core", "axe.min.js")] if os.path.exists(p)), None)
+PYO = os.environ.get("PYODIDE_DIR")
+VIEWS = ["home", "jarvis", "picker", "check", "summary", "stores", "game"]
+
+
+def serve():
+    class Quiet(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+    handler = functools.partial(Quiet, directory=ROOT)
+    httpd = http.server.ThreadingHTTPServer(("127.0.0.1", PORT), handler)
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    return httpd
+
+
+def route_offline(page):
+    if not PYO:
+        return
+    def pyodide(route):
+        name = route.request.url.split("/full/")[-1].split("?")[0]
+        path = os.path.join(PYO, name)
+        if os.path.exists(path):
+            ct = {"js": "application/javascript", "wasm": "application/wasm", "zip": "application/zip", "json": "application/json"}.get(name.rsplit(".", 1)[-1], "application/octet-stream")
+            route.fulfill(path=path, headers={"content-type": ct, "access-control-allow-origin": "*"})
+        else:
+            route.fulfill(status=404, body="")
+    page.route("https://cdn.jsdelivr.net/pyodide/**", pyodide)
+    page.route("https://fonts.googleapis.com/**", lambda r: r.fulfill(body="", headers={"content-type": "text/css"}))
+    for host in ["https://en.wikipedia.org/**", "https://api.stackexchange.com/**", "https://learn.microsoft.com/**", "https://upload.wikimedia.org/**"]:
+        page.route(host, lambda r: r.fulfill(status=503, body="", headers={"access-control-allow-origin": "*"}))
+
+
+def run(p, engine, device, fails):
+    label = "{} {}".format(engine, device or "desktop")
+    browser = getattr(p, engine).launch()
+    ctx = browser.new_context(**(p.devices[device] if device else {"viewport": {"width": 1366, "height": 900}}))
+    page = ctx.new_page()
+    page.set_default_timeout(30000)
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.on("console", lambda m: errors.append("console: " + m.text) if m.type == "error" and "503" not in m.text and "Failed to load resource" not in m.text else None)
+    route_offline(page)
+    def step(msg):
+        if os.environ.get("VERBOSE"):
+            print("  ", label, msg, flush=True)
+    def fail(msg):
+        fails.append("{}: {}".format(label, msg))
+    base = "http://127.0.0.1:{}/index.html".format(PORT)
+    page.goto(base + "#home")
+    page.wait_for_load_state("load")
+    step("loaded")
+    # every screen: renders, fits the screen width, photos load
+    for v in VIEWS:
+        page.evaluate("location.hash='{}'".format(v))
+        page.wait_for_timeout(350)
+        step("screen " + v)
+        if not page.is_visible("#view-" + v):
+            fail("screen {} did not show".format(v))
+        over = page.evaluate("document.documentElement.scrollWidth - window.innerWidth")
+        if over > 1:
+            wide = page.evaluate("""[...document.querySelectorAll('#view-%s *')].filter(e=>{const r=e.getBoundingClientRect();return r.right>window.innerWidth+1&&r.width>0&&getComputedStyle(e).position!=='fixed'}).slice(0,3).map(e=>e.tagName+'.'+e.className+'#'+e.id)""" % v)
+            fail("screen {} is {}px wider than the screen: {}".format(v, over, wide))
+        # lazy photos below the screen only load when scrolled to, so ask for them now, and never wait forever
+        broken = page.evaluate("""Promise.all([...document.querySelectorAll('#view-%s img')].filter(i=>i.offsetParent).map(i=>{i.loading='eager';
+            return i.complete&&i.naturalWidth?i:new Promise(r=>{i.addEventListener('load',()=>r(i));i.addEventListener('error',()=>r(i));setTimeout(()=>r(i),8000);});}))
+            .then(a=>a.filter(i=>!i.naturalWidth).map(i=>i.src))""" % v)
+        if broken:
+            fail("screen {} has photos that did not load: {}".format(v, broken[:3]))
+        if AXE:
+            page.add_script_tag(path=AXE)
+            res = page.evaluate("""axe.run('#view-%s',{runOnly:{type:'tag',values:['wcag2a','wcag2aa']}}).then(r=>r.violations.filter(v=>['critical','serious'].includes(v.impact)).map(v=>v.id+' ('+v.nodes.length+')'))""" % v)
+            if res:
+                fail("accessibility problems on {}: {}".format(v, res))
+    # Jarvis answers
+    page.evaluate("location.hash='jarvis'")
+    page.fill("#q", "build me a $500 pc for school")
+    page.click("#send")
+    page.wait_for_function("document.querySelector('#statusText').textContent==='Online' && !document.querySelector('#log .typing') && !document.querySelector('#send').disabled", timeout=120000)
+    reply = page.locator("#log .msg.bot").last.text_content()
+    if "Processor" not in reply:
+        fail("Jarvis did not plan a build: " + reply[:120])
+    for q, want in [("make it cheaper", ""), ("what is pcie", "PCIe"), ("is a 650w psu enough for an rtx 5080", "850")]:
+        page.fill("#q", q)
+        page.click("#send")
+        page.wait_for_timeout(250)
+        page.wait_for_function("!document.querySelector('#log .typing') && !document.querySelector('#send').disabled", timeout=60000)
+        r = page.locator("#log .msg.bot").last.text_content()
+        if want and want not in r:
+            fail("Jarvis answer to {!r} is missing {!r}: {}".format(q, want, r[:120]))
+    # quote: enabled for a clean build, export buttons work
+    page.evaluate("location.hash='summary'")
+    page.wait_for_timeout(400)
+    if page.evaluate("['qPrint','qCsv','qLink','smCopy'].some(i=>document.getElementById(i).disabled)"):
+        fail("quote buttons disabled for a build with no problems")
+    # game starts and cards move
+    page.evaluate("location.hash='game'")
+    page.wait_for_timeout(300)
+    page.click("#gBegin")
+    page.wait_for_timeout(2500)
+    if page.locator("#gBelt .bcard").count() == 0:
+        fail("game belt has no parts after starting")
+    if errors:
+        fail("JavaScript errors: " + "; ".join(errors[:5]))
+    browser.close()
+    print("checked", label)
+
+
+def main():
+    httpd = serve()
+    fails = []
+    engines = os.environ.get("BROWSERS", "chromium,webkit").split(",")
+    plan = [("chromium", None), ("chromium", "Pixel 7"), ("webkit", None), ("webkit", "iPhone 13")]
+    if os.environ.get("DEVICES"):
+        plan = [x for x in plan if (x[1] or "desktop") in os.environ["DEVICES"].split(",")]
+    with sync_playwright() as p:
+        for engine, device in plan:
+            if engine in engines:
+                try:
+                    run(p, engine, device, fails)
+                except Exception as e:
+                    fails.append("{} {}: crashed: {}".format(engine, device or "desktop", str(e).splitlines()[0][:200]))
+    httpd.shutdown()
+    print("accessibility scan:", "on" if AXE else "off (npm install axe-core to turn it on)")
+    for f in fails:
+        print("FAIL", f)
+    print("browser problems:", len(fails))
+    return 1 if fails else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

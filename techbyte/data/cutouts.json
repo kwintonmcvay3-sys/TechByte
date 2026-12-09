@@ -48,13 +48,6 @@
   "src": "assets/parts/asus-tuf-b450-plus-gaming-20181221-2fbc15.webp",
   "w": 720
  },
- "Be_quiet!_Straight_Power_12_1200W_20240405_HOF1650-HDR_RAW-Export_000105.png": {
-  "fill": 0.705,
-  "h": 719,
-  "model": "birefnet-general",
-  "src": "assets/parts/be-quiet-straight-power-12-1200w-20240405-hof1650-hdr-raw-ex-855031.webp",
-  "w": 719
- },
  "Corsair_4000D_Airflow_mid-tower_ATX_case.tif": {
   "fill": 0.806,
   "h": 720,

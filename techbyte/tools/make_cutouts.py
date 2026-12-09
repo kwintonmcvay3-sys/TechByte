@@ -56,6 +56,14 @@ def fetch(url):
 def cut(img, session):
     from rembg import remove
     rgba = remove(img, session=session, post_process_mask=True)
+    # green-screen photos leave a green tint on edges and shiny parts: cap green at the larger of red and blue
+    bg = img.resize((64, 64)).getdata()
+    edge = [px for i, px in enumerate(bg) if i < 64 or i >= 64 * 63 or i % 64 in (0, 63)]
+    if sum(px[1] - max(px[0], px[2]) for px in edge) / len(edge) > 40:
+        import numpy as np
+        arr = np.array(rgba).astype("float32")
+        arr[..., 1] = np.minimum(arr[..., 1], np.maximum(arr[..., 0], arr[..., 2]) * 1.04 + 3)
+        rgba = Image.fromarray(arr.clip(0, 255).astype("uint8"), "RGBA")
     a = rgba.getchannel("A")
     # drop faint specks the model leaves in the background, then soften the edge by one pixel
     a = a.point(lambda v: 0 if v < 24 else v)
@@ -103,6 +111,13 @@ def main():
         manifest[ph["file"]] = {"src": "assets/parts/" + name, "w": out.size[0], "h": out.size[1], "fill": round(fill, 3), "model": args.model}
         print("ok {:16s} {:4d}x{:<4d} fill {:.2f}  {}".format(pid, out.size[0], out.size[1], fill, ph["file"]))
         time.sleep(0.5)
+    # drop cutouts for photos no part uses any more
+    used = {p["photo"]["file"] for p in db["parts"].values() if p.get("photo")}
+    for k in [k for k in manifest if k not in used]:
+        old = os.path.join(ROOT, manifest[k]["src"])
+        if os.path.exists(old):
+            os.remove(old)
+        del manifest[k]
     json.dump(manifest, open(manifest_path, "w", encoding="utf-8"), indent=1, ensure_ascii=False, sort_keys=True)
     print("cutouts:", len(manifest))
 

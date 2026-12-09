@@ -1323,9 +1323,9 @@
    "photo": {
     "file": "Corsair_CX430.JPG",
     "h": "5/5c",
-    "match": "kind",
-    "note": "A Corsair CX430 power supply. Your power supply is a different model, but it has the same box shape, fan, and cables.",
-    "credit": "Santeri Viinamäki, CC BY 3.0"
+    "match": "similar",
+    "note": "Shown: a Corsair CX430 ATX power supply. Your model looks different on the label, but every ATX power supply is this same box with a fan and cables.",
+    "credit": "Photo: Santeri Viinamäki, CC BY 3.0, via Wikimedia Commons"
    }
   },
   "psu_a650bn": {
@@ -1343,9 +1343,9 @@
    "photo": {
     "file": "Corsair_CX430.JPG",
     "h": "5/5c",
-    "match": "kind",
-    "note": "A Corsair CX430 power supply. Your power supply is a different model, but it has the same box shape, fan, and cables.",
-    "credit": "Santeri Viinamäki, CC BY 3.0"
+    "match": "similar",
+    "note": "Shown: a Corsair CX430 ATX power supply. Your model looks different on the label, but every ATX power supply is this same box with a fan and cables.",
+    "credit": "Photo: Santeri Viinamäki, CC BY 3.0, via Wikimedia Commons"
    }
   },
   "psu_rm850e": {
@@ -1363,9 +1363,9 @@
    "photo": {
     "file": "Corsair_CX430.JPG",
     "h": "5/5c",
-    "match": "kind",
-    "note": "A Corsair CX430 power supply. Your power supply is a different model, but it has the same box shape, fan, and cables.",
-    "credit": "Santeri Viinamäki, CC BY 3.0"
+    "match": "similar",
+    "note": "Shown: a Corsair CX430 ATX power supply. Your model looks different on the label, but every ATX power supply is this same box with a fan and cables.",
+    "credit": "Photo: Santeri Viinamäki, CC BY 3.0, via Wikimedia Commons"
    }
   },
   "psu_leadex1000": {
@@ -1383,9 +1383,9 @@
    "photo": {
     "file": "Corsair_CX430.JPG",
     "h": "5/5c",
-    "match": "kind",
-    "note": "A Corsair CX430 power supply. Your power supply is a different model, but it has the same box shape, fan, and cables.",
-    "credit": "Santeri Viinamäki, CC BY 3.0"
+    "match": "similar",
+    "note": "Shown: a Corsair CX430 ATX power supply. Your model looks different on the label, but every ATX power supply is this same box with a fan and cables.",
+    "credit": "Photo: Santeri Viinamäki, CC BY 3.0, via Wikimedia Commons"
    }
   },
   "case_q300l": {
@@ -1509,27 +1509,27 @@
    "url": "https://www.microsoft.com/en-us/windows/get-windows-11",
    "live": "https://www.microsoft.com/en-us/windows/get-windows-11"
   },
-  "mon_acer24": {
+  "mon_basic24": {
    "cat": "monitor",
-   "name": "Acer SH242Y 24-inch 1080p monitor",
-   "spec": "24 inch, 1920 x 1080, 100Hz IPS, HDMI and VGA",
-   "price": 79.99,
-   "src": "knowledgelib.io 24-inch monitor guide (about $80)",
-   "date": "2026-12-08",
-   "url": "https://knowledgelib.io/consumer-electronics/monitors/24-inch-monitors/2026",
-   "live": "https://www.google.com/search?tbm=shop&q=Acer+SH242Y+Ebmihx",
+   "name": "Dell SE2426H 24-inch 1080p monitor",
+   "spec": "23.8 inch, 1920 x 1080, 144Hz IPS, HDMI",
+   "price": 99.99,
+   "src": "Dell.com price, reported by digitalcitizen.life",
+   "date": "2026-12-09",
+   "url": "https://www.dell.com/en-us/shop/p/APD/210-BTTL/",
+   "live": "https://www.google.com/search?tbm=shop&q=Dell+SE2426H",
    "ports": [
     "HDMI"
    ]
   },
-  "mon_dell24": {
+  "mon_gaming24": {
    "cat": "monitor",
-   "name": "Dell SE2426HGS 24-inch 1080p gaming monitor",
+   "name": "Dell SE2426HGS 24-inch 240Hz gaming monitor",
    "spec": "23.8 inch, 1920 x 1080, up to 240Hz IPS, HDMI and DisplayPort",
    "price": 139.99,
-   "src": "Dell U.S. list price via itechguides.com",
-   "date": "2026-12-08",
-   "url": "https://www.itechguides.com/?p=688851",
+   "src": "Newegg listing",
+   "date": "2026-12-09",
+   "url": "https://www.newegg.com/p/0JC-0004-00WR9",
    "live": "https://www.google.com/search?tbm=shop&q=Dell+SE2426HGS",
    "ports": [
     "HDMI",
