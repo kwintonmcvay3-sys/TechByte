@@ -31,7 +31,7 @@ const biz=Object.assign({},BIZ_DEFAULT,LS.get("tb_biz",{}));
 const cust=Object.assign({name:"",email:"",phone:"",notes:"",os:false},LS.get("tb_cust",{}));
 const state={current:null,jb:null,lastMind:null,get tax(){return +biz.tax||0;},set tax(v){biz.tax=v; LS.set("tb_biz",biz);},os:false};
 function whyFor(id){const p=P[id]; return (ROLE[p.cat]||"")+" "+p.spec+".";}
-function setCurrent(from,title,useLabel,ids,whys,budget){state.current={from,title,useLabel,ids:ids.slice(),whys:whys||{},budget:budget||null};}
+function setCurrent(from,title,useLabel,ids,whys,budget){state.current={from,title,useLabel,ids:ids.slice(),whys:whys||{},budget:budget||null}; state.viewSaved=null;}
 function sourceLine(p){
   if(p.builtin) return "Included with the processor";
   const live=p.live?` <a href="${esc(p.live)}" target="_blank" rel="noopener">Check today's price</a>`:"";
@@ -365,6 +365,9 @@ $("qClearCust").onclick=()=>{Object.assign(cust,{name:"",email:"",phone:"",notes
 const cents=n=>Math.round(n*100)/100;
 function quoteData(){
   const c=state.current; if(!c||!c.ids.length) return null;
+  // An opened saved quote keeps the prices, number, and dates it was given; parts, labor, and tax stay as quoted
+  const sv=state.viewSaved;
+  if(sv&&sv.ids.join(",")===c.ids.join(",")) return Object.assign({c,saved:sv},sv.q);
   const mk=1+(+biz.markup||0)/100;
   const ids=c.ids.filter(id=>!P[id].builtin);
   const hasOS=c.ids.some(id=>P[id]&&P[id].cat==="os");
@@ -382,14 +385,14 @@ function renderSummary(){
   const q=quoteData();
   const blocking=q?check(q.c.ids,false).filter(x=>x.status==="fail"):[];
   // A quote with compatibility problems is a draft: it can be edited, not printed, exported, copied, or shared
-  ["qPrint","qCsv","qLink","smCopy"].forEach(id=>{ $(id).disabled=!q||blocking.length>0; $(id).title=blocking.length?"Fix the compatibility problems first":""; });
+  ["qPrint","qCsv","qLink","smCopy","qSave"].forEach(id=>{ $(id).disabled=!q||blocking.length>0; $(id).title=blocking.length?"Fix the compatibility problems first":""; });
   $("smEdit").disabled=!q;
   if(!q){ $("smBody").innerHTML=`<div class="empty"><h3>No build to quote yet</h3><p>Ask Jarvis for a build or pick parts yourself. The quote fills in here with your business details, labor, and tax.</p><div class="row" style="justify-content:center"><a class="btn" href="#jarvis">Ask Jarvis</a><a class="btn ghost" href="#picker">Open the parts picker</a></div></div>`; return; }
   const c=q.c, res=check(c.ids,false), bad=res.filter(x=>x.status==="fail");
   const contact=[biz.phone,biz.email,biz.web].filter(Boolean).map(esc).join("&ensp;");
   const budgetNote=c.budget?(()=>{const d=cents(q.total-c.budget); return d>0.005?`<div class="alert warnb"><b>Over the customer's budget.</b> This quote is ${money(q.total)}, which is ${money(d)} over their ${money(c.budget)} budget (parts, labor, and tax${q.lines.some(l=>P[l.id].cat==="os")?", Windows":""}${q.lines.some(l=>P[l.id].cat==="monitor")?", monitor":""}). Tell them before sending, or ask Jarvis for a cheaper build.</div>`:`<div class="alert good"><b>Within the customer's budget.</b> ${money(q.total)} of their ${money(c.budget)}, everything included.</div>`;})():"";
   $("smBody").innerHTML=(bad.length?`<div class="alert bad q-blockmsg"><b>This quote cannot be sent yet: ${bad.length} compatibility problem${bad.length>1?"s":""}.</b><ul>${bad.map(x=>`<li>${esc(x.text)}</li>`).join("")}</ul>Printing, PDF, CSV, copying, and share links unlock once every problem is fixed. <a class="btn small" href="#check">Fix the problems</a></div>`:"")+`<article class="quote${bad.length?" is-draft":""}">${bad.length?`<p class="q-draft">Draft. Not a valid quote: this build has compatibility problems.</p>`:""}
-    <div class="q-head"><div class="q-biz"><b>${esc(biz.name||"TechByte")}</b>${biz.addr?`<span>${esc(biz.addr)}</span>`:""}${contact?`<span>${contact}</span>`:""}</div>
+    <div class="q-head"><div class="q-biz">${biz.logo?`<img class="q-logo" src="${biz.logo}" alt="${esc(biz.name||"Business")} logo">`:""}<b>${esc(biz.name||"TechByte")}</b>${biz.addr?`<span>${esc(biz.addr)}</span>`:""}${contact?`<span>${contact}</span>`:""}</div>
       <div class="q-meta"><b>Quote ${q.no}</b>${q.date}<br>Good until ${q.until}</div></div>
     <div class="q-for"><div><span>Prepared for</span><br><b>${esc(cust.name||"Customer name")}</b>${cust.email||cust.phone?`<br>${[cust.email,cust.phone].filter(Boolean).map(esc).join("&ensp;")}`:""}</div><div><span>Build</span><br><b>${esc(c.title)}</b><br>For ${esc(c.useLabel)}</div></div>
     <table class="q-table"><thead><tr><th class="q-noprint"></th><th>Item</th><th>Part</th><th class="amt">Price</th></tr></thead><tbody>
@@ -400,9 +403,70 @@ function renderSummary(){
     <div class="q-notes">${cust.notes?`<div><h4>Notes</h4><p>${esc(cust.notes)}</p></div>`:""}${biz.terms?`<div><h4>Terms</h4><p>${esc(biz.terms)}</p></div>`:""}
       <p class="fine">Part prices from public retailer listings, checked ${esc(checkedLabel)}. ${bad.length?"":"All 14 compatibility checks passed."}</p></div>
   </article>
-  <div class="q-noprint q-ok">${budgetNote}${bad.length?"":`<div class="alert good"><b>Ready to send.</b> Every part works together.${biz.markup?` Your parts cost is ${money(q.cost)}; margin on parts is ${money(cents(q.parts-q.cost))}.`:""}</div>`}
+  <div class="q-noprint q-ok">${q.saved?savedNote(q):""}${budgetNote}${bad.length?"":`<div class="alert good"><b>Ready to send.</b> Every part works together.${biz.markup?` Your parts cost is ${money(q.cost)}; margin on parts is ${money(cents(q.parts-q.cost))}.`:""}</div>`}
   ${!biz.name?`<p class="fine">Add your business name and fees on the right. They are saved on this device for every quote.</p>`:""}</div>`;
 }
+// ---- Saved quotes: kept on this device, with the prices they were quoted at ----
+const QSTAT=["Draft","Sent","Accepted","Declined"];
+let saved=LS.get("tb_quotes",[]);
+function saveQuotes(){ LS.set("tb_quotes",saved.slice(-300)); }
+function liveTotal(sv){ const mk=1+(+biz.markup||0)/100; const parts=cents(sv.q.lines.reduce((s,l)=>s+(P[l.id]?cents(P[l.id].price*mk):l.sell),0)); return cents(parts+sv.q.labor+cents(parts*(sv.q.taxRate||0)/100)); }
+function savedNote(q){
+  const now=liveTotal(q.saved), d=cents(now-q.total);
+  return `<div class="alert note"><b>Saved quote ${esc(q.no)}</b>, quoted ${esc(q.date)}. Prices are as quoted.${Math.abs(d)>=0.01?` At today's prices it would be ${money(now)} (${d>0?"up":"down"} ${money(Math.abs(d))}). <button class="btn small ghost" type="button" id="qReprice">Re-price with today's prices</button>`:" Today's prices are the same."}</div>`;
+}
+function snapshot(q){ return {no:q.no,date:q.date,until:q.until,lines:q.lines.map(l=>Object.assign({},l)),parts:q.parts,labor:q.labor,tax:q.tax,taxRate:+biz.tax||0,total:q.total,cost:q.cost}; }
+function saveCurrent(){
+  const q=quoteData(); if(!q) return;
+  const i=saved.findIndex(x=>x.q.no===q.no);
+  const rec={id:i>=0?saved[i].id:Date.now().toString(36), ids:q.c.ids.slice(), title:q.c.title, useLabel:q.c.useLabel, budget:q.c.budget||null,
+    cust:Object.assign({},cust), status:i>=0?saved[i].status:"Draft", savedAt:new Date().toISOString(), q:snapshot(q)};
+  if(i>=0) saved[i]=rec; else saved.push(rec);
+  saveQuotes(); state.viewSaved=rec; renderSaved(); renderSummary();
+  $("qSave").textContent="Saved"; setTimeout(()=>{$("qSave").textContent="Save quote";},1600);
+}
+function openSaved(id){
+  const r=saved.find(x=>x.id===id); if(!r) return;
+  pkFrom(r.ids); setCurrent("a saved quote",r.title,r.useLabel,r.ids,{},r.budget);
+  Object.assign(cust,{name:"",email:"",phone:"",notes:"",os:false},r.cust); LS.set("tb_cust",cust); fillForm($("qCust"),cust); state.os=!!cust.os;
+  state.viewSaved=r; renderSaved(); renderSummary(); $("smBody").scrollIntoView({block:"start",behavior:"smooth"});
+}
+function renderSaved(){
+  const f=($("savedSearch").value||"").toLowerCase().trim();
+  const list=saved.slice().reverse().filter(r=>!f||(r.cust.name||"").toLowerCase().includes(f)||r.q.no.toLowerCase().includes(f));
+  $("savedList").innerHTML=list.length?list.map(r=>`<li class="${state.viewSaved&&state.viewSaved.id===r.id?"on":""}">
+    <div class="saved-top"><b>${esc(r.cust.name||"No customer name")}</b><span class="num">${money(r.q.total)}</span></div>
+    <div class="saved-meta">${esc(r.q.no)}, ${esc(r.q.date)}. ${esc(r.title)}</div>
+    <div class="saved-act"><label class="sr" for="st-${r.id}">Status</label><select id="st-${r.id}" data-status="${r.id}">${QSTAT.map(s=>`<option${s===r.status?" selected":""}>${s}</option>`).join("")}</select>
+      <button class="btn small ghost" type="button" data-open="${r.id}">Open</button><button class="btn small ghost" type="button" data-del="${r.id}">Delete</button></div></li>`).join("")
+    :`<li class="saved-meta">${saved.length?"No saved quote matches that search.":"No saved quotes yet. Press Save quote to keep one here."}</li>`;
+  $("savedCsv").disabled=!saved.length;
+}
+$("savedList").addEventListener("click",e=>{
+  const o=e.target.closest("[data-open]"), d=e.target.closest("[data-del]");
+  if(o) openSaved(o.dataset.open);
+  if(d){ const r=saved.find(x=>x.id===d.dataset.del); if(r&&confirm(`Delete saved quote ${r.q.no} for ${r.cust.name||"this customer"}? This cannot be undone.`)){ saved=saved.filter(x=>x!==r); if(state.viewSaved&&state.viewSaved.id===r.id) state.viewSaved=null; saveQuotes(); renderSaved(); renderSummary(); } }
+});
+$("savedList").addEventListener("change",e=>{ const id=e.target.dataset.status; if(!id) return; const r=saved.find(x=>x.id===id); if(r){ r.status=e.target.value; saveQuotes(); } });
+$("savedSearch").addEventListener("input",renderSaved);
+$("savedCsv").onclick=()=>{ const cell=v=>{v=String(v==null?"":v); return /[",\n]/.test(v)?`"${v.replace(/"/g,'""')}"`:v;};
+  const rows=[["Quote","Date","Customer","Email","Phone","Status","Build","Parts","Labor","Tax","Total"]].concat(saved.map(r=>[r.q.no,r.q.date,r.cust.name,r.cust.email,r.cust.phone,r.status,r.title,r.q.parts.toFixed(2),r.q.labor.toFixed(2),r.q.tax.toFixed(2),r.q.total.toFixed(2)]));
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(cell).join(",")).join("\r\n")],{type:"text/csv"})); a.download="techbyte-quotes.csv"; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},500); };
+$("qSave").onclick=()=>{ if(!quoteBlocked()) saveCurrent(); };
+$("smBody").addEventListener("click",e=>{ if(e.target.id==="qReprice"){ state.viewSaved=null; renderSummary(); } });
+// ---- Shop logo: resized in the browser and kept with the business settings ----
+function showLogo(){ $("logoBox").innerHTML=biz.logo?`<img src="${biz.logo}" alt="Your logo">`:"No logo"; $("logoClear").hidden=!biz.logo; }
+$("logoFile").addEventListener("change",e=>{
+  const f=e.target.files&&e.target.files[0]; e.target.value=""; if(!f) return;
+  if(!/^image\/(png|jpeg|webp|svg\+xml)$/.test(f.type)||f.size>5e6){ alert("Use a PNG, JPG, WebP, or SVG image under 5 MB."); return; }
+  const url=URL.createObjectURL(f), im=new Image();
+  im.onload=()=>{ const k=Math.min(1,480/im.naturalWidth,160/im.naturalHeight); const c=document.createElement("canvas"); c.width=Math.max(1,Math.round(im.naturalWidth*k)); c.height=Math.max(1,Math.round(im.naturalHeight*k));
+    c.getContext("2d").drawImage(im,0,0,c.width,c.height); URL.revokeObjectURL(url); biz.logo=c.toDataURL("image/png"); LS.set("tb_biz",biz); showLogo(); renderSummary(); };
+  im.onerror=()=>{ URL.revokeObjectURL(url); alert("That image could not be read."); };
+  im.src=url;
+});
+$("logoClear").onclick=()=>{ delete biz.logo; LS.set("tb_biz",biz); showLogo(); renderSummary(); };
+showLogo(); renderSaved();
 function summaryPlain(){const q=quoteData(); if(!q) return "";
   return `${biz.name||"TechByte"} quote ${q.no}\n${q.date}, good until ${q.until}\nPrepared for: ${cust.name||"Customer"}\nBuild: ${q.c.title} (for ${q.c.useLabel})\n\n`
     +q.lines.map((l,i)=>`${i+1}. ${l.cat}: ${l.name}  ${money(l.sell)}`).join("\n")
@@ -486,15 +550,42 @@ $("policy").addEventListener("click",e=>{if(e.target.id==="policy") $("policy").
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){ $("policy").hidden=true; $("credits").hidden=true; }});
 
 // ================= Navigation =================
-const VIEWS=["home","jarvis","picker","check","summary","stores","game"];
+const VIEWS=["home","jarvis","picker","check","summary","stores","game","stats"];
+// Privacy-friendly visit counter: each page counted once per browser tab session, page name only
+function countView(v){
+  if(!BRAIN.url||!BRAIN.key) return;
+  try{ const k="tb_seen_"+v; if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,"1"); }catch(_){ return; }
+  fetch(BRAIN.url+"/rest/v1/visits",{method:"POST",headers:{apikey:BRAIN.key,Authorization:"Bearer "+BRAIN.key,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({page:v})}).catch(()=>{});
+}
+const PAGE_NAME={home:"Home",jarvis:"Jarvis",picker:"Parts picker",check:"Check",summary:"Quote",stores:"Where to buy",game:"Build Rush",stats:"Site stats"};
+async function renderStats(){
+  const box=$("statsBody");
+  if(!BRAIN.url||!BRAIN.key){ box.innerHTML=`<div class="empty"><h3>Visit counting is not switched on</h3><p>It starts when the shared database is connected.</p></div>`; return; }
+  box.innerHTML=`<p class="spec">Loading...</p>`;
+  try{
+    const r=await fetch(BRAIN.url+"/rest/v1/visits_daily?select=day,page,views",{headers:{apikey:BRAIN.key,Authorization:"Bearer "+BRAIN.key}});
+    if(!r.ok) throw new Error(r.status);
+    const rows=await r.json(); const today=new Date(Date.now()-6*36e5).toISOString().slice(0,10);
+    const byDay={}, byPage={}; let total=0, week=0;
+    const cutoff=new Date(Date.now()-7*864e5).toISOString().slice(0,10);
+    rows.forEach(x=>{ byDay[x.day]=(byDay[x.day]||0)+x.views; byPage[x.page]=(byPage[x.page]||0)+x.views; total+=x.views; if(x.day>cutoff) week+=x.views; });
+    const days=Object.keys(byDay).sort().reverse().slice(0,30);
+    box.innerHTML=`<div class="stat-row"><div><b class="num">${total.toLocaleString()}</b><span>page views, last 120 days</span></div><div><b class="num">${week.toLocaleString()}</b><span>in the last 7 days</span></div><div><b class="num">${(byDay[today]||0).toLocaleString()}</b><span>today</span></div><div><b class="num">${(brain.baked+brain.live).toLocaleString()}</b><span>shared wordings Jarvis learned</span></div></div>
+      <div class="cols stats-cols"><div><h4 class="lbl">By page</h4><table class="q-table"><tbody>${Object.entries(byPage).sort((a,b)=>b[1]-a[1]).map(([p,n])=>`<tr><td>${esc(PAGE_NAME[p]||p)}</td><td class="amt">${n.toLocaleString()}</td></tr>`).join("")||`<tr><td>No visits yet</td></tr>`}</tbody></table></div>
+      <div><h4 class="lbl">By day</h4><table class="q-table"><tbody>${days.map(d=>`<tr><td>${new Date(d+"T12:00:00").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"})}</td><td class="amt">${byDay[d].toLocaleString()}</td></tr>`).join("")||`<tr><td>No visits yet</td></tr>`}</tbody></table></div></div>
+      <p class="fine">Each page is counted once per browser tab session. No cookies, names, or IP addresses are stored by TechByte.</p>`;
+  }catch(_){ box.innerHTML=`<div class="alert note">The stats could not be loaded right now. Try again in a minute.</div>`; }
+}
 let lastView=null;
 function route(){
   const h=location.hash.slice(1); const v=VIEWS.includes(h)?h:"home";
-  VIEWS.forEach(x=>{$("view-"+x).hidden=x!==v; $("nav-"+x).setAttribute("aria-current",x===v?"page":"false");});
+  VIEWS.forEach(x=>{$("view-"+x).hidden=x!==v; const n=$("nav-"+x); if(n) n.setAttribute("aria-current",x===v?"page":"false");});
   if(lastView!==v){ const el=$("view-"+v); el.classList.remove("enter"); void el.offsetWidth; el.classList.add("enter"); lastView=v; }
   if(v==="jarvis") startJarvis().catch(()=>{});
   if(v==="check") renderCheck();
-  if(v==="summary"){ fillForm($("qBiz"),biz); renderSummary(); }
+  if(v==="summary"){ fillForm($("qBiz"),biz); renderSummary(); renderSaved(); }
+  if(v==="stats") renderStats();
+  countView(v);
   if(v==="picker") renderPickerChecks();
   if(v==="stores") renderStores();
   if(window.BuildRush) window.BuildRush.onRoute(v==="game");

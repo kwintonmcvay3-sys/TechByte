@@ -23,7 +23,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PORT = 8799
 AXE = next((p for p in [os.path.join(ROOT, "node_modules", "axe-core", "axe.min.js"), os.path.join(os.path.dirname(ROOT), "node_modules", "axe-core", "axe.min.js")] if os.path.exists(p)), None)
 PYO = os.environ.get("PYODIDE_DIR")
-VIEWS = ["home", "jarvis", "picker", "check", "summary", "stores", "game"]
+VIEWS = ["home", "jarvis", "picker", "check", "summary", "stores", "game", "stats"]
 
 
 def serve():
@@ -53,6 +53,29 @@ def route_offline(page):
         page.route(host, lambda r: r.fulfill(status=503, body="", headers={"access-control-allow-origin": "*"}))
 
 
+FAKE_DB = "https://techbyte-test.supabase.co"
+LOGO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures", "logo.png")
+
+
+def route_brain(page, calls):
+    """A stand-in for the shared database, so the shared brain and the visit counter are tested end to end."""
+    page.route("**/brain-config.js*", lambda r: r.fulfill(body='window.TB_BRAIN={url:"%s",key:"test-anon-key"};' % FAKE_DB, headers={"content-type": "application/javascript"}))
+    def db(route):
+        req = route.request
+        path = req.url.split("/rest/v1/")[-1]
+        calls.append((req.method, path.split("?")[0], req.post_data))
+        cors = {"access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "GET,POST,OPTIONS"}
+        if req.method == "OPTIONS":
+            route.fulfill(status=204, headers=cors)
+        elif req.method == "POST":
+            route.fulfill(status=201, body="", headers=cors)
+        elif path.startswith("shared_wordings"):
+            route.fulfill(status=200, body=json.dumps([{"text": "hook me up with a solid gaming setup", "intent": "build"}]), headers=dict(cors, **{"content-type": "application/json"}))
+        else:
+            route.fulfill(status=200, body=json.dumps([{"day": "2026-12-09", "page": "home", "views": 12}, {"day": "2026-12-09", "page": "jarvis", "views": 5}, {"day": "2026-12-08", "page": "home", "views": 7}]), headers=dict(cors, **{"content-type": "application/json"}))
+    page.route(FAKE_DB + "/**", db)
+
+
 def run(p, engine, device, fails):
     label = "{} {}".format(engine, device or "desktop")
     browser = getattr(p, engine).launch()
@@ -63,6 +86,9 @@ def run(p, engine, device, fails):
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.on("console", lambda m: errors.append("console: " + m.text) if m.type == "error" and "503" not in m.text and "Failed to load resource" not in m.text else None)
     route_offline(page)
+    calls = []
+    route_brain(page, calls)
+    page.on("dialog", lambda d: d.accept())
     def step(msg):
         if os.environ.get("VERBOSE"):
             print("  ", label, msg, flush=True)
@@ -115,6 +141,58 @@ def run(p, engine, device, fails):
     page.wait_for_timeout(400)
     if page.evaluate("['qPrint','qCsv','qLink','smCopy'].some(i=>document.getElementById(i).disabled)"):
         fail("quote buttons disabled for a build with no problems")
+    # saved quotes: save, survive a reload, reopen, then delete
+    page.fill("#qCust input[name=name]", "Bright Smile Dental")
+    page.click("#qSave")
+    page.wait_for_timeout(300)
+    if page.locator("#savedList li:has([data-open])").count() != 1:
+        fail("saving a quote did not add it to Saved quotes")
+    page.set_input_files("#logoFile", LOGO)
+    page.wait_for_timeout(800)
+    if page.locator("#smBody .q-logo").count() != 1:
+        fail("the uploaded logo does not show on the quote")
+    page.reload()
+    page.evaluate("location.hash='summary'")
+    page.wait_for_timeout(500)
+    if "Bright Smile Dental" not in page.locator("#savedList").text_content():
+        fail("the saved quote was lost after reloading the page")
+    if page.locator("#logoBox img").count() != 1:
+        fail("the logo was lost after reloading the page")
+    page.locator("#savedList [data-open]").first.click()
+    page.wait_for_timeout(400)
+    if page.locator("#smBody .q-logo").count() != 1:
+        fail("the logo does not show on a reopened quote")
+    if "Saved quote TB-" not in page.locator("#smBody").text_content():
+        fail("opening a saved quote did not show it as saved")
+    # prices change after saving: the saved quote keeps its total until Re-price
+    before = page.locator("#smBody .q-sum .grand").last.text_content()
+    page.evaluate("(()=>{const id=window.TBApp?null:null; const P=window.TB.P; const k=Object.keys(P).find(k=>P[k].cat==='cpu'&&document.querySelector('#smBody').textContent.includes(P[k].name)); P[k].price+=10; location.hash='home'; location.hash='summary';})()")
+    page.wait_for_timeout(500)
+    if page.locator("#smBody .q-sum .grand").last.text_content() != before:
+        fail("a saved quote changed its total when prices changed")
+    if page.locator("#qReprice").count() != 1:
+        fail("a saved quote did not offer Re-price after prices changed")
+    else:
+        page.click("#qReprice")
+        page.wait_for_timeout(300)
+        if page.locator("#smBody .q-sum .grand").last.text_content() == before:
+            fail("Re-price did not update the total")
+    page.select_option("#savedList select", "Sent")
+    page.locator("#savedList [data-del]").first.click()
+    page.wait_for_timeout(300)
+    if page.locator("#savedList li:has([data-open])").count() != 0:
+        fail("deleting a saved quote did not remove it")
+    # visit counter and shared brain talk to the database the way the setup script allows
+    page.evaluate("location.hash='stats'")
+    page.wait_for_timeout(800)
+    if "24" not in page.locator("#statsBody").text_content():
+        fail("Site stats did not show the counted visits")
+    if not any(m == "POST" and pth == "visits" for m, pth, _ in calls):
+        fail("page views were not counted")
+    if any(m == "POST" and pth == "visits" and body and set(json.loads(body)) != {"page"} for m, pth, body in calls):
+        fail("the visit counter sent more than the page name")
+    if not any(m == "GET" and pth == "shared_wordings" for m, pth, _ in calls):
+        fail("Jarvis did not load the shared brain")
     # game starts and cards move
     page.evaluate("location.hash='game'")
     page.wait_for_timeout(300)

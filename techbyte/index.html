@@ -15,8 +15,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=7.2">
-<link rel="stylesheet" href="game.css?v=7.2">
+<link rel="stylesheet" href="styles.css?v=7.3">
+<link rel="stylesheet" href="game.css?v=7.3">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -180,6 +180,7 @@
           <button class="btn ghost" id="qLink" type="button">Copy share link</button>
           <button class="btn ghost" id="smCopy" type="button">Copy as text</button>
           <button class="btn ghost" id="smEdit" type="button">Edit parts</button>
+          <button class="btn ghost" id="qSave" type="button">Save quote</button>
         </div>
       </div>
       <div class="scroll"><div id="smBody"></div></div>
@@ -197,6 +198,9 @@
         </form>
         <form id="qBiz" autocomplete="off">
           <h3>Your business</h3>
+          <div class="logo-row"><div class="logo-box" id="logoBox">No logo</div>
+            <div><label class="btn ghost small logo-pick">Upload logo<input id="logoFile" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"></label>
+            <button class="btn ghost small" type="button" id="logoClear" hidden>Remove</button><p class="fine">PNG, JPG, WebP, or SVG. Shown at the top of every quote.</p></div></div>
           <label>Business name<input name="name" type="text" placeholder="TechByte"></label>
           <div class="two"><label>Phone<input name="phone" type="tel"></label><label>Email<input name="email" type="email"></label></div>
           <label>Address<input name="addr" type="text"></label>
@@ -206,6 +210,13 @@
           <label>Terms<textarea name="terms" rows="3"></textarea></label>
           <p class="fine">Saved on this device only. Nothing is sent anywhere.</p>
         </form>
+        <section class="saved" aria-labelledby="savedTitle">
+          <h3 id="savedTitle">Saved quotes</h3>
+          <label class="sr" for="savedSearch">Search saved quotes</label>
+          <input id="savedSearch" type="text" placeholder="Search by customer or quote number">
+          <ul class="saved-list" id="savedList"></ul>
+          <button class="btn ghost small" type="button" id="savedCsv">Export all as CSV</button>
+        </section>
       </div>
     </aside>
   </div>
@@ -272,6 +283,13 @@
       </div>
     </div>
   </div>
+  <!-- Site stats (linked from the footer) -->
+  <div class="cols one" id="view-stats" hidden>
+    <section class="panel" aria-label="Site stats">
+      <div class="panel-head"><h2>Site stats</h2><span class="fine">Counted without cookies or personal data</span></div>
+      <div class="scroll" id="statsBody"></div>
+    </section>
+  </div>
 </main>
 
 <footer class="foot-site">
@@ -282,6 +300,7 @@
       <a href="#" data-policy="terms">Terms</a>
       <a href="#" data-policy="contact">Contact</a>
       <a href="#" id="creditsLink">Photo credits</a>
+      <a href="#stats">Site stats</a>
     </nav>
     <p class="fine" id="footPrices">Prices are checked every day. Check the live price before you buy.</p>
   </div>
@@ -301,7 +320,7 @@
   <div class="lb-card cr-card"><button class="lb-close" id="poClose" type="button" aria-label="Close">&times;</button>
     <h3 id="poTitle">Privacy, terms, and contact</h3>
     <section id="po-privacy"><h4>Privacy</h4>
-      <p>TechByte has no accounts and no server of its own. Your chats with Jarvis, your builds, quote settings, and customer details are stored only in this browser (local storage). Clear your browser data to remove them. The one exception is the shared brain: when you tap "Yes, remember that" after rewording a message, that single wording is sent with a random visitor number (no name, no account, nothing else from the chat) so Jarvis can understand other customers who say it. Wordings that look like an email, phone number, link, or name are never saved.</p>
+      <p>TechByte has no accounts and no server of its own. Your chats with Jarvis, your builds, quote settings, and customer details are stored only in this browser (local storage). Clear your browser data to remove them. The one exception is the shared brain: when you tap "Yes, remember that" after rewording a message, that single wording is sent with a random visitor number (no name, no account, nothing else from the chat) so Jarvis can understand other customers who say it. Wordings that look like an email, phone number, link, or name are never saved. Page views are counted the same private way: only which page was opened and when, with no cookies, no visitor id, and no IP address stored by TechByte (the database host keeps standard server logs for a short time).</p>
       <p>Some features contact other services directly from your browser: Python loads from the jsDelivr CDN, part photos load from Wikimedia Commons, for topics Jarvis has no notes on, it reads Microsoft Learn, Super User (Stack Exchange), and Wikipedia, and the store map loads from Google Maps with the ZIP code or location you enter. Buy links open the store's own website.</p></section>
     <section id="po-terms"><h4>Terms</h4>
       <p>Prices are estimates from public retailer listings, checked daily, and can change at any time. Always confirm the price and stock with the seller before you buy or quote. Compatibility checks cover common problems but cannot promise that every combination works; check each maker's support list for your exact parts. TechByte is not responsible for purchases made from its suggestions. Part photos belong to their photographers and are used under the licenses in Photo credits. Product names are trademarks of their owners.</p></section>
@@ -309,12 +328,12 @@
       <p>TechByte is made by Kwinton McVay. For questions, bug reports, or business use, open an issue on <a href="https://github.com/kwintonmcvay3-sys/TechByte/issues" target="_blank" rel="noopener">GitHub</a>.</p></section>
   </div>
 </div>
-<script src="parts.js?v=7.2"></script>
-<script src="knowledge.js?v=7.2"></script>
-<script src="engine.js?v=7.2"></script>
-<script src="jarvis-bundle.js?v=7.2"></script>
-<script src="brain-config.js?v=7.2"></script>
-<script src="app.js?v=7.2"></script>
-<script src="game.js?v=7.2"></script>
+<script src="parts.js?v=7.3"></script>
+<script src="knowledge.js?v=7.3"></script>
+<script src="engine.js?v=7.3"></script>
+<script src="jarvis-bundle.js?v=7.3"></script>
+<script src="brain-config.js?v=7.3"></script>
+<script src="app.js?v=7.3"></script>
+<script src="game.js?v=7.3"></script>
 </body>
 </html>

@@ -34,3 +34,22 @@ create or replace view public.shared_wordings as
   limit 2000;
 
 grant select on public.shared_wordings to anon;
+
+-- Privacy-friendly visit counter: one row per page view, holding only the page name and the time.
+-- No cookies, no IP address, no visitor id. Anyone can read the daily totals (they are shown on the Site stats page).
+create table if not exists public.visits (
+  id bigint generated always as identity primary key,
+  created_at timestamptz not null default now(),
+  page text not null check (page in ('home','jarvis','picker','check','summary','stores','game','stats'))
+);
+alter table public.visits enable row level security;
+drop policy if exists "visitors can count a page view" on public.visits;
+create policy "visitors can count a page view" on public.visits for insert to anon with check (true);
+
+create or replace view public.visits_daily as
+  select (created_at at time zone 'America/Chicago')::date as day, page, count(*)::int as views
+  from public.visits
+  where created_at > now() - interval '120 days'
+  group by 1, 2
+  order by 1 desc, 2;
+grant select on public.visits_daily to anon;
