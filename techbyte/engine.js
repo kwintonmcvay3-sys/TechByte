@@ -1,5 +1,5 @@
 // TechByte compatibility engine for the website (Parts Picker, Check, Summary, game).
-// Same 14 checks as Jarvis's compat.py. tests/test_parity.py runs both and compares them.
+// Same 14 checks as Byron's compat.py (jarvis/compat.py). tests/test_parity.py runs both and compares them.
 (function(root){
 "use strict";
 const DB = root.TB_PARTS;

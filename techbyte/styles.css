@@ -153,13 +153,13 @@ main{max-width:var(--wrap);margin:0 auto;padding:24px 20px 48px}
 .panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--rule-soft)}
 .panel-head h2{font-size:21px;font-weight:750}
 .scroll{padding:18px;overflow:auto}
-#view-jarvis .scroll{max-height:calc(100vh - 210px)}
+#view-byron .scroll{max-height:calc(100vh - 210px)}
 .empty{text-align:center;padding:36px 16px;color:var(--graphite)}
 .empty h3{color:var(--ink);font-size:19px;margin-bottom:6px}
 .empty p{max-width:52ch;margin:0 auto 14px}
 .empty.small{padding:18px}
 
-/* Jarvis chat */
+/* Byron chat */
 #log{height:min(56vh,560px);overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px}
 .msg{max-width:88%;padding:10px 14px;border-radius:10px;white-space:pre-wrap;line-height:1.5;font-size:15.5px}
 .msg.bot{align-self:flex-start;background:var(--bench);border-top-left-radius:3px}
@@ -219,7 +219,7 @@ main{max-width:var(--wrap);margin:0 auto;padding:24px 20px 48px}
 .checks li.fail{background:var(--fail-wash)}.checks li.fail::before{content:"\2715";color:var(--fail)}
 .checks li.none{background:var(--bench);padding-left:10px}.checks li.none::before{content:none}
 
-/* What Jarvis understood */
+/* What Byron understood */
 .mind-intent{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
 .meter{height:6px;background:var(--bench);border-radius:3px;overflow:hidden}
 .meter div{height:100%;background:var(--violet)}

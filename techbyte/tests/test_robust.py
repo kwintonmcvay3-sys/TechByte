@@ -1,5 +1,5 @@
 """Stress test: thousands of random conversations, mixing build requests, edits, questions, problems, small talk,
-off-topic messages, and commands in the wrong order. Fails if Jarvis ever raises an error, gives an empty reply,
+off-topic messages, and commands in the wrong order. Fails if Byron ever raises an error, gives an empty reply,
 learns an off-topic wording, or offers a power supply smaller than the rule allows.
 Run from the techbyte folder:   python tests/test_robust.py"""
 import os, random, re, sys

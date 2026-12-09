@@ -2,7 +2,7 @@
 and checks every screen the way a visitor uses it.
 
 For each browser it checks: no JavaScript errors, nothing wider than the screen (no sideways scrolling on phones),
-every part photo loads, Jarvis answers, a build can be checked and quoted, the game starts, and (when axe-core is
+every part photo loads, Byron answers, a build can be checked and quoted, the game starts, and (when axe-core is
 installed) no serious accessibility problems.
 
 Run on GitHub (the Tests check) or locally:
@@ -23,7 +23,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PORT = 8799
 AXE = next((p for p in [os.path.join(ROOT, "node_modules", "axe-core", "axe.min.js"), os.path.join(os.path.dirname(ROOT), "node_modules", "axe-core", "axe.min.js")] if os.path.exists(p)), None)
 PYO = os.environ.get("PYODIDE_DIR")
-VIEWS = ["home", "jarvis", "picker", "check", "summary", "stores", "game", "stats"]
+VIEWS = ["home", "byron", "picker", "check", "summary", "stores", "game", "stats"]
 
 
 def serve():
@@ -96,6 +96,13 @@ def run(p, engine, device, fails):
     def fail(msg):
         fails.append("{}: {}".format(label, msg))
     base = "http://127.0.0.1:{}/index.html".format(PORT)
+    page.goto(base + "#jarvis")  # an old link: must land on Byron
+    page.wait_for_load_state("load")
+    page.wait_for_timeout(300)
+    if not page.evaluate("location.hash") == "#byron" or not page.is_visible("#view-byron"):
+        fail("old #jarvis link did not open Byron")
+    if page.evaluate("document.body.innerText.includes('Jarvis')"):
+        fail("the old name Jarvis is still shown on the page")
     page.goto(base + "#home")
     page.wait_for_load_state("load")
     step("loaded")
@@ -124,14 +131,14 @@ def run(p, engine, device, fails):
             res = page.evaluate("""axe.run('#view-%s',{runOnly:{type:'tag',values:['wcag2a','wcag2aa']}}).then(r=>r.violations.filter(v=>['critical','serious'].includes(v.impact)).map(v=>v.id+' ('+v.nodes.length+')'))""" % v)
             if res:
                 fail("accessibility problems on {}: {}".format(v, res))
-    # Jarvis answers
-    page.evaluate("location.hash='jarvis'")
+    # Byron answers
+    page.evaluate("location.hash='byron'")
     page.fill("#q", "build me a $500 pc for school")
     page.click("#send")
     page.wait_for_function("document.querySelector('#statusText').textContent==='Online' && !document.querySelector('#log .typing') && !document.querySelector('#send').disabled", timeout=120000)
     reply = page.locator("#log .msg.bot").last.text_content()
     if "Processor" not in reply:
-        fail("Jarvis did not plan a build: " + reply[:120])
+        fail("Byron did not plan a build: " + reply[:120])
     for q, want in [("make it cheaper", ""), ("what is pcie", "PCIe"), ("is a 650w psu enough for an rtx 5080", "850")]:
         page.fill("#q", q)
         page.click("#send")
@@ -139,7 +146,7 @@ def run(p, engine, device, fails):
         page.wait_for_function("!document.querySelector('#log .typing') && !document.querySelector('#send').disabled", timeout=60000)
         r = page.locator("#log .msg.bot").last.text_content()
         if want and want not in r:
-            fail("Jarvis answer to {!r} is missing {!r}: {}".format(q, want, r[:120]))
+            fail("Byron answer to {!r} is missing {!r}: {}".format(q, want, r[:120]))
     # quote: enabled for a clean build, export buttons work
     page.evaluate("location.hash='summary'")
     page.wait_for_timeout(400)
@@ -196,7 +203,7 @@ def run(p, engine, device, fails):
     if any(m == "POST" and pth == "visits" and body and set(json.loads(body)) != {"page"} for m, pth, body in calls):
         fail("the visit counter sent more than the page name")
     if not any(m == "GET" and pth == "shared_wordings" for m, pth, _ in calls):
-        fail("Jarvis did not load the shared brain")
+        fail("Byron did not load the shared brain")
     # affiliate links: Amazon gets the tag, Newegg goes through the network link, others stay plain, and the note shows
     page.evaluate("location.hash='picker'")
     page.wait_for_timeout(300)

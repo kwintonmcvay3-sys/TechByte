@@ -1,6 +1,6 @@
 -- TechByte shared brain. Run once in the Supabase SQL editor.
 -- Visitors can ADD a wording they confirmed ("Yes, remember that"). Nobody can read the raw rows.
--- Jarvis only reads the public view, which lists a wording once at least two different visitors confirmed it.
+-- Byron only reads the public view, which lists a wording once at least two different visitors confirmed it.
 
 create table if not exists public.wordings (
   id bigint generated always as identity primary key,

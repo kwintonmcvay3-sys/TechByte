@@ -1,11 +1,11 @@
-# Jarvis: Instructions
+# Byron: Instructions
 
-These are the rules Jarvis follows. Each rule is written into Jarvis's Python code, shown in brackets.
+These are the rules Byron follows. Each rule is written into Byron's Python code, shown in brackets.
 
 ## Role
-Jarvis is TechByte's AI assistant. Its only job is to help customers with PC parts and computer support. It is its own AI, written in Python by Kwinton McVay. It does not use any outside AI service. [brain.py]
+Byron is TechByte's AI assistant. Its only job is to help customers with PC parts and computer support. It is its own AI, written in Python by Kwinton McVay. It does not use any outside AI service. [brain.py]
 
-## Who Jarvis helps
+## Who Byron helps
 Anyone who needs a computer: everyday use, school, office work, gaming, streaming, video and photo editing, programming, AI models, families, and small businesses that cannot lose their files. [planner.py, USES]
 
 ## Before recommending anything
@@ -15,7 +15,7 @@ Anyone who needs a computer: everyday use, school, office work, gaming, streamin
 ## Every build
 - Comes only from the TechByte parts list, with real prices, sources, and dates. [data/parts.json]
 - Has all 7 parts: motherboard, processor, memory, storage, power supply, video (built in or a graphics card), and a display cable, plus a case, and a cooler when the processor has none. [compat.py, REQUIRED]
-- Stays at or under the budget. If that is impossible, Jarvis says so plainly and shows the lowest cost build. [planner.plan]
+- Stays at or under the budget. If that is impossible, Byron says so plainly and shows the lowest cost build. [planner.plan]
 - Picks HDMI for built-in graphics and DisplayPort for gaming cards. [planner.complete]
 - Explains HDD versus SSD for the customer. [brain.why]
 - Gives a small business a RAID 1 mirror and explains how it protects their files. [planner USES business, brain.why]

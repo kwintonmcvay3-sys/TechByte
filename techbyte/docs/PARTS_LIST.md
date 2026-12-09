@@ -1,6 +1,6 @@
 # TechByte Parts List
 
-Real prices, checked 2026-12-02. Each price lists where it came from and the date. Jarvis, the Parts Picker, and Build Rush all read this same list from `data/parts.json`.
+Real prices, checked 2026-12-02. Each price lists where it came from and the date. Byron, the Parts Picker, and Build Rush all read this same list from `data/parts.json`.
 
 **57 hardware parts**, plus built-in graphics and Windows.
 
@@ -120,7 +120,7 @@ Real prices, checked 2026-12-02. Each price lists where it came from and the dat
 | Windows 11 Home | A new PC needs Windows. Home covers school, work, and gaming | $139.00 | [Microsoft Store price](https://www.microsoft.com/en-us/windows/get-windows-11), 2026-12 |
 | Windows 11 Pro | Adds BitLocker encryption and Remote Desktop, good for a business | $199.00 | [Microsoft Store price](https://www.microsoft.com/en-us/windows/get-windows-11), 2026-12 |
 
-## Example builds Jarvis made with these prices
+## Example builds Byron made with these prices
 
 
 ### Office pc for $550

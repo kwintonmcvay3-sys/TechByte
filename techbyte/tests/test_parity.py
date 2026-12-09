@@ -1,4 +1,4 @@
-"""Runs thousands of random builds through Jarvis's compat.py and the website's engine.js and checks they agree."""
+"""Runs thousands of random builds through Byron's compat.py and the website's engine.js and checks they agree."""
 import json, os, random, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)

@@ -12,7 +12,7 @@ const an=w=>(/^[aeiou]/i.test(w)?"an ":"a ")+w;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const REDUCED=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Six customers, each harder: less time, faster belt, more tricky parts. Every build was planned by Jarvis with real prices.
+// Six customers, each harder: less time, faster belt, more tricky parts. Every build was planned by Byron with real prices.
 const ORDERS=[
   {name:"Dana",need:"Office PC",budget:550,time:70,speed:70,look:{skin:"#c68642",hair:"#2b1b10",style:"bun",shirt:"#4a3ae0",earrings:true},
    say:"I work from home. Email, spreadsheets, video calls. Nothing fancy, and I really do not want a graphics card.",

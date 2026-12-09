@@ -53,7 +53,7 @@ for c, g in itertools.product(CPUS + [None], GPUS):
             alt = compat.suggest_fix(cat, [x for x in (c, g, s) if x], res[0], "psu")
             check(alt is None or cat.get(alt)["watts"] >= req, "{}+{}+{}: fix offers {} below {} W".format(c, g, s, alt, req))
 
-# 3. M.2 slots: for every board and 1 to 4 NVMe drives, the check and Jarvis's answer agree with the board's spec
+# 3. M.2 slots: for every board and 1 to 4 NVMe drives, the check and Byron's answer agree with the board's spec
 J = Jarvis()
 for b, n in itertools.product(BOARDS, range(1, 5)):
     board = cat.get(b)

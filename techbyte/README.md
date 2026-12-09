@@ -1,6 +1,6 @@
 # TechByte
 
-**AI PC Parts & Support.** TechByte helps anyone end up with a computer whose parts fit their needs and work together. It is built around **Jarvis**, a custom AI assistant written in Python.
+**AI PC Parts & Support.** TechByte helps anyone end up with a computer whose parts fit their needs and work together. It is built around **Byron**, a custom AI assistant written in Python.
 
 Built by Kwinton McVay.
 
@@ -9,16 +9,16 @@ Built by Kwinton McVay.
 | Screen | What it does |
 |---|---|
 | **Home** | Type what you need or tap what the PC is for. |
-| **Jarvis** | The AI assistant. Plans a PC for any use and any budget with real prices, compares prebuilt PCs and laptops, checks every part, explains every choice, and helps fix computer and file problems. It learns new wordings when you rephrase something it missed, and remembers your last build in your browser. The "What Jarvis understood" tab shows what it took from each message. |
+| **Byron** | The AI assistant. Plans a PC for any use and any budget with real prices, compares prebuilt PCs and laptops, checks every part, explains every choice, and helps fix computer and file problems. It learns new wordings when you rephrase something it missed, and remembers your last build in your browser. The "What Byron understood" tab shows what it took from each message. |
 | **Parts Picker** | Pick each part yourself, with a warning the moment two parts do not work together. |
 | **Check** | All 14 compatibility checks in plain words, with one-click fixes. |
 | **Quote** | Turns any build into a customer quote with your business name, assembly fee, parts markup, and sales tax. Print or save as PDF, download a CSV, or copy a share link. Settings and customer details stay in the browser. |
 | **Where to Buy** | A map of computer stores near a ZIP code or your location, plus a shopping list with buy links for every part. |
 | **Build Rush** | Arcade game: grab the right parts off a moving belt and build six customers' PCs against the clock. |
 
-## Jarvis
+## Byron
 
-Jarvis is its own AI. It does not call ChatGPT, Claude, or any other outside AI service. It runs in Python, right in the browser, using [Pyodide](https://pyodide.org). It also runs in a terminal.
+Byron is its own AI. It does not call ChatGPT, Claude, or any other outside AI service. It runs in Python, right in the browser, using [Pyodide](https://pyodide.org). It also runs in a terminal.
 
 | File | What it does |
 |---|---|
@@ -27,9 +27,9 @@ Jarvis is its own AI. It does not call ChatGPT, Claude, or any other outside AI 
 | `jarvis/compat.py` | 14 compatibility checks. |
 | `jarvis/kb.py` | Finds the right help article with TF-IDF search. |
 | `jarvis/brain.py` | Conversation memory, decisions, explanations, and replies. |
-| `jarvis/INSTRUCTIONS.md` | The rules Jarvis follows. |
+| `jarvis/INSTRUCTIONS.md` | The rules Byron follows. |
 
-Chat with Jarvis in a terminal (Python 3.9 or newer, nothing to install):
+Chat with Byron in a terminal (Python 3.9 or newer, nothing to install):
 
 ```
 cd techbyte
@@ -40,7 +40,7 @@ python -m jarvis.cli
 
 All 7 parts present, processor socket, BIOS readiness, memory type, memory slots, M.2 and SATA drive connections, 3.5 inch drive bays, motherboard size versus case, graphics card length versus case, cooler (needed, socket, and height), video output, display cable ports, power supply wattage, and power supply cables (8-pin and 16-pin). A Wi-Fi check runs when the customer asks for Wi-Fi.
 
-The website (`engine.js`) and Jarvis (`compat.py`) run the same checks. `tests/test_parity.py` runs 3,000 random builds through both and confirms they agree.
+The website (`engine.js`) and Byron (`compat.py`) run the same checks. `tests/test_parity.py` runs 3,000 random builds through both and confirms they agree.
 
 ## Part photos
 
@@ -52,13 +52,13 @@ Every price in `data/parts.json` is real and lists its source and date. Each par
 
 ## Run it
 
-**On your computer:** open `index.html` in a browser. Jarvis needs an internet connection the first time to load Python.
+**On your computer:** open `index.html` in a browser. Byron needs an internet connection the first time to load Python.
 
 **On GitHub Pages:** in the repository's **Settings > Pages**, deploy from the `main` branch and the `/ (root)` folder. The top-level `index.html` sends visitors to this app.
 
 ## Change the data
 
-1. Edit `data/parts.json` (parts and prices) or `data/knowledge.json` (help articles), or Jarvis's Python files.
+1. Edit `data/parts.json` (parts and prices) or `data/knowledge.json` (help articles), or Byron's Python files.
 2. Run `python tools/build_web.py` to rebuild `parts.js`, `knowledge.js`, and `jarvis-bundle.js`.
 3. Run all the tests: `python tests/run_all.py`. GitHub also runs them on every push (the Tests check on each commit).
 
@@ -67,7 +67,7 @@ Every price in `data/parts.json` is real and lists its source and date. Each par
 |---|---|
 | `tests/test_jarvis.py` | Conversations, including a test for every bug found in review (build commands before a build, RTX 5080 power, two NVMe drives on a one-slot board, off-topic learning, budgets with Windows, monitor, and tax). |
 | `tests/test_rules.py` | Checks each rule against every combination in the parts list: every processor and graphics card with every power supply, every board with 1 to 4 NVMe drives, and about 200 planner builds. |
-| `tests/test_parity.py` | The website and Jarvis give the same answer for 3,000 random builds and for every power supply combination, including the fix button. |
+| `tests/test_parity.py` | The website and Byron give the same answer for 3,000 random builds and for every power supply combination, including the fix button. |
 | `tests/test_robust.py` | Hundreds of random conversations in random order. Fails on any error, empty reply, or off-topic wording being learned. |
 
 **Power supply rule (one rule, used everywhere):** the larger of the graphics card maker's official minimum for the whole PC (Nvidia "required system power", AMD "minimum PSU recommendation") and the parts' peak draw plus 30 percent, rounded up to the next 50 W. Anything below it fails the check. It is never rated "tight but fine".
@@ -77,16 +77,16 @@ Every price in `data/parts.json` is real and lists its source and date. Each par
 ```
 techbyte/
   index.html, styles.css    Page layout and look
-  app.js                    Home, Jarvis chat, Parts Picker, Check, Quote
+  app.js                    Home, Byron chat, Parts Picker, Check, Quote
   cutout.js                 Removes plain photo backgrounds in the browser
   game.css                  Build Rush styles
   engine.js                 Compatibility checks for the website
   game.js                   Build Rush
   data/parts.json           Parts list with real prices and sources
   data/knowledge.json       Help articles
-  jarvis/                   Jarvis, the Python AI
+  jarvis/                   Byron, the Python AI
   parts.js, knowledge.js, jarvis-bundle.js   Built by tools/build_web.py
-  tests/                    Jarvis tests and website-versus-Jarvis tests
+  tests/                    Byron tests and website-versus-Byron tests
   docs/                     Parts list, user guide, test log
   assets/logo.png
 ```

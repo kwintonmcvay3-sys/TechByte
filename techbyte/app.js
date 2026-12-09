@@ -23,7 +23,7 @@ const SAMPLES=[
   {title:"Bright Smile Dental front desk ($1,300 budget)",use:"a small business that cannot lose its files",budget:1300,ids:["cpu_i5_14400","mb_h610m_g","ram_d4_32","ssd_nv3_2tb","gpu_igpu","raid_hdd4","psu_a550bn","case_q300l","cable_hdmi"]}];
 let sampleIdx=0;
 
-// The build the Check and Summary screens show: the last one from Jarvis or the Parts Picker
+// The build the Check and Summary screens show: the last one from Byron or the Parts Picker
 // Business settings and the customer on the current quote. Saved in this browser only.
 const BIZ_DEFAULT={name:"",phone:"",email:"",addr:"",web:"",labor:0,markup:0,tax:8.625,valid:14,terms:"Prices are estimates based on current retail listings and may change before parts are ordered. Parts carry the maker's warranty."};
 const LS={get(k,d){try{const v=localStorage.getItem(k); return v?JSON.parse(v):d;}catch(_){return d;}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(_){}}};
@@ -47,7 +47,7 @@ function totalsHtml(ids,osId){
 
 // ================= Home =================
 $("uses").innerHTML=USES.map(([l,send,svg])=>`<button type="button" class="use" data-use="${esc(send)}"><svg viewBox="0 0 40 40" aria-hidden="true">${svg}</svg><span>${esc(l)}</span></button>`).join("");
-$("uses").addEventListener("click",e=>{const b=e.target.closest("[data-use]"); if(!b) return; location.hash="jarvis"; ask("I need a PC for "+b.dataset.use);});
+$("uses").addEventListener("click",e=>{const b=e.target.closest("[data-use]"); if(!b) return; location.hash="byron"; ask("I need a PC for "+b.dataset.use);});
 // The workbench in the hero: real photos of parts from the list, with today's price on each tag
 const BENCH_LABEL={gpu:"Graphics card",ssd:"SSD",psu:"Power supply"};
 const BENCH=[["mb_b850_tomahawk",{l:4,t:6,w:46,r:-3},{l:15,t:3}],["gpu_9070xt",{l:42,t:37,w:54,r:2},{l:89,t:58}],["cpu_r9_9950x",{l:58,t:7,w:17,r:6},{l:66,t:30}],
@@ -55,7 +55,7 @@ const BENCH=[["mb_b850_tomahawk",{l:4,t:6,w:46,r:-3},{l:15,t:3}],["gpu_9070xt",{
 $("bench").innerHTML=BENCH.filter(([id])=>P[id]&&photo(id)).map(([id,b,tg],i)=>`<button type="button" class="bp" data-photo="${id}" style="left:${b.l}%;top:${b.t}%;width:${b.w}%;--i:${i};--r0:${b.r}deg;transform:rotate(${b.r}deg)" title="${esc(P[id].name)}" aria-label="${esc(P[id].name)}, ${money(P[id].price)}. See photo"><img class="${cutClass(id)}" src="${photo(id,500)}" alt="" decoding="async"></button>`).join("")
   +BENCH.filter(([id])=>P[id]&&photo(id)).map(([id,b,tg],i)=>`<span class="tag" aria-hidden="true" style="left:${tg.l}%;top:${tg.t}%"><span>${esc(BENCH_LABEL[P[id].cat]||CATS[P[id].cat])}</span><b>${money(P[id].price)}</b></span>`).join("");
 requestAnimationFrame(()=>$("bench").classList.add("go"));
-$("heroAsk").addEventListener("submit",e=>{e.preventDefault(); const v=$("heroQ").value.trim(); $("heroQ").value=""; location.hash="jarvis"; if(v) ask(v);});
+$("heroAsk").addEventListener("submit",e=>{e.preventDefault(); const v=$("heroQ").value.trim(); $("heroQ").value=""; location.hash="byron"; if(v) ask(v);});
 const checkedLabel=new Date(window.TB.checked+"T12:00:00").toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"});
 $("priceNote").textContent=`Prices on all ${Object.keys(P).length} parts are updated every day from public retailer listings. Last update: ${checkedLabel}. Each part links to its price source and to a live price check.`;
 $("footPrices").textContent=`Prices updated ${checkedLabel}. Check the live price before you buy.`;
@@ -81,8 +81,8 @@ function partIcon(c){const I={cpu:'<rect x="9" y="9" width="22" height="22" rx="
   cooler:'<circle cx="20" cy="20" r="15" fill="#2c2f4a"/><g fill="#5B3FE0">'+[0,72,144,216,288].map(a=>`<path d="M20 20L20 7A13 13 0 0 1 30 13Z" transform="rotate(${a} 20 20)"/>`).join("")+'</g><circle cx="20" cy="20" r="3.5" fill="#B9AEF5"/>'};
   return `<svg viewBox="0 0 40 40" aria-hidden="true">${I[c]||""}</svg>`;}
 
-// ================= Jarvis (Python in the browser) =================
-// Saved in this browser only: what Jarvis learned from you, and your last build so it can pick up where you left off.
+// ================= Byron (Python in the browser) =================
+// Saved in this browser only: what Byron learned from you, and your last build so it can pick up where you left off.
 const store={get(k,d){try{const v=localStorage.getItem(k); return v?JSON.parse(v):d;}catch(_){return d;}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(_){}}, del(k){try{localStorage.removeItem(k);}catch(_){}}};
 const USE_WORDS={gaming:"gaming",streaming:"streaming",creator:"video editing",coding:"programming",ai:"running AI models",business:"my small business",home:"a family pc",school:"school",office:"office work",everyday:"everyday use"};
 let py=null, jarvisReady=null, busy=false; const queue=[];
@@ -106,7 +106,7 @@ function startJarvis(){
     for(const [p,src] of Object.entries(window.JARVIS_SRC)) py.FS.writeFile("/home/pyodide/"+p, src);
     py.globals.set("PARTS_JSON", JSON.stringify(window.TB_PARTS)); py.globals.set("KB_JSON", JSON.stringify(window.TB_KNOWLEDGE));
     await py.runPythonAsync("import sys, json\nsys.path.insert(0,'/home/pyodide')\nfrom jarvis import Jarvis\nJ = Jarvis(PARTS_JSON, KB_JSON)\ndef ask(t):\n    return json.dumps(J.respond(t))\ndef reset():\n    J.reset()\ndef learn(t, l, shared=False):\n    return J.learn(t, l, shared)\ndef shared_count():\n    return len(J.shared)\n");
-    // Replay what Jarvis learned on earlier visits, so it keeps understanding those wordings
+    // Replay what Byron learned on earlier visits, so it keeps understanding those wordings
     const L=store.get("tb_learned",[]); const learnFn=py.globals.get("learn"); L.forEach(([t,l])=>{ try{ learnFn(t,l); }catch(_){} });
     brain.baked=py.globals.get("shared_count")();
     // The shared brain: wordings other customers confirmed, newer than the copy built into the site
@@ -117,9 +117,9 @@ function startJarvis(){
   })().catch(err=>{ setStatus("Offline",false); jarvisReady=null; throw err; });
   return jarvisReady;
 }
-// ---- Shared brain: Jarvis learns from every customer, not just this browser ----
+// ---- Shared brain: Byron learns from every customer, not just this browser ----
 // When a customer taps "Yes, remember that", only that one wording (never the rest of the chat) is sent, with a random
-// visitor number. Jarvis uses a wording for everyone only after two different visitors confirm it, it passes the
+// visitor number. Byron uses a wording for everyone only after two different visitors confirm it, it passes the
 // on-topic and no-personal-information filter, and a nightly job has re-run every test with it.
 const BRAIN=window.TB_BRAIN||{url:"",key:""};
 // Newer Supabase "publishable" keys go only in the apikey header; older JWT anon keys also go in Authorization
@@ -131,17 +131,17 @@ function shareWording(text,intent){
   fetch(BRAIN.url+"/rest/v1/wordings",{method:"POST",headers:{...dbHeaders(),"Content-Type":"application/json",Prefer:"return=minimal"},
     body:JSON.stringify({text:String(text).trim().slice(0,160),intent,visitor:visitorId()})}).catch(()=>{});
 }
-// Live lookup, used only when Jarvis has no notes of its own. Sources are tried in order of how much they can be trusted
+// Live lookup, used only when Byron has no notes of its own. Sources are tried in order of how much they can be trusted
 // for the kind of question, every answer names its source and links to it, and anything that is not about computers is rejected.
 //   Windows and Microsoft questions: Microsoft Learn, Microsoft's official documentation.
 //   How-to and fix questions: Super User (Stack Exchange's computer Q&A). Only a closely matching thread with an accepted answer
-//   that has 3+ votes, shown as a link to read (it is about someone else's PC), never quoted as Jarvis's answer.
-//   Wikipedia is never used: Jarvis answers from official documentation and its own sourced notes, or says it will not guess.
+//   that has 3+ votes, shown as a link to read (it is about someone else's PC), never quoted as Byron's answer.
+//   Wikipedia is never used: Byron answers from official documentation and its own sourced notes, or says it will not guess.
 // Answers are remembered in this browser. A source that is down or blocked is skipped.
 const getJSON=async u=>{const r=await fetch(u); if(!r.ok) throw new Error(r.status); return r.json();};
 const plain=html=>{const d=document.createElement("div"); d.innerHTML=html.replace(/<pre[\s\S]*?<\/pre>/g," ").replace(/<(br|p|li)[^>]*>/g," "); return d.textContent.replace(/\s+/g," ").trim();};
 const firstSentences=(t,n)=>((t.match(/[^.!?]+[.!?]+(\s|$)/g)||[t]).slice(0,n).join("").trim());
-const FILLER=/\b(why|how|what|whats|when|does|do|did|is|are|can|could|should|would|will|i|my|me|it|its|the|a|an|to|of|for|on|in|keep|keeps|please|help|jarvis)\b/gi;
+const FILLER=/\b(why|how|what|whats|when|does|do|did|is|are|can|could|should|would|will|i|my|me|it|its|the|a|an|to|of|for|on|in|keep|keeps|please|help|jarvis|byron)\b/gi;
 async function fromSuperUser(q){
   const SE="https://api.stackexchange.com/2.3/";
   const terms=q.replace(/[?!.,']/g," ").replace(FILLER," ").replace(/\s+/g," ").trim();
@@ -158,7 +158,7 @@ async function fromSuperUser(q){
   if(!keys.length) return null;
   const relevant=t=>{const tw=new Set(plain(t).toLowerCase().replace(/[^a-z0-9 ]/g," ").split(/\s+/).map(stem)); const hits=keys.filter(k=>tw.has(k)).length; return hits>=Math.ceil(keys.length*2/3)&&hits>=Math.min(2,keys.length);};
   for(const qi of qs){ const a=ans.find(x=>x.answer_id===qi.accepted_answer_id); if(a&&a.score>=3&&relevant(qi.title))
-    // A forum answer is about one person's PC, so it is shown as a related solved thread to read, never as Jarvis's own answer
+    // A forum answer is about one person's PC, so it is shown as a related solved thread to read, never as Byron's own answer
     return {title:"A related solved question", text:`I do not have notes on this yet. The closest solved thread on Super User, a community Q&A site for computer questions, is "${plain(qi.title)}". Its accepted answer has ${a.score} votes. It is about someone else's PC, so check that it matches what you are seeing before you follow it.`, url:qi.link, source:`Super User thread, accepted answer with ${a.score} votes`}; }
   return null;
 }
@@ -197,7 +197,7 @@ async function ask(text,shown){
   if(busy){queue.push(text); return;}
   busy=true; $("send").disabled=true;
   addMsg("user",text.startsWith("__")&&shown?shown:text); setChips([]);
-  const typing=addMsg("bot",jarvisReady&&py?"...":"Jarvis is starting up. The first time takes a few seconds while Python loads in your browser.","typing");
+  const typing=addMsg("bot",jarvisReady&&py?"...":"Byron is starting up. The first time takes a few seconds while Python loads in your browser.","typing");
   try{
     await startJarvis();
     await new Promise(r=>setTimeout(r,30));
@@ -222,7 +222,7 @@ async function ask(text,shown){
   }catch(err){
     typing.remove();
     if(py){ addMsg("bot","Something went wrong showing that answer, so nothing was changed. Please try again or say it another way."); setChips([["Try again",text]]); return; }
-    addMsg("bot","I could not start up. Jarvis needs an internet connection the first time to load Python. Check your connection and try again, or use the Parts Picker in the meantime.");
+    addMsg("bot","I could not start up. Byron needs an internet connection the first time to load Python. Check your connection and try again, or use the Parts Picker in the meantime.");
     setChips([["Try again",text]]);
   }finally{
     busy=false; $("send").disabled=false;
@@ -237,7 +237,7 @@ function greet(){
     setChips([["Rebuild it with today's prices",`${USE_WORDS[m.use]||m.use} pc for $${m.budget}`],["Start something new","I need a new PC"],["Prebuilt or laptop instead","should I buy a prebuilt pc?"],["My PC won't turn on","my pc won't turn on"]]);
     return;
   }
-  addMsg("bot","Hi, I am Jarvis, TechByte's AI assistant. I can plan a PC for any use and any budget with real prices, help you pick a prebuilt PC or a laptop, check if parts work together, explain any part, or help fix a computer problem. What do you need?");
+  addMsg("bot","Hi, I am Byron, TechByte's AI assistant. I can plan a PC for any use and any budget with real prices, help you pick a prebuilt PC or a laptop, check if parts work together, explain any part, or help fix a computer problem. What do you need?");
   setChips([["Build me a PC","I need a new PC"],["$500 PC","build me a $500 pc for everyday use"],["Gaming PC, $1,500","gaming pc around $1500"],["Best prebuilt PCs","what's the best affordable prebuilt pc?"],["Laptop for school","I need a laptop for school"],["My PC won't turn on","my pc won't turn on"]]);
 }
 $("ask").addEventListener("submit",e=>{e.preventDefault(); const v=$("q").value; $("q").value=""; ask(v);});
@@ -247,7 +247,7 @@ $("tabBuild").onclick=()=>showTab("tabBuild"); $("tabMind").onclick=()=>showTab(
 
 function renderBuild(){
   const b=state.jb;
-  if(!b){ $("buildView").innerHTML=`<div class="empty"><h3>No build yet</h3><p>Jarvis asks what the computer is for and your budget, then puts a full build here: every part, its real price and source, the reason it was picked, and every compatibility check.</p></div>`; return; }
+  if(!b){ $("buildView").innerHTML=`<div class="empty"><h3>No build yet</h3><p>Byron asks what the computer is for and your budget, then puts a full build here: every part, its real price and source, the reason it was picked, and every compatibility check.</p></div>`; return; }
   const ids=b.items.map(i=>i.id); const whys={}; b.items.forEach(i=>whys[i.id]=i.why);
   const hasOS=ids.some(id=>P[id].cat==="os");
   const osId=state.os&&!hasOS?(b.use==="business"?"os_pro":"os_home"):null;
@@ -263,12 +263,12 @@ function renderBuild(){
   $("optOS").onchange=e=>{state.os=e.target.checked; cust.os=state.os; LS.set("tb_cust",cust); renderBuild();};
   $("taxIn").oninput=e=>{const v=parseFloat(e.target.value); state.tax=isFinite(v)&&v>=0?v:0; renderBuild();};
   $("toPicker").onclick=()=>{pkFrom(ids); location.hash="picker";};
-  setCurrent("Jarvis",b.title,b.use_label,ids,whys,b.budget);
+  setCurrent("Byron",b.title,b.use_label,ids,whys,b.budget);
 }
-function mindEmpty(){return `<div class="empty"><h3>What Jarvis understood</h3><p>Send a message and this panel shows what Jarvis took from it: what you asked for, how sure it was, and details like your budget and what the PC is for. Jarvis runs right here in your browser and does not send your messages to any outside AI.</p></div>`;}
+function mindEmpty(){return `<div class="empty"><h3>What Byron understood</h3><p>Send a message and this panel shows what Byron took from it: what you asked for, how sure it was, and details like your budget and what the PC is for. Byron runs right here in your browser and does not send your messages to any outside AI.</p></div>`;}
 const INTENT_LABEL={build:"Plan a PC",budget:"Set a budget",use:"What the PC is for",cheaper:"Make it cheaper",better:"Make it better",add:"Change the build",why:"Explain the picks",summary:"Show the summary",
   compat:"Check if parts work together",compat_ask:"Check parts",price:"Look up a price",info:"Explain a part",compare:"Compare two parts",where:"Where to buy",trouble:"Fix a computer problem",files:"Fix a file problem",
-  fixed:"Problem solved",notfixed:"Still broken",greet:"Say hi",thanks:"Say thanks",bye:"Say goodbye",identity:"Who is Jarvis",capability:"What Jarvis can do",reset:"Start over",advice:"Answer a question",prebuilt:"Pick a prebuilt PC",learn:"Explain a topic",offtopic:"Not a computer topic",ack:"Okay",psu_size:"Size the power supply",slots:"Count drive slots",error:"Something went wrong",laptop:"Pick a laptop",total:"Total cost",review:"Is this part good?",unknown:"Not sure",empty:"Nothing typed"};
+  fixed:"Problem solved",notfixed:"Still broken",greet:"Say hi",thanks:"Say thanks",bye:"Say goodbye",identity:"Who is Byron",capability:"What Byron can do",reset:"Start over",advice:"Answer a question",prebuilt:"Pick a prebuilt PC",learn:"Explain a topic",offtopic:"Not a computer topic",ack:"Okay",psu_size:"Size the power supply",slots:"Count drive slots",error:"Something went wrong",laptop:"Pick a laptop",total:"Total cost",review:"Is this part good?",unknown:"Not sure",empty:"Nothing typed"};
 const KEY_LABEL={use:"Used for",budget:"Budget",res:"Screen",wifi:"Wi-Fi",small:"Small case",quiet:"Quiet",ram_gb:"Memory (GB)",tb:"Storage (TB)",more_ram:"More memory",more_storage:"More storage",raid:"File mirror",monitors:"Monitors",no_gpu:"No graphics card",cpu_brand:"Processor brand",gpu_brand:"Graphics brand",cheapest:"Lowest cost",advice:"Topic"};
 const val=(k,v)=>k==="budget"?money(v).replace(".00",""):v===true?"Yes":String(v);
 function showMind(r){
@@ -276,19 +276,19 @@ function showMind(r){
   const parts=(r.entities&&r.entities.parts)||[];
   const needs=Object.entries(r.needs||{});
   const pct=Math.round((r.confidence||0)*100);
-  $("mindView").innerHTML=`<h4 class="lbl">You asked Jarvis to</h4><div class="mind-intent"><b>${esc(INTENT_LABEL[r.intent]||r.intent)}</b><div class="meter"><div style="width:${pct}%"></div></div><span class="spec">${pct}% sure</span></div>
+  $("mindView").innerHTML=`<h4 class="lbl">You asked Byron to</h4><div class="mind-intent"><b>${esc(INTENT_LABEL[r.intent]||r.intent)}</b><div class="meter"><div style="width:${pct}%"></div></div><span class="spec">${pct}% sure</span></div>
    <h4 class="lbl">Details it picked up</h4><div class="tags">${ent.map(([k,v])=>`<span class="tagc">${esc(KEY_LABEL[k]||k)}: ${esc(val(k,v))}</span>`).join("")||'<span class="spec">None</span>'}</div>
    <h4 class="lbl">Parts it recognized</h4><div class="tags">${parts.map(id=>`<span class="tagc">${esc(P[id]?P[id].name:id)}</span>`).join("")||'<span class="spec">None</span>'}</div>
-   <h4 class="lbl">What Jarvis remembers about you</h4><div class="tags">${needs.map(([k,v])=>`<span class="tagc">${esc(KEY_LABEL[k]||k)}: ${esc(val(k,v))}</span>`).join("")||'<span class="spec">Nothing yet</span>'}</div>
-   <h4 class="lbl">What Jarvis has learned</h4>
-   <p class="spec">How learning works: if Jarvis does not understand a message and you then say it another way, Jarvis asks if both meant the same thing. Tap "Yes, remember that" and Jarvis learns your first message, the one it missed${BRAIN.url?", and shares just that wording so it understands every customer who says it":""}.</p>
+   <h4 class="lbl">What Byron remembers about you</h4><div class="tags">${needs.map(([k,v])=>`<span class="tagc">${esc(KEY_LABEL[k]||k)}: ${esc(val(k,v))}</span>`).join("")||'<span class="spec">Nothing yet</span>'}</div>
+   <h4 class="lbl">What Byron has learned</h4>
+   <p class="spec">How learning works: if Byron does not understand a message and you then say it another way, Byron asks if both meant the same thing. Tap "Yes, remember that" and Byron learns your first message, the one it missed${BRAIN.url?", and shares just that wording so it understands every customer who says it":""}.</p>
    <p class="spec">${brain.baked+brain.live?`From all TechByte customers: ${brain.baked+brain.live} wording${brain.baked+brain.live===1?"":"s"} confirmed by at least two people.`:"From all TechByte customers: none confirmed yet."}</p>
    <div class="tags">${store.get("tb_learned",[]).slice(-8).map(([t,l])=>`<span class="tagc">"${esc(t)}" = ${esc(INTENT_LABEL[l]||l)}</span>`).join("")||'<span class="spec">From you: nothing yet.</span>'}</div>
-   <p class="foot">How it works: Jarvis was trained on hundreds of example questions so it can tell what you are asking. To plan a build, it tries thousands of part combinations from the parts list, keeps only the ones that pass all 14 compatibility checks, and picks the best one for your budget. It is written in Python and runs in your browser.</p>`;
+   <p class="foot">How it works: Byron was trained on hundreds of example questions so it can tell what you are asking. To plan a build, it tries thousands of part combinations from the parts list, keeps only the ones that pass all 14 compatibility checks, and picks the best one for your budget. It is written in Python and runs in your browser.</p>`;
 }
 function renderCatalog(){
   const groups={}; Object.entries(P).forEach(([id,p])=>{(groups[p.cat]=groups[p.cat]||[]).push([id,p]);});
-  $("catView").innerHTML=`<p class="foot" style="margin-top:0">Jarvis only recommends parts from this list. Each price shows where it came from and when.</p>`+
+  $("catView").innerHTML=`<p class="foot" style="margin-top:0">Byron only recommends parts from this list. Each price shows where it came from and when.</p>`+
     Object.keys(CATS).filter(c=>groups[c]).map(c=>`<div class="catgroup"><h4>${esc(CATS[c])}</h4><table>${groups[c].map(([id,p])=>`<tr><td class="ctd">${thumb(id)}</td><td><b>${esc(p.name)}</b><br><span class="spec">${esc(p.spec)}</span><br><span class="src">${sourceLine(p)}</span></td><td>${money(p.price)}</td></tr>`).join("")}</table></div>`).join("");
 }
 
@@ -324,8 +324,8 @@ $("pkSample").onclick=()=>{const s=SAMPLES[sampleIdx++%SAMPLES.length]; pkFrom(s
 // ================= Check =================
 function renderCheck(){
   const c=state.current;
-  if(!c||!c.ids.length){ $("ckTitle").textContent="No build to check yet"; $("ckSub").textContent="Ask Jarvis for a build or pick parts, then come back."; $("ckVerdict").className="pill note"; $("ckVerdict").textContent="Waiting";
-    $("ckList").innerHTML=`<li class="ck"><div class="row"><a class="btn" href="#jarvis">Ask Jarvis</a><a class="btn ghost" href="#picker">Open the Parts Picker</a></div></li>`; return; }
+  if(!c||!c.ids.length){ $("ckTitle").textContent="No build to check yet"; $("ckSub").textContent="Ask Byron for a build or pick parts, then come back."; $("ckVerdict").className="pill note"; $("ckVerdict").textContent="Waiting";
+    $("ckList").innerHTML=`<li class="ck"><div class="row"><a class="btn" href="#byron">Ask Byron</a><a class="btn ghost" href="#picker">Open the Parts Picker</a></div></li>`; return; }
   const res=check(c.ids,false); const bad=res.filter(x=>x.status==="fail").length, warn=res.filter(x=>x.status==="warn").length;
   $("ckTitle").textContent=c.title; $("ckSub").textContent=`From ${c.from}. ${res.length} checks.`;
   $("ckVerdict").className="pill "+(bad?"bad":warn?"warn":"good"); $("ckVerdict").textContent=bad?`${bad} problem${bad>1?"s":""} to fix`:warn?`Works, ${warn} heads-up`:"Everything works together";
@@ -376,10 +376,10 @@ function renderSummary(){
   // A quote with compatibility problems is a draft: it can be edited, not printed, exported, copied, or shared
   ["qPrint","qCsv","qLink","smCopy","qSave"].forEach(id=>{ $(id).disabled=!q||blocking.length>0; $(id).title=blocking.length?"Fix the compatibility problems first":""; });
   $("smEdit").disabled=!q;
-  if(!q){ $("smBody").innerHTML=`<div class="empty"><h3>No build to quote yet</h3><p>Ask Jarvis for a build or pick parts yourself. The quote fills in here with your business details, labor, and tax.</p><div class="row" style="justify-content:center"><a class="btn" href="#jarvis">Ask Jarvis</a><a class="btn ghost" href="#picker">Open the parts picker</a></div></div>`; return; }
+  if(!q){ $("smBody").innerHTML=`<div class="empty"><h3>No build to quote yet</h3><p>Ask Byron for a build or pick parts yourself. The quote fills in here with your business details, labor, and tax.</p><div class="row" style="justify-content:center"><a class="btn" href="#byron">Ask Byron</a><a class="btn ghost" href="#picker">Open the parts picker</a></div></div>`; return; }
   const c=q.c, res=check(c.ids,false), bad=res.filter(x=>x.status==="fail");
   const contact=[biz.phone,biz.email,biz.web].filter(Boolean).map(esc).join("&ensp;");
-  const budgetNote=c.budget?(()=>{const d=cents(q.total-c.budget); return d>0.005?`<div class="alert warnb"><b>Over the customer's budget.</b> This quote is ${money(q.total)}, which is ${money(d)} over their ${money(c.budget)} budget (parts, labor, and tax${q.lines.some(l=>P[l.id].cat==="os")?", Windows":""}${q.lines.some(l=>P[l.id].cat==="monitor")?", monitor":""}). Tell them before sending, or ask Jarvis for a cheaper build.</div>`:`<div class="alert good"><b>Within the customer's budget.</b> ${money(q.total)} of their ${money(c.budget)}, everything included.</div>`;})():"";
+  const budgetNote=c.budget?(()=>{const d=cents(q.total-c.budget); return d>0.005?`<div class="alert warnb"><b>Over the customer's budget.</b> This quote is ${money(q.total)}, which is ${money(d)} over their ${money(c.budget)} budget (parts, labor, and tax${q.lines.some(l=>P[l.id].cat==="os")?", Windows":""}${q.lines.some(l=>P[l.id].cat==="monitor")?", monitor":""}). Tell them before sending, or ask Byron for a cheaper build.</div>`:`<div class="alert good"><b>Within the customer's budget.</b> ${money(q.total)} of their ${money(c.budget)}, everything included.</div>`;})():"";
   $("smBody").innerHTML=(bad.length?`<div class="alert bad q-blockmsg"><b>This quote cannot be sent yet: ${bad.length} compatibility problem${bad.length>1?"s":""}.</b><ul>${bad.map(x=>`<li>${esc(x.text)}</li>`).join("")}</ul>Printing, PDF, CSV, copying, and share links unlock once every problem is fixed. <a class="btn small" href="#check">Fix the problems</a></div>`:"")+`<article class="quote${bad.length?" is-draft":""}">${bad.length?`<p class="q-draft">Draft. Not a valid quote: this build has compatibility problems.</p>`:""}
     <div class="q-head"><div class="q-biz">${biz.logo?`<img class="q-logo" src="${biz.logo}" alt="${esc(biz.name||"Business")} logo">`:""}<b>${esc(biz.name||"TechByte")}</b>${biz.addr?`<span>${esc(biz.addr)}</span>`:""}${contact?`<span>${contact}</span>`:""}</div>
       <div class="q-meta"><b>Quote ${q.no}</b>${q.date}<br>Good until ${q.until}</div></div>
@@ -503,12 +503,12 @@ function mapsLink(q){return "https://www.google.com/maps/search/?api=1&query="+e
 function renderStores(){
   $("stChains").innerHTML=CHAINS.map(c=>`<article class="store"><h4>${esc(c.name)}</h4><p>${esc(c.what)}</p><a class="btn ghost" href="${esc(mapsLink(c.q))}" target="_blank" rel="noopener">Find the nearest</a></article>`).join("");
   const c=state.current;
-  if(!c||!c.ids.length){ $("stParts").innerHTML=`<div class="empty small"><p>Ask Jarvis for a build or pick parts, and a buy list for each part shows up here.</p><div class="row" style="justify-content:center"><a class="btn" href="#jarvis">Ask Jarvis</a><a class="btn ghost" href="#picker">Open the Parts Picker</a></div></div>`; return; }
+  if(!c||!c.ids.length){ $("stParts").innerHTML=`<div class="empty small"><p>Ask Byron for a build or pick parts, and a buy list for each part shows up here.</p><div class="row" style="justify-content:center"><a class="btn" href="#byron">Ask Byron</a><a class="btn ghost" href="#picker">Open the Parts Picker</a></div></div>`; return; }
   const items=c.ids.filter(id=>!P[id].builtin);
   const left=items.filter(id=>!stState.got[id]).reduce((s,id)=>s+P[id].price,0);
   $("stParts").innerHTML=`<p class="spec">Shopping list for <b>${esc(c.title)}</b>. Tick each part when you have it.</p><ul class="buylist">${items.map(id=>{const p=P[id]; const q=encodeURIComponent(p.name.replace(/\(.*?\)/g,"").trim());
     return `<li class="${stState.got[id]?"got":""}"><label class="buy-check"><input type="checkbox" data-got="${id}" ${stState.got[id]?"checked":""}><span class="cat">${esc(CATS[p.cat])}</span></label><div class="buy-name">${thumb(id)}<span><b>${esc(p.name)}</b><span class="spec">About ${money(p.price)}</span></span></div><div class="buy-links">${SHOPS.map(([n,k,f])=>`<a href="${esc(affLink(k,f(q)))}" target="_blank" rel="${affIsOn(k)?"sponsored noopener":"noopener"}">${esc(n)}</a>`).join("")}${p.live?`<a class="cmp" href="${esc(p.live)}" target="_blank" rel="noopener">Compare prices</a>`:""}</div></li>`;}).join("")}</ul>
-    <div class="totals"><span>Still to buy</span><span>${money(left)}</span></div>${AFF_ON?`<p class="spec aff-note" id="affNote">Some store links above are affiliate links: TechByte may earn a small commission if you buy, at no extra cost to you. It never changes which parts Jarvis recommends.${affIsOn("amazon")?" As an Amazon Associate, TechByte earns from qualifying purchases.":""}</p>`:""}`;
+    <div class="totals"><span>Still to buy</span><span>${money(left)}</span></div>${AFF_ON?`<p class="spec aff-note" id="affNote">Some store links above are affiliate links: TechByte may earn a small commission if you buy, at no extra cost to you. It never changes which parts Byron recommends.${affIsOn("amazon")?" As an Amazon Associate, TechByte earns from qualifying purchases.":""}</p>`:""}`;
 }
 $("stParts").addEventListener("change",e=>{const b=e.target.closest("[data-got]"); if(!b) return; stState.got[b.dataset.got]=b.checked; renderStores();});
 function showMap(where,label){
@@ -548,14 +548,14 @@ $("policy").addEventListener("click",e=>{if(e.target.id==="policy") $("policy").
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){ $("policy").hidden=true; $("credits").hidden=true; }});
 
 // ================= Navigation =================
-const VIEWS=["home","jarvis","picker","check","summary","stores","game","stats"];
+const VIEWS=["home","byron","picker","check","summary","stores","game","stats"];
 // Privacy-friendly visit counter: each page counted once per browser tab session, page name only
 function countView(v){
   if(!BRAIN.url||!BRAIN.key) return;
   try{ const k="tb_seen_"+v; if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,"1"); }catch(_){ return; }
-  fetch(BRAIN.url+"/rest/v1/visits",{method:"POST",headers:{...dbHeaders(),"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({page:v})}).catch(()=>{});
+  fetch(BRAIN.url+"/rest/v1/visits",{method:"POST",headers:{...dbHeaders(),"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({page:v==="byron"?"jarvis":v})}).catch(()=>{});
 }
-const PAGE_NAME={home:"Home",jarvis:"Jarvis",picker:"Parts picker",check:"Check",summary:"Quote",stores:"Where to buy",game:"Build Rush",stats:"Site stats"};
+const PAGE_NAME={home:"Home",jarvis:"Byron",byron:"Byron",picker:"Parts picker",check:"Check",summary:"Quote",stores:"Where to buy",game:"Build Rush",stats:"Site stats"};
 async function renderStats(){
   const box=$("statsBody");
   if(!BRAIN.url||!BRAIN.key){ box.innerHTML=`<div class="empty"><h3>Visit counting is not switched on</h3><p>It starts when the shared database is connected.</p></div>`; return; }
@@ -568,7 +568,7 @@ async function renderStats(){
     const cutoff=new Date(Date.now()-7*864e5).toISOString().slice(0,10);
     rows.forEach(x=>{ byDay[x.day]=(byDay[x.day]||0)+x.views; byPage[x.page]=(byPage[x.page]||0)+x.views; total+=x.views; if(x.day>cutoff) week+=x.views; });
     const days=Object.keys(byDay).sort().reverse().slice(0,30);
-    box.innerHTML=`<div class="stat-row"><div><b class="num">${total.toLocaleString()}</b><span>page views, last 120 days</span></div><div><b class="num">${week.toLocaleString()}</b><span>in the last 7 days</span></div><div><b class="num">${(byDay[today]||0).toLocaleString()}</b><span>today</span></div><div><b class="num">${(brain.baked+brain.live).toLocaleString()}</b><span>shared wordings Jarvis learned</span></div></div>
+    box.innerHTML=`<div class="stat-row"><div><b class="num">${total.toLocaleString()}</b><span>page views, last 120 days</span></div><div><b class="num">${week.toLocaleString()}</b><span>in the last 7 days</span></div><div><b class="num">${(byDay[today]||0).toLocaleString()}</b><span>today</span></div><div><b class="num">${(brain.baked+brain.live).toLocaleString()}</b><span>shared wordings Byron learned</span></div></div>
       <div class="cols stats-cols"><div><h4 class="lbl">By page</h4><table class="q-table"><tbody>${Object.entries(byPage).sort((a,b)=>b[1]-a[1]).map(([p,n])=>`<tr><td>${esc(PAGE_NAME[p]||p)}</td><td class="amt">${n.toLocaleString()}</td></tr>`).join("")||`<tr><td>No visits yet</td></tr>`}</tbody></table></div>
       <div><h4 class="lbl">By day</h4><table class="q-table"><tbody>${days.map(d=>`<tr><td>${new Date(d+"T12:00:00").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"})}</td><td class="amt">${byDay[d].toLocaleString()}</td></tr>`).join("")||`<tr><td>No visits yet</td></tr>`}</tbody></table></div></div>
       <p class="fine">Each page is counted once per browser tab session. No cookies, names, or IP addresses are stored by TechByte.</p>`;
@@ -576,10 +576,11 @@ async function renderStats(){
 }
 let lastView=null;
 function route(){
+  if(location.hash==="#jarvis"){ history.replaceState(null,"","#byron"); }  // old links still work
   const h=location.hash.slice(1); const v=VIEWS.includes(h)?h:"home";
   VIEWS.forEach(x=>{$("view-"+x).hidden=x!==v; const n=$("nav-"+x); if(n) n.setAttribute("aria-current",x===v?"page":"false");});
   if(lastView!==v){ const el=$("view-"+v); el.classList.remove("enter"); void el.offsetWidth; el.classList.add("enter"); lastView=v; }
-  if(v==="jarvis") startJarvis().catch(()=>{});
+  if(v==="byron") startJarvis().catch(()=>{});
   if(v==="check") renderCheck();
   if(v==="summary"){ fillForm($("qBiz"),biz); renderSummary(); renderSaved(); }
   if(v==="stats") renderStats();
