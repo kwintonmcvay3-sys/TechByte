@@ -15,8 +15,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=7.5">
-<link rel="stylesheet" href="game.css?v=7.5">
+<link rel="stylesheet" href="styles.css?v=7.6">
+<link rel="stylesheet" href="game.css?v=7.6">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -254,8 +254,17 @@
           <div><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14" fill="none" stroke="#f0a94a" stroke-width="4"/><path d="M20 11v10l6 4" stroke="#f0a94a" stroke-width="4" fill="none" stroke-linecap="round"/></svg><b>Level up</b><span>every customer: a faster belt and less time</span></div>
           <div><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#5fd08a"/></svg><b>Chain combos</b><span>up to x5 points</span></div>
         </div>
-        <div class="row" style="justify-content:center"><button class="btn big" id="gBegin" type="button">Start shift</button><button class="btn ghost big" id="gMute" type="button">Sound: on</button></div>
+        <div class="row" style="justify-content:center"><button class="btn big" id="gBegin" type="button">Start shift</button><button class="btn ghost big" id="gHow" type="button">How to play</button><button class="btn ghost big" id="gMute" type="button">Sound: on</button></div>
         <p class="g-best" id="gBestStart"></p>
+      </div>
+      <div class="g-screen g-tut" id="gTut" hidden role="region" aria-labelledby="gTutTitle">
+        <p class="g-tut-count" id="gTutCount">Step 1 of 5</p>
+        <div class="g-tut-art" id="gTutArt" aria-hidden="true"></div>
+        <h3 class="g-tut-title" id="gTutTitle" tabindex="-1">Read the order</h3>
+        <p class="g-sub" id="gTutText"></p>
+        <div class="g-tut-dots" id="gTutDots" aria-hidden="true"></div>
+        <div class="row" style="justify-content:center"><button class="btn ghost big" id="gTutBack" type="button">Back</button><button class="btn big" id="gTutNext" type="button">Next</button></div>
+        <button class="g-tut-skip" id="gTutSkip" type="button">Skip the tour</button>
       </div>
       <div class="g-play" id="gPlay" hidden>
         <div class="g-hud">
@@ -279,7 +288,7 @@
         <p class="g-sub" id="gEndSub"></p>
         <div class="g-final"><div><span>Final score</span><b id="gFinal">0</b></div><div><span>Best</span><b id="gBest">0</b></div><div><span>Rank</span><b id="gRank"></b></div></div>
         <div class="tkwrap"><table class="tk" id="gTable"></table></div>
-        <div class="row" style="justify-content:center;margin-top:16px"><button class="btn big" id="gAgain" type="button">Play again</button><a class="btn ghost big" href="#jarvis">Ask Jarvis to build one</a></div>
+        <div class="row" style="justify-content:center;margin-top:16px"><button class="btn big" id="gAgain" type="button">Play again</button><button class="btn ghost big" id="gHow2" type="button">How to play</button><a class="btn ghost big" href="#jarvis">Ask Jarvis to build one</a></div>
       </div>
     </div>
   </div>
@@ -328,12 +337,12 @@
       <p>TechByte is made by Kwinton McVay. For questions, bug reports, or business use, open an issue on <a href="https://github.com/kwintonmcvay3-sys/TechByte/issues" target="_blank" rel="noopener">GitHub</a>.</p></section>
   </div>
 </div>
-<script src="parts.js?v=7.5"></script>
-<script src="knowledge.js?v=7.5"></script>
-<script src="engine.js?v=7.5"></script>
-<script src="jarvis-bundle.js?v=7.5"></script>
-<script src="brain-config.js?v=7.5"></script>
-<script src="app.js?v=7.5"></script>
-<script src="game.js?v=7.5"></script>
+<script src="parts.js?v=7.6"></script>
+<script src="knowledge.js?v=7.6"></script>
+<script src="engine.js?v=7.6"></script>
+<script src="jarvis-bundle.js?v=7.6"></script>
+<script src="brain-config.js?v=7.6"></script>
+<script src="app.js?v=7.6"></script>
+<script src="game.js?v=7.6"></script>
 </body>
 </html>

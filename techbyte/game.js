@@ -291,7 +291,7 @@ function loop(t){
   G.raf=requestAnimationFrame(loop);
 }
 function run(){ if(!G.raf&&G.phase==="play"&&G.visible){ G.last=0; G.raf=requestAnimationFrame(loop); } }
-function show(which){ $("gStart").hidden=which!=="start"; $("gPlay").hidden=which!=="play"; $("gEnd").hidden=which!=="end"; }
+function show(which){ $("gTut").hidden=true; $("gStart").hidden=which!=="start"; $("gPlay").hidden=which!=="play"; $("gEnd").hidden=which!=="end"; }
 function begin(){
   Object.assign(G,{phase:"play",level:0,step:0,hearts:HEARTS,score:0,combo:0,served:[],busy:false});
   show("play"); startOrder(); run();
@@ -309,6 +309,57 @@ function endGame(won){
   won?SFX.win():SFX.lose();
   show("end");
 }
+// ---------- How to play: a five-step tour, opened from the start and end screens ----------
+const TUT_BOX=(x,y,w,h,fill,stroke,r)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r||8}" fill="${fill}" stroke="${stroke||"none"}" stroke-width="2"/>`;
+const TUT_TXT=(x,y,t,fill,size,weight,anchor)=>`<text x="${x}" y="${y}" fill="${fill||"#f5f4ff"}" font-size="${size||13}" font-weight="${weight||500}" text-anchor="${anchor||"start"}" font-family="Archivo,system-ui,sans-serif">${t}</text>`;
+const TUT_CARD=(x,label,price,state)=>TUT_BOX(x,40,92,78,"#141244",state==="right"?"#f0c04a":state==="wrong"?"#f08573":"#2b2a6e",10)
+  +TUT_BOX(x+26,52,40,28,state==="wrong"?"#3a1630":"#4a3ae0","none",4)+TUT_BOX(x+34,58,24,16,state==="wrong"?"#f08573":"#a394ff","none",2)
+  +TUT_TXT(x+46,98,label,"#f5f4ff",11,700,"middle")+TUT_TXT(x+46,111,price,"#a9a8d2",10,500,"middle");
+const TUT_HEART=(x,on)=>`<path transform="translate(${x} 0)" d="M12 30 1 19a6.5 6.5 0 0 1 11-7 6.5 6.5 0 0 1 11 7z" fill="${on?"#ff5d8f":"#2b2a6e"}"/>`;
+const TUT=[
+  {title:"Read the order",
+   text:"Each customer tells you what PC they need and how much they can spend. The list shows every part in the order you install them. The gold one, next to <b>Needs now</b>, is the only part you're looking for.",
+   art:`<svg viewBox="0 0 360 150">${TUT_BOX(8,10,200,46,"#141244","#2b2a6e",12)}${TUT_TXT(20,30,"I need a 1080p gaming PC.",null,13,600)}${TUT_TXT(20,47,"Budget $1,100","#a9a8d2",12)}
+     ${TUT_TXT(8,78,"Needs now:","#f5f4ff",13)}${TUT_TXT(90,78,"COOLER","#f0c04a",13,800)}
+     ${TUT_BOX(8,88,96,22,"#1c1460","#5b3fe0",6)}${TUT_TXT(16,103,"Processor","#f5f4ff",11,600)}${TUT_BOX(110,88,96,22,"none","#f0c04a",6)}${TUT_TXT(118,103,"Cooler","#f5f4ff",11,800)}
+     ${TUT_BOX(8,116,96,22,"none","#2b2a6e",6)}${TUT_TXT(16,131,"Motherboard","#a9a8d2",11)}${TUT_BOX(110,116,96,22,"none","#2b2a6e",6)}${TUT_TXT(118,131,"Memory","#a9a8d2",11)}
+     ${TUT_BOX(226,24,124,110,"#0d0e1a","#2c2f4a",10)}${TUT_BOX(244,44,46,40,"#4a3ae0","none",4)}${TUT_BOX(252,52,30,24,"#a394ff","none",3)}${TUT_BOX(300,44,32,70,"none","#f0c04a",6)}${TUT_TXT(316,84,"?","#f0c04a",20,800,"middle")}</svg>`},
+  {title:"Tap the right part on the belt",
+   text:"Parts slide across the belt from right to left. Tap the one that matches <b>Needs now</b>. Every correct part fills the next slot in the PC. If the right one slides past, don't panic: another one comes along.",
+   art:`<svg viewBox="0 0 360 150">${TUT_BOX(0,28,360,102,"#0a0a2e","#2b2a6e",12)}${TUT_CARD(18,"Stock fan","Free")}${TUT_CARD(134,"Tower cooler","$35","right")}${TUT_CARD(250,"Memory 16GB","$45")}
+     <circle cx="180" cy="66" r="22" fill="none" stroke="#f0c04a" stroke-width="3" opacity=".7"/><circle cx="198" cy="76" r="8" fill="#f5f4ff" stroke="#05041a" stroke-width="2"/>
+     <path d="M210 14H150m0 0 8-6m-8 6 8 6" stroke="#a9a8d2" stroke-width="2.5" fill="none" stroke-linecap="round"/>${TUT_TXT(220,18,"belt moves this way","#a9a8d2",11)}</svg>`},
+  {title:"Watch out for decoys",
+   text:"Some parts look close but are wrong: the wrong kind of part, a socket that doesn't fit, too slow for the job, or over the customer's budget. Tap one and you lose a heart and your combo, but the game tells you exactly why, so you learn real PC building as you play.",
+   art:`<svg viewBox="0 0 360 150">${TUT_CARD(14,"Big GPU","$599","wrong")}<path d="M44 52l32 30M76 52l-32 30" stroke="#f08573" stroke-width="4" stroke-linecap="round"/>
+     ${TUT_BOX(124,40,228,78,"#05041a","#f08573",10)}${TUT_TXT(138,64,"Wrong part!","#f08573",14,800)}${TUT_TXT(138,84,"Too expensive. It would put",null,12)}${TUT_TXT(138,100,"the PC $250 over budget.",null,12)}</svg>`},
+  {title:"Beat the clock, keep your hearts",
+   text:"The bar under the customer is their patience. If it runs out, they walk out and you lose a heart. You start with 3 hearts, and losing all 3 ends your shift. Finish every third customer and you get a lost heart back.",
+   art:`<svg viewBox="0 0 360 150"><g transform="translate(118 18)">${TUT_HEART(0,true)}${TUT_HEART(44,true)}${TUT_HEART(88,false)}</g>
+     ${TUT_BOX(20,74,320,16,"#141244","#2b2a6e",8)}${TUT_BOX(20,74,96,16,"#f08573","none",8)}${TUT_TXT(180,124,"Green, then orange, then red as time runs out","#a9a8d2",14,500,"middle")}</svg>`},
+  {title:"Score big, then go faster",
+   text:"Each right part scores 100 points times your combo (up to x5) and goes up with each level. Finishing early adds a time bonus. Every customer is a new level with a faster belt and less time. After all 6 customers, Overtime keeps going until your hearts run out.",
+   art:`<svg viewBox="0 0 360 150">${TUT_TXT(20,54,"+100","#5fd08a",26,900)}${TUT_TXT(104,54,"+200","#5fd08a",26,900)}${TUT_TXT(188,54,"+300","#5fd08a",26,900)}${TUT_BOX(276,30,72,30,"#1c1460","#f0c04a",15)}${TUT_TXT(312,51,"x3","#f0c04a",15,900,"middle")}
+     ${[0,1,2,3,4,5].map(i=>TUT_BOX(20+i*56,118-(i+1)*9,44,(i+1)*9,i<5?"#4a3ae0":"#f08573","none",3)).join("")}${TUT_TXT(20,142,"Level 1","#a9a8d2",13)}${TUT_TXT(344,142,"Overtime","#f08573",13,700,"end")}</svg>`},
+];
+let tutStep=0, tutFrom="start";
+function tutShow(i){
+  tutStep=Math.max(0,Math.min(TUT.length-1,i)); const t=TUT[tutStep];
+  $("gTutCount").textContent=`Step ${tutStep+1} of ${TUT.length}`;
+  $("gTutTitle").textContent=t.title; $("gTutText").innerHTML=t.text; $("gTutArt").innerHTML=t.art;
+  $("gTutDots").innerHTML=TUT.map((_,k)=>`<span class="${k===tutStep?"on":""}"></span>`).join("");
+  $("gTutBack").disabled=tutStep===0;
+  $("gTutNext").textContent=tutStep===TUT.length-1?"Start shift":"Next";
+}
+function tutOpen(){ tutFrom=G.phase==="end"?"end":"start"; $("gStart").hidden=true; $("gEnd").hidden=true; $("gTut").hidden=false; tutShow(0); $("gTutTitle").focus(); try{localStorage.setItem("tb_rush_tut","1");}catch(_){} }
+function tutClose(play){ $("gTut").hidden=true; if(play){ begin(); return; } show(tutFrom); }
+$("gHow").onclick=tutOpen; $("gHow2").onclick=tutOpen;
+$("gTutBack").onclick=()=>tutShow(tutStep-1);
+$("gTutNext").onclick=()=>{ if(tutStep===TUT.length-1) tutClose(true); else tutShow(tutStep+1); };
+$("gTutSkip").onclick=()=>tutClose(false);
+$("gTut").addEventListener("keydown",e=>{ if(e.key==="ArrowRight"&&tutStep<TUT.length-1) tutShow(tutStep+1); else if(e.key==="ArrowLeft") tutShow(tutStep-1); else if(e.key==="Escape") tutClose(false); });
+// First-time players: point them at the tour.
+try{ if(!localStorage.getItem("tb_rush_tut")&&!G.best) $("gHow").classList.add("nudge"); }catch(_){}
 function muteLabel(){ $("gMute").textContent="Sound: "+(G.muted?"off":"on"); }
 $("gBegin").onclick=begin; $("gAgain").onclick=begin;
 $("gMute").onclick=()=>{G.muted=!G.muted; try{localStorage.setItem("tb_rush_mute",G.muted?"1":"0");}catch(_){} muteLabel(); if(!G.muted) SFX.good();};
@@ -316,6 +367,6 @@ $("gBelt").addEventListener("click",e=>{const el=e.target.closest(".bcard"); if(
 muteLabel();
 $("gBestStart").textContent=G.best?`Best score: ${G.best}`:"";
 // start-screen art: a finished, glowing PC
-window.BuildRush={onRoute(v){ G.visible=v; if(v){ preload(Object.keys(P)); run(); } }, _state:G, _orders:ORDERS, _pick:id=>{const c=G.cards.find(x=>x.id===id); if(c) pick(c); return !!c;}, _reason:reasonWrong, _spawnNow:()=>{spawn();}, _face:face};
+window.BuildRush={onRoute(v){ G.visible=v; if(v){ preload(Object.keys(P)); run(); } }, _state:G, _orders:ORDERS, _pick:id=>{const c=G.cards.find(x=>x.id===id); if(c) pick(c); return !!c;}, _reason:reasonWrong, _spawnNow:()=>{spawn();}, _face:face, _tut:TUT};
 if(window.TBApp) window.TBApp.route();
 })();

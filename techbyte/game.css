@@ -134,3 +134,18 @@
 .game .pill.good{color:var(--good);border-color:var(--good)} .game .pill.bad{color:var(--bad);border-color:var(--bad)} .game .pill.note{color:var(--muted)}
 .game .mono{font-family:var(--mono)}
 .game .g-title{font-family:"Archivo",system-ui,sans-serif;font-stretch:125%}
+
+/* How to play tour */
+.g-tut{min-height:620px;justify-content:center}
+.g-tut-count{margin:0;color:var(--muted);font-size:14px}
+.g-tut-art{width:100%;max-width:440px;padding:14px;border:1px solid var(--line);border-radius:14px;background:rgba(4,5,46,.7)}
+.g-tut-art svg{display:block;width:100%;height:auto}
+.g-tut-title{margin:0;font-family:var(--wordmark);font-weight:800;font-size:clamp(24px,4vw,32px);color:var(--ink);outline:none}
+.g-tut .g-sub b{color:#f0c04a}
+.g-tut-dots{display:flex;gap:8px}
+.g-tut-dots span{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.g-tut-dots span.on{background:var(--accent-hi)}
+.g-tut-skip{background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;font-size:14px;cursor:pointer;padding:6px}
+.game .btn:disabled{opacity:.4;cursor:default}
+.game .btn:focus-visible,.g-tut-skip:focus-visible{outline:3px solid #f0c04a;outline-offset:2px}
+.game .btn.nudge{border-color:#f0c04a;color:#f0c04a}

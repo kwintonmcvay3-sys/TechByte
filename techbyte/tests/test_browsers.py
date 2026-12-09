@@ -196,6 +196,23 @@ def run(p, engine, device, fails):
     # game starts and cards move
     page.evaluate("location.hash='game'")
     page.wait_for_timeout(300)
+    # How-to-play tour: opens, steps through all 5 screens, every picture fits, and the last button starts the game
+    page.click("#gHow")
+    if page.locator("#gTut").is_hidden():
+        fail("How to play did not open")
+    for i in range(5):
+        if page.locator("#gTutCount").inner_text() != f"Step {i + 1} of 5":
+            fail(f"tour shows the wrong step at {i + 1}")
+        if page.evaluate("document.querySelector('#gTut').scrollWidth > document.querySelector('#gTut').clientWidth + 1"):
+            fail(f"tour step {i + 1} is wider than the screen")
+        if i < 4:
+            page.click("#gTutNext")
+    if page.locator("#gTutNext").inner_text() != "Start shift":
+        fail("last tour step should offer Start shift")
+    page.click("#gTutBack")
+    page.click("#gTutSkip")
+    if page.locator("#gStart").is_hidden() or page.locator("#gTut").is_visible():
+        fail("skipping the tour did not return to the start screen")
     page.click("#gBegin")
     page.wait_for_timeout(2500)
     if page.locator("#gBelt .bcard").count() == 0:
