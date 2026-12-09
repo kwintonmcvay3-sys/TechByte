@@ -36,10 +36,10 @@
    "brand": "intel",
    "live": "https://pcpartpicker.com/search/?q=Intel+Core+i3-14100",
    "photo": {
-    "file": "Intel_Core_i5_13600K.jpg",
-    "h": "7/70",
+    "file": "Intel_Core_i7_12700K.jpg",
+    "h": "a/a5",
     "match": "similar",
-    "note": "Shown: Intel Core i5-13600K. Every 12th to 14th gen Intel desktop chip has this shape; only the printing changes.",
+    "note": "Shown: Intel Core i7-12700K. Every 12th to 14th gen Intel desktop chip has this shape; only the printing changes.",
     "credit": "Photo: 4300streetcar, CC BY 4.0, via Wikimedia Commons"
    }
   },
@@ -64,11 +64,11 @@
    "brand": "intel",
    "live": "https://pcpartpicker.com/search/?q=Intel+Core+i3-14100F",
    "photo": {
-    "file": "Intel_Core_i5_13600K.jpg",
-    "h": "7/70",
+    "file": "Intel_CPU_Core_i7_12700K_Alder_Lake_perspective.jpg",
+    "h": "b/bf",
     "match": "similar",
-    "note": "Shown: Intel Core i5-13600K. Every 12th to 14th gen Intel desktop chip has this shape; only the printing changes.",
-    "credit": "Photo: 4300streetcar, CC BY 4.0, via Wikimedia Commons"
+    "note": "Shown: Intel Core i7-12700K from an angle. Every 12th to 14th gen Intel desktop chip has this shape.",
+    "credit": "Photo: Eric Gaba (Sting - fr:Sting), CC BY-SA 4.0, via Wikimedia Commons"
    }
   },
   "cpu_i5_14400f": {
@@ -120,11 +120,11 @@
    "brand": "intel",
    "live": "https://pcpartpicker.com/search/?q=Intel+Core+i5-14400",
    "photo": {
-    "file": "Intel_Core_i5_13600K.jpg",
-    "h": "7/70",
+    "file": "14-ый_провал_Intel_Зачем_появились_14900K,_14700K_и_14600K-00.20.09.616_(Мой_Компьютер).png",
+    "h": "b/b5",
     "match": "similar",
-    "note": "Shown: Intel Core i5-13600K. Every 12th to 14th gen Intel desktop chip has this shape; only the printing changes.",
-    "credit": "Photo: 4300streetcar, CC BY 4.0, via Wikimedia Commons"
+    "note": "Shown: an Intel 14th gen Core chip. Every 12th to 14th gen Intel desktop chip has this shape.",
+    "credit": "Photo: Мой Компьютер, CC BY 3.0, via Wikimedia Commons"
    }
   },
   "cpu_r5_5500": {
@@ -147,11 +147,11 @@
    "brand": "amd",
    "live": "https://pcpartpicker.com/search/?q=AMD+Ryzen+5+5500",
    "photo": {
-    "file": "AMD_Ryzen_7_5700X_1.jpg",
-    "h": "a/a7",
+    "file": "AMD@7nm(12nmIO)@Zen2@Matisse@Ryzen_5_3600@100-000000031_BF_1923SUT_9HM6935R90062_DSCx1.jpg",
+    "h": "f/f1",
     "match": "similar",
-    "note": "Shown: Ryzen 7 5700X. Every Ryzen 5000 chip has this shape; only the printing changes.",
-    "credit": "Photo: Qurren, CC BY-SA 4.0, via Wikimedia Commons"
+    "note": "Shown: Ryzen 5 3600. Every AM4 Ryzen has this shape; only the printing changes.",
+    "credit": "Photo: Fritzchens Fritz, CC0, via Wikimedia Commons"
    }
   },
   "cpu_r5_5600": {
@@ -174,11 +174,11 @@
    "brand": "amd",
    "live": "https://pcpartpicker.com/search/?q=AMD+Ryzen+5+5600",
    "photo": {
-    "file": "AMD_Ryzen_7_5700X_1.jpg",
-    "h": "a/a7",
+    "file": "AMD_Ryzen_5_5600X.jpg",
+    "h": "a/a2",
     "match": "similar",
-    "note": "Shown: Ryzen 7 5700X. Every Ryzen 5000 chip has this shape; only the printing changes.",
-    "credit": "Photo: Qurren, CC BY-SA 4.0, via Wikimedia Commons"
+    "note": "Shown: Ryzen 5 5600X. The 5600 looks the same apart from the printing.",
+    "credit": "Photo: Phiarc, CC BY-SA 4.0, via Wikimedia Commons"
    }
   },
   "cpu_r7_5700x": {
@@ -228,11 +228,11 @@
    "brand": "amd",
    "live": "https://pcpartpicker.com/search/?q=AMD+Ryzen+5+8600G",
    "photo": {
-    "file": "AMD_Ryzen_5_7600_top_IMGP6773_smial_wp.jpg",
-    "h": "3/3d",
+    "file": "Video_zu_den_AMD_Ryzen_8000-CPUs_(Мой_Компьютер)_22.png",
+    "h": "4/4d",
     "match": "similar",
-    "note": "Shown: Ryzen 5 7600. Every Ryzen 7000 and 8000 desktop chip has this shape; only the printing changes.",
-    "credit": "Photo: Smial, Free Art License, via Wikimedia Commons"
+    "note": "Shown: a Ryzen 8000G-series chip. Every AM5 Ryzen has this shape.",
+    "credit": "Photo: Мой Компьютер, CC BY 3.0, via Wikimedia Commons"
    }
   },
   "cpu_r5_7600x": {
@@ -255,11 +255,11 @@
    "brand": "amd",
    "live": "https://pcpartpicker.com/search/?q=AMD+Ryzen+5+7600X",
    "photo": {
-    "file": "AMD_Ryzen_5_7600_top_IMGP6773_smial_wp.jpg",
-    "h": "3/3d",
+    "file": "AMD@5nmCCD(6nmIOD)@Zen4@Raphael@Ryzen_5_7600@100-000001015_BQ_2246SUY_9LS4795W20142_DSCx01.jpg",
+    "h": "a/a0",
     "match": "similar",
-    "note": "Shown: Ryzen 5 7600, the same chip without the X. They look the same.",
-    "credit": "Photo: Smial, Free Art License, via Wikimedia Commons"
+    "note": "Shown: Ryzen 5 7600, the non-X version of this chip. They look the same apart from the printing.",
+    "credit": "Photo: FritzchensFritz, CC0, via Wikimedia Commons"
    }
   },
   "cpu_r5_9600x": {
@@ -282,11 +282,11 @@
    "brand": "amd",
    "live": "https://pcpartpicker.com/search/?q=AMD+Ryzen+5+9600X",
    "photo": {
-    "file": "AMD_Ryzen_9_9950X.jpg",
-    "h": "2/25",
-    "match": "similar",
-    "note": "Shown: Ryzen 9 9950X. Every Ryzen 9000 chip has this shape; only the printing changes.",
-    "credit": "Photo: 4300streetcar, CC BY 4.0, via Wikimedia Commons"
+    "file": "AMD@4nmCCD(6nmIOD)@Zen5@Granite_Ridge@Ryzen_5_9600X@100-000001405_BY_2429SUY_9AEQ579S40073_DSCx01.jpg",
+    "h": "a/ac",
+    "match": "exact",
+    "note": "This model (Ryzen 5 9600X).",
+    "credit": "Photo: FritzchensFritz, CC0, via Wikimedia Commons"
    }
   },
   "cpu_r7_7700x": {
@@ -336,11 +336,11 @@
    "brand": "amd",
    "live": "https://pcpartpicker.com/search/?q=AMD+Ryzen+7+9700X",
    "photo": {
-    "file": "AMD_Ryzen_9_9950X.jpg",
-    "h": "2/25",
-    "match": "similar",
-    "note": "Shown: Ryzen 9 9950X. Every Ryzen 9000 chip has this shape; only the printing changes.",
-    "credit": "Photo: 4300streetcar, CC BY 4.0, via Wikimedia Commons"
+    "file": "Ryzen_9700X_-_AMD_wpadło_we_własną_pułapkę!-00.03.30.800_(ZMASLO).png",
+    "h": "7/7c",
+    "match": "exact",
+    "note": "This model (Ryzen 7 9700X) in its tray.",
+    "credit": "Photo: ZMASLO, CC BY 3.0, via Wikimedia Commons"
    }
   },
   "cpu_r9_9900x": {
@@ -363,11 +363,11 @@
    "brand": "amd",
    "live": "https://pcpartpicker.com/search/?q=AMD+Ryzen+9+9900X",
    "photo": {
-    "file": "AMD_Ryzen_9_9950X.jpg",
-    "h": "2/25",
+    "file": "AMD_Ryzen_9_7900X.jpg",
+    "h": "a/a3",
     "match": "similar",
-    "note": "Shown: Ryzen 9 9950X. Every Ryzen 9000 chip has this shape; only the printing changes.",
-    "credit": "Photo: 4300streetcar, CC BY 4.0, via Wikimedia Commons"
+    "note": "Shown: Ryzen 9 7900X. Every AM5 Ryzen has this shape; only the printing changes.",
+    "credit": "Photo: CristoCalis, CC BY-SA 4.0, via Wikimedia Commons"
    }
   },
   "cpu_r7_7800x3d": {
@@ -390,11 +390,11 @@
    "brand": "amd",
    "live": "https://pcpartpicker.com/search/?q=AMD+Ryzen+7+7800X3D",
    "photo": {
-    "file": "AMD_Ryzen_5_7600_top_IMGP6773_smial_wp.jpg",
-    "h": "3/3d",
-    "match": "similar",
-    "note": "Shown: Ryzen 5 7600. Every Ryzen 7000 and 8000 desktop chip has this shape; only the printing changes.",
-    "credit": "Photo: Smial, Free Art License, via Wikimedia Commons"
+    "file": "AMD@5nmCCD(6nmIOD)@Zen4@Raphael@Ryzen_7_7800X3D@100-000000910_BS_2312PGY_9LW3390030138_DSCx01.jpg",
+    "h": "c/cd",
+    "match": "exact",
+    "note": "This model (Ryzen 7 7800X3D).",
+    "credit": "Photo: FritzchensFritz, CC0, via Wikimedia Commons"
    }
   },
   "cpu_r7_9800x3d": {
@@ -417,11 +417,11 @@
    "brand": "amd",
    "live": "https://pcpartpicker.com/search/?q=AMD+Ryzen+7+9800X3D",
    "photo": {
-    "file": "AMD_Ryzen_9_9950X.jpg",
-    "h": "2/25",
+    "file": "AMD@5nmCCD(6nmIOD)@Zen4@Raphael@Ryzen_5_7600@100-000001015_BQ_2246SUY_9LS4795W20142_DSC01886-DSC02002.jpg",
+    "h": "a/a4",
     "match": "similar",
-    "note": "Shown: Ryzen 9 9950X. Every Ryzen 9000 chip has this shape; only the printing changes.",
-    "credit": "Photo: 4300streetcar, CC BY 4.0, via Wikimedia Commons"
+    "note": "Shown: another AM5 Ryzen chip. The 9800X3D has the same shape; only the printing changes.",
+    "credit": "Photo: FritzchensFritz, CC0, via Wikimedia Commons"
    }
   },
   "cpu_r9_9950x": {
@@ -522,11 +522,11 @@
    "wifi": true,
    "live": "https://pcpartpicker.com/search/?q=MSI+B550M+PRO-VDH+WiFi",
    "photo": {
-    "file": "2023_Płyta_główna_ASRock_A320M-DVS.jpg",
-    "h": "b/b6",
+    "file": "Материнская_плата_форм-фактора_MicroATX.jpg",
+    "h": "f/ff",
     "match": "similar",
-    "note": "Shown: ASRock A320M, a micro ATX AM4 board of the same size. This one adds Wi-Fi.",
-    "credit": "Photo: Jacek Halicki, CC BY-SA 4.0, via Wikimedia Commons"
+    "note": "Shown: MSI B550M Mortar, a sister micro ATX board from MSI.",
+    "credit": "Photo: SenkYou, CC BY-SA 4.0, via Wikimedia Commons"
    }
   },
   "mb_h610m_g": {
@@ -551,10 +551,10 @@
    "bios_note": "MSI says a BIOS update may be needed for some 14th gen Intel chips. Ask the seller to confirm, or update it with a 12th gen chip.",
    "live": "https://pcpartpicker.com/search/?q=MSI+PRO+H610M-G+DDR4",
    "photo": {
-    "file": "2023_Płyta_główna_ASRock_A320M-DVS.jpg",
-    "h": "b/b6",
+    "file": "2023_Płyta_główna_Asus_ROG_STRIX_Z690-A_GAMING_WIFI.jpg",
+    "h": "b/b9",
     "match": "similar",
-    "note": "Shown: a micro ATX board of the same size. This one has an Intel LGA1700 socket.",
+    "note": "Shown: ASUS ROG Strix Z690-A, another LGA1700 board. The H610M-G is a smaller, simpler micro ATX board.",
     "credit": "Photo: Jacek Halicki, CC BY-SA 4.0, via Wikimedia Commons"
    }
   },
@@ -580,11 +580,11 @@
    "bios_note": "MSI says a BIOS update may be needed for some 14th gen Intel chips. Ask the seller to confirm.",
    "live": "https://pcpartpicker.com/search/?q=MSI+PRO+H610M-G+WiFi+DDR4",
    "photo": {
-    "file": "2023_Płyta_główna_ASRock_A320M-DVS.jpg",
-    "h": "b/b6",
+    "file": "ASUS_PRIME_Z390-A_20190601.jpg",
+    "h": "4/4c",
     "match": "similar",
-    "note": "Shown: a micro ATX board of the same size. This one has an Intel LGA1700 socket and Wi-Fi.",
-    "credit": "Photo: Jacek Halicki, CC BY-SA 4.0, via Wikimedia Commons"
+    "note": "Shown: an ASUS Prime Intel board. The H610M-G WiFi is a simpler micro ATX board.",
+    "credit": "Photo: Solomon203, CC BY-SA 4.0, via Wikimedia Commons"
    }
   },
   "mb_b650m_gp": {
@@ -609,11 +609,11 @@
    "bios_note": "Ryzen 9000 chips can need a newer BIOS on older B650 stock. Most boards sold now are ready.",
    "live": "https://pcpartpicker.com/search/?q=MSI+B650M+Gaming+Plus+WiFi",
    "photo": {
-    "file": "2023_Płyta_główna_ASRock_A320M-DVS.jpg",
-    "h": "b/b6",
+    "file": "ASUS_Prime_X570-P.jpg",
+    "h": "a/aa",
     "match": "similar",
-    "note": "Shown: a micro ATX board of the same size. This one has an AMD AM5 socket and Wi-Fi.",
-    "credit": "Photo: Jacek Halicki, CC BY-SA 4.0, via Wikimedia Commons"
+    "note": "Shown: ASUS Prime X570-P, an AMD ATX board. The B650M Gaming Plus is a micro ATX AM5 board.",
+    "credit": "Photo: Oligopolism, CC0, via Wikimedia Commons"
    }
   },
   "mb_b650_elite": {
@@ -666,11 +666,11 @@
    "wifi": true,
    "live": "https://pcpartpicker.com/search/?q=MSI+MAG+B850+Tomahawk+MAX+WiFi",
    "photo": {
-    "file": "ASUS_TUF_B450-PLUS_GAMING_20181221.jpg",
-    "h": "2/2f",
+    "file": "MSI_B550_Tomahawk_19354.jpg",
+    "h": "9/9b",
     "match": "similar",
-    "note": "Shown: ASUS TUF B450, a full-size ATX board. This one has an AMD AM5 socket and Wi-Fi 7.",
-    "credit": "Photo: Tiia Monto, CC BY-SA 4.0, via Wikimedia Commons"
+    "note": "Shown: MSI B550 Tomahawk, the AM4 board this one follows. The B850 Tomahawk has the same layout style for AM5.",
+    "credit": "Photo: Michael Wolf (Webseite), CC BY-SA 3.0, via Wikimedia Commons"
    }
   },
   "ram_d4_16": {
@@ -686,11 +686,11 @@
    "sticks": 2,
    "live": "https://pcpartpicker.com/search/?q=16GB+DDR4-3200",
    "photo": {
-    "file": "2023_Pamięci_Corsair_Vengeance_RGB.jpg",
-    "h": "5/53",
+    "file": "2*8Go_DDR4_Corsair_-_2018-05-08.jpg",
+    "h": "9/94",
     "match": "similar",
-    "note": "Shown: a 2-stick DDR5 kit. DDR4 sticks look almost the same, with the notch in a different spot.",
-    "credit": "Photo: Jacek Halicki, CC BY-SA 4.0, via Wikimedia Commons"
+    "note": "Shown: Corsair Vengeance LPX DDR4, 2 x 8GB.",
+    "credit": "Photo: Bretwa, CC BY-SA 4.0, via Wikimedia Commons"
    }
   },
   "ram_d4_32": {
@@ -706,11 +706,11 @@
    "sticks": 2,
    "live": "https://pcpartpicker.com/search/?q=32GB+DDR4-3200",
    "photo": {
-    "file": "2023_Pamięci_Corsair_Vengeance_RGB.jpg",
-    "h": "5/53",
-    "match": "similar",
-    "note": "Shown: a 2-stick DDR5 kit. DDR4 sticks look almost the same, with the notch in a different spot.",
-    "credit": "Photo: Jacek Halicki, CC BY-SA 4.0, via Wikimedia Commons"
+    "file": "HyperX_HX432C16FB4AK2_32_Dsc00420_RAW_202107230552crop_cens.jpg",
+    "h": "e/ed",
+    "match": "exact",
+    "note": "This kind of kit: HyperX Fury DDR4-3200, 2 x 16GB.",
+    "credit": "Photo: PantheraLeo1359531, CC BY 4.0, via Wikimedia Commons"
    }
   },
   "ram_d5_16": {
@@ -746,11 +746,11 @@
    "sticks": 2,
    "live": "https://pcpartpicker.com/search/?q=32GB+DDR5-6000",
    "photo": {
-    "file": "2023_Pamięci_Corsair_Vengeance_RGB.jpg",
-    "h": "5/53",
-    "match": "kind",
-    "note": "Shown: a 32GB DDR5-6000 kit (2 x 16GB), the same size and speed.",
-    "credit": "Photo: Jacek Halicki, CC BY-SA 4.0, via Wikimedia Commons"
+    "file": "Czy_nowe_procesory_Intela_to_ULTRA_rozczarowanie¿_(2160p_30fps_VP9_LQ-128kbit_AAC)-00.08.19.600.png",
+    "h": "9/9e",
+    "match": "similar",
+    "note": "Shown: DDR5 desktop memory sticks.",
+    "credit": "Photo: ZMASLO, CC BY 3.0, via Wikimedia Commons"
    }
   },
   "ram_d5_64": {
@@ -766,10 +766,10 @@
    "sticks": 2,
    "live": "https://pcpartpicker.com/search/?q=64GB+DDR5-6000",
    "photo": {
-    "file": "2023_Pamięci_Corsair_Vengeance_RGB.jpg",
-    "h": "5/53",
+    "file": "2014_Corsair_Dominator_Platinum_2x4GB,_1866MHz.JPG",
+    "h": "3/35",
     "match": "kind",
-    "note": "Shown: a 2-stick DDR5-6000 kit. This kit has 32GB sticks.",
+    "note": "Shown: Corsair Dominator desktop memory. DDR5 sticks look similar with a different notch.",
     "credit": "Photo: Jacek Halicki, CC BY-SA 4.0, via Wikimedia Commons"
    }
   },
@@ -806,11 +806,11 @@
    "drives": 1,
    "live": "https://pcpartpicker.com/search/?q=Kingston+NV3+1TB+NVMe+SSD",
    "photo": {
-    "file": "2023_Dysk_SSD_Kingston_NV2_2TB.jpg",
-    "h": "7/75",
+    "file": "NVMe_SSd.jpg",
+    "h": "9/94",
     "match": "similar",
-    "note": "Shown: Kingston NV2, the NV3's older twin. They look nearly the same.",
-    "credit": "Photo: Jacek Halicki, CC BY-SA 4.0, via Wikimedia Commons"
+    "note": "Shown: a typical M.2 NVMe SSD. The Kingston NV3 is the same size and shape.",
+    "credit": "Photo: User5515, CC0, via Wikimedia Commons"
    }
   },
   "ssd_nv3_2tb": {
@@ -846,11 +846,11 @@
    "drives": 1,
    "live": "https://pcpartpicker.com/search/?q=Samsung+990+EVO+Plus+2TB+NVMe+SSD",
    "photo": {
-    "file": "SAMSUNG_M.2_NVMe_SSD_990_PRO_4TB.jpg",
-    "h": "4/46",
-    "match": "similar",
-    "note": "Shown: Samsung 990 PRO, its faster sibling. Same size and shape.",
-    "credit": "Photo: Dinkun Chen, CC BY-SA 4.0, via Wikimedia Commons"
+    "file": "SSD_Samsung_990_EVO_Plus_2TB,_Model_MZ-V9S2T0-2800.jpg",
+    "h": "8/81",
+    "match": "exact",
+    "note": "This model (Samsung 990 EVO Plus 2TB).",
+    "credit": "Photo: Raimond Spekking, CC BY-SA 4.0, via Wikimedia Commons"
    }
   },
   "ssd_990pro_4tb": {
@@ -909,11 +909,11 @@
    "raid": "RAID 1",
    "live": "https://www.tomshardware.com/pc-components/ssds/best-ssd-deals-discounts-2026-deal",
    "photo": {
-    "file": "2023_Dysk_SSD_Kingston_NV2_2TB.jpg",
-    "h": "7/75",
-    "match": "similar",
-    "note": "Shown: Kingston NV2, the NV3's older twin. You get two.",
-    "credit": "Photo: Jacek Halicki, CC BY-SA 4.0, via Wikimedia Commons"
+    "file": "256GB_2230_NVME_SSD_+_256GB_NGFF_SSD.jpg",
+    "h": "5/52",
+    "match": "kind",
+    "note": "Shown: two small M.2 SSDs side by side. RAID 1 uses two drives that hold the same files.",
+    "credit": "Photo: User5515, CC0, via Wikimedia Commons"
    }
   },
   "gpu_igpu": {
@@ -958,11 +958,11 @@
    "p4k": 28,
    "live": "https://pcpartpicker.com/search/?q=Intel+Arc+B570+10GB",
    "photo": {
-    "file": "Nvidia_GeForce_RTX_5060_Ti_16GB,_PNY_Overclocked_Dual_Fan,_front.jpg",
-    "h": "c/cd",
+    "file": "Intel_Arc_Battlemage_B580_Limited_Edition.jpg",
+    "h": "9/97",
     "match": "similar",
-    "note": "Shown: a dual-fan RTX 5060 Ti. The Arc B570 is a dual-fan card of about the same size.",
-    "credit": "Photo: FreeMediaKid!, CC BY-SA 4.0, via Wikimedia Commons"
+    "note": "Shown: Intel Arc B580 Limited Edition. The B570 uses the same Battlemage chip in partner cards.",
+    "credit": "Photo: Jiahwang, CC0, via Wikimedia Commons"
    },
    "psu_rec": 450,
    "psu_rec_src": "Intel partner cards (Intel lists 150 W board power)"
@@ -989,11 +989,11 @@
    "p4k": 24,
    "live": "https://pcpartpicker.com/search/?q=Nvidia+RTX+5050+8GB",
    "photo": {
-    "file": "Nvidia_GeForce_RTX_5060_Ti_16GB,_PNY_Overclocked_Dual_Fan,_front.jpg",
-    "h": "c/cd",
+    "file": "Video_über_die_GeForce_RTX_4060_(极客湾Geekerwan)_05.png",
+    "h": "5/53",
     "match": "similar",
-    "note": "Shown: RTX 5060 Ti (PNY). RTX 5050 cards look similar; bigger models are longer and often have three fans.",
-    "credit": "Photo: FreeMediaKid!, CC BY-SA 4.0, via Wikimedia Commons"
+    "note": "Shown: GeForce RTX 4060, the card the RTX 5050 replaces. Both are small two-fan cards.",
+    "credit": "Photo: 极客湾Geekerwan, CC BY 3.0, via Wikimedia Commons"
    },
    "psu_rec": 550,
    "psu_rec_src": "Nvidia required system power"
@@ -1020,11 +1020,11 @@
    "p4k": 33,
    "live": "https://pcpartpicker.com/search/?q=Nvidia+RTX+5060+8GB",
    "photo": {
-    "file": "Nvidia_GeForce_RTX_5060_Ti_16GB,_PNY_Overclocked_Dual_Fan,_front.jpg",
-    "h": "c/cd",
-    "match": "similar",
-    "note": "Shown: RTX 5060 Ti (PNY). The RTX 5060 from PNY uses the same design.",
-    "credit": "Photo: FreeMediaKid!, CC BY-SA 4.0, via Wikimedia Commons"
+    "file": "PNY_RTX_5060_at_Computex_2025.jpg",
+    "h": "7/72",
+    "match": "exact",
+    "note": "This model family (PNY RTX 5060). Other brands use different coolers.",
+    "credit": "Photo: 4300streetcar, CC BY 4.0, via Wikimedia Commons"
    },
    "psu_rec": 550,
    "psu_rec_src": "Nvidia required system power"
@@ -1082,11 +1082,11 @@
    "p4k": 35,
    "live": "https://pcpartpicker.com/search/?q=AMD+Radeon+RX+9060+XT+8GB",
    "photo": {
-    "file": "Sapphire_Pulse_Radeon_RX_9070_XT_-_Lüfter_2.jpg",
-    "h": "7/79",
+    "file": "Asus_AMD_RX_6600_XT_GPU._With_dual_fan._(52000339764).jpg",
+    "h": "1/12",
     "match": "similar",
-    "note": "Shown: Radeon RX 9070 XT (Sapphire Pulse). RX 9060 XT cards look similar; smaller models are shorter.",
-    "credit": "Photo: Chaddy, CC BY-SA 4.0, via Wikimedia Commons"
+    "note": "Shown: ASUS Radeon RX 6600 XT, an earlier two-fan Radeon of the same class. The RX 9060 XT looks much the same.",
+    "credit": "Photo: Chi Ho Chan from Hong Kong, CC BY 2.0, via Wikimedia Commons"
    },
    "psu_rec": 450,
    "psu_rec_src": "AMD minimum PSU recommendation"
@@ -1144,11 +1144,11 @@
    "p4k": 40,
    "live": "https://pcpartpicker.com/search/?q=AMD+Radeon+RX+9060+XT+16GB",
    "photo": {
-    "file": "Sapphire_Pulse_Radeon_RX_9070_XT_-_Lüfter_2.jpg",
-    "h": "7/79",
+    "file": "Asus_AMD_RX_6600_XT_GPU_in_dark_room_(52000081176).jpg",
+    "h": "b/bf",
     "match": "similar",
-    "note": "Shown: Radeon RX 9070 XT (Sapphire Pulse). RX 9060 XT cards look similar; smaller models are shorter.",
-    "credit": "Photo: Chaddy, CC BY-SA 4.0, via Wikimedia Commons"
+    "note": "Shown: a two-fan Radeon RX 6600 XT. Two-fan RX 9060 XT 16GB cards look much the same.",
+    "credit": "Photo: Chi Ho Chan from Hong Kong, CC BY 2.0, via Wikimedia Commons"
    },
    "psu_rec": 450,
    "psu_rec_src": "AMD minimum PSU recommendation"
@@ -1175,11 +1175,11 @@
    "p4k": 60,
    "live": "https://pcpartpicker.com/search/?q=Nvidia+RTX+5070+12GB",
    "photo": {
-    "file": "Nvidia_GeForce_RTX_5060_Ti_16GB,_PNY_Overclocked_Dual_Fan,_front.jpg",
-    "h": "c/cd",
-    "match": "similar",
-    "note": "Shown: RTX 5060 Ti (PNY). RTX 5070 cards look similar; bigger models are longer and often have three fans.",
-    "credit": "Photo: FreeMediaKid!, CC BY-SA 4.0, via Wikimedia Commons"
+    "file": "CHE_TITANO,_MSI_SVELA_LE_RTX_50_CUSTOM!_🔥_(1920p_25fps_VP9_LQ-152kbit_Opus)-00.02.08.800.png",
+    "h": "2/2a",
+    "match": "exact",
+    "note": "This model family (MSI RTX 5070 Ventus 3X). Other brands use different coolers.",
+    "credit": "Photo: MoreThanTech, CC BY 3.0, via Wikimedia Commons"
    },
    "psu_rec": 650,
    "psu_rec_src": "Nvidia required system power"
@@ -1206,11 +1206,11 @@
    "p4k": 62,
    "live": "https://pcpartpicker.com/search/?q=AMD+Radeon+RX+9070+16GB",
    "photo": {
-    "file": "Sapphire_Pulse_Radeon_RX_9070_XT_-_Lüfter_2.jpg",
-    "h": "7/79",
+    "file": "ECCO_FSR_4,_RX_9070_E_9070_XT,_AMD_NON_DEVI_SBAGLIARE!_🚀_(1920p_30fps_VP9_LQ-128kbit_AAC)-00.00.02.654.png",
+    "h": "0/03",
     "match": "similar",
-    "note": "Shown: Radeon RX 9070 XT (Sapphire Pulse). RX 9070 cards look similar; smaller models are shorter.",
-    "credit": "Photo: Chaddy, CC BY-SA 4.0, via Wikimedia Commons"
+    "note": "Shown: a white Radeon RX 9070 series card. Coolers differ by brand.",
+    "credit": "Photo: MoreThanTech, CC BY 3.0, via Wikimedia Commons"
    },
    "psu_rec": 650,
    "psu_rec_src": "AMD minimum PSU recommendation"
@@ -1268,11 +1268,11 @@
    "p4k": 78,
    "live": "https://pcpartpicker.com/search/?q=Nvidia+RTX+5070+Ti+16GB",
    "photo": {
-    "file": "Nvidia_GeForce_RTX_5060_Ti_16GB,_PNY_Overclocked_Dual_Fan,_front.jpg",
-    "h": "c/cd",
+    "file": "RTX5070Ti首发评测：性能约等于4080S_(2160p_60fps_VP9-128kbit_AAC)-00.00.27.178.png",
+    "h": "9/91",
     "match": "similar",
-    "note": "Shown: RTX 5060 Ti (PNY). RTX 5070 Ti cards look similar; bigger models are longer and often have three fans.",
-    "credit": "Photo: FreeMediaKid!, CC BY-SA 4.0, via Wikimedia Commons"
+    "note": "Shown: a GeForce RTX 5070 Ti card on display. Coolers differ by brand.",
+    "credit": "Photo: 极客湾Geekerwan, CC BY 3.0, via Wikimedia Commons"
    },
    "psu_rec": 750,
    "psu_rec_src": "Nvidia required system power"
@@ -1299,11 +1299,11 @@
    "p4k": 90,
    "live": "https://pcpartpicker.com/search/?q=Nvidia+RTX+5080+16GB",
    "photo": {
-    "file": "Nvidia_GeForce_RTX_5060_Ti_16GB,_PNY_Overclocked_Dual_Fan,_front.jpg",
-    "h": "c/cd",
-    "match": "similar",
-    "note": "Shown: RTX 5060 Ti (PNY). RTX 5080 cards look similar; bigger models are longer and often have three fans.",
-    "credit": "Photo: FreeMediaKid!, CC BY-SA 4.0, via Wikimedia Commons"
+    "file": "RTX_5080_FE首发评测：赛博工艺品_(2160p_60fps_VP9-128kbit_AAC)-00.02.11.124.png",
+    "h": "2/20",
+    "match": "exact",
+    "note": "This model (RTX 5080 Founders Edition). Other brands use different coolers.",
+    "credit": "Photo: 极客湾Geekerwan, CC BY 3.0, via Wikimedia Commons"
    },
    "psu_rec": 850,
    "psu_rec_src": "Nvidia required system power"
@@ -1321,11 +1321,11 @@
    "pin16": false,
    "live": "https://pcpartpicker.com/search/?q=MSI+MAG+A550BN+550W+Bronze",
    "photo": {
-    "file": "Corsair_CX430.JPG",
-    "h": "5/5c",
+    "file": "MSI_ATX_desktop_power_supply_A750GF_(51994134781).jpg",
+    "h": "2/29",
     "match": "similar",
-    "note": "Shown: a Corsair CX430 ATX power supply. Your model looks different on the label, but every ATX power supply is this same box with a fan and cables.",
-    "credit": "Photo: Santeri Viinamäki, CC BY 3.0, via Wikimedia Commons"
+    "note": "Shown: MSI MPG A750GF, a bigger MSI power supply. The A550BN is similar in size.",
+    "credit": "Photo: Chi Ho Chan from Hong Kong, CC BY 2.0, via Wikimedia Commons"
    }
   },
   "psu_a650bn": {
@@ -1341,11 +1341,11 @@
    "pin16": true,
    "live": "https://pcpartpicker.com/search/?q=MSI+MAG+A650BN+PCIE5+650W+Bronze",
    "photo": {
-    "file": "Corsair_CX430.JPG",
-    "h": "5/5c",
+    "file": "Corsair_VS650_(CP-9020172).jpg",
+    "h": "8/82",
     "match": "similar",
-    "note": "Shown: a Corsair CX430 ATX power supply. Your model looks different on the label, but every ATX power supply is this same box with a fan and cables.",
-    "credit": "Photo: Santeri Viinamäki, CC BY 3.0, via Wikimedia Commons"
+    "note": "Shown: Corsair VS650, another 650W budget power supply.",
+    "credit": "Photo: Tey.eur, CC BY-SA 4.0, via Wikimedia Commons"
    }
   },
   "psu_rm850e": {
@@ -1361,11 +1361,11 @@
    "pin16": true,
    "live": "https://pcpartpicker.com/search/?q=Corsair+RM850e+850W+Gold",
    "photo": {
-    "file": "Corsair_CX430.JPG",
-    "h": "5/5c",
+    "file": "CMPSU-620HX.jpg",
+    "h": "c/ca",
     "match": "similar",
-    "note": "Shown: a Corsair CX430 ATX power supply. Your model looks different on the label, but every ATX power supply is this same box with a fan and cables.",
-    "credit": "Photo: Santeri Viinamäki, CC BY 3.0, via Wikimedia Commons"
+    "note": "Shown: Corsair HX620, an older Corsair power supply. The RM850e has a similar black box with a fan.",
+    "credit": "Photo: Reubentg, public domain, via Wikimedia Commons"
    }
   },
   "psu_leadex1000": {
@@ -1381,11 +1381,11 @@
    "pin16": true,
    "live": "https://pcpartpicker.com/search/?q=Super+Flower+Leadex+VII+XP+Pro+1000W",
    "photo": {
-    "file": "Corsair_CX430.JPG",
-    "h": "5/5c",
+    "file": "Be_quiet!_Straight_Power_12_1200W_20240405_HOF1650-HDR_RAW-Export_000105.png",
+    "h": "8/85",
     "match": "similar",
-    "note": "Shown: a Corsair CX430 ATX power supply. Your model looks different on the label, but every ATX power supply is this same box with a fan and cables.",
-    "credit": "Photo: Santeri Viinamäki, CC BY 3.0, via Wikimedia Commons"
+    "note": "Shown: be quiet! Straight Power 12, another high-end power supply in this class.",
+    "credit": "Photo: PantheraLeo1359531, CC BY 4.0, via Wikimedia Commons"
    }
   },
   "case_q300l": {
@@ -1404,11 +1404,11 @@
    "bays35": 2,
    "live": "https://pcpartpicker.com/search/?q=Cooler+Master+Q300L+V3",
    "photo": {
-    "file": "Corsair_4000D_Airflow_mid-tower_ATX_case.tif",
-    "h": "8/85",
+    "file": "Cooler_Master_Elite_Midnight_Black_Mini-ITX_Case_1_2019-02-16.jpg",
+    "h": "b/b4",
     "match": "similar",
-    "note": "Shown: Corsair 4000D Airflow, a mid-tower case. The Q300L is a smaller micro ATX case with a mesh front.",
-    "credit": "Photo: PJ, CC BY-SA 4.0, via Wikimedia Commons"
+    "note": "Shown: Cooler Master Elite, a small Cooler Master case. The Q300L is a compact micro ATX case with a mesh front.",
+    "credit": "Photo: FASTILY, CC BY-SA 4.0, via Wikimedia Commons"
    }
   },
   "case_tg3": {
@@ -1428,11 +1428,11 @@
    "bays35": 1,
    "live": "https://pcpartpicker.com/search/?q=Montech+TG3",
    "photo": {
-    "file": "Corsair_4000D_Airflow_mid-tower_ATX_case.tif",
-    "h": "8/85",
+    "file": "PC-Gehäuse_Kolink_Observatory_RGB_Midi-Tower_20201120_DSC6134.jpg",
+    "h": "5/5b",
     "match": "similar",
-    "note": "Shown: Corsair 4000D Airflow, an ATX mid-tower case. The TG3 has glass on the front and side.",
-    "credit": "Photo: PJ, CC BY-SA 4.0, via Wikimedia Commons"
+    "note": "Shown: a glass-front mid tower with RGB fans, like the TG3.",
+    "credit": "Photo: PantheraLeo1359531, CC BY 4.0, via Wikimedia Commons"
    }
   },
   "cable_hdmi": {

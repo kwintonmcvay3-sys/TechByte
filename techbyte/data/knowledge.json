@@ -3235,12 +3235,12 @@
    ],
    "sources": [
     [
-     "Intel: What is a CPU?",
-     "https://www.intel.com/content/www/us/en/products/docs/processors/what-is-a-cpu.html"
-    ],
-    [
      "Intel: What is a GPU?",
      "https://www.intel.com/content/www/us/en/products/docs/processors/what-is-a-gpu.html"
+    ],
+    [
+     "Intel: Understanding processor numbers",
+     "https://www.intel.com/content/www/us/en/processors/processor-numbers.html"
     ]
    ]
   },
@@ -3264,10 +3264,6 @@
     "Boost clock is the top speed for short bursts when cooling allows."
    ],
    "sources": [
-    [
-     "Intel: What is a CPU?",
-     "https://www.intel.com/content/www/us/en/products/docs/processors/what-is-a-cpu.html"
-    ],
     [
      "Intel: Understanding processor numbers",
      "https://www.intel.com/content/www/us/en/processors/processor-numbers.html"
@@ -4677,10 +4673,6 @@
     "Old thermal paste or a loose cooler can cause high temperatures."
    ],
    "sources": [
-    [
-     "Intel: What is a CPU?",
-     "https://www.intel.com/content/www/us/en/products/docs/processors/what-is-a-cpu.html"
-    ],
     [
      "Microsoft: Tips to improve PC performance in Windows",
      "https://support.microsoft.com/en-us/windows/tips-to-improve-pc-performance-in-windows-b3b3ef5b-5953-fb6a-2528-4bbed82fba96"
