@@ -110,7 +110,7 @@ function startJarvis(){
     const L=store.get("tb_learned",[]); const learnFn=py.globals.get("learn"); L.forEach(([t,l])=>{ try{ learnFn(t,l); }catch(_){} });
     brain.baked=py.globals.get("shared_count")();
     // The shared brain: wordings other customers confirmed, newer than the copy built into the site
-    if(BRAIN.url&&BRAIN.key){ fetch(BRAIN.url+"/rest/v1/shared_wordings?select=text,intent",{headers:{apikey:BRAIN.key,Authorization:"Bearer "+BRAIN.key}})
+    if(BRAIN.url&&BRAIN.key){ fetch(BRAIN.url+"/rest/v1/shared_wordings?select=text,intent",{headers:{...dbHeaders()}})
       .then(r=>r.ok?r.json():[]).then(rows=>{ rows.forEach(w=>{ try{ if(learnFn(w.text,w.intent,true)) brain.live++; }catch(_){} }); }).catch(()=>{}); }
     setStatus("Online",true);
     return true;
@@ -122,11 +122,13 @@ function startJarvis(){
 // visitor number. Jarvis uses a wording for everyone only after two different visitors confirm it, it passes the
 // on-topic and no-personal-information filter, and a nightly job has re-run every test with it.
 const BRAIN=window.TB_BRAIN||{url:"",key:""};
+// Newer Supabase "publishable" keys go only in the apikey header; older JWT anon keys also go in Authorization
+const dbHeaders=()=>/^eyJ/.test(BRAIN.key)?{apikey:BRAIN.key,Authorization:"Bearer "+BRAIN.key}:{apikey:BRAIN.key};
 const brain={baked:0,live:0};
 function visitorId(){ let v=store.get("tb_vid",""); if(!/^[a-f0-9]{24}$/.test(v)){ const a=new Uint8Array(12); crypto.getRandomValues(a); v=[...a].map(b=>b.toString(16).padStart(2,"0")).join(""); store.set("tb_vid",v); } return v; }
 function shareWording(text,intent){
   if(!BRAIN.url||!BRAIN.key) return;
-  fetch(BRAIN.url+"/rest/v1/wordings",{method:"POST",headers:{apikey:BRAIN.key,Authorization:"Bearer "+BRAIN.key,"Content-Type":"application/json",Prefer:"return=minimal"},
+  fetch(BRAIN.url+"/rest/v1/wordings",{method:"POST",headers:{...dbHeaders(),"Content-Type":"application/json",Prefer:"return=minimal"},
     body:JSON.stringify({text:String(text).trim().slice(0,160),intent,visitor:visitorId()})}).catch(()=>{});
 }
 // Live lookup, used only when Jarvis has no notes of its own. Sources are tried in order of how much they can be trusted
@@ -555,7 +557,7 @@ const VIEWS=["home","jarvis","picker","check","summary","stores","game","stats"]
 function countView(v){
   if(!BRAIN.url||!BRAIN.key) return;
   try{ const k="tb_seen_"+v; if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,"1"); }catch(_){ return; }
-  fetch(BRAIN.url+"/rest/v1/visits",{method:"POST",headers:{apikey:BRAIN.key,Authorization:"Bearer "+BRAIN.key,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({page:v})}).catch(()=>{});
+  fetch(BRAIN.url+"/rest/v1/visits",{method:"POST",headers:{...dbHeaders(),"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({page:v})}).catch(()=>{});
 }
 const PAGE_NAME={home:"Home",jarvis:"Jarvis",picker:"Parts picker",check:"Check",summary:"Quote",stores:"Where to buy",game:"Build Rush",stats:"Site stats"};
 async function renderStats(){
@@ -563,7 +565,7 @@ async function renderStats(){
   if(!BRAIN.url||!BRAIN.key){ box.innerHTML=`<div class="empty"><h3>Visit counting is not switched on</h3><p>It starts when the shared database is connected.</p></div>`; return; }
   box.innerHTML=`<p class="spec">Loading...</p>`;
   try{
-    const r=await fetch(BRAIN.url+"/rest/v1/visits_daily?select=day,page,views",{headers:{apikey:BRAIN.key,Authorization:"Bearer "+BRAIN.key}});
+    const r=await fetch(BRAIN.url+"/rest/v1/visits_daily?select=day,page,views",{headers:{...dbHeaders()}});
     if(!r.ok) throw new Error(r.status);
     const rows=await r.json(); const today=new Date(Date.now()-6*36e5).toISOString().slice(0,10);
     const byDay={}, byPage={}; let total=0, week=0;

@@ -28,7 +28,7 @@ def main():
         print("Shared brain is not connected (brain-config.js is empty). Nothing to sync.")
         return 0
     req = urllib.request.Request(url.rstrip("/") + "/rest/v1/shared_wordings?select=text,intent,confirmations",
-                                 headers={"apikey": key, "Authorization": "Bearer " + key, "User-Agent": "TechByteBrainSync/1.0"})
+                                 headers=dict({"apikey": key, "User-Agent": "TechByteBrainSync/1.0"}, **({"Authorization": "Bearer " + key} if key.startswith("eyJ") else {})))
     rows = json.load(urllib.request.urlopen(req, timeout=30))
     cat = Catalog()
     keep = sorted({(r["text"].strip(), r["intent"]) for r in rows if r["intent"] in LABELS and shareable(r["text"], cat)})

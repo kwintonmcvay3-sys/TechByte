@@ -20,6 +20,8 @@ create policy "visitors can add a wording" on public.wordings
   with check (text !~* '(@|https?://|www\.|[0-9]{7,})');
 
 -- no select, update, or delete policy: raw rows stay private and cannot be changed by visitors
+revoke all on public.wordings from anon, authenticated;
+grant insert (text, intent, visitor) on public.wordings to anon;
 
 create or replace view public.shared_wordings as
   select w.text, w.intent, w.confirmations
@@ -45,6 +47,8 @@ create table if not exists public.visits (
 alter table public.visits enable row level security;
 drop policy if exists "visitors can count a page view" on public.visits;
 create policy "visitors can count a page view" on public.visits for insert to anon with check (true);
+revoke all on public.visits from anon, authenticated;
+grant insert (page) on public.visits to anon;
 
 create or replace view public.visits_daily as
   select (created_at at time zone 'America/Chicago')::date as day, page, count(*)::int as views
