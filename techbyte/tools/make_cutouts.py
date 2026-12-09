@@ -82,6 +82,27 @@ def cut(img, session):
     return rgba, fill
 
 
+def finish(rgba, ph):
+    """Optional per-photo touch-ups set in parts.json, applied after the cut so a re-run gives the same result:
+    "crop": [left, top, right, bottom] as fractions of the cut-out (to drop a sign or a second item),
+    "desaturate": 0 to 1 (to remove a color cast from warm lighting)."""
+    crop = ph.get("crop")
+    if crop:
+        w, h = rgba.size
+        rgba = rgba.crop((int(crop[0] * w), int(crop[1] * h), int(crop[2] * w), int(crop[3] * h)))
+        box = rgba.getchannel("A").point(lambda v: 255 if v > 40 else 0).getbbox()
+        if box:
+            rgba = rgba.crop(box)
+    k = float(ph.get("desaturate") or 0)
+    if k:
+        a = rgba.getchannel("A")
+        gray = rgba.convert("L").convert("RGB")
+        rgb = Image.blend(rgba.convert("RGB"), gray, k)
+        rgba = rgb.convert("RGBA")
+        rgba.putalpha(a)
+    return rgba
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", help="comma separated part ids")
@@ -106,6 +127,7 @@ def main():
         if out is None:
             print("FAILED", pid, ph["file"])
             continue
+        out = finish(out, ph)
         name = slug(ph["file"]) + ".webp"
         out.save(os.path.join(OUT, name), "WEBP", quality=88, method=6)
         manifest[ph["file"]] = {"src": "assets/parts/" + name, "w": out.size[0], "h": out.size[1], "fill": round(fill, 3), "model": args.model}

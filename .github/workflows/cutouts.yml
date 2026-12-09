@@ -32,7 +32,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/parts data/cutouts.json
+          python tools/build_web.py
+          git add assets/parts data/cutouts.json parts.js
           git diff --cached --quiet || git commit -m "Update part cutouts"
           git pull --rebase origin main
           git push

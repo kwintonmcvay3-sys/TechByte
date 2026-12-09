@@ -584,7 +584,13 @@
     "h": "4/4c",
     "match": "similar",
     "note": "Shown: an ASUS Prime Intel board. The H610M-G WiFi is a simpler micro ATX board.",
-    "credit": "Photo: Solomon203, CC BY-SA 4.0, via Wikimedia Commons"
+    "credit": "Photo: Solomon203, CC BY-SA 4.0, via Wikimedia Commons",
+    "crop": [
+     0,
+     0,
+     0.6,
+     1
+    ]
    }
   },
   "mb_b650m_gp": {
@@ -670,7 +676,8 @@
     "h": "9/9b",
     "match": "similar",
     "note": "Shown: MSI B550 Tomahawk, the AM4 board this one follows. The B850 Tomahawk has the same layout style for AM5.",
-    "credit": "Photo: Michael Wolf (Webseite), CC BY-SA 3.0, via Wikimedia Commons"
+    "credit": "Photo: Michael Wolf (Webseite), CC BY-SA 3.0, via Wikimedia Commons",
+    "desaturate": 0.85
    }
   },
   "ram_d4_16": {
@@ -746,11 +753,11 @@
    "sticks": 2,
    "live": "https://pcpartpicker.com/search/?q=32GB+DDR5-6000",
    "photo": {
-    "file": "Czy_nowe_procesory_Intela_to_ULTRA_rozczarowanie¿_(2160p_30fps_VP9_LQ-128kbit_AAC)-00.08.19.600.png",
-    "h": "9/9e",
-    "match": "similar",
-    "note": "Shown: DDR5 desktop memory sticks.",
-    "credit": "Photo: ZMASLO, CC BY 3.0, via Wikimedia Commons"
+    "file": "RAM_Module_(SDRAM-DDR4).jpg",
+    "h": "6/6c",
+    "match": "kind",
+    "note": "Shown: a G.Skill Ripjaws desktop memory stick. DDR5 sticks look similar, with the notch in a different place.",
+    "credit": "Photo: ElooKoN, CC BY-SA 4.0, via Wikimedia Commons"
    }
   },
   "ram_d5_64": {
@@ -1321,11 +1328,11 @@
    "pin16": false,
    "live": "https://pcpartpicker.com/search/?q=MSI+MAG+A550BN+550W+Bronze",
    "photo": {
-    "file": "MSI_ATX_desktop_power_supply_A750GF_(51994134781).jpg",
-    "h": "2/29",
+    "file": "Corsair_CX600M_5_2019-05-06.jpg",
+    "h": "6/6e",
     "match": "similar",
-    "note": "Shown: MSI MPG A750GF, a bigger MSI power supply. The A550BN is similar in size.",
-    "credit": "Photo: Chi Ho Chan from Hong Kong, CC BY 2.0, via Wikimedia Commons"
+    "note": "Shown: Corsair CX600M, a similar budget power supply. The MSI A550BN is about the same size.",
+    "credit": "Photo: FASTILY, CC BY-SA 4.0, via Wikimedia Commons"
    }
   },
   "psu_a650bn": {
@@ -1428,11 +1435,11 @@
    "bays35": 1,
    "live": "https://pcpartpicker.com/search/?q=Montech+TG3",
    "photo": {
-    "file": "PC-Gehäuse_Kolink_Observatory_RGB_Midi-Tower_20201120_DSC6134.jpg",
-    "h": "5/5b",
+    "file": "Corsair_4000D_Airflow_mid-tower_ATX_case.tif",
+    "h": "8/85",
     "match": "similar",
-    "note": "Shown: a glass-front mid tower with RGB fans, like the TG3.",
-    "credit": "Photo: PantheraLeo1359531, CC BY 4.0, via Wikimedia Commons"
+    "note": "Shown: Corsair 4000D Airflow, an ATX mid tower. The TG3 is a similar size with glass on the front and side.",
+    "credit": "Photo: PJ, CC BY-SA 4.0, via Wikimedia Commons"
    }
   },
   "cable_hdmi": {
