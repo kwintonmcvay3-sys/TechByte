@@ -1,6 +1,6 @@
-"""Language understanding for Byron.
+"""Language understanding for Tekvix.
 
-1. Intent: a Multinomial Naive Bayes classifier, trained when Byron starts on the example sentences below.
+1. Intent: a Multinomial Naive Bayes classifier, trained when Tekvix starts on the example sentences below.
    It uses single words and word pairs, with add-one smoothing.
 2. Entities: budget, uses, screen resolution, Wi-Fi, small case, quiet, memory and storage sizes,
    brand preferences, "cannot lose files", and any parts from the parts list named in the message.
@@ -9,8 +9,8 @@ import math
 import re
 
 TRAINING = {
-    "greet": ["hi", "hi jarvis", "hi byron", "hey byron", "hello", "hey there", "good morning", "yo jarvis", "hey jarvis", "hello jarvis how are you", "whats up", "good afternoon"],
-    "thanks": ["thanks", "thank you", "thanks jarvis", "thanks byron", "appreciate it", "awesome thank you", "that helps a lot", "perfect thanks"],
+    "greet": ["hi", "hi jarvis", "hi tekvix", "hey tekvix", "hello", "hey there", "good morning", "yo jarvis", "hey jarvis", "hello jarvis how are you", "whats up", "good afternoon"],
+    "thanks": ["thanks", "thank you", "thanks jarvis", "thanks byron", "thanks tekvix", "appreciate it", "awesome thank you", "that helps a lot", "perfect thanks"],
     "bye": ["bye", "goodbye", "see you later", "that is all", "im done", "have a good day"],
     "identity": ["who are you", "what are you", "are you a robot", "are you chatgpt", "are you an ai", "who made you", "what is your name", "who built you"],
     "capability": ["what can you do", "how can you help", "help", "what do you do", "what are your features", "how does this work"],
@@ -88,7 +88,7 @@ class NaiveBayes:
         self.n = n
 
     def learn(self, text, label):
-        """Add one new example, so Byron understands that wording next time."""
+        """Add one new example, so Tekvix understands that wording next time."""
         if label not in self.counts:
             return False
         c = self.counts[label]

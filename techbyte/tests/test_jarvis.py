@@ -1,4 +1,4 @@
-"""Conversation tests for Byron. Run from the techbyte folder:   python tests/test_jarvis.py"""
+"""Conversation tests for Tekvix. Run from the techbyte folder:   python tests/test_jarvis.py"""
 import os
 import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -306,7 +306,7 @@ def t_budget_says_what_it_covers():
     assert "os_home" in items and any(i.startswith("mon_") for i in items), items
     total = round(sum(J.cat.get(i)["price"] for i in items) * (1 + 0.08625), 2)
     assert total <= 900 and "within your $900" in r["reply"], (total, r["reply"][-200:])
-    # a budget that does not fit: Byron must say so with the exact shortfall, never quietly go over
+    # a budget that does not fit: Tekvix must say so with the exact shortfall, never quietly go over
     for budget in (600, 700, 800):
         J.reset()
         r = J.respond("school pc ${} with windows and a monitor including tax".format(budget))
@@ -380,16 +380,18 @@ def t_4k_is_a_resolution_unless_it_is_clearly_money():
     assert budget("$4k gaming pc") == 4000 and budget("gaming pc under 4k") == 4000 and budget("2k budget") == 2000
 
 
-def t_the_assistant_is_called_byron():
+def t_the_assistant_is_called_tekvix():
     J.reset()
-    assert J.respond("hi byron")["intent"] == "greet"
-    assert J.respond("thanks byron")["intent"] == "thanks"
+    assert J.respond("hi tekvix")["intent"] == "greet"
+    assert J.respond("thanks tekvix")["intent"] == "thanks"
     J.reset()
     r = J.respond("who are you")
-    assert "Byron" in r["reply"] and "Jarvis" not in r["reply"], r["reply"][:120]
+    assert "Tekvix" in r["reply"] and "Jarvis" not in r["reply"] and "Byron" not in r["reply"], r["reply"][:120]
+    assert J.respond("hi byron")["intent"] == "greet"  # old names still understood
     for q in ["hi", "what can you do", "help"]:
         J.reset()
-        assert "Jarvis" not in J.respond(q)["reply"], q
+        rep = J.respond(q)["reply"]
+        assert "Jarvis" not in rep and "Byron" not in rep, q
 
 
 for name, fn in list(globals().items()):

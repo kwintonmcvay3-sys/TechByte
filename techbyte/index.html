@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TechByte: plan, check, and quote a PC</title>
-<meta name="description" content="TechByte plans a PC for any use and budget with current prices, checks that every part works together, and turns the build into a customer quote. Byron, its assistant, runs in your browser.">
+<meta name="description" content="TechByte plans a PC for any use and budget with current prices, checks that every part works together, and turns the build into a customer quote. Tekvix, its assistant, runs in your browser.">
 <meta name="theme-color" content="#FFFFFF">
 <meta property="og:type" content="website">
 <meta property="og:title" content="TechByte: plan, check, and quote a PC">
@@ -15,8 +15,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=7.9">
-<link rel="stylesheet" href="game.css?v=7.9">
+<link rel="stylesheet" href="styles.css?v=8.0">
+<link rel="stylesheet" href="game.css?v=8.0">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -29,14 +29,14 @@
     <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav"><span class="bars" aria-hidden="true"></span>Menu</button>
     <nav class="nav" id="mainNav" aria-label="Main">
       <a href="#home" id="nav-home">Home</a>
-      <a href="#byron" id="nav-byron">Byron</a>
+      <a href="#tekvix" id="nav-tekvix">Tekvix</a>
       <a href="#picker" id="nav-picker">Parts picker</a>
       <a href="#check" id="nav-check">Check</a>
       <a href="#summary" id="nav-summary">Quote</a>
       <a href="#stores" id="nav-stores">Where to buy</a>
       <a href="#game" id="nav-game">Build Rush</a>
     </nav>
-    <a class="btn top-cta" href="#byron">Plan a PC</a>
+    <a class="btn top-cta" href="#tekvix">Plan a PC</a>
   </div>
 </header>
 
@@ -46,11 +46,11 @@
     <section class="hero">
       <div class="hero-copy">
         <h1>Plan, check, and quote a PC in minutes.</h1>
-        <p class="hero-sub">Tell Byron what the computer is for and what you want to spend. You get a full parts list at today's prices, checked for fit, ready to print as a quote.</p>
+        <p class="hero-sub">Tell Tekvix what the computer is for and what you want to spend. You get a full parts list at today's prices, checked for fit, ready to print as a quote.</p>
         <form class="hero-ask" id="heroAsk" autocomplete="off">
-          <label class="sr" for="heroQ">Ask Byron</label>
+          <label class="sr" for="heroQ">Ask Tekvix</label>
           <input id="heroQ" type="text" placeholder="Quiet office PC with Wi-Fi, about $700">
-          <button class="btn big" type="submit">Ask Byron</button>
+          <button class="btn big" type="submit">Ask Tekvix</button>
         </form>
         <div class="uses" id="uses" role="group" aria-label="Start with a common build"></div>
       </div>
@@ -69,7 +69,7 @@
     <section class="band tools-band">
       <h2>Tools</h2>
       <ul class="tools">
-        <li><a href="#byron"><b>Byron</b><span>Ask for a build, compare parts, or get help with a PC that will not start.</span></a></li>
+        <li><a href="#tekvix"><b>Tekvix</b><span>Ask for a build, compare parts, or get help with a PC that will not start.</span></a></li>
         <li><a href="#picker"><b>Parts picker</b><span>Choose every part yourself and see conflicts the moment you make them.</span></a></li>
         <li><a href="#check"><b>Compatibility check</b><span>Each problem comes with a one-click fix from the parts list.</span></a></li>
         <li><a href="#summary"><b>Quote</b><span>Your shop name, labor, markup, and tax on a printable quote.</span></a></li>
@@ -117,10 +117,10 @@
     <p class="price-note" id="priceNote"></p>
   </div>
 
-  <!-- Byron -->
-  <div class="cols" id="view-byron" hidden>
-    <section class="panel" aria-label="Chat with Byron">
-      <div class="panel-head"><h2>Byron</h2><div class="row"><span class="status" id="status"><i></i><span id="statusText">Starting up</span></span><button class="btn ghost" id="reset" type="button">Start over</button></div></div>
+  <!-- Tekvix -->
+  <div class="cols" id="view-tekvix" hidden>
+    <section class="panel" aria-label="Chat with Tekvix">
+      <div class="panel-head"><h2>Tekvix</h2><div class="row"><span class="status" id="status"><i></i><span id="statusText">Starting up</span></span><button class="btn ghost" id="reset" type="button">Start over</button></div></div>
       <div id="log" aria-live="polite"></div>
       <div class="chips" id="chips"></div>
       <form class="ask" id="ask" autocomplete="off">
@@ -132,7 +132,7 @@
       <div class="panel-head">
         <div class="tabs" role="tablist">
           <button class="tab" role="tab" id="tabBuild" aria-controls="buildView" aria-selected="true" type="button">Build sheet</button>
-          <button class="tab" role="tab" id="tabMind" aria-controls="mindView" aria-selected="false" type="button">What Byron understood</button>
+          <button class="tab" role="tab" id="tabMind" aria-controls="mindView" aria-selected="false" type="button">What Tekvix understood</button>
           <button class="tab" role="tab" id="tabCat" aria-controls="catView" aria-selected="false" type="button">Parts list</button>
         </div>
       </div>
@@ -288,7 +288,7 @@
         <p class="g-sub" id="gEndSub"></p>
         <div class="g-final"><div><span>Final score</span><b id="gFinal">0</b></div><div><span>Best</span><b id="gBest">0</b></div><div><span>Rank</span><b id="gRank"></b></div></div>
         <div class="tkwrap"><table class="tk" id="gTable"></table></div>
-        <div class="row" style="justify-content:center;margin-top:16px"><button class="btn big" id="gAgain" type="button">Play again</button><button class="btn ghost big" id="gHow2" type="button">How to play</button><a class="btn ghost big" href="#byron">Ask Byron to build one</a></div>
+        <div class="row" style="justify-content:center;margin-top:16px"><button class="btn big" id="gAgain" type="button">Play again</button><button class="btn ghost big" id="gHow2" type="button">How to play</button><a class="btn ghost big" href="#tekvix">Ask Tekvix to build one</a></div>
       </div>
     </div>
   </div>
@@ -303,7 +303,7 @@
 
 <footer class="foot-site">
   <div class="foot-in">
-    <div><b>TechByte</b><p>Built by Kwinton McVay. Byron runs in your browser; your messages are not sent to an outside AI service.</p></div>
+    <div><b>TechByte</b><p>Built by Kwinton McVay. Tekvix runs in your browser; your messages are not sent to an outside AI service.</p></div>
     <nav aria-label="Site">
       <a href="#" data-policy="privacy">Privacy</a>
       <a href="#" data-policy="terms">Terms</a>
@@ -329,21 +329,21 @@
   <div class="lb-card cr-card"><button class="lb-close" id="poClose" type="button" aria-label="Close">&times;</button>
     <h3 id="poTitle">Privacy, terms, and contact</h3>
     <section id="po-privacy"><h4>Privacy</h4>
-      <p>TechByte has no accounts and no server of its own. Your chats with Byron, your builds, quote settings, and customer details are stored only in this browser (local storage). Clear your browser data to remove them. The one exception is the shared brain: when you tap "Yes, remember that" after rewording a message, that single wording is sent with a random visitor number (no name, no account, nothing else from the chat) so Byron can understand other customers who say it. Wordings that look like an email, phone number, link, or name are never saved. Page views are counted the same private way: only which page was opened and when, with no cookies, no visitor id, and no IP address stored by TechByte (the database host keeps standard server logs for a short time).</p>
-      <p>Some features contact other services directly from your browser: Python loads from the jsDelivr CDN, part photos load from Wikimedia Commons, for topics Byron has no notes on, it reads Microsoft Learn and Super User (Stack Exchange), and the store map loads from Google Maps with the ZIP code or location you enter. Buy links open the store's own website.</p></section>
+      <p>TechByte has no accounts and no server of its own. Your chats with Tekvix, your builds, quote settings, and customer details are stored only in this browser (local storage). Clear your browser data to remove them. The one exception is the shared brain: when you tap "Yes, remember that" after rewording a message, that single wording is sent with a random visitor number (no name, no account, nothing else from the chat) so Tekvix can understand other customers who say it. Wordings that look like an email, phone number, link, or name are never saved. Page views are counted the same private way: only which page was opened and when, with no cookies, no visitor id, and no IP address stored by TechByte (the database host keeps standard server logs for a short time).</p>
+      <p>Some features contact other services directly from your browser: Python loads from the jsDelivr CDN, part photos load from Wikimedia Commons, for topics Tekvix has no notes on, it reads Microsoft Learn and Super User (Stack Exchange), and the store map loads from Google Maps with the ZIP code or location you enter. Buy links open the store's own website.</p></section>
     <section id="po-terms"><h4>Terms</h4>
       <p>Prices are estimates from public retailer listings, checked daily, and can change at any time. Always confirm the price and stock with the seller before you buy or quote. Compatibility checks cover common problems but cannot promise that every combination works; check each maker's support list for your exact parts. TechByte is not responsible for purchases made from its suggestions. Part photos belong to their photographers and are used under the licenses in Photo credits. Product names are trademarks of their owners.</p></section>
     <section id="po-contact"><h4>Contact</h4>
       <p>TechByte is made by Kwinton McVay. For questions, bug reports, or business use, open an issue on <a href="https://github.com/kwintonmcvay3-sys/TechByte/issues" target="_blank" rel="noopener">GitHub</a>.</p></section>
   </div>
 </div>
-<script src="parts.js?v=7.9"></script>
-<script src="knowledge.js?v=7.9"></script>
-<script src="engine.js?v=7.9"></script>
-<script src="jarvis-bundle.js?v=7.9"></script>
-<script src="brain-config.js?v=7.9"></script>
-<script src="shop-config.js?v=7.9"></script>
-<script src="app.js?v=7.9"></script>
-<script src="game.js?v=7.9"></script>
+<script src="parts.js?v=8.0"></script>
+<script src="knowledge.js?v=8.0"></script>
+<script src="engine.js?v=8.0"></script>
+<script src="jarvis-bundle.js?v=8.0"></script>
+<script src="brain-config.js?v=8.0"></script>
+<script src="shop-config.js?v=8.0"></script>
+<script src="app.js?v=8.0"></script>
+<script src="game.js?v=8.0"></script>
 </body>
 </html>

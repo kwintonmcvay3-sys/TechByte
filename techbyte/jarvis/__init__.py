@@ -1,6 +1,6 @@
-"""Byron (code name: jarvis): the TechByte AI assistant for PC parts and support.
+"""Tekvix, short for T.E.K.V.I.X.: TechByte Engine for Knowledge & Virtual Intelligence eXpertise (code name: jarvis): the TechByte AI assistant for PC parts and support.
 
-Byron is its own small AI. It does not call any outside AI service.
+Tekvix is its own small AI. It does not call any outside AI service.
 It has:
   - nlu.py      language understanding (a Naive Bayes classifier trained on example sentences, plus entity extraction)
   - planner.py  a build planner that searches the parts list for the best PC for a use and a budget

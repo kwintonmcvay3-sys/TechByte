@@ -3,18 +3,18 @@
 TechByte helps anyone end up with a PC whose parts fit their needs and work together. Use the menu at the top to move between screens. On a phone, swipe the menu sideways.
 
 ## Home
-Type what you need in the box, like "gaming PC around $1,200 with Wi-Fi", or tap what you will use the computer for. Byron takes it from there.
+Type what you need in the box, like "gaming PC around $1,200 with Wi-Fi", or tap what you will use the computer for. Tekvix takes it from there.
 
-## Byron (the AI assistant)
-1. Tell Byron what the PC is for and your budget. If you leave one out, Byron asks before it recommends anything.
-2. Byron plans a full build from the parts list with real prices and puts it on the **Build sheet**: every part, its price, where the price came from, a link to check today's price, the reason it was picked, and every compatibility check.
+## Tekvix (the AI assistant)
+1. Tell Tekvix what the PC is for and your budget. If you leave one out, Tekvix asks before it recommends anything.
+2. Tekvix plans a full build from the parts list with real prices and puts it on the **Build sheet**: every part, its price, where the price came from, a link to check today's price, the reason it was picked, and every compatibility check.
 3. Change it in plain words: "make it cheaper", "step it up", "add Wi-Fi", "I want 1440p", "more storage".
-4. Ask about parts: "can I use DDR4 with a B650 board?" If they do not work together, Byron says no, explains why, and offers a part that works.
+4. Ask about parts: "can I use DDR4 with a B650 board?" If they do not work together, Tekvix says no, explains why, and offers a part that works.
 5. Ask "show the build summary" to finish with the full list and the reason for each part.
-6. Byron also helps with problems ("my PC won't turn on") and files ("I deleted a file").
-7. The **How Byron thinks** tab shows what Byron understood from your message.
+6. Tekvix also helps with problems ("my PC won't turn on") and files ("I deleted a file").
+7. The **How Tekvix thinks** tab shows what Tekvix understood from your message.
 
-Byron loads Python in your browser the first time, which takes a few seconds and needs an internet connection.
+Tekvix loads Python in your browser the first time, which takes a few seconds and needs an internet connection.
 
 ## Parts Picker
 Choose each part from the menus, or press **Load a sample build**. The live check shows a red warning the moment two parts do not work together, and a yellow note for things to know.

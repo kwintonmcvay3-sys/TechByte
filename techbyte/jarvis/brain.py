@@ -1,10 +1,10 @@
-"""Byron's brain: keeps the conversation memory, decides what the customer wants, and writes the reply.
+"""Tekvix's brain: keeps the conversation memory, decides what the customer wants, and writes the reply.
 
 respond(text) returns a dict:
   reply  the message to show
   chips  quick replies: [[label, text_to_send], ...]
   build  the current build (or None): title, use, budget, items [{id, why}], total, checks
-  intent, confidence, entities   what Byron understood (shown on the "How Byron thinks" panel)
+  intent, confidence, entities   what Tekvix understood (shown on the "How Tekvix thinks" panel)
 """
 import re
 from .catalog import Catalog
@@ -70,11 +70,11 @@ TAX_RATE = 8.625  # Oklahoma City sales tax, the same default the quote screen u
 BUDGET_EXTRAS = ("with_os", "with_monitor", "with_tax")
 
 QUESTION = re.compile(r"(\?|^\s*(what|whats|what's|how|why|when|which|is|are|should|does|do|can|explain|tell me|difference|meaning of|define)\b|\b(vs|versus|difference|mean|means|explain|worth it|do i need)\b)")
-LOOKUP_STRIP = re.compile(r"^\s*(hey |ok |so )?((jarvis|byron)[, ]+)?(can you |could you |please )?(tell me |explain |define |describe )?(what|whats|what's|who|whos|who's|how|why|where)?\s*(is|are|was|were|does|do|did)?\s*(a|an|the)?\s*(meaning of|definition of)?\s*")
+LOOKUP_STRIP = re.compile(r"^\s*(hey |ok |so )?((jarvis|byron|tekvix)[, ]+)?(can you |could you |please )?(tell me |explain |define |describe )?(what|whats|what's|who|whos|who's|how|why|where)?\s*(is|are|was|were|does|do|did)?\s*(a|an|the)?\s*(meaning of|definition of)?\s*")
 
 
 def lookup_topic(text):
-    """Turns a question Byron has no notes on into a short topic it can look up, or None if it is not a question."""
+    """Turns a question Tekvix has no notes on into a short topic it can look up, or None if it is not a question."""
     low = text.strip().lower()
     if not QUESTION.search(low) or len(low) > 120:
         return None
@@ -150,7 +150,7 @@ ADVICE_TEXT = {
 
 
 class Jarvis:
-    name = "Byron"
+    name = "Tekvix"
 
     def __init__(self, parts_json=None, knowledge_json=None):
         self.cat = Catalog(parts_json, knowledge_json)
@@ -204,7 +204,7 @@ class Jarvis:
             handler = getattr(self, "_do_" + intent, self._do_unknown)
             try:
                 reply, chips = handler(text, ents)
-            except Exception as err:  # a bug must never take Byron down: answer safely and report it
+            except Exception as err:  # a bug must never take Tekvix down: answer safely and report it
                 self.errors.append("{}: {}: {}".format(intent, type(err).__name__, err))
                 intent = "error"
                 reply, chips = ("Something went wrong on my side with that one, so I did not change anything. Could you try it another way? You can also tap one of these.", AFTER_CHIPS if self.build else START_CHIPS)
@@ -228,8 +228,8 @@ class Jarvis:
                 self.needs[k] = ents[k]
 
     def learn(self, text, label, shared=False):
-        """Teach Byron that a wording means an intent. The website saves these and replays them on the next visit,
-        and confirmed ones are shared so Byron improves for every customer. Refuses off-topic text and anything that
+        """Teach Tekvix that a wording means an intent. The website saves these and replays them on the next visit,
+        and confirmed ones are shared so Tekvix improves for every customer. Refuses off-topic text and anything that
         looks like personal information, so a bad or private wording can never enter the brain."""
         if not shareable(text, self.cat) or label not in LABELS:
             return False
@@ -243,9 +243,9 @@ class Jarvis:
         parts = ents.get("parts", [])
         if re.fullmatch(r"\s*(start over|reset|restart|clear)\s*", low):
             return "reset"
-        if re.fullmatch(r"\s*(hi|hey|hello|yo|sup|hiya|good (morning|afternoon|evening))( there)?( jarvis| byron)?[!. ]*", low):
+        if re.fullmatch(r"\s*(hi|hey|hello|yo|sup|hiya|good (morning|afternoon|evening))( there)?( jarvis| byron| tekvix)?[!. ]*", low):
             return "greet"
-        if re.fullmatch(r"\s*(thanks|thank you|thx|ty)( jarvis| byron| so much)?[!. ]*", low):
+        if re.fullmatch(r"\s*(thanks|thank you|thx|ty)( jarvis| byron| tekvix| so much)?[!. ]*", low):
             return "thanks"
         if re.fullmatch(r"\s*(ok|okay|k|yes|yeah|yep|sure|cool|nice|great|got it|sounds good|alright|no|nope|nah)[!. ]*", low):
             return "ack"
@@ -373,8 +373,8 @@ class Jarvis:
 
     # ---------- small talk ----------
     def _do_greet(self, text, e):
-        return (self._pick(["Hey! I am Byron, TechByte's PC assistant. I can plan a full PC for any budget, check if parts work together, or help fix a computer problem. What are you working on?",
-                            "Hi there, Byron here. Need a new PC, a parts check, or help with a problem?"]), START_CHIPS)
+        return (self._pick(["Hey! I am Tekvix, TechByte's PC assistant. I can plan a full PC for any budget, check if parts work together, or help fix a computer problem. What are you working on?",
+                            "Hi there, Tekvix here. Need a new PC, a parts check, or help with a problem?"]), START_CHIPS)
 
     def _do_thanks(self, text, e):
         return (self._pick(["Anytime. Anything else I can check for you?", "Glad I could help. Want me to tweak anything?"]), AFTER_CHIPS if self.build else START_CHIPS)
@@ -383,7 +383,7 @@ class Jarvis:
         return ("Good luck with your build. Come back anytime, and remember to check today's prices before you buy.", START_CHIPS)
 
     def _do_identity(self, text, e):
-        return ("I am Byron, TechByte's own AI assistant, built in Python by Kwinton McVay. I understand what you type with a classifier I trained on example questions, I plan builds by searching thousands of part combinations from our parts list, and I check every build with 14 compatibility rules. I keep my own notes on more than 60 computer topics, and when a question is not in my notes I look it up in the encyclopedia and show you the source. I only help with computers.", START_CHIPS)
+        return ("I am Tekvix (T.E.K.V.I.X.: TechByte Engine for Knowledge & Virtual Intelligence eXpertise), TechByte's own AI assistant, built in Python by Kwinton McVay. I understand what you type with a classifier I trained on example questions, I plan builds by searching thousands of part combinations from our parts list, and I check every build with 14 compatibility rules. I keep my own notes on more than 60 computer topics, and when a question is not in my notes I look it up in the encyclopedia and show you the source. I only help with computers.", START_CHIPS)
 
     def _do_capability(self, text, e):
         return ("Here is what I can do:\n1. Plan a full PC for any use and any budget, like a $500 school PC or a $2,000 streaming rig.\n2. Check if parts work together, and offer a part that does if they do not.\n3. Explain any part in plain words.\n4. Help you pick a prebuilt PC or a laptop if you would rather not build.\n5. Walk you through fixing computer problems and file problems.\nTry: \"gaming PC around $1,200 with Wi-Fi\".", START_CHIPS)
