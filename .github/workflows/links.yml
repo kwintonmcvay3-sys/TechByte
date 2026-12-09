@@ -1,5 +1,5 @@
 name: Check links
-# Checks every link the site shows (page links, price sources, store links, Jarvis's cited sources).
+# Checks every link the site shows (page links, price sources, store links, Tekvix's cited sources).
 # Runs every Monday and can be run by hand.
 on:
   workflow_dispatch:

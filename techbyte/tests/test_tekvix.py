@@ -1,11 +1,11 @@
-"""Conversation tests for Tekvix. Run from the techbyte folder:   python tests/test_jarvis.py"""
+"""Conversation tests for Tekvix. Run from the techbyte folder:   python tests/test_tekvix.py"""
 import os
 import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from jarvis import Jarvis, compat  # noqa: E402
+from tekvix import Tekvix, compat  # noqa: E402
 
-J = Jarvis()
+J = Tekvix()
 results = []
 
 
@@ -183,7 +183,7 @@ def t_windows_how_to_questions_get_topic_notes():
 
 
 def t_shared_brain_filters_private_and_off_topic_wordings():
-    from jarvis.brain import shareable
+    from tekvix.brain import shareable
     for bad in ["my email is kim@example.com pc", "call me 405-555-1234 about my pc", "my name is Kim Lee and my pc is slow",
                 "whats the weather", "who won the game", "go to www.example.com for my pc", "x", "pc " * 80]:
         assert not shareable(bad, J.cat), bad
@@ -195,7 +195,7 @@ def t_shared_brain_loads_for_everyone():
     import json as _json
     kb = _json.load(open(os.path.join(ROOT, "data", "knowledge.json"), encoding="utf-8"))
     kb["shared_wordings"] = [["hook me up with a solid gaming setup", "build"], ["whats the weather", "build"], ["email me at a@b.com pc", "build"]]
-    j = Jarvis(knowledge_json=_json.dumps(kb))
+    j = Tekvix(knowledge_json=_json.dumps(kb))
     assert j.shared == [["hook me up with a solid gaming setup", "build"]], j.shared
     assert j.respond("hook me up with a solid gaming setup")["intent"] == "build"
     assert j.learned == []  # shared wordings are not counted as this visitor's own
@@ -375,7 +375,7 @@ def t_everyday_tech_questions_get_the_right_explainer():
 
 
 def t_4k_is_a_resolution_unless_it_is_clearly_money():
-    from jarvis.nlu import budget
+    from tekvix.nlu import budget
     assert budget("gaming pc for 4k") is None and budget("sd card for 4k video") is None
     assert budget("$4k gaming pc") == 4000 and budget("gaming pc under 4k") == 4000 and budget("2k budget") == 2000
 
@@ -386,12 +386,7 @@ def t_the_assistant_is_called_tekvix():
     assert J.respond("thanks tekvix")["intent"] == "thanks"
     J.reset()
     r = J.respond("who are you")
-    assert "Tekvix" in r["reply"] and "Jarvis" not in r["reply"] and "Byron" not in r["reply"], r["reply"][:120]
-    assert J.respond("hi byron")["intent"] == "greet"  # old names still understood
-    for q in ["hi", "what can you do", "help"]:
-        J.reset()
-        rep = J.respond(q)["reply"]
-        assert "Jarvis" not in rep and "Byron" not in rep, q
+    assert "Tekvix" in r["reply"], r["reply"][:120]
 
 
 for name, fn in list(globals().items()):

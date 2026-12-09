@@ -64,7 +64,7 @@ def main(path):
     subprocess.run([sys.executable, os.path.join(HERE, "build_web.py")], check=True, cwd=ROOT)
     # New prices change which parts the planner picks, so run the conversation, rule, and parity tests before saving.
     code, out = 0, []
-    for t in ("test_jarvis.py", "test_rules.py", "test_parity.py"):
+    for t in ("test_tekvix.py", "test_rules.py", "test_parity.py"):
         r = subprocess.run([sys.executable, os.path.join(ROOT, "tests", t)], cwd=ROOT, capture_output=True, text=True)
         code = code or r.returncode
         out.append(("ok   " if r.returncode == 0 else "FAIL ") + t + ": " + ((r.stdout.strip().splitlines() or [r.stderr[-300:]])[-1]))

@@ -1,8 +1,8 @@
 """Pull the shared brain (wordings confirmed by customers) into data/learned_shared.json.
 
-Runs every night on GitHub (Actions > Sync shared brain). Each wording must pass Jarvis's own filter
+Runs every night on GitHub (Actions > Sync shared brain). Each wording must pass Tekvix's own filter
 (about computers, normal length, nothing personal) before it is saved. The workflow then rebuilds the site
-and runs every test, and only commits if they all pass, so a bad wording can never break Jarvis."""
+and runs every test, and only commits if they all pass, so a bad wording can never break Tekvix."""
 import json
 import os
 import re
@@ -11,8 +11,8 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from jarvis.brain import LABELS, shareable  # noqa: E402
-from jarvis.catalog import Catalog  # noqa: E402
+from tekvix.brain import LABELS, shareable  # noqa: E402
+from tekvix.catalog import Catalog  # noqa: E402
 
 
 def config():

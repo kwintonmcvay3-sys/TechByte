@@ -22,18 +22,18 @@ Tekvix is its own AI. It does not call ChatGPT, Claude, or any other outside AI 
 
 | File | What it does |
 |---|---|
-| `jarvis/nlu.py` | Understands messages: a Naive Bayes classifier trained on example sentences, plus entity extraction for budget, use, Wi-Fi, resolution, memory, storage, brands, and part names. |
-| `jarvis/planner.py` | Plans builds: tries thousands of part combinations, keeps the ones that pass every check and fit the budget, and scores them for the customer's use. |
-| `jarvis/compat.py` | 14 compatibility checks. |
-| `jarvis/kb.py` | Finds the right help article with TF-IDF search. |
-| `jarvis/brain.py` | Conversation memory, decisions, explanations, and replies. |
-| `jarvis/INSTRUCTIONS.md` | The rules Tekvix follows. |
+| `tekvix/nlu.py` | Understands messages: a Naive Bayes classifier trained on example sentences, plus entity extraction for budget, use, Wi-Fi, resolution, memory, storage, brands, and part names. |
+| `tekvix/planner.py` | Plans builds: tries thousands of part combinations, keeps the ones that pass every check and fit the budget, and scores them for the customer's use. |
+| `tekvix/compat.py` | 14 compatibility checks. |
+| `tekvix/kb.py` | Finds the right help article with TF-IDF search. |
+| `tekvix/brain.py` | Conversation memory, decisions, explanations, and replies. |
+| `tekvix/INSTRUCTIONS.md` | The rules Tekvix follows. |
 
 Chat with Tekvix in a terminal (Python 3.9 or newer, nothing to install):
 
 ```
 cd techbyte
-python -m jarvis.cli
+python -m tekvix.cli
 ```
 
 ## The 14 compatibility checks
@@ -59,13 +59,13 @@ Every price in `data/parts.json` is real and lists its source and date. Each par
 ## Change the data
 
 1. Edit `data/parts.json` (parts and prices) or `data/knowledge.json` (help articles), or Tekvix's Python files.
-2. Run `python tools/build_web.py` to rebuild `parts.js`, `knowledge.js`, and `jarvis-bundle.js`.
+2. Run `python tools/build_web.py` to rebuild `parts.js`, `knowledge.js`, and `tekvix-bundle.js`.
 3. Run all the tests: `python tests/run_all.py`. GitHub also runs them on every push (the Tests check on each commit).
 
 ### How mistakes are kept out
 | Test | What it proves |
 |---|---|
-| `tests/test_jarvis.py` | Conversations, including a test for every bug found in review (build commands before a build, RTX 5080 power, two NVMe drives on a one-slot board, off-topic learning, budgets with Windows, monitor, and tax). |
+| `tests/test_tekvix.py` | Conversations, including a test for every bug found in review (build commands before a build, RTX 5080 power, two NVMe drives on a one-slot board, off-topic learning, budgets with Windows, monitor, and tax). |
 | `tests/test_rules.py` | Checks each rule against every combination in the parts list: every processor and graphics card with every power supply, every board with 1 to 4 NVMe drives, and about 200 planner builds. |
 | `tests/test_parity.py` | The website and Tekvix give the same answer for 3,000 random builds and for every power supply combination, including the fix button. |
 | `tests/test_robust.py` | Hundreds of random conversations in random order. Fails on any error, empty reply, or off-topic wording being learned. |
@@ -84,8 +84,8 @@ techbyte/
   game.js                   Build Rush
   data/parts.json           Parts list with real prices and sources
   data/knowledge.json       Help articles
-  jarvis/                   Tekvix, the Python AI
-  parts.js, knowledge.js, jarvis-bundle.js   Built by tools/build_web.py
+  tekvix/                   Tekvix, the Python AI
+  parts.js, knowledge.js, tekvix-bundle.js   Built by tools/build_web.py
   tests/                    Tekvix tests and website-versus-Tekvix tests
   docs/                     Parts list, user guide, test log
   assets/logo.png

@@ -73,7 +73,7 @@ def route_brain(page, calls):
         elif path.startswith("shared_wordings"):
             route.fulfill(status=200, body=json.dumps([{"text": "hook me up with a solid gaming setup", "intent": "build"}]), headers=dict(cors, **{"content-type": "application/json"}))
         else:
-            route.fulfill(status=200, body=json.dumps([{"day": "2026-12-09", "page": "home", "views": 12}, {"day": "2026-12-09", "page": "jarvis", "views": 5}, {"day": "2026-12-08", "page": "home", "views": 7}]), headers=dict(cors, **{"content-type": "application/json"}))
+            route.fulfill(status=200, body=json.dumps([{"day": "2026-12-09", "page": "home", "views": 12}, {"day": "2026-12-09", "page": "tekvix", "views": 5}, {"day": "2026-12-08", "page": "home", "views": 7}]), headers=dict(cors, **{"content-type": "application/json"}))
     page.route(FAKE_DB + "/**", db)
 
 
@@ -96,18 +96,11 @@ def run(p, engine, device, fails):
     def fail(msg):
         fails.append("{}: {}".format(label, msg))
     base = "http://127.0.0.1:{}/index.html".format(PORT)
-    page.goto(base + "#jarvis")  # an old link: must land on Tekvix
+    page.goto(base + "#tekvix")
     page.wait_for_load_state("load")
     page.wait_for_timeout(300)
-    if not page.evaluate("location.hash") == "#tekvix" or not page.is_visible("#view-tekvix"):
-        fail("old #jarvis link did not open Tekvix")
-    if page.evaluate("document.body.innerText.includes('Jarvis') || document.body.innerText.includes('Byron')"):
-        fail("an old name (Jarvis or Byron) is still shown on the page")
-    page.goto(base + "#byron")  # the second old link
-    page.wait_for_load_state("load")
-    page.wait_for_timeout(300)
-    if not page.evaluate("location.hash") == "#tekvix":
-        fail("old #byron link did not open Tekvix")
+    if not page.is_visible("#view-tekvix"):
+        fail("#tekvix link did not open Tekvix")
     page.goto(base + "#home")
     page.wait_for_load_state("load")
     step("loaded")

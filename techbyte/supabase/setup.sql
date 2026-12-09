@@ -42,7 +42,7 @@ grant select on public.shared_wordings to anon;
 create table if not exists public.visits (
   id bigint generated always as identity primary key,
   created_at timestamptz not null default now(),
-  page text not null check (page in ('home','jarvis','picker','check','summary','stores','game','stats'))
+  page text not null check (page in ('home','tekvix','picker','check','summary','stores','game','stats'))
 );
 alter table public.visits enable row level security;
 drop policy if exists "visitors can count a page view" on public.visits;

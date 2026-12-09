@@ -1,5 +1,5 @@
 """Check every link the site shows: page links, part price sources and live price links, store links,
-and every source cited in Jarvis's notes. Run on GitHub (Actions > Check links) or locally.
+and every source cited in Tekvix's notes. Run on GitHub (Actions > Check links) or locally.
 
 Big retailers (Amazon, Best Buy, Newegg, Walmart, Micro Center) often block automated checks with 403 or 503
 even when the page is fine for people, so those are reported separately as "blocked by bot protection",

@@ -70,7 +70,7 @@ TAX_RATE = 8.625  # Oklahoma City sales tax, the same default the quote screen u
 BUDGET_EXTRAS = ("with_os", "with_monitor", "with_tax")
 
 QUESTION = re.compile(r"(\?|^\s*(what|whats|what's|how|why|when|which|is|are|should|does|do|can|explain|tell me|difference|meaning of|define)\b|\b(vs|versus|difference|mean|means|explain|worth it|do i need)\b)")
-LOOKUP_STRIP = re.compile(r"^\s*(hey |ok |so )?((jarvis|byron|tekvix)[, ]+)?(can you |could you |please )?(tell me |explain |define |describe )?(what|whats|what's|who|whos|who's|how|why|where)?\s*(is|are|was|were|does|do|did)?\s*(a|an|the)?\s*(meaning of|definition of)?\s*")
+LOOKUP_STRIP = re.compile(r"^\s*(hey |ok |so )?((tekvix)[, ]+)?(can you |could you |please )?(tell me |explain |define |describe )?(what|whats|what's|who|whos|who's|how|why|where)?\s*(is|are|was|were|does|do|did)?\s*(a|an|the)?\s*(meaning of|definition of)?\s*")
 
 
 def lookup_topic(text):
@@ -149,7 +149,7 @@ ADVICE_TEXT = {
 }
 
 
-class Jarvis:
+class Tekvix:
     name = "Tekvix"
 
     def __init__(self, parts_json=None, knowledge_json=None):
@@ -243,9 +243,9 @@ class Jarvis:
         parts = ents.get("parts", [])
         if re.fullmatch(r"\s*(start over|reset|restart|clear)\s*", low):
             return "reset"
-        if re.fullmatch(r"\s*(hi|hey|hello|yo|sup|hiya|good (morning|afternoon|evening))( there)?( jarvis| byron| tekvix)?[!. ]*", low):
+        if re.fullmatch(r"\s*(hi|hey|hello|yo|sup|hiya|good (morning|afternoon|evening))( there)?( tekvix)?[!. ]*", low):
             return "greet"
-        if re.fullmatch(r"\s*(thanks|thank you|thx|ty)( jarvis| byron| tekvix| so much)?[!. ]*", low):
+        if re.fullmatch(r"\s*(thanks|thank you|thx|ty)( tekvix| so much)?[!. ]*", low):
             return "thanks"
         if re.fullmatch(r"\s*(ok|okay|k|yes|yeah|yep|sure|cool|nice|great|got it|sounds good|alright|no|nope|nah)[!. ]*", low):
             return "ack"

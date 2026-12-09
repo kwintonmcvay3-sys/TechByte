@@ -9,8 +9,8 @@ import math
 import re
 
 TRAINING = {
-    "greet": ["hi", "hi jarvis", "hi tekvix", "hey tekvix", "hello", "hey there", "good morning", "yo jarvis", "hey jarvis", "hello jarvis how are you", "whats up", "good afternoon"],
-    "thanks": ["thanks", "thank you", "thanks jarvis", "thanks byron", "thanks tekvix", "appreciate it", "awesome thank you", "that helps a lot", "perfect thanks"],
+    "greet": ["hi", "hi tekvix", "hey tekvix", "hello", "hey there", "good morning", "yo tekvix", "hello tekvix how are you", "whats up", "good afternoon"],
+    "thanks": ["thanks", "thank you", "thanks tekvix", "appreciate it", "awesome thank you", "that helps a lot", "perfect thanks"],
     "bye": ["bye", "goodbye", "see you later", "that is all", "im done", "have a good day"],
     "identity": ["who are you", "what are you", "are you a robot", "are you chatgpt", "are you an ai", "who made you", "what is your name", "who built you"],
     "capability": ["what can you do", "how can you help", "help", "what do you do", "what are your features", "how does this work"],

@@ -5,8 +5,8 @@ Run from the techbyte folder:   python tests/test_robust.py"""
 import os, random, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from jarvis import Jarvis, compat  # noqa: E402
-from jarvis.brain import on_topic  # noqa: E402
+from tekvix import Tekvix, compat  # noqa: E402
+from tekvix.brain import on_topic  # noqa: E402
 
 MSGS = """make it cheaper|include windows and a monitor|school pc for $500 with windows and a monitor|gaming pc $1200 including tax|__learn_yes__|__learn_no__|show the build summary|step it up|why these parts?|how much is it total|add wifi|add more storage|more ram|summary
 gaming pc around $1200|build me a $500 pc for school|office pc $700|pc for my small business around $1300|4k gaming pc for $3500|video editing pc 2000
@@ -23,7 +23,7 @@ use a 9070 xt instead|swap in a 850w power supply|put a b850 board in it|make it
 random.seed(int(os.environ.get("SEED", "11")))
 SESSIONS = int(os.environ.get("SESSIONS", "250"))
 problems, turns = [], 0
-J = Jarvis()
+J = Tekvix()
 for session in range(SESSIONS):
     J.reset()
     J.errors = []

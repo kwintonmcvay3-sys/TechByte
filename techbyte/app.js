@@ -85,13 +85,13 @@ function partIcon(c){const I={cpu:'<rect x="9" y="9" width="22" height="22" rx="
 // Saved in this browser only: what Tekvix learned from you, and your last build so it can pick up where you left off.
 const store={get(k,d){try{const v=localStorage.getItem(k); return v?JSON.parse(v):d;}catch(_){return d;}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(_){}}, del(k){try{localStorage.removeItem(k);}catch(_){}}};
 const USE_WORDS={gaming:"gaming",streaming:"streaming",creator:"video editing",coding:"programming",ai:"running AI models",business:"my small business",home:"a family pc",school:"school",office:"office work",everyday:"everyday use"};
-let py=null, jarvisReady=null, busy=false; const queue=[];
+let py=null, tekvixReady=null, busy=false; const queue=[];
 function setStatus(s,on){ $("statusText").textContent=s; $("status").classList.toggle("on",!!on); }
 function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement("script"); s.src=src; s.onload=res; s.onerror=()=>rej(new Error("Could not load "+src)); document.head.appendChild(s);});}
-function startJarvis(){
-  if(jarvisReady) return jarvisReady;
+function startTekvix(){
+  if(tekvixReady) return tekvixReady;
   setStatus("Starting up",false);
-  jarvisReady=(async()=>{
+  tekvixReady=(async()=>{
     // Load Python from the CDN. If that is blocked, use the copy shipped next to the page (pyodide/ folder), when there is one.
     let lastErr=null;
     for(const base of [PYODIDE_BASE,"pyodide/"]){
@@ -102,10 +102,10 @@ function startJarvis(){
       }catch(e){ lastErr=e; py=null; }
     }
     if(!py) throw lastErr||new Error("Python did not load");
-    py.FS.mkdirTree("/home/pyodide/jarvis");
-    for(const [p,src] of Object.entries(window.JARVIS_SRC)) py.FS.writeFile("/home/pyodide/"+p, src);
+    py.FS.mkdirTree("/home/pyodide/tekvix");
+    for(const [p,src] of Object.entries(window.TEKVIX_SRC)) py.FS.writeFile("/home/pyodide/"+p, src);
     py.globals.set("PARTS_JSON", JSON.stringify(window.TB_PARTS)); py.globals.set("KB_JSON", JSON.stringify(window.TB_KNOWLEDGE));
-    await py.runPythonAsync("import sys, json\nsys.path.insert(0,'/home/pyodide')\nfrom jarvis import Jarvis\nJ = Jarvis(PARTS_JSON, KB_JSON)\ndef ask(t):\n    return json.dumps(J.respond(t))\ndef reset():\n    J.reset()\ndef learn(t, l, shared=False):\n    return J.learn(t, l, shared)\ndef shared_count():\n    return len(J.shared)\n");
+    await py.runPythonAsync("import sys, json\nsys.path.insert(0,'/home/pyodide')\nfrom tekvix import Tekvix\nJ = Tekvix(PARTS_JSON, KB_JSON)\ndef ask(t):\n    return json.dumps(J.respond(t))\ndef reset():\n    J.reset()\ndef learn(t, l, shared=False):\n    return J.learn(t, l, shared)\ndef shared_count():\n    return len(J.shared)\n");
     // Replay what Tekvix learned on earlier visits, so it keeps understanding those wordings
     const L=store.get("tb_learned",[]); const learnFn=py.globals.get("learn"); L.forEach(([t,l])=>{ try{ learnFn(t,l); }catch(_){} });
     brain.baked=py.globals.get("shared_count")();
@@ -114,8 +114,8 @@ function startJarvis(){
       .then(r=>r.ok?r.json():[]).then(rows=>{ rows.forEach(w=>{ try{ if(learnFn(w.text,w.intent,true)) brain.live++; }catch(_){} }); }).catch(()=>{}); }
     setStatus("Online",true);
     return true;
-  })().catch(err=>{ setStatus("Offline",false); jarvisReady=null; throw err; });
-  return jarvisReady;
+  })().catch(err=>{ setStatus("Offline",false); tekvixReady=null; throw err; });
+  return tekvixReady;
 }
 // ---- Shared brain: Tekvix learns from every customer, not just this browser ----
 // When a customer taps "Yes, remember that", only that one wording (never the rest of the chat) is sent, with a random
@@ -141,7 +141,7 @@ function shareWording(text,intent){
 const getJSON=async u=>{const r=await fetch(u); if(!r.ok) throw new Error(r.status); return r.json();};
 const plain=html=>{const d=document.createElement("div"); d.innerHTML=html.replace(/<pre[\s\S]*?<\/pre>/g," ").replace(/<(br|p|li)[^>]*>/g," "); return d.textContent.replace(/\s+/g," ").trim();};
 const firstSentences=(t,n)=>((t.match(/[^.!?]+[.!?]+(\s|$)/g)||[t]).slice(0,n).join("").trim());
-const FILLER=/\b(why|how|what|whats|when|does|do|did|is|are|can|could|should|would|will|i|my|me|it|its|the|a|an|to|of|for|on|in|keep|keeps|please|help|jarvis|byron|tekvix)\b/gi;
+const FILLER=/\b(why|how|what|whats|when|does|do|did|is|are|can|could|should|would|will|i|my|me|it|its|the|a|an|to|of|for|on|in|keep|keeps|please|help|tekvix)\b/gi;
 async function fromSuperUser(q){
   const SE="https://api.stackexchange.com/2.3/";
   const terms=q.replace(/[?!.,']/g," ").replace(FILLER," ").replace(/\s+/g," ").trim();
@@ -197,9 +197,9 @@ async function ask(text,shown){
   if(busy){queue.push(text); return;}
   busy=true; $("send").disabled=true;
   addMsg("user",text.startsWith("__")&&shown?shown:text); setChips([]);
-  const typing=addMsg("bot",jarvisReady&&py?"...":"Tekvix is starting up. The first time takes a few seconds while Python loads in your browser.","typing");
+  const typing=addMsg("bot",tekvixReady&&py?"...":"Tekvix is starting up. The first time takes a few seconds while Python loads in your browser.","typing");
   try{
-    await startJarvis();
+    await startTekvix();
     await new Promise(r=>setTimeout(r,30));
     const r=JSON.parse(py.globals.get("ask")(text));
     typing.remove(); const m=addMsg("bot",r.reply); setChips(r.chips); showMind(r);
@@ -553,9 +553,9 @@ const VIEWS=["home","tekvix","picker","check","summary","stores","game","stats"]
 function countView(v){
   if(!BRAIN.url||!BRAIN.key) return;
   try{ const k="tb_seen_"+v; if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,"1"); }catch(_){ return; }
-  fetch(BRAIN.url+"/rest/v1/visits",{method:"POST",headers:{...dbHeaders(),"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({page:v==="tekvix"?"jarvis":v})}).catch(()=>{});
+  fetch(BRAIN.url+"/rest/v1/visits",{method:"POST",headers:{...dbHeaders(),"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({page:v})}).catch(()=>{});
 }
-const PAGE_NAME={home:"Home",jarvis:"Tekvix",tekvix:"Tekvix",picker:"Parts picker",check:"Check",summary:"Quote",stores:"Where to buy",game:"Build Rush",stats:"Site stats"};
+const PAGE_NAME={home:"Home",tekvix:"Tekvix",picker:"Parts picker",check:"Check",summary:"Quote",stores:"Where to buy",game:"Build Rush",stats:"Site stats"};
 async function renderStats(){
   const box=$("statsBody");
   if(!BRAIN.url||!BRAIN.key){ box.innerHTML=`<div class="empty"><h3>Visit counting is not switched on</h3><p>It starts when the shared database is connected.</p></div>`; return; }
@@ -576,11 +576,10 @@ async function renderStats(){
 }
 let lastView=null;
 function route(){
-  if(location.hash==="#jarvis"||location.hash==="#byron"){ history.replaceState(null,"","#tekvix"); }  // old links still work
   const h=location.hash.slice(1); const v=VIEWS.includes(h)?h:"home";
   VIEWS.forEach(x=>{$("view-"+x).hidden=x!==v; const n=$("nav-"+x); if(n) n.setAttribute("aria-current",x===v?"page":"false");});
   if(lastView!==v){ const el=$("view-"+v); el.classList.remove("enter"); void el.offsetWidth; el.classList.add("enter"); lastView=v; }
-  if(v==="tekvix") startJarvis().catch(()=>{});
+  if(v==="tekvix") startTekvix().catch(()=>{});
   if(v==="check") renderCheck();
   if(v==="summary"){ fillForm($("qBiz"),biz); renderSummary(); renderSaved(); }
   if(v==="stats") renderStats();

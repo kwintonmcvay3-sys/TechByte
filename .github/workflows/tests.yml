@@ -1,5 +1,5 @@
 name: Tests
-# Runs every Jarvis and website test on each push (including the daily price update) and on pull requests.
+# Runs every Tekvix and website test on each push (including the daily price update) and on pull requests.
 on:
   push:
   pull_request:
@@ -20,14 +20,14 @@ jobs:
       - name: Website files match the Python sources
         run: |
           python tools/build_web.py
-          git diff --exit-code -- parts.js knowledge.js jarvis-bundle.js
+          git diff --exit-code -- parts.js knowledge.js tekvix-bundle.js
       - name: Every part has its own clean cut-out photo
         run: python tests/test_photos.py
       - name: Conversation tests
-        run: python tests/test_jarvis.py
+        run: python tests/test_tekvix.py
       - name: Rule tests (every part combination)
         run: python tests/test_rules.py
-      - name: Website engine matches Jarvis
+      - name: Website engine matches Tekvix
         run: python tests/test_parity.py
       - name: Stress test (random conversations)
         run: python tests/test_robust.py

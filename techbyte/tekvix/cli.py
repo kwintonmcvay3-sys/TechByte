@@ -1,10 +1,10 @@
-"""Chat with Tekvix in a terminal:   python -m jarvis.cli   (run from the techbyte folder)"""
+"""Chat with Tekvix in a terminal:   python -m tekvix.cli   (run from the techbyte folder)"""
 import sys
-from .brain import Jarvis
+from .brain import Tekvix
 
 
 def main():
-    j = Jarvis()
+    j = Tekvix()
     print("Tekvix: Hi, I am Tekvix, TechByte's PC assistant. Type 'quit' to leave.\n")
     while True:
         try:

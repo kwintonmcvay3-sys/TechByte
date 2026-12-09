@@ -1,6 +1,6 @@
 # TechByte Test Log
 
-Tests run December 2, 2026 on a laptop size screen (1400 x 900) and a phone size screen (390 x 844). Rerun them with `python tests/test_jarvis.py` and `python tests/test_parity.py`.
+Tests run December 2, 2026 on a laptop size screen (1400 x 900) and a phone size screen (390 x 844). Rerun them with `python tests/test_tekvix.py` and `python tests/test_parity.py`.
 
 ## One test for each compatibility check
 

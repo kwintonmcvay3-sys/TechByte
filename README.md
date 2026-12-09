@@ -10,7 +10,7 @@ Meet <b>T.E.K.V.I.X.</b> (TechByte Engine for Knowledge & Virtual Intelligence e
 <p align="center">
   <a href="https://kwintonmcvay3-sys.github.io/TechByte/"><b>Live site</b></a> ·
   <a href="techbyte/README.md">Documentation</a> ·
-  <a href="techbyte/jarvis/INSTRUCTIONS.md">How Tekvix works</a> (the code folder keeps its original code name, <code>jarvis</code>)
+  <a href="techbyte/tekvix/INSTRUCTIONS.md">How Tekvix works</a>
 </p>
 
 ---
@@ -28,7 +28,7 @@ Meet <b>T.E.K.V.I.X.</b> (TechByte Engine for Knowledge & Virtual Intelligence e
 
 ```
 cd techbyte
-python -m jarvis.cli
+python -m tekvix.cli
 ```
 
 ## Project documents

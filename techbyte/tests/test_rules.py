@@ -9,8 +9,8 @@ Covers the mistakes found in review (Dec 8, 2026) at the level of the rule, so a
 import itertools, os, random, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from jarvis import Jarvis, compat, planner  # noqa: E402
-from jarvis.catalog import Catalog  # noqa: E402
+from tekvix import Tekvix, compat, planner  # noqa: E402
+from tekvix.catalog import Catalog  # noqa: E402
 
 cat = Catalog()
 fails = []
@@ -54,7 +54,7 @@ for c, g in itertools.product(CPUS + [None], GPUS):
             check(alt is None or cat.get(alt)["watts"] >= req, "{}+{}+{}: fix offers {} below {} W".format(c, g, s, alt, req))
 
 # 3. M.2 slots: for every board and 1 to 4 NVMe drives, the check and Tekvix's answer agree with the board's spec
-J = Jarvis()
+J = Tekvix()
 for b, n in itertools.product(BOARDS, range(1, 5)):
     board = cat.get(b)
     J.reset()

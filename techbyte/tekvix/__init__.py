@@ -1,4 +1,4 @@
-"""Tekvix, short for T.E.K.V.I.X.: TechByte Engine for Knowledge & Virtual Intelligence eXpertise (code name: jarvis): the TechByte AI assistant for PC parts and support.
+"""Tekvix, short for T.E.K.V.I.X.: TechByte Engine for Knowledge & Virtual Intelligence eXpertise: the TechByte AI assistant for PC parts and support.
 
 Tekvix is its own small AI. It does not call any outside AI service.
 It has:
@@ -8,8 +8,8 @@ It has:
   - kb.py       knowledge search (TF-IDF) over the help articles
   - brain.py    the conversation manager: memory, decisions, and replies
 
-Run it in a terminal:  python -m jarvis.cli
+Run it in a terminal:  python -m tekvix.cli
 """
-from .brain import Jarvis  # noqa: F401
+from .brain import Tekvix  # noqa: F401
 
 __version__ = "1.0.0"

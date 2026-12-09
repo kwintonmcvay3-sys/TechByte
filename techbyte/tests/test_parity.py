@@ -2,8 +2,8 @@
 import json, os, random, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from jarvis.catalog import Catalog
-from jarvis import compat
+from tekvix.catalog import Catalog
+from tekvix import compat
 
 cat = Catalog()
 random.seed(7)

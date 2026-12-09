@@ -1,5 +1,5 @@
 name: Sync shared brain
-# Every night: pull the wordings customers confirmed, filter them, rebuild Jarvis, run every test,
+# Every night: pull the wordings customers confirmed, filter them, rebuild Tekvix, run every test,
 # and commit only if everything passes.
 on:
   workflow_dispatch:
@@ -23,7 +23,7 @@ jobs:
           node-version: "20"
       - run: python tools/sync_brain.py
       - run: python tools/build_web.py
-      - run: python tests/test_jarvis.py
+      - run: python tests/test_tekvix.py
       - run: python tests/test_rules.py
       - run: python tests/test_parity.py
       - name: Commit the shared brain
