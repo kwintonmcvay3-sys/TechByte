@@ -59,6 +59,7 @@ LOGO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures", "log
 
 def route_brain(page, calls):
     """A stand-in for the shared database, so the shared brain and the visit counter are tested end to end."""
+    page.route("**/shop-config.js*", lambda r: r.fulfill(body='window.TB_SHOPS={amazon:"techbyte-20",newegg:"https://click.linksynergy.com/deeplink?id=TEST&mid=44583&murl={url}",bestbuy:"",microcenter:""};', headers={"content-type": "application/javascript"}))
     page.route("**/brain-config.js*", lambda r: r.fulfill(body='window.TB_BRAIN={url:"%s",key:"test-anon-key"};' % FAKE_DB, headers={"content-type": "application/javascript"}))
     def db(route):
         req = route.request
@@ -193,6 +194,24 @@ def run(p, engine, device, fails):
         fail("the visit counter sent more than the page name")
     if not any(m == "GET" and pth == "shared_wordings" for m, pth, _ in calls):
         fail("Jarvis did not load the shared brain")
+    # affiliate links: Amazon gets the tag, Newegg goes through the network link, others stay plain, and the note shows
+    page.evaluate("location.hash='picker'")
+    page.wait_for_timeout(300)
+    page.click("#pkSample")
+    page.evaluate("location.hash='stores'")
+    page.wait_for_timeout(400)
+    links = page.evaluate("[...document.querySelectorAll('.buy-links a')].map(a=>[a.textContent,a.href,a.rel])")
+    if not links:
+        fail("Where to buy has no store links for the current build")
+    for name, href, rel in links:
+        if name == "Amazon" and ("tag=techbyte-20" not in href or "sponsored" not in rel):
+            fail("Amazon link is missing the affiliate tag: " + href)
+        if name == "Newegg" and not href.startswith("https://click.linksynergy.com/deeplink?id=TEST&mid=44583&murl=https%3A%2F%2Fwww.newegg.com"):
+            fail("Newegg link did not go through the affiliate network: " + href)
+        if name in ("Best Buy", "Micro Center") and ("sponsored" in rel or "linksynergy" in href):
+            fail(name + " link should stay plain when no ID is set")
+    if page.locator("#affNote").count() == 0 or "Amazon Associate" not in page.locator("#affNote").inner_text():
+        fail("affiliate disclosure is missing on Where to buy")
     # game starts and cards move
     page.evaluate("location.hash='game'")
     page.wait_for_timeout(300)

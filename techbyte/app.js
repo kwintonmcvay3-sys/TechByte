@@ -501,7 +501,16 @@ const CHAINS=[
   {name:"Staples and Office Depot",q:"Staples Office Depot",what:"Cables, keyboards, monitors, and storage drives. Good for the small stuff."},
   {name:"Local computer shops",q:"computer store",what:"Independent shops near you. They often sell used and new parts and can put the PC together for a fee."},
   {name:"Computer repair",q:"computer repair",what:"If you would rather not build it yourself, a repair shop can assemble your parts and install Windows."}];
-const SHOPS=[["Newegg",q=>`https://www.newegg.com/p/pl?d=${q}`],["Amazon",q=>`https://www.amazon.com/s?k=${q}`],["Best Buy",q=>`https://www.bestbuy.com/site/searchpage.jsp?st=${q}`],["Micro Center",q=>`https://www.microcenter.com/search/search_results.aspx?Ntt=${q}`]];
+const SHOPS=[["Newegg","newegg",q=>`https://www.newegg.com/p/pl?d=${q}`],["Amazon","amazon",q=>`https://www.amazon.com/s?k=${q}`],["Best Buy","bestbuy",q=>`https://www.bestbuy.com/site/searchpage.jsp?st=${q}`],["Micro Center","microcenter",q=>`https://www.microcenter.com/search/search_results.aspx?Ntt=${q}`]];
+// Affiliate links (see shop-config.js). Amazon takes a tracking tag; the other stores use their network's deep-link template.
+const AFF=window.TB_SHOPS||{};
+const AFF_ON=Object.values(AFF).some(v=>typeof v==="string"&&v.trim());
+function affLink(key,url){
+  const v=(AFF[key]||"").trim(); if(!v) return url;
+  if(key==="amazon") return /^[A-Za-z0-9_-]{2,40}$/.test(v)?url+(url.includes("?")?"&":"?")+"tag="+encodeURIComponent(v):url;
+  return v.includes("{url}")&&/^https:\/\//.test(v)?v.replace("{url}",encodeURIComponent(url)):url;
+}
+function affIsOn(key){ return !!(AFF[key]||"").trim(); }
 const stState={where:null,label:"",got:{}};
 function mapsLink(q){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q+(stState.where?" near "+stState.where:" near me"));}
 function renderStores(){
@@ -511,8 +520,8 @@ function renderStores(){
   const items=c.ids.filter(id=>!P[id].builtin);
   const left=items.filter(id=>!stState.got[id]).reduce((s,id)=>s+P[id].price,0);
   $("stParts").innerHTML=`<p class="spec">Shopping list for <b>${esc(c.title)}</b>. Tick each part when you have it.</p><ul class="buylist">${items.map(id=>{const p=P[id]; const q=encodeURIComponent(p.name.replace(/\(.*?\)/g,"").trim());
-    return `<li class="${stState.got[id]?"got":""}"><label class="buy-check"><input type="checkbox" data-got="${id}" ${stState.got[id]?"checked":""}><span class="cat">${esc(CATS[p.cat])}</span></label><div class="buy-name">${thumb(id)}<span><b>${esc(p.name)}</b><span class="spec">About ${money(p.price)}</span></span></div><div class="buy-links">${SHOPS.map(([n,f])=>`<a href="${esc(f(q))}" target="_blank" rel="noopener">${esc(n)}</a>`).join("")}${p.live?`<a class="cmp" href="${esc(p.live)}" target="_blank" rel="noopener">Compare prices</a>`:""}</div></li>`;}).join("")}</ul>
-    <div class="totals"><span>Still to buy</span><span>${money(left)}</span></div>`;
+    return `<li class="${stState.got[id]?"got":""}"><label class="buy-check"><input type="checkbox" data-got="${id}" ${stState.got[id]?"checked":""}><span class="cat">${esc(CATS[p.cat])}</span></label><div class="buy-name">${thumb(id)}<span><b>${esc(p.name)}</b><span class="spec">About ${money(p.price)}</span></span></div><div class="buy-links">${SHOPS.map(([n,k,f])=>`<a href="${esc(affLink(k,f(q)))}" target="_blank" rel="${affIsOn(k)?"sponsored noopener":"noopener"}">${esc(n)}</a>`).join("")}${p.live?`<a class="cmp" href="${esc(p.live)}" target="_blank" rel="noopener">Compare prices</a>`:""}</div></li>`;}).join("")}</ul>
+    <div class="totals"><span>Still to buy</span><span>${money(left)}</span></div>${AFF_ON?`<p class="spec aff-note" id="affNote">Some store links above are affiliate links: TechByte may earn a small commission if you buy, at no extra cost to you. It never changes which parts Jarvis recommends.${affIsOn("amazon")?" As an Amazon Associate, TechByte earns from qualifying purchases.":""}</p>`:""}`;
 }
 $("stParts").addEventListener("change",e=>{const b=e.target.closest("[data-got]"); if(!b) return; stState.got[b.dataset.got]=b.checked; renderStores();});
 function showMap(where,label){
