@@ -136,9 +136,8 @@ function shareWording(text,intent){
 //   Windows and Microsoft questions: Microsoft Learn, Microsoft's official documentation.
 //   How-to and fix questions: Super User (Stack Exchange's computer Q&A). Only a closely matching thread with an accepted answer
 //   that has 3+ votes, shown as a link to read (it is about someone else's PC), never quoted as Jarvis's answer.
-//   "What is" questions: Wikipedia, only when the article is about a computer topic.
+//   Wikipedia is never used: Jarvis answers from official documentation and its own sourced notes, or says it will not guess.
 // Answers are remembered in this browser. A source that is down or blocked is skipped.
-const TECH=/\b(computer|computing|software|hardware|processor|cpu|gpu|graphics|semiconductor|electronic|microcontroller|circuit|network|internet|protocol|data storage|digital|memory|storage|disk|drive|interface|standard|chip|operating system|firmware|programming|technology|device|encryption|wireless|bus|port|display|monitor|server|cloud|algorithm|machine learning|artificial intelligence|video game|console|laptop|smartphone|usb|cable|connector|battery|power supply|cooling|ssd|ram|single-board)(s|es)?\b/i;
 const getJSON=async u=>{const r=await fetch(u); if(!r.ok) throw new Error(r.status); return r.json();};
 const plain=html=>{const d=document.createElement("div"); d.innerHTML=html.replace(/<pre[\s\S]*?<\/pre>/g," ").replace(/<(br|p|li)[^>]*>/g," "); return d.textContent.replace(/\s+/g," ").trim();};
 const firstSentences=(t,n)=>((t.match(/[^.!?]+[.!?]+(\s|$)/g)||[t]).slice(0,n).join("").trim());
@@ -177,28 +176,16 @@ async function fromMicrosoft(q,topic){
   const text=whole.slice(0,3).join(" ").slice(0,500);
   return {title:hit.title, text, url:hit.url, source:"Microsoft Learn (official Microsoft documentation)"};
 }
-async function fromWikipedia(topic){
-  const sr=await getJSON("https://en.wikipedia.org/w/api.php?action=query&list=search&srlimit=4&format=json&origin=*&srsearch="+encodeURIComponent(topic));
-  for(const hit of ((sr.query||{}).search||[])){
-    const sum=await getJSON("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(hit.title.replace(/ /g,"_")));
-    if(!sum.extract||sum.type==="disambiguation") continue;
-    // judge the article by its short description (or first sentence), not the whole text, so "weather" never passes as tech
-    if(!TECH.test(sum.description||firstSentences(sum.extract,1))) continue;
-    return {title:sum.title, text:firstSentences(sum.extract,3)+"\n\nThis is an encyclopedia summary. For buying, safety, or warranty decisions, check the maker's own site.", url:(sum.content_urls&&sum.content_urls.desktop.page)||("https://en.wikipedia.org/wiki/"+encodeURIComponent(sum.title)), source:"Wikipedia (encyclopedia summary)"};
-  }
-  return null;
-}
 async function lookup(topic,question){
-  const key=(question||topic).toLowerCase(); const memo=store.get("tb_lookups2",{}); if(memo[key]) return memo[key];
+  const key=(question||topic).toLowerCase(); const memo=store.get("tb_lookups3",{}); if(memo[key]) return memo[key];
   const q=question||topic;
   const howTo=/^\s*(how|why|my|i |can'?t|cannot|won'?t|should|is it|fix)/i.test(q);
   const microsoft=/\b(windows|bitlocker|microsoft|office|outlook|excel|word|teams|onedrive|defender|powershell|edge|xbox|surface|copilot|activation|product key)\b/i.test(q);
   // Most reliable source for the kind of question goes first; each one is only used if it has a real answer.
-  // Official documentation first; the community Q&A link next for how-to questions; the encyclopedia only as a last resort.
-  const order=microsoft?[()=>fromMicrosoft(q,topic),()=>fromSuperUser(q),()=>fromWikipedia(topic)]
-    :howTo?[()=>fromMicrosoft(q,topic),()=>fromSuperUser(q),()=>fromWikipedia(topic)]
-    :[()=>fromMicrosoft(topic,topic),()=>fromWikipedia(topic),()=>fromSuperUser(q)];
-  for(const src of order){ try{ const ans=await src(); if(ans){ memo[key]=ans; const ks=Object.keys(memo); if(ks.length>150) delete memo[ks[0]]; store.set("tb_lookups2",memo); return ans; } }catch(_){ /* source down or blocked: try the next */ } }
+  // Official documentation first, then a closely matching community Q&A thread as a link. No encyclopedia.
+  const order=(microsoft||howTo)?[()=>fromMicrosoft(q,topic),()=>fromSuperUser(q)]
+    :[()=>fromMicrosoft(topic,topic),()=>fromSuperUser(q)];
+  for(const src of order){ try{ const ans=await src(); if(ans){ memo[key]=ans; const ks=Object.keys(memo); if(ks.length>150) delete memo[ks[0]]; store.set("tb_lookups3",memo); return ans; } }catch(_){ /* source down or blocked: try the next */ } }
   return null;
 }
 function addMsg(who,text,cls){const d=document.createElement("div"); d.className="msg "+who+(cls?" "+cls:""); d.textContent=text; $("log").appendChild(d); $("log").scrollTop=$("log").scrollHeight; return d;}
@@ -224,7 +211,7 @@ async function ask(text,shown){
       m.classList.remove("typing");
       if(ans){
         m.textContent=ans.title+"\n\n"+ans.text+"\n\n";
-        const a=document.createElement("a"); a.href=ans.url; a.target="_blank"; a.rel="noopener"; a.className="cite"; a.textContent="Source: "+ans.source+(/^Wikipedia/.test(ans.source)?", "+ans.title:""); m.appendChild(a);
+        const a=document.createElement("a"); a.href=ans.url; a.target="_blank"; a.rel="noopener"; a.className="cite"; a.textContent="Source: "+ans.source; m.appendChild(a);
       }else{
         m.textContent="I could not find a trusted computer source for \""+r.lookup+"\", so I will not guess. If it is a computer question, try saying it another way. I can also plan a PC, compare prebuilt PCs and laptops, check parts, or help fix a problem.";
       }

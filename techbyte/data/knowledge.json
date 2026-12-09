@@ -787,8 +787,6 @@
     "xmp",
     "expo",
     "docp",
-    "memory speed",
-    "ram speed",
     "ram running slow",
     "6000 mhz",
     "mt/s"
@@ -1323,9 +1321,6 @@
     "malware",
     "hacked",
     "password manager",
-    "two factor",
-    "2fa",
-    "mfa",
     "phishing"
    ],
    "body": "Windows Security (built in and free) is enough antivirus for most people. The bigger risks are weak passwords, skipped updates, and phishing emails.",
@@ -2692,7 +2687,7 @@
     "local llm",
     "stable diffusion",
     "ollama",
-    "ai on my pc"
+    "run ai on my own pc"
    ],
    "body": "Running AI models on your own PC keeps data private and avoids subscription fees. The graphics card's VRAM decides how large a model you can run.",
    "points": [
@@ -2785,6 +2780,2047 @@
     [
      "AMD: Radeon graphics cards",
      "https://www.amd.com/en/products/graphics/desktops/radeon.html"
+    ]
+   ]
+  },
+  {
+   "id": "learn-laptop-checklist",
+   "type": "learn",
+   "title": "What to look for in a laptop",
+   "keywords": [
+    "what to look for in a laptop",
+    "laptop checklist",
+    "laptop specs",
+    "laptop buying tips",
+    "good laptop specs"
+   ],
+   "body": "Pick a laptop by what you will do on it, then check five things: the processor, memory (RAM), storage, screen, and battery. For school and office work, a recent mid-range processor, 16GB of memory, and a 512GB SSD is a comfortable target that will last several years.",
+   "points": [
+    "16GB of memory is the safe choice now; 8GB fills up fast with many browser tabs open.",
+    "Get an SSD, never a laptop with only a spinning hard drive.",
+    "Check the weight, the ports you need, and the warranty before price alone."
+   ],
+   "sources": [
+    [
+     "Intel: Understanding processor numbers",
+     "https://www.intel.com/content/www/us/en/processors/processor-numbers.html"
+    ],
+    [
+     "AMD: Ryzen laptop processors",
+     "https://www.amd.com/en/products/processors/laptop/ryzen.html"
+    ],
+    [
+     "Apple: Compare Mac models",
+     "https://www.apple.com/mac/compare/"
+    ]
+   ]
+  },
+  {
+   "id": "learn-laptop-cpu",
+   "type": "learn",
+   "title": "Laptop processor letters (U, V, H, HX)",
+   "keywords": [
+    "laptop processor letters",
+    "u vs h",
+    "hx processor",
+    "laptop cpu suffix",
+    "h series",
+    "u series",
+    "core ultra 200v",
+    "letter at the end",
+    "u mean",
+    "h mean",
+    "hx mean",
+    "what does the u mean"
+   ],
+   "body": "The letter at the end of a laptop processor name tells you how much power it is built to use. U and V chips are made for thin laptops with long battery life; H chips use more power for more speed; HX chips are desktop-class for gaming and workstation laptops.",
+   "points": [
+    "For school, office, and travel, U or V chips are the best balance.",
+    "For gaming, video editing, and 3D work, look for H or HX.",
+    "Compare chips from the same year: a new U chip can beat an old H chip."
+   ],
+   "sources": [
+    [
+     "Intel: Understanding processor numbers",
+     "https://www.intel.com/content/www/us/en/processors/processor-numbers.html"
+    ],
+    [
+     "AMD: Ryzen laptop processors",
+     "https://www.amd.com/en/products/processors/laptop/ryzen.html"
+    ],
+    [
+     "Intel: Core Ultra processors",
+     "https://www.intel.com/content/www/us/en/products/details/processors/core-ultra.html"
+    ]
+   ]
+  },
+  {
+   "id": "learn-laptop-gpu",
+   "type": "learn",
+   "title": "Laptop graphics vs desktop graphics",
+   "keywords": [
+    "laptop gpu",
+    "laptop graphics card",
+    "tgp",
+    "laptop rtx",
+    "gaming laptop graphics",
+    "mobile gpu"
+   ],
+   "body": "A laptop graphics chip with the same name as a desktop card is usually slower, because a laptop cannot cool or power it the same way. Each laptop maker also sets its own power limit, so the same chip can perform differently in two laptops.",
+   "points": [
+    "Check reviews of the exact laptop model, not just the graphics chip name.",
+    "Thicker gaming laptops usually let the graphics chip use more power and run faster.",
+    "Plug in for games: most gaming laptops slow down a lot on battery."
+   ],
+   "sources": [
+    [
+     "NVIDIA: GeForce laptops",
+     "https://www.nvidia.com/en-us/geforce/laptops/"
+    ]
+   ]
+  },
+  {
+   "id": "learn-laptop-battery-size",
+   "type": "learn",
+   "title": "Laptop battery size (Wh) and flying with laptops",
+   "keywords": [
+    "battery wh",
+    "watt hours",
+    "laptop battery size",
+    "bring laptop on plane",
+    "laptop on a plane",
+    "battery life hours"
+   ],
+   "body": "Battery size is measured in watt-hours (Wh): a bigger number means more energy stored. Real battery life depends just as much on the processor and screen, so a 60Wh laptop with an efficient chip can outlast a 90Wh gaming laptop.",
+   "points": [
+    "Advertised battery hours come from light tests; expect less with video calls or games.",
+    "U.S. rules allow laptop batteries up to 100Wh in carry-on bags; 101 to 160Wh needs airline approval.",
+    "Keep laptops and spare batteries in your carry-on, not in checked bags."
+   ],
+   "sources": [
+    [
+     "FAA PackSafe: Lithium batteries",
+     "https://www.faa.gov/hazmat/packsafe/lithium-batteries"
+    ],
+    [
+     "ENERGY STAR: Computers",
+     "https://www.energystar.gov/products/computers"
+    ]
+   ]
+  },
+  {
+   "id": "learn-laptop-screen",
+   "type": "learn",
+   "title": "Laptop screens: brightness, resolution, and smoothness",
+   "keywords": [
+    "laptop screen",
+    "nits",
+    "screen brightness",
+    "laptop display",
+    "oled laptop",
+    "matte or glossy"
+   ],
+   "body": "Screen brightness is measured in nits. About 300 nits is fine indoors; 400 or more helps near windows or outside. A higher resolution looks sharper, and a 120Hz screen makes scrolling feel smoother, but both use a little more battery.",
+   "points": [
+    "OLED screens have deep blacks and rich color; matte IPS screens reflect less glare.",
+    "1920x1200 or higher is sharp enough on a 14 to 15 inch screen.",
+    "A DisplayHDR label shows tested brightness; DisplayHDR 400 is entry level."
+   ],
+   "sources": [
+    [
+     "VESA DisplayHDR",
+     "https://displayhdr.org/"
+    ]
+   ]
+  },
+  {
+   "id": "learn-laptop-upgrades",
+   "type": "learn",
+   "title": "Can I upgrade my laptop?",
+   "keywords": [
+    "upgrade laptop",
+    "laptop ram upgrade",
+    "add ram to laptop",
+    "soldered ram",
+    "laptop ssd upgrade",
+    "upgradeable laptop"
+   ],
+   "body": "Many thin laptops have memory soldered to the board, so it can never be upgraded. The SSD is replaceable in most Windows laptops, but not in Macs. Check before you buy: get enough memory up front if it is soldered.",
+   "points": [
+    "Look up your exact model in the maker's manual or a memory maker's upgrade checker.",
+    "An SSD swap is the most common and useful laptop upgrade.",
+    "Back up everything before opening a laptop, and unplug the battery connector if the manual says to."
+   ],
+   "sources": [
+    [
+     "Crucial: System advisor (upgrade checker)",
+     "https://www.crucial.com/store/advisor"
+    ]
+   ]
+  },
+  {
+   "id": "learn-2-in-1",
+   "type": "learn",
+   "title": "2-in-1 and touchscreen laptops",
+   "keywords": [
+    "2 in 1",
+    "2-in-1",
+    "convertible laptop",
+    "touchscreen laptop",
+    "detachable keyboard",
+    "pen laptop",
+    "stylus"
+   ],
+   "body": "A 2-in-1 is a laptop that also works as a tablet. Convertibles fold the screen all the way back; detachables pull the screen off the keyboard. They are great for note-taking with a pen, but usually cost more than a regular laptop with the same specs.",
+   "points": [
+    "Check that a pen is included or works with the model.",
+    "Detachables are lighter but can tip over on a lap.",
+    "For drawing, look for pressure-sensitive pen support."
+   ],
+   "sources": [
+    [
+     "Microsoft Surface",
+     "https://www.microsoft.com/en-us/surface"
+    ]
+   ]
+  },
+  {
+   "id": "learn-macbook",
+   "type": "learn",
+   "title": "MacBook Air vs MacBook Pro",
+   "keywords": [
+    "macbook air",
+    "macbook pro",
+    "air or pro",
+    "which macbook",
+    "macbook air vs pro"
+   ],
+   "body": "Both use Apple's own M-series chips. The MacBook Air has no fan, so it is silent and light, and it is enough for school, office, and light editing. The MacBook Pro has fans, a brighter 120Hz screen, more ports, and holds top speed longer under heavy work like long video exports.",
+   "points": [
+    "Choose memory carefully: Mac memory cannot be upgraded later.",
+    "16GB of memory is a good minimum for a Mac you plan to keep.",
+    "Apple's education pricing lowers the cost for students."
+   ],
+   "sources": [
+    [
+     "Apple: Compare Mac models",
+     "https://www.apple.com/mac/compare/"
+    ]
+   ]
+  },
+  {
+   "id": "learn-tablet-vs-laptop",
+   "type": "learn",
+   "title": "Tablet or laptop?",
+   "keywords": [
+    "tablet or laptop",
+    "ipad or laptop",
+    "ipad vs laptop",
+    "tablet vs laptop",
+    "android tablet",
+    "is an ipad enough"
+   ],
+   "body": "A tablet is best for reading, video, notes, and drawing. A laptop is better for typing long papers, school sites that need a full browser, coding, and most desktop programs. Adding a keyboard to a tablet helps, but some programs still only run on Windows or macOS.",
+   "points": [
+    "Check that every app your school or job needs runs on the tablet.",
+    "A keyboard case can cost as much as a cheap laptop.",
+    "For students who type a lot, a laptop is the safer pick."
+   ],
+   "sources": [
+    [
+     "Apple: Compare iPad models",
+     "https://www.apple.com/ipad/compare/"
+    ],
+    [
+     "Android",
+     "https://www.android.com/"
+    ]
+   ]
+  },
+  {
+   "id": "learn-chromebook-updates",
+   "type": "learn",
+   "title": "Chromebook update expiration",
+   "keywords": [
+    "chromebook updates",
+    "auto update expiration",
+    "aue date",
+    "chromebook end of life",
+    "chromebook support"
+   ],
+   "body": "Every Chromebook gets security updates until a set date. After that it keeps working, but becomes less safe and some sites may stop supporting it. Newer Chromebooks get up to 10 years of updates from release, so check the date before buying a cheap or older model.",
+   "points": [
+    "Google lists the update end date for every model.",
+    "A discounted Chromebook may be cheap because its update date is near.",
+    "Schools and businesses can see update dates in the Google Admin console."
+   ],
+   "sources": [
+    [
+     "Google: Chromebook automatic update policy",
+     "https://support.google.com/chrome/a/answer/6220366"
+    ]
+   ]
+  },
+  {
+   "id": "learn-usb-c-charging",
+   "type": "learn",
+   "title": "Charging a laptop over USB-C",
+   "keywords": [
+    "usb c charging",
+    "usb-c charger",
+    "power delivery",
+    "usb pd",
+    "charge laptop with phone charger",
+    "gan charger"
+   ],
+   "body": "Many laptops charge through USB-C using USB Power Delivery. The charger and cable must supply enough watts: a phone charger may charge a laptop very slowly or not at all. USB Power Delivery can go up to 240 watts with the right charger and cable.",
+   "points": [
+    "Match or beat the wattage of the charger that came with your laptop.",
+    "Not every USB-C port can charge or show video; look for the charging or display icon.",
+    "Use cables marked with their watt rating for chargers above 60W."
+   ],
+   "sources": [
+    [
+     "USB Implementers Forum",
+     "https://www.usb.org/"
+    ],
+    [
+     "USB-IF: USB4",
+     "https://www.usb.org/usb4"
+    ]
+   ]
+  },
+  {
+   "id": "learn-laptop-hot",
+   "type": "learn",
+   "title": "Laptop running hot or loud",
+   "keywords": [
+    "laptop hot",
+    "laptop overheating",
+    "laptop fan loud",
+    "laptop gets hot",
+    "laptop fan always on"
+   ],
+   "body": "Laptops get warm under load, and the fan speeds up to keep the chip safe. If it is hot even when idle, something is running in the background or the vents are blocked or dusty.",
+   "points": [
+    "Use it on a hard, flat surface, not a bed or blanket, so air can flow.",
+    "Open Task Manager to find programs using a lot of the processor.",
+    "Install Windows and maker updates; they often improve fan and power behavior."
+   ],
+   "sources": [
+    [
+     "Microsoft: Tips to improve PC performance in Windows",
+     "https://support.microsoft.com/en-us/windows/tips-to-improve-pc-performance-in-windows-b3b3ef5b-5953-fb6a-2528-4bbed82fba96"
+    ]
+   ]
+  },
+  {
+   "id": "learn-refurbished",
+   "type": "learn",
+   "title": "Buying a refurbished or used computer",
+   "keywords": [
+    "refurbished",
+    "used laptop",
+    "used pc",
+    "renewed",
+    "buy used computer",
+    "open box"
+   ],
+   "body": "A refurbished computer can save a lot of money. The safest kind is certified refurbished by the maker or a large store, because it is tested and comes with a warranty. Private sales are cheaper but have no protection.",
+   "points": [
+    "Get a warranty and a return window in writing.",
+    "Check battery health on a used laptop; a worn battery may need replacing.",
+    "Make sure it still gets operating system security updates."
+   ],
+   "sources": [
+    [
+     "FTC: Warranties",
+     "https://consumer.ftc.gov/articles/warranties"
+    ]
+   ]
+  },
+  {
+   "id": "learn-handheld-pc",
+   "type": "learn",
+   "title": "Handheld gaming PCs (Steam Deck and others)",
+   "keywords": [
+    "steam deck",
+    "rog ally",
+    "handheld pc",
+    "handheld gaming",
+    "legion go"
+   ],
+   "body": "Handheld gaming PCs are small computers with a built-in screen and controls. The Steam Deck runs Valve's SteamOS, which is based on Linux; others like the ASUS ROG Ally run Windows. They play many PC games at lower settings.",
+   "points": [
+    "Check a game's handheld or Steam Deck rating before buying it.",
+    "Battery life in big games can be under two hours.",
+    "A dock lets you plug a handheld into a TV or monitor."
+   ],
+   "sources": [
+    [
+     "Valve: Steam Deck",
+     "https://www.steamdeck.com/"
+    ]
+   ]
+  },
+  {
+   "id": "learn-cloud-gaming",
+   "type": "learn",
+   "title": "Cloud gaming",
+   "keywords": [
+    "cloud gaming",
+    "geforce now",
+    "xbox cloud gaming",
+    "game streaming service",
+    "stream games"
+   ],
+   "body": "Cloud gaming runs the game on a powerful computer in a data center and streams the picture to you. It lets a cheap laptop or phone play big games, but it needs a fast, steady internet connection and adds a little delay.",
+   "points": [
+    "Use a wired connection or 5GHz Wi-Fi for the best experience.",
+    "Check the service's own speed requirements before subscribing.",
+    "Fast shooters feel the delay most; slower games feel fine."
+   ],
+   "sources": [
+    [
+     "NVIDIA: GeForce NOW",
+     "https://www.nvidia.com/en-us/geforce-now/"
+    ],
+    [
+     "Xbox Cloud Gaming",
+     "https://www.xbox.com/en-US/cloud-gaming"
+    ]
+   ]
+  },
+  {
+   "id": "learn-vr",
+   "type": "learn",
+   "title": "Virtual reality (VR) headsets and PCs",
+   "keywords": [
+    "vr",
+    "virtual reality",
+    "vr headset",
+    "pc vr",
+    "steamvr",
+    "vr ready"
+   ],
+   "body": "Some VR headsets work on their own; PC VR uses your computer's graphics card to run more detailed games. PC VR needs a strong graphics card because it draws two images at a high frame rate.",
+   "points": [
+    "Check the headset's PC requirements before buying.",
+    "A wired link is the most reliable; wireless needs strong 5GHz or 6GHz Wi-Fi.",
+    "Take breaks: VR can cause motion sickness at first."
+   ],
+   "sources": [
+    [
+     "Valve: SteamVR",
+     "https://store.steampowered.com/app/250820/SteamVR/"
+    ]
+   ]
+  },
+  {
+   "id": "learn-how-computers-work",
+   "type": "learn",
+   "title": "How a computer works",
+   "keywords": [
+    "how does a computer work",
+    "how computers work",
+    "parts of a computer",
+    "computer basics",
+    "input output"
+   ],
+   "body": "A computer takes input (keyboard, mouse, network), processes it with the processor, keeps what it is working on in memory (RAM), and saves files on storage (an SSD or hard drive). The motherboard connects everything, and the power supply powers it.",
+   "points": [
+    "Memory is fast but forgets when the power is off; storage keeps files.",
+    "The graphics chip draws the picture on the screen.",
+    "The operating system (like Windows or macOS) lets programs use the hardware."
+   ],
+   "sources": [
+    [
+     "Intel: What is a CPU?",
+     "https://www.intel.com/content/www/us/en/products/docs/processors/what-is-a-cpu.html"
+    ],
+    [
+     "Intel: What is a GPU?",
+     "https://www.intel.com/content/www/us/en/products/docs/processors/what-is-a-gpu.html"
+    ]
+   ]
+  },
+  {
+   "id": "learn-clock-cache",
+   "type": "learn",
+   "title": "Clock speed, cache, and IPC",
+   "keywords": [
+    "clock speed",
+    "ghz",
+    "boost clock",
+    "cpu cache",
+    "l3 cache",
+    "ipc",
+    "instructions per clock"
+   ],
+   "body": "Clock speed (GHz) is how many cycles a processor runs per second. Cache is very fast memory built into the processor. IPC is how much work it does per cycle. Newer designs do more per cycle, so GHz alone does not tell you which processor is faster.",
+   "points": [
+    "Compare processors with benchmarks, not GHz alone.",
+    "Extra cache, like AMD's X3D chips, helps many games.",
+    "Boost clock is the top speed for short bursts when cooling allows."
+   ],
+   "sources": [
+    [
+     "Intel: What is a CPU?",
+     "https://www.intel.com/content/www/us/en/products/docs/processors/what-is-a-cpu.html"
+    ],
+    [
+     "Intel: Understanding processor numbers",
+     "https://www.intel.com/content/www/us/en/processors/processor-numbers.html"
+    ]
+   ]
+  },
+  {
+   "id": "learn-gpu-compute",
+   "type": "learn",
+   "title": "What graphics cards do besides games",
+   "keywords": [
+    "gpu acceleration",
+    "cuda",
+    "nvenc",
+    "gpu for ai",
+    "hardware encoding",
+    "gpu rendering"
+   ],
+   "body": "Graphics cards are built to do thousands of small math jobs at once. That also makes them fast for AI, video encoding, 3D rendering, and science work. Many programs use the graphics card to speed up exports.",
+   "points": [
+    "Video editors use the card's built-in encoder to export faster.",
+    "Many AI tools work best with NVIDIA cards because of CUDA support.",
+    "More graphics memory (VRAM) lets bigger AI models and projects fit."
+   ],
+   "sources": [
+    [
+     "NVIDIA: CUDA Zone",
+     "https://developer.nvidia.com/cuda-zone"
+    ],
+    [
+     "Intel: What is a GPU?",
+     "https://www.intel.com/content/www/us/en/products/docs/processors/what-is-a-gpu.html"
+    ]
+   ]
+  },
+  {
+   "id": "learn-bits-bytes",
+   "type": "learn",
+   "title": "Bits, bytes, KB, MB, GB, and TB",
+   "keywords": [
+    "bits and bytes",
+    "bit vs byte",
+    "mbps vs mb/s",
+    "megabits",
+    "megabytes",
+    "gigabyte",
+    "terabyte",
+    "kb mb gb"
+   ],
+   "body": "A bit is a single 1 or 0, and a byte is 8 bits. Internet speeds use megabits per second (Mbps), but downloads usually show megabytes per second (MB/s). Divide Mbps by 8 to get MB/s: a 400 Mbps plan downloads at about 50 MB/s at best.",
+   "points": [
+    "1,000 megabytes is a gigabyte, and 1,000 gigabytes is a terabyte.",
+    "Lowercase b means bits; uppercase B means bytes.",
+    "Real download speeds are usually a bit lower than the plan's top speed."
+   ],
+   "sources": [
+    [
+     "NIST: Prefixes for binary multiples",
+     "https://physics.nist.gov/cuu/Units/binary.html"
+    ]
+   ]
+  },
+  {
+   "id": "learn-drive-size-shown",
+   "type": "learn",
+   "title": "Why a 1TB drive shows only about 931GB",
+   "keywords": [
+    "931gb",
+    "drive shows less space",
+    "missing storage space",
+    "1tb shows 931",
+    "gib",
+    "storage smaller than advertised"
+   ],
+   "body": "Drive makers count 1TB as 1,000,000,000,000 bytes. Windows counts in binary units, where a 'GB' is 1,073,741,824 bytes, so the same drive shows about 931GB. Nothing is missing.",
+   "points": [
+    "A 2TB drive shows about 1.81TB in Windows for the same reason.",
+    "The operating system and recovery files also take some space.",
+    "macOS counts the decimal way, so the same drive shows closer to 1TB there."
+   ],
+   "sources": [
+    [
+     "NIST: Prefixes for binary multiples",
+     "https://physics.nist.gov/cuu/Units/binary.html"
+    ]
+   ]
+  },
+  {
+   "id": "learn-moores-law",
+   "type": "learn",
+   "title": "Moore's law and chip sizes (nm)",
+   "keywords": [
+    "moores law",
+    "moore's law",
+    "nanometer",
+    "nm process",
+    "3nm",
+    "transistors",
+    "process node"
+   ],
+   "body": "In 1965 Gordon Moore observed that the number of transistors on a chip was doubling regularly, later about every two years. Smaller transistors let chips do more work with less power. Today names like '3nm' are product labels, not an exact measured size.",
+   "points": [
+    "More transistors usually means more cores, more cache, or more efficiency.",
+    "Progress has slowed and costs have grown, so chip makers also stack and combine chips.",
+    "Compare real performance, not process names."
+   ],
+   "sources": [
+    [
+     "Intel: Moore's Law",
+     "https://www.intel.com/content/www/us/en/newsroom/resources/moores-law.html"
+    ],
+    [
+     "ASML: All about microchips",
+     "https://www.asml.com/en/technology/all-about-microchips"
+    ]
+   ]
+  },
+  {
+   "id": "learn-chip-making",
+   "type": "learn",
+   "title": "How computer chips are made",
+   "keywords": [
+    "how are chips made",
+    "chip manufacturing",
+    "semiconductor",
+    "silicon wafer",
+    "lithography",
+    "euv",
+    "fab"
+   ],
+   "body": "Chips are built on thin discs of pure silicon called wafers. Machines print patterns with light (lithography), then layers are added and etched hundreds of times to make billions of transistors. The newest chips use extreme ultraviolet (EUV) light.",
+   "points": [
+    "A modern chip factory, or fab, costs many billions of dollars.",
+    "One wafer holds many chips, which are tested and cut apart.",
+    "Factories are kept far cleaner than a hospital operating room."
+   ],
+   "sources": [
+    [
+     "ASML: All about microchips",
+     "https://www.asml.com/en/technology/all-about-microchips"
+    ],
+    [
+     "Intel: Moore's Law",
+     "https://www.intel.com/content/www/us/en/newsroom/resources/moores-law.html"
+    ]
+   ]
+  },
+  {
+   "id": "learn-operating-systems",
+   "type": "learn",
+   "title": "Operating systems: Windows, macOS, Linux, ChromeOS",
+   "keywords": [
+    "operating system",
+    "what is an os",
+    "windows vs mac vs linux",
+    "os",
+    "android vs ios",
+    "operating systems"
+   ],
+   "body": "The operating system runs the computer and lets programs use the hardware. Windows runs on most PCs, macOS on Macs, ChromeOS on Chromebooks, and Linux on many servers and some desktops. Phones use Android or iOS.",
+   "points": [
+    "Your programs decide your operating system: check that they run on it first.",
+    "Windows has the most games and business programs.",
+    "Linux is free and open source, but some programs and games do not run on it."
+   ],
+   "sources": [
+    [
+     "Microsoft: Windows",
+     "https://www.microsoft.com/en-us/windows"
+    ],
+    [
+     "Apple: macOS",
+     "https://www.apple.com/macos/"
+    ],
+    [
+     "The Linux Kernel Archives",
+     "https://www.kernel.org/"
+    ]
+   ]
+  },
+  {
+   "id": "learn-windows-home-pro",
+   "type": "learn",
+   "title": "Windows 11 Home vs Pro",
+   "keywords": [
+    "home vs pro",
+    "windows pro",
+    "windows home or pro",
+    "remote desktop",
+    "group policy",
+    "hyper-v",
+    "windows 11 pro features"
+   ],
+   "body": "Windows 11 Home has everything most people need. Pro adds business features: hosting Remote Desktop, joining a company domain, Group Policy, Hyper-V virtual machines, Windows Sandbox, and full drive encryption controls.",
+   "points": [
+    "Pick Pro for a business PC that IT will manage, or if you need Remote Desktop into it.",
+    "Home can be upgraded to Pro later from Settings.",
+    "Both get the same security updates."
+   ],
+   "sources": [
+    [
+     "Microsoft: Compare Windows 11 Home and Pro",
+     "https://www.microsoft.com/en-us/windows/compare-windows-11-home-vs-pro-versions"
+    ]
+   ]
+  },
+  {
+   "id": "learn-passkeys",
+   "type": "learn",
+   "title": "Passkeys and Windows Hello",
+   "keywords": [
+    "passkey",
+    "passkeys",
+    "windows hello",
+    "face sign in",
+    "fingerprint sign in",
+    "passwordless"
+   ],
+   "body": "A passkey lets you sign in with your face, fingerprint, or device PIN instead of a password. It cannot be phished, because it only works on the real website. Windows Hello, Face ID, and Android screen lock can all hold passkeys.",
+   "points": [
+    "Turn on passkeys for accounts that offer them, like Google, Microsoft, and Apple.",
+    "Keep a backup sign-in method in case you lose your device.",
+    "Your fingerprint or face never leaves your device."
+   ],
+   "sources": [
+    [
+     "FIDO Alliance: Passkeys",
+     "https://fidoalliance.org/passkeys/"
+    ],
+    [
+     "Microsoft Learn: Windows Hello for Business",
+     "https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/"
+    ]
+   ]
+  },
+  {
+   "id": "learn-mfa",
+   "type": "learn",
+   "title": "Two-step sign-in (multifactor authentication)",
+   "keywords": [
+    "mfa",
+    "2fa",
+    "two factor",
+    "two-factor",
+    "two step verification",
+    "authenticator app",
+    "multifactor"
+   ],
+   "body": "Multifactor authentication asks for a second proof, like a code from an app or a security key, after your password. Even if someone steals your password, they still cannot get in.",
+   "points": [
+    "Turn it on first for email, banking, and social media.",
+    "An authenticator app or security key is safer than a text-message code.",
+    "Save the backup codes somewhere safe."
+   ],
+   "sources": [
+    [
+     "CISA: Multifactor authentication",
+     "https://www.cisa.gov/MFA"
+    ],
+    [
+     "CISA: Secure Our World",
+     "https://www.cisa.gov/secure-our-world"
+    ]
+   ]
+  },
+  {
+   "id": "learn-encryption",
+   "type": "learn",
+   "title": "Encryption",
+   "keywords": [
+    "encryption",
+    "encrypted",
+    "https",
+    "end to end encryption",
+    "drive encryption",
+    "what does encrypted mean"
+   ],
+   "body": "Encryption scrambles data so only someone with the right key can read it. HTTPS encrypts what you send to websites, drive encryption protects files if a laptop is stolen, and end-to-end encryption keeps messages readable only by the people chatting.",
+   "points": [
+    "Look for https:// and the lock icon before typing passwords or card numbers.",
+    "Turn on device encryption on laptops, and save the recovery key.",
+    "Encryption protects data, but not against a scam where you hand over your password."
+   ],
+   "sources": [
+    [
+     "Let's Encrypt: How it works",
+     "https://letsencrypt.org/how-it-works/"
+    ],
+    [
+     "CISA: Secure Our World",
+     "https://www.cisa.gov/secure-our-world"
+    ]
+   ]
+  },
+  {
+   "id": "learn-malware",
+   "type": "learn",
+   "title": "Viruses and malware",
+   "keywords": [
+    "virus",
+    "malware",
+    "spyware",
+    "adware",
+    "trojan",
+    "do i have a virus",
+    "computer virus"
+   ],
+   "body": "Malware is any harmful software: viruses, spyware, adware, and ransomware. Common signs are pop-ups, a homepage that changed, new toolbars, a very slow PC, or programs you did not install.",
+   "points": [
+    "Run a full scan with Windows Security (Microsoft Defender).",
+    "Only download programs from the maker's own site or an official app store.",
+    "Keep Windows, your browser, and apps updated."
+   ],
+   "sources": [
+    [
+     "FTC: How to recognize, remove, and avoid malware",
+     "https://consumer.ftc.gov/articles/how-recognize-remove-avoid-malware"
+    ],
+    [
+     "Microsoft Learn: Microsoft Defender Antivirus in Windows",
+     "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-windows"
+    ]
+   ]
+  },
+  {
+   "id": "learn-antivirus",
+   "type": "learn",
+   "title": "Do I need antivirus?",
+   "keywords": [
+    "antivirus",
+    "do i need antivirus",
+    "best antivirus",
+    "windows defender",
+    "microsoft defender",
+    "norton",
+    "mcafee"
+   ],
+   "body": "Windows 10 and 11 include Microsoft Defender Antivirus in Windows Security, and it is on by default. For most home users that built-in protection, plus updates and careful downloading, is enough.",
+   "points": [
+    "Use only one real-time antivirus at a time; two can slow the PC and conflict.",
+    "Uninstall trial antivirus that came with a new PC if you do not plan to pay for it.",
+    "Scam pop-ups saying you are infected are not real antivirus warnings."
+   ],
+   "sources": [
+    [
+     "Microsoft Learn: Microsoft Defender Antivirus in Windows",
+     "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-windows"
+    ],
+    [
+     "FTC: How to recognize, remove, and avoid malware",
+     "https://consumer.ftc.gov/articles/how-recognize-remove-avoid-malware"
+    ]
+   ]
+  },
+  {
+   "id": "learn-firewall",
+   "type": "learn",
+   "title": "Firewalls",
+   "keywords": [
+    "firewall",
+    "windows firewall",
+    "what is a firewall",
+    "block a program internet"
+   ],
+   "body": "A firewall controls which network connections are allowed in and out of a device. Windows includes a firewall that is on by default, and most home routers also block unrequested connections from the internet.",
+   "points": [
+    "Leave the Windows firewall on.",
+    "When an app asks for network access, only allow it on private networks if you trust it.",
+    "A firewall does not replace updates and antivirus."
+   ],
+   "sources": [
+    [
+     "Microsoft Learn: Windows Firewall",
+     "https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/"
+    ]
+   ]
+  },
+  {
+   "id": "learn-tech-support-scams",
+   "type": "learn",
+   "title": "Tech support scams and fake virus pop-ups",
+   "keywords": [
+    "tech support scam",
+    "fake virus warning",
+    "microsoft called me",
+    "pop up says call",
+    "scam pop up",
+    "remote access scam",
+    "microsoft called",
+    "said i have a virus",
+    "called me about my computer"
+   ],
+   "body": "Pop-ups or calls saying your computer is infected and you must call a number are scams. Real companies like Microsoft and Apple do not call you out of the blue or put phone numbers in error messages.",
+   "points": [
+    "Never let a stranger connect to your computer remotely.",
+    "Never pay with gift cards, wire transfers, or crypto for 'tech support'.",
+    "Close the browser (use Task Manager if needed) and report it to the FTC."
+   ],
+   "sources": [
+    [
+     "FTC: How to spot, avoid, and report tech support scams",
+     "https://consumer.ftc.gov/articles/how-spot-avoid-and-report-tech-support-scams"
+    ]
+   ]
+  },
+  {
+   "id": "learn-public-wifi",
+   "type": "learn",
+   "title": "Using public Wi-Fi safely",
+   "keywords": [
+    "public wifi",
+    "coffee shop wifi",
+    "hotel wifi",
+    "is public wifi safe",
+    "free wifi"
+   ],
+   "body": "Most websites now use HTTPS encryption, which protects what you send even on public Wi-Fi. The bigger risks are fake networks with real-sounding names and sites that are not encrypted.",
+   "points": [
+    "Confirm the exact network name with staff.",
+    "Use your phone's hotspot for banking or sensitive work.",
+    "Turn off auto-join for public networks."
+   ],
+   "sources": [
+    [
+     "FTC: Are public Wi-Fi networks safe?",
+     "https://consumer.ftc.gov/articles/are-public-wi-fi-networks-safe-what-you-need-know"
+    ]
+   ]
+  },
+  {
+   "id": "learn-wifi-security",
+   "type": "learn",
+   "title": "Securing home Wi-Fi (WPA3)",
+   "keywords": [
+    "wpa3",
+    "wpa2",
+    "wifi password",
+    "secure my wifi",
+    "router password",
+    "wifi security",
+    "secure wifi",
+    "wifi secure",
+    "wifi more secure",
+    "wifi safe",
+    "protect my wifi"
+   ],
+   "body": "Use WPA3 security on your home Wi-Fi if your router and devices support it, or WPA2 if not. Avoid old WEP or 'open' settings. Change the router's default admin password and keep its firmware updated.",
+   "points": [
+    "Use a long Wi-Fi password, at least 12 characters.",
+    "Put visitors on a guest network.",
+    "Replace routers that no longer get firmware updates."
+   ],
+   "sources": [
+    [
+     "Wi-Fi Alliance: Security",
+     "https://www.wi-fi.org/discover-wi-fi/security"
+    ],
+    [
+     "CISA: Secure Our World",
+     "https://www.cisa.gov/secure-our-world"
+    ]
+   ]
+  },
+  {
+   "id": "learn-cookies-privacy",
+   "type": "learn",
+   "title": "Cookies, trackers, and private browsing",
+   "keywords": [
+    "cookies",
+    "trackers",
+    "incognito",
+    "private browsing",
+    "browser privacy",
+    "clear cookies"
+   ],
+   "body": "Cookies are small files websites save in your browser to keep you signed in and remember settings; some are used to track you across sites. Private or incognito mode deletes cookies and history when you close it, but your internet provider, school, or employer can still see the sites you visit.",
+   "points": [
+    "Block third-party cookies in your browser's privacy settings.",
+    "Clearing cookies signs you out of most sites.",
+    "Only install browser extensions you trust; they can read pages you visit."
+   ],
+   "sources": [
+    [
+     "MDN Web Docs: HTTP cookies",
+     "https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies"
+    ]
+   ]
+  },
+  {
+   "id": "learn-how-the-web-works",
+   "type": "learn",
+   "title": "How websites work (HTTP and HTTPS)",
+   "keywords": [
+    "how does the internet work",
+    "how websites work",
+    "http",
+    "web server",
+    "browser and server",
+    "what is a website"
+   ],
+   "body": "When you open a website, your browser finds the server's address using DNS, then asks the server for the page over HTTP. HTTPS is the encrypted version. The server sends back HTML, styles, pictures, and scripts, and your browser puts the page together.",
+   "points": [
+    "https:// means the connection is encrypted.",
+    "A slow site can be slow on the server side, not just your internet.",
+    "Static sites like TechByte are just files served to your browser."
+   ],
+   "sources": [
+    [
+     "MDN Web Docs: HTTP",
+     "https://developer.mozilla.org/en-US/docs/Web/HTTP"
+    ]
+   ]
+  },
+  {
+   "id": "learn-domains-hosting",
+   "type": "learn",
+   "title": "Domain names and web hosting",
+   "keywords": [
+    "domain name",
+    "web hosting",
+    "buy a domain",
+    "host a website",
+    "github pages",
+    "make a website"
+   ],
+   "body": "A domain name is the address people type, like example.com, and you rent it yearly from a registrar. Hosting is the computer that stores and serves your site's files. Simple sites can be hosted for free on services like GitHub Pages, which hosts TechByte.",
+   "points": [
+    "Domains are overseen by ICANN and sold by accredited registrars.",
+    "Turn on HTTPS for any site you host.",
+    "Keep the domain renewal on auto-pay so the site does not go offline."
+   ],
+   "sources": [
+    [
+     "ICANN",
+     "https://www.icann.org/"
+    ],
+    [
+     "GitHub Docs: GitHub Pages",
+     "https://docs.github.com/en/pages"
+    ]
+   ]
+  },
+  {
+   "id": "learn-internet-types",
+   "type": "learn",
+   "title": "Types of home internet",
+   "keywords": [
+    "fiber internet",
+    "cable internet",
+    "dsl",
+    "satellite internet",
+    "5g home internet",
+    "fixed wireless",
+    "starlink",
+    "best internet type"
+   ],
+   "body": "Fiber is usually the fastest and has equal upload and download speeds. Cable is widely available and fast for downloads but slower to upload. DSL is older and slower. 5G home and fixed wireless use cell signals, and satellite works almost anywhere but can have more delay.",
+   "points": [
+    "Upload speed matters for video calls, streaming, and cloud backups.",
+    "Check the real speeds offered at your address, not just the ad.",
+    "Low-orbit satellite services have much less delay than older satellite internet."
+   ],
+   "sources": [
+    [
+     "FCC: Broadband speed guide",
+     "https://www.fcc.gov/consumers/guides/broadband-speed-guide"
+    ]
+   ]
+  },
+  {
+   "id": "learn-internet-speed",
+   "type": "learn",
+   "title": "How much internet speed you need",
+   "keywords": [
+    "internet speed",
+    "how fast internet",
+    "how many mbps",
+    "mbps do i need",
+    "ping",
+    "latency",
+    "upload speed"
+   ],
+   "body": "Speed needs add up for everyone using the internet at once. Video calls and HD streaming need only a few Mbps each, while 4K streaming needs about 25 Mbps per stream. Latency, or ping, is the delay in milliseconds and matters most for games and calls.",
+   "points": [
+    "Add up what each person does at the same time, then leave extra room.",
+    "A wired connection gives the lowest ping.",
+    "Run a speed test near the router and far from it to find Wi-Fi dead spots."
+   ],
+   "sources": [
+    [
+     "FCC: Broadband speed guide",
+     "https://www.fcc.gov/consumers/guides/broadband-speed-guide"
+    ]
+   ]
+  },
+  {
+   "id": "learn-5g",
+   "type": "learn",
+   "title": "5G cellular",
+   "keywords": [
+    "5g",
+    "4g vs 5g",
+    "lte",
+    "mmwave",
+    "5g phone",
+    "cellular"
+   ],
+   "body": "5G is the newest generation of cell networks. Low-band 5G covers large areas at speeds close to 4G, mid-band gives a big speed boost, and high-band (mmWave) is extremely fast but only reaches short distances.",
+   "points": [
+    "Your speed depends on which kind of 5G is near you.",
+    "Phone hotspots over 5G can work as backup home internet.",
+    "Many laptops can add 5G with a built-in modem or a hotspot."
+   ],
+   "sources": [
+    [
+     "FCC: 5G",
+     "https://www.fcc.gov/5G"
+    ]
+   ]
+  },
+  {
+   "id": "learn-cloud-computing",
+   "type": "learn",
+   "title": "Cloud computing",
+   "keywords": [
+    "cloud computing",
+    "the cloud",
+    "saas",
+    "iaas",
+    "paas",
+    "what is the cloud",
+    "data center"
+   ],
+   "body": "The cloud means using computers in someone else's data center over the internet. Software as a service (like web email) is a finished app; platform and infrastructure services rent out computing power and storage that you set up yourself.",
+   "points": [
+    "Cloud services charge by use or by subscription.",
+    "Your data still lives on real servers; check where and how it is backed up.",
+    "Keep a local backup of important files too."
+   ],
+   "sources": [
+    [
+     "NIST SP 800-145: The NIST definition of cloud computing",
+     "https://csrc.nist.gov/pubs/sp/800/145/final"
+    ],
+    [
+     "Microsoft: OneDrive",
+     "https://www.microsoft.com/en-us/microsoft-365/onedrive/online-cloud-storage"
+    ]
+   ]
+  },
+  {
+   "id": "learn-ai-chatbots",
+   "type": "learn",
+   "title": "How AI chatbots work",
+   "keywords": [
+    "how does ai work",
+    "chatgpt",
+    "large language model",
+    "llm",
+    "ai chatbot",
+    "generative ai",
+    "is ai always right"
+   ],
+   "body": "AI chatbots are large language models trained on huge amounts of text to predict likely words. That makes them good at explaining and drafting, but they can state wrong facts confidently. Check important answers against reliable sources.",
+   "points": [
+    "Do not paste passwords or private personal data into AI tools.",
+    "Ask for sources and check them yourself.",
+    "Schools and jobs have rules about AI use; follow them."
+   ],
+   "sources": [
+    [
+     "NIST: AI Risk Management Framework",
+     "https://www.nist.gov/itl/ai-risk-management-framework"
+    ],
+    [
+     "Google for Developers: Machine Learning Crash Course",
+     "https://developers.google.com/machine-learning/crash-course"
+    ]
+   ]
+  },
+  {
+   "id": "learn-deepfakes",
+   "type": "learn",
+   "title": "AI-made images, voices, and deepfakes",
+   "keywords": [
+    "deepfake",
+    "ai voice",
+    "voice clone",
+    "fake video",
+    "ai generated image",
+    "is this image real"
+   ],
+   "body": "AI can now make realistic fake photos, video, and voices. Scammers use cloned voices to pretend to be family members in trouble. Be careful with anything shocking or urgent that you cannot confirm.",
+   "points": [
+    "If a call asks for money urgently, hang up and call the person back on a number you know.",
+    "Agree on a family code word for emergencies.",
+    "Check big news against trusted news outlets before sharing."
+   ],
+   "sources": [
+    [
+     "NIST: AI Risk Management Framework",
+     "https://www.nist.gov/itl/ai-risk-management-framework"
+    ],
+    [
+     "CISA: Secure Our World",
+     "https://www.cisa.gov/secure-our-world"
+    ]
+   ]
+  },
+  {
+   "id": "learn-quantum",
+   "type": "learn",
+   "title": "Quantum computers",
+   "keywords": [
+    "quantum computer",
+    "quantum computing",
+    "qubit",
+    "post quantum",
+    "will quantum replace pcs"
+   ],
+   "body": "Quantum computers use qubits to solve certain kinds of problems, like simulating molecules, that are very hard for normal computers. They will not replace home PCs. Because future quantum computers could break some of today's encryption, NIST has published new post-quantum encryption standards.",
+   "points": [
+    "Today's quantum computers are experimental and very error prone.",
+    "Normal computers will stay better for everyday tasks.",
+    "Software makers are moving to post-quantum encryption."
+   ],
+   "sources": [
+    [
+     "NIST: Quantum information science",
+     "https://www.nist.gov/quantum-information-science"
+    ],
+    [
+     "NIST: Post-quantum cryptography",
+     "https://csrc.nist.gov/projects/post-quantum-cryptography"
+    ]
+   ]
+  },
+  {
+   "id": "learn-open-source",
+   "type": "learn",
+   "title": "Open source software",
+   "keywords": [
+    "open source",
+    "free software",
+    "open source license",
+    "what is open source",
+    "github projects"
+   ],
+   "body": "Open source software has source code anyone can read, change, and share under its license. Linux, Firefox, Python, and OBS Studio are open source. It is often free, but the license still has rules about how you use it.",
+   "points": [
+    "Download open source programs from the project's official site.",
+    "Check the license before using code in your own product.",
+    "Many projects welcome bug reports from users."
+   ],
+   "sources": [
+    [
+     "Open Source Initiative: The Open Source Definition",
+     "https://opensource.org/osd"
+    ],
+    [
+     "The Linux Kernel Archives",
+     "https://www.kernel.org/"
+    ]
+   ]
+  },
+  {
+   "id": "learn-learn-to-code",
+   "type": "learn",
+   "title": "Learning to code",
+   "keywords": [
+    "learn to code",
+    "learn programming",
+    "coding for beginners",
+    "which programming language",
+    "python or javascript",
+    "how to start coding"
+   ],
+   "body": "Python is a popular first language because it reads almost like English. To build websites, learn HTML, CSS, and JavaScript. Pick a small project you care about and build it a step at a time.",
+   "points": [
+    "Free official tutorials are a great start: Python.org and MDN Web Docs.",
+    "Use Git to save versions of your work.",
+    "Practice a little every day; reading code is as important as writing it."
+   ],
+   "sources": [
+    [
+     "Python.org: Getting started",
+     "https://www.python.org/about/gettingstarted/"
+    ],
+    [
+     "MDN: Learn web development",
+     "https://developer.mozilla.org/en-US/docs/Learn"
+    ]
+   ]
+  },
+  {
+   "id": "learn-git",
+   "type": "learn",
+   "title": "Git and GitHub",
+   "keywords": [
+    "git",
+    "github",
+    "version control",
+    "repository",
+    "commit",
+    "pull request"
+   ],
+   "body": "Git tracks every change to your files so you can go back to any version. GitHub stores Git projects online so people can share and work together. TechByte itself is built and tested on GitHub.",
+   "points": [
+    "Commit small changes with clear messages.",
+    "Never put passwords or secret keys in a repository.",
+    "GitHub Actions can test your project automatically."
+   ],
+   "sources": [
+    [
+     "GitHub Docs: Get started",
+     "https://docs.github.com/en/get-started"
+    ]
+   ]
+  },
+  {
+   "id": "learn-command-line",
+   "type": "learn",
+   "title": "Command line, Terminal, and PowerShell",
+   "keywords": [
+    "command line",
+    "terminal",
+    "powershell",
+    "command prompt",
+    "cmd",
+    "shell"
+   ],
+   "body": "The command line lets you control the computer by typing commands instead of clicking. Windows has PowerShell and Command Prompt in Windows Terminal; Macs and Linux have Terminal. IT pros use it to fix problems and automate tasks.",
+   "points": [
+    "Only paste commands from sources you trust; some can delete files or install malware.",
+    "Run as administrator only when a task needs it.",
+    "PowerShell scripts can automate repeated IT jobs."
+   ],
+   "sources": [
+    [
+     "Microsoft Learn: Windows Terminal",
+     "https://learn.microsoft.com/en-us/windows/terminal/"
+    ],
+    [
+     "Microsoft Learn: PowerShell",
+     "https://learn.microsoft.com/en-us/powershell/"
+    ]
+   ]
+  },
+  {
+   "id": "learn-it-careers",
+   "type": "learn",
+   "title": "IT careers and certifications",
+   "keywords": [
+    "it career",
+    "it jobs",
+    "comptia a+",
+    "a+ certification",
+    "tech support job",
+    "help desk job",
+    "cybersecurity career"
+   ],
+   "body": "Many IT careers start in help desk or computer support, fixing hardware, software, and network problems. The CompTIA A+ certification is a common first step, followed by Network+ and Security+ for networking and cybersecurity.",
+   "points": [
+    "Build a home lab: an old PC, a router, and free virtual machines.",
+    "Document what you fix; it becomes your resume.",
+    "Customer service skills matter as much as technical ones."
+   ],
+   "sources": [
+    [
+     "U.S. Bureau of Labor Statistics: Computer support specialists",
+     "https://www.bls.gov/ooh/computer-and-information-technology/computer-support-specialists.htm"
+    ],
+    [
+     "CompTIA A+",
+     "https://www.comptia.org/certifications/a"
+    ]
+   ]
+  },
+  {
+   "id": "learn-accessibility",
+   "type": "learn",
+   "title": "Accessibility features",
+   "keywords": [
+    "accessibility",
+    "screen reader",
+    "narrator",
+    "voiceover",
+    "magnifier",
+    "dictation",
+    "text size",
+    "color filters"
+   ],
+   "body": "Windows, macOS, ChromeOS, and phones include built-in tools for people with different needs: screen readers, magnifiers, bigger text, captions, color filters, voice typing, and voice control.",
+   "points": [
+    "On Windows, press Windows key + U to open accessibility settings.",
+    "On a Mac, press Command + F5 to turn VoiceOver on or off.",
+    "Dictation and live captions help anyone, not just people with disabilities."
+   ],
+   "sources": [
+    [
+     "Microsoft: Windows accessibility",
+     "https://www.microsoft.com/en-us/windows/accessibility-features"
+    ],
+    [
+     "Apple: Accessibility",
+     "https://www.apple.com/accessibility/"
+    ]
+   ]
+  },
+  {
+   "id": "learn-ergonomics",
+   "type": "learn",
+   "title": "A comfortable desk setup",
+   "keywords": [
+    "ergonomics",
+    "desk setup",
+    "monitor height",
+    "back pain computer",
+    "wrist pain",
+    "posture"
+   ],
+   "body": "Set the top of the monitor at or slightly below eye level, about an arm's length away. Keep elbows near your sides at about a right angle, wrists straight, and feet flat on the floor or a footrest.",
+   "points": [
+    "Raise a laptop to eye level and use a separate keyboard and mouse.",
+    "Take short breaks to stand and look away from the screen.",
+    "Reduce glare by placing the screen at a right angle to windows."
+   ],
+   "sources": [
+    [
+     "OSHA: Computer workstations eTool",
+     "https://www.osha.gov/etools/computer-workstations"
+    ]
+   ]
+  },
+  {
+   "id": "learn-smart-home",
+   "type": "learn",
+   "title": "Smart home devices and Matter",
+   "keywords": [
+    "smart home",
+    "matter",
+    "smart plug",
+    "smart lights",
+    "alexa",
+    "google home",
+    "homekit"
+   ],
+   "body": "Matter is a smart home standard that lets devices from different brands work with Apple Home, Google Home, Amazon Alexa, and Samsung SmartThings. Look for the Matter logo so a device keeps working if you switch systems.",
+   "points": [
+    "Put smart devices on a guest or separate Wi-Fi network if your router allows it.",
+    "Change default passwords and turn on updates.",
+    "Buy from brands that promise years of security updates."
+   ],
+   "sources": [
+    [
+     "Connectivity Standards Alliance: Matter",
+     "https://csa-iot.org/all-solutions/matter/"
+    ],
+    [
+     "CISA: Secure Our World",
+     "https://www.cisa.gov/secure-our-world"
+    ]
+   ]
+  },
+  {
+   "id": "learn-surge-protector",
+   "type": "learn",
+   "title": "Surge protectors",
+   "keywords": [
+    "surge protector",
+    "power strip",
+    "surge",
+    "lightning",
+    "joules"
+   ],
+   "body": "A surge protector shields electronics from short voltage spikes; a plain power strip does not. Look for a UL listing and a joule rating, and replace it if its protection light goes out or after a big surge.",
+   "points": [
+    "A surge protector does not keep a PC on during an outage; a battery backup (UPS) does.",
+    "Do not chain power strips into each other.",
+    "Unplug electronics during severe lightning storms."
+   ],
+   "sources": [
+    [
+     "Electrical Safety Foundation International",
+     "https://www.esfi.org/"
+    ]
+   ]
+  },
+  {
+   "id": "learn-sockets",
+   "type": "learn",
+   "title": "Processor sockets (AM4, AM5, LGA1700, LGA1851)",
+   "keywords": [
+    "socket",
+    "am4",
+    "am5",
+    "lga1700",
+    "lga1851",
+    "cpu socket",
+    "which socket"
+   ],
+   "body": "The socket is the connector a processor sits in, and the processor and motherboard must match. AM4 is AMD's older DDR4 platform, AM5 is AMD's newer DDR5 platform, LGA1700 fits Intel 12th to 14th gen, and LGA1851 fits Intel Core Ultra 200S chips.",
+   "points": [
+    "AMD has said it plans to support AM5 for years, which makes later upgrades easier.",
+    "LGA1700 boards come in DDR4 or DDR5 versions; AM5 and LGA1851 use DDR5.",
+    "A BIOS update may be needed for a newer processor on an older board."
+   ],
+   "sources": [
+    [
+     "AMD: AM5 platform",
+     "https://www.amd.com/en/products/processors/chipsets/am5.html"
+    ],
+    [
+     "Intel: Chipsets",
+     "https://www.intel.com/content/www/us/en/products/details/chipsets.html"
+    ]
+   ]
+  },
+  {
+   "id": "learn-chipsets",
+   "type": "learn",
+   "title": "Motherboard chipsets (A620, B650, X870, B760, Z890)",
+   "keywords": [
+    "chipset",
+    "b650",
+    "x870",
+    "b850",
+    "a620",
+    "b760",
+    "z790",
+    "z890",
+    "b860",
+    "which chipset"
+   ],
+   "body": "The chipset decides a motherboard's features: how many fast ports and slots it has, and whether it can overclock. For AMD, A620 is basic, B650 and B850 are the popular middle, and X670 and X870 add the most features. For Intel, B boards are mainstream and Z boards allow processor overclocking.",
+   "points": [
+    "Most builders are well served by a B-series board.",
+    "Check the board has the ports you need: Wi-Fi, M.2 slots, USB-C.",
+    "A pricier chipset does not make games faster by itself."
+   ],
+   "sources": [
+    [
+     "AMD: AM5 platform",
+     "https://www.amd.com/en/products/processors/chipsets/am5.html"
+    ],
+    [
+     "Intel: Chipsets",
+     "https://www.intel.com/content/www/us/en/products/details/chipsets.html"
+    ]
+   ]
+  },
+  {
+   "id": "learn-m2",
+   "type": "learn",
+   "title": "M.2 slots and SSD sizes",
+   "keywords": [
+    "m.2",
+    "m2 slot",
+    "2280",
+    "m key",
+    "m.2 sata",
+    "m.2 size",
+    "heatsink ssd"
+   ],
+   "body": "M.2 is a small slot for SSDs. The number like 2280 is the size: 22mm wide and 80mm long, the most common. An M.2 slot can run NVMe drives, SATA drives, or both, so check the motherboard manual.",
+   "points": [
+    "NVMe M.2 drives are several times faster than SATA M.2 drives.",
+    "Some M.2 slots turn off a SATA port when used.",
+    "Use the board's M.2 heatsink if it has one."
+   ],
+   "sources": [
+    [
+     "Crucial: M.2 SSDs explained",
+     "https://www.crucial.com/articles/about-ssd/m2-with-pcie-or-sata"
+    ],
+    [
+     "NVM Express",
+     "https://nvmexpress.org/"
+    ]
+   ]
+  },
+  {
+   "id": "learn-sata",
+   "type": "learn",
+   "title": "SATA drives and ports",
+   "keywords": [
+    "sata",
+    "sata ssd",
+    "sata port",
+    "2.5 inch ssd",
+    "sata cable"
+   ],
+   "body": "SATA is an older connection for hard drives and 2.5-inch SSDs. SATA SSDs top out around 550 MB/s, which is still far faster than a hard drive, and they are a great upgrade for older PCs without M.2 slots.",
+   "points": [
+    "Each SATA drive needs a data cable to the motherboard and a power cable from the power supply.",
+    "Hard drives are best for cheap bulk storage and backups.",
+    "Use an M.2 NVMe drive for the main drive on a new build."
+   ],
+   "sources": [
+    [
+     "SATA-IO (Serial ATA standards body)",
+     "https://sata-io.org/"
+    ],
+    [
+     "NVM Express",
+     "https://nvmexpress.org/"
+    ]
+   ]
+  },
+  {
+   "id": "learn-upscaling",
+   "type": "learn",
+   "title": "DLSS, FSR, and XeSS upscaling",
+   "keywords": [
+    "dlss",
+    "fsr",
+    "xess",
+    "upscaling",
+    "super resolution",
+    "ai upscaling"
+   ],
+   "body": "Upscaling draws a game at a lower resolution and rebuilds a sharp, higher-resolution picture, which raises frame rates a lot. NVIDIA DLSS works on RTX cards, AMD FSR works on most cards, and Intel XeSS works on many cards.",
+   "points": [
+    "Quality mode looks closest to native resolution; Performance mode gives more frames.",
+    "Upscaling helps most at 1440p and 4K.",
+    "Newer versions look better; update your graphics driver."
+   ],
+   "sources": [
+    [
+     "NVIDIA: DLSS",
+     "https://www.nvidia.com/en-us/geforce/technologies/dlss/"
+    ],
+    [
+     "AMD: FidelityFX Super Resolution",
+     "https://www.amd.com/en/products/graphics/technologies/fidelityfx/super-resolution.html"
+    ]
+   ]
+  },
+  {
+   "id": "learn-frame-generation",
+   "type": "learn",
+   "title": "Frame generation",
+   "keywords": [
+    "frame generation",
+    "frame gen",
+    "multi frame generation",
+    "fake frames",
+    "dlss 4"
+   ],
+   "body": "Frame generation creates extra in-between frames with AI to make motion look smoother. It raises the frame counter but does not make the game respond faster, and it works best when the game already runs at about 60 frames per second or more.",
+   "points": [
+    "Use it for smoother single-player games, not competitive shooters.",
+    "Pair it with latency reduction like NVIDIA Reflex.",
+    "Low base frame rates can show smearing or extra delay."
+   ],
+   "sources": [
+    [
+     "NVIDIA: DLSS",
+     "https://www.nvidia.com/en-us/geforce/technologies/dlss/"
+    ],
+    [
+     "NVIDIA: Reflex",
+     "https://www.nvidia.com/en-us/geforce/technologies/reflex/"
+    ]
+   ]
+  },
+  {
+   "id": "learn-ray-tracing",
+   "type": "learn",
+   "title": "Ray tracing",
+   "keywords": [
+    "ray tracing",
+    "raytracing",
+    "rtx on",
+    "path tracing",
+    "rt cores"
+   ],
+   "body": "Ray tracing simulates how light bounces to make realistic reflections, shadows, and lighting. It looks great but costs a lot of performance, so games usually pair it with upscaling.",
+   "points": [
+    "NVIDIA cards are generally strongest at ray tracing.",
+    "Turn it off in competitive games for more frames.",
+    "Path tracing is the most demanding version."
+   ],
+   "sources": [
+    [
+     "Microsoft Learn: DirectX Raytracing",
+     "https://learn.microsoft.com/en-us/windows/win32/direct3d12/direct3d-12-raytracing"
+    ],
+    [
+     "NVIDIA: DLSS",
+     "https://www.nvidia.com/en-us/geforce/technologies/dlss/"
+    ]
+   ]
+  },
+  {
+   "id": "learn-vrr",
+   "type": "learn",
+   "title": "G-SYNC, FreeSync, and VRR",
+   "keywords": [
+    "gsync",
+    "g-sync",
+    "freesync",
+    "vrr",
+    "variable refresh rate",
+    "screen tearing",
+    "vsync"
+   ],
+   "body": "Variable refresh rate (VRR) makes the monitor refresh exactly when the graphics card finishes a frame, which removes screen tearing and stutter. NVIDIA calls it G-SYNC and AMD calls it FreeSync; most new gaming monitors support both.",
+   "points": [
+    "Turn VRR on in the graphics driver and the monitor's menu.",
+    "Use DisplayPort or HDMI 2.1 for VRR.",
+    "VRR works within a range, like 48 to 165Hz."
+   ],
+   "sources": [
+    [
+     "NVIDIA: G-SYNC",
+     "https://www.nvidia.com/en-us/geforce/products/g-sync-monitors/"
+    ],
+    [
+     "AMD: FreeSync",
+     "https://www.amd.com/en/products/graphics/technologies/freesync.html"
+    ]
+   ]
+  },
+  {
+   "id": "learn-hdr",
+   "type": "learn",
+   "title": "HDR on monitors and TVs",
+   "keywords": [
+    "hdr",
+    "hdr monitor",
+    "hdr10",
+    "displayhdr",
+    "high dynamic range"
+   ],
+   "body": "HDR shows brighter highlights and more color detail. Good HDR needs a bright screen with strong local contrast, like OLED or mini-LED. Entry-level HDR monitors often look only a little different from normal.",
+   "points": [
+    "DisplayHDR 400 is entry level; DisplayHDR 1000 and True Black ratings are much stronger.",
+    "Turn on HDR in Windows display settings when using HDR content.",
+    "Not all games and videos support HDR."
+   ],
+   "sources": [
+    [
+     "VESA DisplayHDR",
+     "https://displayhdr.org/"
+    ]
+   ]
+  },
+  {
+   "id": "learn-multi-monitor",
+   "type": "learn",
+   "title": "Dual monitors and ultrawide screens",
+   "keywords": [
+    "dual monitors",
+    "two monitors",
+    "multiple monitors",
+    "ultrawide",
+    "second monitor",
+    "extend display"
+   ],
+   "body": "Two monitors or one ultrawide give more room for work: one screen for a document and one for research. Most graphics cards and many laptops can run two or more screens.",
+   "points": [
+    "In Windows, press Windows key + P to choose how screens are used.",
+    "Matching sizes and resolutions look neater side by side.",
+    "Check your laptop's ports and dock support before buying a second screen."
+   ],
+   "sources": [
+    [
+     "Microsoft: How to use multiple monitors in Windows",
+     "https://support.microsoft.com/en-us/windows/how-to-use-multiple-monitors-in-windows-329c6962-5a4d-b481-7baa-bec9671f728a"
+    ],
+    [
+     "VESA: DisplayPort",
+     "https://www.displayport.org/"
+    ]
+   ]
+  },
+  {
+   "id": "learn-vesa-mount",
+   "type": "learn",
+   "title": "Monitor arms and VESA mounts",
+   "keywords": [
+    "vesa",
+    "monitor arm",
+    "vesa mount",
+    "wall mount monitor",
+    "100x100"
+   ],
+   "body": "VESA mounts are standard screw patterns on the back of monitors and TVs, like 75x75mm or 100x100mm. A monitor arm frees desk space and lets you set the screen at the right height.",
+   "points": [
+    "Check the monitor's VESA size and weight against the arm's limits.",
+    "Some thin monitors need an adapter for VESA mounting.",
+    "Clamp arms need a desk edge thick and strong enough to hold them."
+   ],
+   "sources": [
+    [
+     "VESA (Video Electronics Standards Association)",
+     "https://vesa.org/"
+    ],
+    [
+     "OSHA: Computer workstations eTool",
+     "https://www.osha.gov/etools/computer-workstations"
+    ]
+   ]
+  },
+  {
+   "id": "learn-fps-latency",
+   "type": "learn",
+   "title": "FPS, frame time, and input lag",
+   "keywords": [
+    "fps",
+    "frames per second",
+    "frame time",
+    "input lag",
+    "system latency",
+    "1% lows",
+    "stutter"
+   ],
+   "body": "FPS is how many frames the game draws each second; frame time is how long each one takes. 60 FPS is about 16.7 milliseconds per frame. Steady frame times feel smoother than a high average with stutters.",
+   "points": [
+    "Look at 1% low frame rates in benchmarks to see stutter.",
+    "Match your target FPS to your monitor's refresh rate.",
+    "Latency tools like NVIDIA Reflex reduce delay in supported games."
+   ],
+   "sources": [
+    [
+     "NVIDIA: Reflex",
+     "https://www.nvidia.com/en-us/geforce/technologies/reflex/"
+    ]
+   ]
+  },
+  {
+   "id": "learn-streaming",
+   "type": "learn",
+   "title": "Streaming and recording (OBS)",
+   "keywords": [
+    "streaming",
+    "stream on twitch",
+    "obs",
+    "record gameplay",
+    "capture card",
+    "streaming pc"
+   ],
+   "body": "OBS Studio is free, open source software for recording and live streaming. Graphics cards have built-in video encoders that let you stream with little effect on game performance. A capture card records a console or a second PC.",
+   "points": [
+    "Use the graphics card's hardware encoder in OBS.",
+    "Upload speed limits stream quality; test it first.",
+    "A good microphone matters more than the camera."
+   ],
+   "sources": [
+    [
+     "OBS Studio",
+     "https://obsproject.com/"
+    ],
+    [
+     "OBS Studio knowledge base",
+     "https://obsproject.com/kb"
+    ]
+   ]
+  },
+  {
+   "id": "learn-sd-cards",
+   "type": "learn",
+   "title": "SD cards and speed ratings",
+   "keywords": [
+    "sd card",
+    "microsd",
+    "v30",
+    "u3",
+    "class 10",
+    "a2 rating",
+    "sd card speed",
+    "sd card for 4k",
+    "sd card for video",
+    "sd card for camera",
+    "which sd card"
+   ],
+   "body": "SD card speed labels show the minimum write speed: Class 10 and U1 are 10 MB/s, U3 and V30 are 30 MB/s, and V60 or V90 are for high-end video. A1 and A2 ratings mean faster performance for running apps.",
+   "points": [
+    "For 4K video, use at least U3 or V30.",
+    "Check what your camera, console, or handheld supports.",
+    "Buy from trusted stores; fake cards report the wrong size."
+   ],
+   "sources": [
+    [
+     "SD Association: Speed class",
+     "https://www.sdcard.org/developers/sd-standard-overview/speed-class/"
+    ]
+   ]
+  },
+  {
+   "id": "learn-thermal-throttling",
+   "type": "learn",
+   "title": "Overheating and thermal throttling",
+   "keywords": [
+    "thermal throttling",
+    "throttling",
+    "cpu temperature",
+    "cpu too hot",
+    "gpu temperature",
+    "overheating pc"
+   ],
+   "body": "When a processor or graphics chip gets too hot, it slows itself down to stay safe; this is thermal throttling. It shows up as sudden slowdowns during games or exports.",
+   "points": [
+    "Clean dust from fans and filters.",
+    "Make sure case fans move air in at the front and out at the back or top.",
+    "Old thermal paste or a loose cooler can cause high temperatures."
+   ],
+   "sources": [
+    [
+     "Intel: What is a CPU?",
+     "https://www.intel.com/content/www/us/en/products/docs/processors/what-is-a-cpu.html"
+    ],
+    [
+     "Microsoft: Tips to improve PC performance in Windows",
+     "https://support.microsoft.com/en-us/windows/tips-to-improve-pc-performance-in-windows-b3b3ef5b-5953-fb6a-2528-4bbed82fba96"
+    ]
+   ]
+  },
+  {
+   "id": "learn-windows-reset",
+   "type": "learn",
+   "title": "Reset or recover Windows",
+   "keywords": [
+    "reset this pc",
+    "reinstall windows",
+    "system restore",
+    "recovery drive",
+    "factory reset",
+    "restore point"
+   ],
+   "body": "Windows has several recovery tools. System Restore rolls back system changes without touching files. Reset this PC reinstalls Windows and can keep your files or remove everything. A recovery drive on a USB stick helps when Windows will not start.",
+   "points": [
+    "Back up files before any reset.",
+    "Choose 'Remove everything' before selling or giving away a PC.",
+    "Make a recovery drive while the PC is healthy."
+   ],
+   "sources": [
+    [
+     "Microsoft: Recovery options in Windows",
+     "https://support.microsoft.com/en-us/windows/recovery-options-in-windows-31ce2444-7de3-818c-d626-e3b5a3024da5"
+    ]
+   ]
+  },
+  {
+   "id": "learn-product-keys",
+   "type": "learn",
+   "title": "Windows product keys and very cheap keys",
+   "keywords": [
+    "product key",
+    "windows key",
+    "cheap windows key",
+    "activate windows",
+    "activation",
+    "genuine windows",
+    "grey market key"
+   ],
+   "body": "A product key activates Windows. Keys sold very cheaply by third-party sellers are often resold or not meant for retail use, and Microsoft can deactivate them. Buy from Microsoft or an authorized store, or use the key that came with the PC.",
+   "points": [
+    "Many PCs have a digital license tied to the hardware; no key is needed to reinstall.",
+    "Signing in with a Microsoft account links the license to your account.",
+    "Prices far below normal are a warning sign."
+   ],
+   "sources": [
+    [
+     "Microsoft: How to tell if software is genuine",
+     "https://www.microsoft.com/en-us/howtotell"
+    ],
+    [
+     "Microsoft: Windows",
+     "https://www.microsoft.com/en-us/windows"
+    ]
+   ]
+  },
+  {
+   "id": "learn-mac-backup",
+   "type": "learn",
+   "title": "Backing up a Mac (Time Machine)",
+   "keywords": [
+    "time machine",
+    "back up mac",
+    "mac backup",
+    "macbook backup"
+   ],
+   "body": "Time Machine is built into macOS and backs up a Mac to an external drive automatically. It keeps hourly backups for the past day, daily backups for the past month, and weekly backups for older months until the drive fills.",
+   "points": [
+    "Use a drive at least as big as the Mac's storage, ideally twice as big.",
+    "Also keep a cloud or off-site copy for the 3-2-1 rule.",
+    "Test restoring a file once so you know it works."
+   ],
+   "sources": [
+    [
+     "Apple: Back up your Mac with Time Machine",
+     "https://support.apple.com/guide/mac-help/back-up-your-mac-with-time-machine-mh35860/mac"
+    ]
+   ]
+  },
+  {
+   "id": "learn-email-imap-pop",
+   "type": "learn",
+   "title": "Email setup: IMAP vs POP",
+   "keywords": [
+    "imap",
+    "pop",
+    "pop3",
+    "email setup",
+    "smtp",
+    "email not syncing"
+   ],
+   "body": "IMAP keeps your email on the server and syncs it across your phone, laptop, and web mail. POP downloads email to one device and often removes it from the server. Use IMAP unless you have a special reason.",
+   "points": [
+    "Most providers now set this up automatically when you sign in.",
+    "SMTP is the setting used to send email.",
+    "Turn on two-step sign-in for email; it is the key to all your other accounts."
+   ],
+   "sources": [
+    [
+     "Microsoft: What are IMAP and POP?",
+     "https://support.microsoft.com/en-us/office/what-are-imap-and-pop-ca2c5799-49f9-4079-aefe-ddca85d5b1c9"
+    ],
+    [
+     "CISA: Multifactor authentication",
+     "https://www.cisa.gov/MFA"
+    ]
+   ]
+  },
+  {
+   "id": "learn-ram-speed",
+   "type": "learn",
+   "title": "Memory speed and timings (MT/s and CL)",
+   "keywords": [
+    "ram speed",
+    "memory speed",
+    "cl30",
+    "cas latency",
+    "timings",
+    "6000mhz",
+    "3200mhz"
+   ],
+   "body": "Memory speed, like DDR5-6000, is how many transfers per second the memory makes. CAS latency (CL) is the delay in clock cycles, so lower is better. Real delay depends on both: DDR5-6000 CL30 and DDR4-3200 CL16 both have about 10 nanoseconds of delay, but DDR5 moves much more data.",
+   "points": [
+    "DDR5-6000 CL30 is a sweet spot for AMD AM5 processors.",
+    "Turn on XMP or EXPO in the BIOS to run at the rated speed.",
+    "Buy matched kits rather than mixing sticks."
+   ],
+   "sources": [
+    [
+     "Crucial: Memory speed vs. latency",
+     "https://www.crucial.com/articles/about-memory/difference-between-speed-and-latency"
+    ],
+    [
+     "JEDEC (memory standards body)",
+     "https://www.jedec.org/"
     ]
    ]
   }

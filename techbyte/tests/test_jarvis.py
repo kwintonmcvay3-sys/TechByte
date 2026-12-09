@@ -340,6 +340,46 @@ def t_looks_up_unknown_topics():
     assert r["lookup"] is None and r["intent"] == "unknown"
 
 
+def t_every_learn_article_answers_its_own_question():
+    # Each explainer must be the answer when someone asks about it by its main keyword or by its title.
+    import json as _json
+    arts = [a for a in _json.load(open(os.path.join(ROOT, "data", "knowledge.json"), encoding="utf-8"))["articles"] if a["type"] == "learn"]
+    assert len(arts) >= 140, len(arts)
+    misses = []
+    for a in arts:
+        assert a.get("sources"), a["id"] + " has no sources"
+        for q in ["what is " + a["keywords"][0], "tell me about " + a["title"].lower()]:
+            J.reset()
+            r = J.respond(q)
+            if r["intent"] != "learn" or r["reply"].split("\n")[0] != a["title"]:
+                misses.append((q, r["intent"], r["reply"].split("\n")[0][:50]))
+    assert not misses, misses[:8]
+
+
+def t_everyday_tech_questions_get_the_right_explainer():
+    for q, want in [("is public wifi safe", "public Wi-Fi"), ("how much internet speed do i need", "internet speed"),
+                    ("do i need antivirus", "antivirus"), ("why does my 1tb drive only show 931gb", "931GB"),
+                    ("macbook air or pro?", "MacBook Air vs"), ("can i upgrade the ram in my laptop", "upgrade my laptop"),
+                    ("what does the u mean in a laptop processor", "Laptop processor letters"),
+                    ("is it safe to buy a cheap windows key", "product keys"), ("microsoft called me and said i have a virus", "scams"),
+                    ("how do i make my wifi more secure", "WPA3"), ("sd card for 4k video", "SD cards"), ("what is dlss", "upscaling"),
+                    ("how do ai chatbots work", "AI chatbots"), ("fiber or cable internet", "home internet"), ("what is am5", "sockets")]:
+        J.reset()
+        r = J.respond(q)
+        assert r["intent"] == "learn" and want in r["reply"].split("\n")[0] and r["sources"], (q, r["intent"], r["reply"][:80])
+    # shopping and building still go where they should
+    for q, intent in [("I need a laptop for school", "laptop"), ("which laptop should i buy for college?", "laptop"), ("4k gaming pc", "build"),
+                      ("build me a $800 gaming pc", "build"), ("my pc won't turn on", "trouble"), ("what is a gpu", "info")]:
+        J.reset()
+        assert J.respond(q)["intent"] == intent, q
+
+
+def t_4k_is_a_resolution_unless_it_is_clearly_money():
+    from jarvis.nlu import budget
+    assert budget("gaming pc for 4k") is None and budget("sd card for 4k video") is None
+    assert budget("$4k gaming pc") == 4000 and budget("gaming pc under 4k") == 4000 and budget("2k budget") == 2000
+
+
 for name, fn in list(globals().items()):
     if name.startswith("t_"):
         test(name[2:], fn)

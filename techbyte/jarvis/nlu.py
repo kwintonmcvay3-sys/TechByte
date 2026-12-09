@@ -204,7 +204,15 @@ def budget(text):
     m = re.search(r"\$\s*(\d{3,5})(?!\d)", t)
     if m:
         return int(m.group(1))
+    m = re.search(r"\$\s*(\d+(?:\.\d+)?)\s*k\b", t, re.I)  # "$4k", "$1.5k" is always money
+    if m and float(m.group(1)) < 20:
+        return int(float(m.group(1)) * 1000)
     m = re.search(r"\b(\d+(?:\.\d+)?)\s*k\b(?!\s*(gaming|monitor|resolution))", t, re.I)
+    # a bare "4k" is a screen resolution ("gaming pc for 4k") unless it is clearly money ("$4k", "under 4k", "4k budget")
+    if m and m.group(1) == "4" and not (re.search(r"\$\s*4\s*k\b", t, re.I)
+            or re.search(r"\b(budget|under|around|about|up to|max|maximum|spend|spending|no more than|less than|below|roughly)\s+(of\s+)?\$?\s*4\s*k\b", t, re.I)
+            or re.search(r"\b4\s*k\s*(budget|dollars?|bucks|usd|or less|max|to spend)\b", t, re.I)):
+        m = None
     if m:
         v = float(m.group(1))
         return int(v * 1000) if v < 20 else None

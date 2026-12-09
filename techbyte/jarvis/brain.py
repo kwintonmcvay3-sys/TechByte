@@ -63,6 +63,9 @@ def on_topic(text, catalog=None):
     return bool(catalog is not None and extract(text, catalog).get("parts"))
 
 
+LAPTOP_LEARN = {"learn-laptop-checklist", "learn-laptop-cpu", "learn-laptop-gpu", "learn-laptop-battery-size", "learn-laptop-screen", "learn-laptop-upgrades",
+                "learn-2-in-1", "learn-macbook", "learn-tablet-vs-laptop", "learn-chromebook-updates", "learn-usb-c-charging", "learn-laptop-hot",
+                "learn-laptop-battery", "learn-dock", "learn-chromebook", "learn-mac-vs-pc", "learn-refurbished"}
 TAX_RATE = 8.625  # Oklahoma City sales tax, the same default the quote screen uses
 BUDGET_EXTRAS = ("with_os", "with_monitor", "with_tax")
 
@@ -257,12 +260,19 @@ class Jarvis:
                 ents["budget"] = v
                 return "build"
         # "what is a Chromebook?" or "Mac or PC?" is a question to explain, not a shopping request
+        # "4K" next to resolution words is a screen resolution, not a $4,000 budget
+        if ents.get("budget") == 4000 and re.search(r"\b4k\b", low) and re.search(r"\b(1080p|1440p|2160p|resolution|monitor|screen|tv|display|uhd|video|videos|camera|sd|microsd|record|recording|footage|hdr)\b", low) and not re.search(r"\$|budget|dollars|spend", low):
+            del ents["budget"]
         define = re.match(r"\s*(what('?s| is| are)|whats|explain|tell me about|difference between)\b", low)
         compare = re.search(r"\b(vs|versus|or)\b", low)
         if (define or compare) and not ents.get("budget") and self._learn_hit(text, 0.4 if define else 0.6):
             return "learn"
         if not re.search(TROUBLE_WORDS, low) and intent not in ("trouble", "files"):
             if re.search(r"\b(laptops?|notebook|chromebook|macbook|ultrabook|2-in-1|two-in-one)\b", low):
+                # a question about how laptops work gets the explainer; a shopping request gets laptop picks
+                if QUESTION.search(low) and not ents.get("budget") and not re.search(r"\b(buy|recommend|suggest|get me|pick|best|which (laptop|one)|for (school|college|work|gaming|business))\b", low) \
+                        and self._learn_hit(text, 0.55) and self._lhits[0][1]["id"] in LAPTOP_LEARN:
+                    return "learn"
                 return "laptop"
             if re.search(r"\b(pre-?built|pre built|prebuilts|already (built|made|put together)|ready.?made|ready to (go|use)|whole (pc|computer|desktop)|complete (pc|computer|desktop)|buy a (pc|computer|desktop) instead|ibuypower|cyberpower|cyberpowerpc|skytech|alienware|nzxt player|system integrator|mini pc|imac|mac mini|all.in.one)\b", low):
                 return "prebuilt"
@@ -284,6 +294,8 @@ class Jarvis:
             return "slots"
         if any(ents.get(k) for k in BUDGET_EXTRAS) and (self.build or ents.get("budget") or ents.get("use")):
             return "add" if self.build else "build"
+        if re.search(r"\bwindows\b", low) and re.search(r"\b(product key|keys?|activat\w*|genuine|grey market|gray market)\b", low) and self._learn_hit(text, 0.4):
+            return "learn"
         for pat, key in ADVICE:
             if re.search(pat, low) and not (key in ("amd_intel", "nvidia_amd") and len(parts) >= 2) and not (key == "windows" and intent in ("trouble", "files")):
                 ents["advice"] = key
@@ -292,7 +304,7 @@ class Jarvis:
             return "notfixed"
         if self.issue and re.search(r"\b(fixed|works now|it worked|solved|all good)\b", low):
             return "fixed"
-        if (QUESTION.search(low) or len(low.split()) <= 4) and not (parts and re.search(r"\b(work|works|fit|fits|compatible|use|using|with|pair|enough)\b", low)) and not ents.get("budget") and not re.search(TROUBLE_WORDS, low) and intent not in ("trouble", "files") and self._learn_hit(text, 0.42):
+        if (QUESTION.search(low) or (len(low.split()) <= 4 and not ents.get("use"))) and not (parts and re.search(r"\b(work|works|fit|fits|compatible|use|using|with|pair|enough)\b", low)) and not ents.get("budget") and not re.search(TROUBLE_WORDS, low) and intent not in ("trouble", "files") and self._learn_hit(text, 0.42):
             return "learn"
         if (intent == "compare" or re.search(r"\b(vs|versus|compare|or the|which is better)\b", low)) and len(parts) >= 2:
             return "compare"
@@ -328,6 +340,9 @@ class Jarvis:
         need_keys = ("wifi", "small", "quiet", "ram_gb", "more_ram", "tb", "more_storage", "res", "cpu_brand", "gpu_brand", "no_gpu", "raid") + BUDGET_EXTRAS
         if self.build and any(k in ents for k in need_keys) and intent not in ("trouble", "files"):
             return "add"
+        if not ents.get("budget") and (not ents.get("use") or not re.search(r"\b(pc|computer|build|rig|desktop|tower|setup)\b", low)) and not parts \
+                and intent not in ("trouble", "files") and self._learn_hit(text, 1.0):
+            return "learn"
         if ents.get("budget") or ents.get("use"):
             if intent not in ("trouble", "files", "compat", "price", "info"):
                 return "build"
