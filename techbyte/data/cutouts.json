@@ -14,16 +14,16 @@
   "w": 720
  },
  "2014_Corsair_Dominator_Platinum_2x4GB,_1866MHz.JPG": {
-  "fill": 0.825,
+  "fill": 0.828,
   "h": 611,
   "model": "birefnet-general",
   "src": "assets/parts/2014-corsair-dominator-platinum-2x4gb-1866mhz-35d3db.webp",
   "w": 720
  },
  "2023_Dysk_SSD_Kingston_NV2_2TB.jpg": {
-  "fill": 0.319,
-  "h": 222,
-  "model": "isnet-general-use",
+  "fill": 0.803,
+  "h": 224,
+  "model": "birefnet-general",
   "src": "assets/parts/2023-dysk-ssd-kingston-nv2-2tb-75a328.webp",
   "w": 720
  },
@@ -35,11 +35,11 @@
   "w": 720
  },
  "2023_Płyta_główna_ASRock_A320M-DVS.jpg": {
-  "fill": 0.79,
+  "fill": 0.863,
   "h": 720,
-  "model": "isnet-general-use",
+  "model": "birefnet-general",
   "src": "assets/parts/2023-p-yta-g-wna-asrock-a320m-dvs-b6e21a.webp",
-  "w": 652
+  "w": 654
  },
  "2023_Płyta_główna_Asus_ROG_STRIX_Z690-A_GAMING_WIFI.jpg": {
   "fill": 0.839,
@@ -175,7 +175,7 @@
   "w": 687
  },
  "CMPSU-620HX.jpg": {
-  "fill": 0.56,
+  "fill": 0.561,
   "h": 720,
   "model": "birefnet-general",
   "src": "assets/parts/cmpsu-620hx-ca420b.webp",
@@ -210,18 +210,18 @@
   "w": 679
  },
  "Crucial_CT20000P3PSSD8_20240302_002_OKcorr02_Kopie.jpg": {
-  "fill": 0.805,
-  "h": 215,
-  "model": "isnet-general-use",
+  "fill": 0.909,
+  "h": 211,
+  "model": "birefnet-general",
   "src": "assets/parts/crucial-ct20000p3pssd8-20240302-002-okcorr02-kopie-8bcd72.webp",
   "w": 720
  },
  "DeepCool_AK400_1.jpg": {
-  "fill": 0.658,
+  "fill": 0.682,
   "h": 720,
-  "model": "isnet-general-use",
+  "model": "birefnet-general",
   "src": "assets/parts/deepcool-ak400-1-7cb13c.webp",
-  "w": 564
+  "w": 563
  },
  "Displayport-cable.jpg": {
   "fill": 0.225,
@@ -238,11 +238,11 @@
   "w": 720
  },
  "HDMI_Cable.JPG": {
-  "fill": 0.5,
+  "fill": 0.52,
   "h": 517,
-  "model": "isnet-general-use",
+  "model": "birefnet-general",
   "src": "assets/parts/hdmi-cable-900e37.webp",
-  "w": 678
+  "w": 679
  },
  "HyperX_HX432C16FB4AK2_32_Dsc00420_RAW_202107230552crop_cens.jpg": {
   "fill": 0.67,
@@ -294,9 +294,9 @@
   "w": 720
  },
  "Nvidia_GeForce_RTX_5060_Ti_16GB,_PNY_Overclocked_Dual_Fan,_front.jpg": {
-  "fill": 0.478,
+  "fill": 0.488,
   "h": 480,
-  "model": "isnet-general-use",
+  "model": "birefnet-general",
   "src": "assets/parts/nvidia-geforce-rtx-5060-ti-16gb-pny-overclocked-dual-fan-fro-cd3092.webp",
   "w": 720
  },
@@ -350,9 +350,9 @@
   "w": 720
  },
  "Sapphire_Pulse_Radeon_RX_9070_XT_-_Lüfter_1.jpg": {
-  "fill": 0.614,
+  "fill": 0.688,
   "h": 347,
-  "model": "isnet-general-use",
+  "model": "birefnet-general",
   "src": "assets/parts/sapphire-pulse-radeon-rx-9070-xt-l-fter-1-f0bddc.webp",
   "w": 720
  },
@@ -371,9 +371,9 @@
   "w": 720
  },
  "USB-C_cable_2017_A.jpg": {
-  "fill": 0.267,
-  "h": 425,
-  "model": "isnet-general-use",
+  "fill": 0.263,
+  "h": 424,
+  "model": "birefnet-general",
   "src": "assets/parts/usb-c-cable-2017-a-c305eb.webp",
   "w": 720
  },
