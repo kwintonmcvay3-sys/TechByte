@@ -23,6 +23,8 @@ jobs:
           git diff --exit-code -- parts.js knowledge.js tekvix-bundle.js
       - name: Guards (old names, hand-checked sources, workflow wiring, schedules)
         run: python tests/test_guards.py
+      - name: Dead-link cleanup is safe
+        run: python tests/test_prune.py
       - name: Every part has its own clean cut-out photo
         run: python tests/test_photos.py
       - name: Conversation tests

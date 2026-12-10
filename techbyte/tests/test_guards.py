@@ -54,7 +54,8 @@ for f in tracked_files():
 kb = json.load(open(os.path.join(ROOT, "data", "knowledge.json"), encoding="utf-8"))
 verified = json.load(open(os.path.join(ROOT, "tools", "links_verified.json"), encoding="utf-8"))
 # Sites seen blocking GitHub's link checker with 403/404/503 even though people can open the page
-BLOCKERS = re.compile(r"(intel\.com|consumer\.ftc\.gov|fcc\.gov|cloudflare\.com/learning|bls\.gov|esfi\.org|crucial\.com/articles/about-ssd)", re.I)
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+from check_links import CHECKER_BLOCKERS as BLOCKERS  # noqa: E402  (one shared list)
 for a in kb["articles"]:
     srcs = a.get("sources", [])
     if a["id"].startswith("learn-") and not srcs:
@@ -120,6 +121,8 @@ if "push:" not in brain:
 links = open(os.path.join(wf_dir, "links.yml"), encoding="utf-8").read()
 if "push:" not in links or "knowledge.json" not in links:
     fail("links.yml must run when data/knowledge.json changes")
+if "prune_links.py" not in links:
+    fail("links.yml must run tools/prune_links.py so dead sources are cleaned up safely")
 
 if fails:
     print("\n".join("FAIL " + f for f in fails))

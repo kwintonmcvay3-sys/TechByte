@@ -69,6 +69,10 @@ Every price in `data/parts.json` is real and lists its source and date. Each par
 | `tests/test_rules.py` | Checks each rule against every combination in the parts list: every processor and graphics card with every power supply, every board with 1 to 4 NVMe drives, and about 200 planner builds. |
 | `tests/test_parity.py` | The website and Tekvix give the same answer for 3,000 random builds and for every power supply combination, including the fix button. |
 | `tests/test_robust.py` | Hundreds of random conversations in random order. Fails on any error, empty reply, or off-topic wording being learned. |
+| `tests/test_guards.py` | Stops old problems from coming back: no old assistant names, every source on a site that blocks link checkers is confirmed by hand, every file the workflows and the page use exists, page names match the visits table, and the daily sync and link check stay scheduled. |
+| `tests/test_prune.py` | The dead-link cleanup removes a source only when it is safe, and no article is ever left without a source. |
+
+Links are checked every day. A source that stays dead on two checks at least 3 days apart is removed automatically, but only if it is not on a site that blocks checkers, was never confirmed by hand, is not used on the page, and every article citing it keeps another working source (`tools/prune_links.py`). Anything else fails the check so a person can fix it. Removals are logged in `tools/link_removed.json`.
 
 **Power supply rule (one rule, used everywhere):** the larger of the graphics card maker's official minimum for the whole PC (Nvidia "required system power", AMD "minimum PSU recommendation") and the parts' peak draw plus 30 percent, rounded up to the next 50 W. Anything below it fails the check. It is never rated "tight but fine".
 

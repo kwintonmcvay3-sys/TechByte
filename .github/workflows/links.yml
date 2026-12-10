@@ -1,19 +1,29 @@
 name: Check links
-# Checks every link the site shows (page links, price sources, store links, Tekvix's cited sources).
-# Runs whenever sources or page links change, every Monday, and by hand.
+# Checks every link the site shows (page links, price sources, store links, Tekvix's cited sources),
+# then removes sources that stayed dead on two checks at least 3 days apart, but only when that is
+# safe (see tools/prune_links.py). Anything that cannot be fixed safely fails, so a person looks at it.
+# Runs daily after the price update, whenever sources or page links change, every day on a timer, and by hand.
 on:
   workflow_dispatch:
   push:
     branches: [main]
     paths:
       - "techbyte/data/knowledge.json"
+      - "techbyte/data/parts.json"
       - "techbyte/tools/links_verified.json"
       - "techbyte/tools/check_links.py"
+      - "techbyte/tools/prune_links.py"
       - "techbyte/index.html"
       - "techbyte/app.js"
       - "techbyte/game.js"
   schedule:
-    - cron: "17 14 * * 1"
+    - cron: "17 14 * * *"
+concurrency:
+  group: links
+  cancel-in-progress: false
+permissions:
+  contents: write
+  pages: write
 jobs:
   links:
     runs-on: ubuntu-latest
@@ -25,4 +35,36 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python tools/check_links.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Check every link
+        run: python tools/check_links.py --report "$RUNNER_TEMP/links.json" || true
+      - name: Remove sources that stayed dead (only when safe)
+        id: prune
+        run: |
+          set +e
+          python tools/prune_links.py "$RUNNER_TEMP/links.json"
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+      - name: Rebuild and test before saving
+        run: |
+          python tools/build_web.py
+          python tests/test_guards.py
+          python tests/test_tekvix.py
+          python tests/test_prune.py
+      - name: Save removals and strikes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/knowledge.json knowledge.js tools/link_strikes.json tools/link_removed.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Link check: remove sources that stayed dead, update link strikes"
+            git pull --rebase origin main
+            git push
+            # A push made by this workflow does not start other workflows, so ask for the site rebuild directly
+            gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Fail if a broken link needs a person
+        run: exit ${{ steps.prune.outputs.code }}
