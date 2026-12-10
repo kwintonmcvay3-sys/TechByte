@@ -3,7 +3,9 @@ and every source cited in Tekvix's notes. Run on GitHub (Actions > Check links) 
 
 Big retailers (Amazon, Best Buy, Newegg, Walmart, Micro Center) often block automated checks with 403 or 503
 even when the page is fine for people, so those are reported separately as "blocked by bot protection",
-not as broken. Anything else that does not answer 200-399 is a failure."""
+not as broken. A server that is down for the moment (a 5xx error or a timeout, even after three tries over
+about a minute and a half) is reported as a warning, not a failure, because it comes back on its own; a missing
+page (404 and other 4xx), a dead domain, or anything else that does not answer 200-399 is a failure."""
 import concurrent.futures as cf
 import json
 import os
@@ -59,11 +61,20 @@ def urls():
     return found
 
 
-def check(u, retry=True):
+TEMPORARY = ("TimeoutError", "RemoteDisconnected", "timeout", "ConnectionResetError")
+
+
+def is_temporary(st):
+    return (isinstance(st, int) and st >= 500) or st in TEMPORARY
+
+
+def check(u):
+    import time
     st = _check(u)
-    if retry and isinstance(st, int) and st >= 500 or st in ("TimeoutError", "URLError", "RemoteDisconnected"):
-        import time
-        time.sleep(6)  # servers have bad moments: one more try before calling a link broken
+    for wait in (6, 30, 60):  # servers have bad moments: try again before deciding
+        if not (is_temporary(st) or st == "URLError"):
+            break
+        time.sleep(wait)
         st = _check(u)
     return st
 
@@ -85,19 +96,27 @@ def _check(u):
 
 def main():
     found = urls()
-    bad, walled = [], []
+    bad, walled, down = [], [], []
     with cf.ThreadPoolExecutor(12) as ex:
         for u, st in zip(found, ex.map(check, list(found))):
             ok = isinstance(st, int) and 200 <= st < 400
             if not ok:
                 blocked = (BOT_WALLS.search(u) and st in BLOCK_CODES) or (u in VERIFIED and st in (403, 404, 503, 429))
-                (walled if blocked else bad).append((st, u, found[u]))
+                if blocked:
+                    walled.append((st, u, found[u]))
+                elif is_temporary(st):
+                    down.append((st, u, found[u]))
+                else:
+                    bad.append((st, u, found[u]))
     print("links checked:", len(found))
     for st, u, w in walled:
         print("BOT WALL", st, u, "(" + w + ")")
+    for st, u, w in down:
+        print("DOWN FOR NOW", st, u, "(" + w + ")")
+        print("::warning title=Site down for now::{} answered {} three times; check it again later ({})".format(u, st, w))
     for st, u, w in bad:
         print("BROKEN", st, u, "(" + w + ")")
-    print("broken:", len(bad), " blocked by bot protection:", len(walled))
+    print("broken:", len(bad), " down for now:", len(down), " blocked by bot protection:", len(walled))
     return 1 if bad else 0
 
 

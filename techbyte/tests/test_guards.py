@@ -1,7 +1,7 @@
 """Guards against problems that broke the site before, so they fail the tests the moment they come back.
 Run from the techbyte folder:   python tests/test_guards.py
 
-1. Old assistant names: Tekvix was called Jarvis and then Byron. Neither name may appear in any file.
+1. Old assistant names: Tekvix had two earlier names (see OLD below). Neither may appear in any file.
 2. Sources: every learn article cites at least one https source, never Wikipedia. A source on a site that blocks
    automated link checks (Intel, the FTC, the FCC and others) must be confirmed by hand and listed in
    tools/links_verified.json, so the weekly link check never fails on a page that is actually fine.
