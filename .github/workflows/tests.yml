@@ -55,7 +55,10 @@ jobs:
         with:
           node-version: "20"
       - run: pip install playwright
-      - run: python -m playwright install --with-deps chromium webkit
+      - name: Install test browsers (refresh package lists first, retry once if the mirror hiccups)
+        run: |
+          sudo apt-get update -q
+          python -m playwright install --with-deps chromium webkit || (sleep 30 && sudo apt-get update -q && python -m playwright install --with-deps chromium webkit)
       - run: npm install --no-save axe-core@4
       - run: python tests/test_browsers.py
 
