@@ -571,7 +571,7 @@ const EVENT_NAME={build_planned:"Builds planned by Tekvix",quote_saved:"Quotes s
 // A request is saved to the database (only the owner can read it); payment happens by a link the owner sends,
 // or straight away when a payment link is set in shop-config.js (TB_PAY).
 const PAY=window.TB_PAY||{};
-const OFFER_NAME={build_plan:"Build plan ($35)",build_plan_call:"Build plan with video call ($55)",shop_pilot:"TechByte Shop free pilot"};
+const OFFER_NAME={build_plan:"Build plan ($35)",build_plan_call:"Build plan with video call (no longer offered)",shop_pilot:"TechByte Shop free pilot"};
 function orOffer(){ const r=document.querySelector('#orOffer input:checked'); return r?r.value:"build_plan"; }
 function orShowFields(){ const shop=orOffer()==="shop_pilot";
   document.querySelectorAll("#orForm .for-plan").forEach(x=>x.hidden=shop); document.querySelectorAll("#orForm .for-shop").forEach(x=>x.hidden=!shop); }
@@ -604,16 +604,28 @@ $("orForm").onsubmit=async e=>{
   try{
     const r=await fetch(BRAIN.url+"/rest/v1/requests",{method:"POST",headers:{...dbHeaders(),"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(row)});
     if(!r.ok) throw new Error("status "+r.status);
+    orAlert(row);
     orThanks(offer,name);
   }catch(err){ $("orErr").textContent="The request did not go through. Check your connection and try again."; }
   $("orGo").disabled=false;
 };
+// Email the owner a copy of each new request (FormSubmit). Saving to the database already worked, so a failed
+// alert never bothers the customer; the request is still on the admin page.
+function orAlert(row){
+  const key=String(window.TB_ALERT||"").trim(); if(!key) return;
+  const shop=row.offer==="shop_pilot";
+  const body={_subject:"New TechByte request: "+(OFFER_NAME[row.offer]||row.offer)+" from "+row.name,_template:"table",_captcha:"false",
+    Service:OFFER_NAME[row.offer]||row.offer,Name:row.name,Email:row.email,Phone:row.phone||"",
+    ...(shop?{Shop:row.shop||"",City:row.city||""}:{Budget:row.budget?"$"+row.budget:"","For":row.use_case||""}),Notes:row.notes||"",
+    "See all requests":location.origin+location.pathname+"#admin"};
+  fetch("https://formsubmit.co/ajax/"+encodeURIComponent(key),{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(body)}).catch(()=>{});
+}
 function orThanks(offer,name){
   const link=offer==="shop_pilot"?"":PAY[offer]||"";
   $("orForm").hidden=true; $("orForm").reset(); orShowFields();
   $("orDone").innerHTML=`<h3>Thanks${name?", "+esc(name.split(" ")[0]):""}. Your request is in.</h3>
-    <p>${offer==="shop_pilot"?"Kwinton will email you within 1 business day to set up a short video call and your free 30-day pilot.":"Kwinton will email you within 1 business day to confirm your budget and what the PC is for."+(link?" You can pay now to get your plan sooner.":" The email includes a secure payment link.")}</p>
-    ${link?`<p><a class="btn" href="${esc(link)}" target="_blank" rel="noopener">Pay ${offer==="build_plan_call"?"$55":"$35"} now</a></p>`:""}
+    <p>${offer==="shop_pilot"?"Kwinton will email you within 1 business day with your setup guide and the start of your free 30-day pilot.":"Kwinton will email you within 1 business day to confirm your budget and what the PC is for."+(link?" You can pay now to get your plan sooner.":" The email includes a secure payment link.")}</p>
+    ${link?`<p><a class="btn" href="${esc(link)}" target="_blank" rel="noopener">Pay $35 now</a></p>`:""}
     <p class="fine">Request: ${esc(OFFER_NAME[offer])}</p>`;
   $("orDone").hidden=false; $("orDone").focus();
   countEvent("request_sent");

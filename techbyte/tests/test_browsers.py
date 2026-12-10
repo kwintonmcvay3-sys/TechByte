@@ -59,7 +59,7 @@ LOGO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures", "log
 
 def route_brain(page, calls):
     """A stand-in for the shared database, so the shared brain and the visit counter are tested end to end."""
-    page.route("**/shop-config.js*", lambda r: r.fulfill(body='window.TB_SHOPS={amazon:"techbyte-20",newegg:"https://click.linksynergy.com/deeplink?id=TEST&mid=44583&murl={url}",bestbuy:"",microcenter:""};', headers={"content-type": "application/javascript"}))
+    page.route("**/shop-config.js*", lambda r: r.fulfill(body='window.TB_SHOPS={amazon:"techbyte-20",newegg:"https://click.linksynergy.com/deeplink?id=TEST&mid=44583&murl={url}",bestbuy:"",microcenter:""};window.TB_ALERT="test-alert-key";', headers={"content-type": "application/javascript"}))
     page.route("**/brain-config.js*", lambda r: r.fulfill(body='window.TB_BRAIN={url:"%s",key:"test-anon-key"};' % FAKE_DB, headers={"content-type": "application/javascript"}))
     def db(route):
         req = route.request
@@ -94,6 +94,10 @@ def route_brain(page, calls):
         else:
             route.fulfill(status=200, body=json.dumps([{"day": "2026-12-09", "page": "home", "views": 12}, {"day": "2026-12-09", "page": "tekvix", "views": 5}, {"day": "2026-12-08", "page": "home", "views": 7}]), headers=dict(cors, **{"content-type": "application/json"}))
     page.route(FAKE_DB + "/**", db)
+    def alert(route):
+        calls.append(("ALERT", route.request.url, route.request.post_data))
+        route.fulfill(status=200, body='{"success":"true"}', headers={"content-type": "application/json", "access-control-allow-origin": "*", "access-control-allow-headers": "*"})
+    page.route("https://formsubmit.co/**", alert)
 
 
 def run(p, engine, device, fails):
@@ -236,6 +240,9 @@ def run(p, engine, device, fails):
     sent = [json.loads(b) for m, pth, b in calls if m == "POST" and pth == "requests" and b]
     if not sent or sent[-1].get("offer") != "build_plan" or sent[-1].get("budget") != 1200 or sent[-1].get("email") != "jordan@example.com" or set(sent[-1]) - {"offer", "name", "email", "phone", "budget", "use_case", "notes"}:
         fail("the build plan request was not sent correctly: " + repr(sent[-1:]))
+    alerts = [json.loads(b) for m, u, b in calls if m == "ALERT" and u.endswith("/ajax/test-alert-key") and b]
+    if not alerts or alerts[-1].get("Email") != "jordan@example.com" or "Build plan" not in alerts[-1].get("_subject", ""):
+        fail("no email alert was sent for the new request: " + repr(alerts[-1:]))
     if not page.locator("#orDone").is_visible() or "request is in" not in page.locator("#orDone").text_content():
         fail("no confirmation after sending a request")
     page.click("[data-offer=shop_pilot]")
