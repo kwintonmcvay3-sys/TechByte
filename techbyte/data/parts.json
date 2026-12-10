@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-09",
+ "checked": "2026-12-10",
  "cats": {
   "cpu": "Processor",
   "cooler": "Cooler",
@@ -1070,11 +1070,11 @@
   "gpu_9060xt8": {
    "cat": "gpu",
    "name": "AMD Radeon RX 9060 XT 8GB",
-   "price": 539,
+   "price": 509.99,
    "spec": "Fast 1080p card, 8GB, about 160 watts, one 8-pin cable",
-   "src": "Tom's Hardware GPU price index",
-   "date": "2026-12-08",
-   "url": "https://www.tomshardware.com/news/lowest-gpu-prices",
+   "src": "PC Gamer GPU price watch (Newegg)",
+   "date": "2026-12-10",
+   "url": "https://www.pcgamer.com/hardware/graphics-cards/graphics-card-price-watch-deals/",
    "outputs": [
     "HDMI",
     "DisplayPort"
@@ -1225,11 +1225,11 @@
   "gpu_9070xt": {
    "cat": "gpu",
    "name": "AMD Radeon RX 9070 XT 16GB",
-   "price": 999,
+   "price": 979.99,
    "spec": "1440p max settings, 4K with upscaling, 16GB, about 304 watts, two 8-pin cables",
-   "src": "Tom's Hardware GPU price index",
-   "date": "2026-12-08",
-   "url": "https://www.tomshardware.com/news/lowest-gpu-prices",
+   "src": "PC Gamer GPU price watch (Newegg)",
+   "date": "2026-12-10",
+   "url": "https://www.pcgamer.com/hardware/graphics-cards/graphics-card-price-watch-deals/",
    "outputs": [
     "HDMI",
     "DisplayPort"
