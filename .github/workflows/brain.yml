@@ -1,10 +1,18 @@
 name: Sync shared brain
-# Every night: pull the wordings customers confirmed, filter them, rebuild Tekvix, run every test,
-# and commit only if everything passes.
+# Every day: pull the wordings customers confirmed, filter them, rebuild Tekvix, run every test,
+# and commit only if everything passes. It also keeps the free database awake (free projects pause
+# after a week without activity). It runs after each daily price update and on a timer as a backup,
+# because GitHub timers alone can be late or skipped.
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["techbyte/data/parts.json"]
   schedule:
     - cron: "41 8 * * *"
+concurrency:
+  group: brain-sync
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:

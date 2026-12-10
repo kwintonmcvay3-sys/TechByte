@@ -1,8 +1,17 @@
 name: Check links
 # Checks every link the site shows (page links, price sources, store links, Tekvix's cited sources).
-# Runs every Monday and can be run by hand.
+# Runs whenever sources or page links change, every Monday, and by hand.
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "techbyte/data/knowledge.json"
+      - "techbyte/tools/links_verified.json"
+      - "techbyte/tools/check_links.py"
+      - "techbyte/index.html"
+      - "techbyte/app.js"
+      - "techbyte/game.js"
   schedule:
     - cron: "17 14 * * 1"
 jobs:
