@@ -1,0 +1,19 @@
+name: Verify new sources
+# Runs on knowledge branches (kb/...) so candidate source pages are checked before they reach the site.
+on:
+  push:
+    branches: ["kb/**"]
+    paths: ["techbyte/tools/verify_queue.json"]
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: techbyte
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python tools/verify_sources.py tools/verify_queue.json
