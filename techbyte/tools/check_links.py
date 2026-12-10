@@ -20,7 +20,7 @@ UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like 
 BOT_WALLS = re.compile(r"(amazon\.com|bestbuy\.com|newegg\.com|walmart\.com|microcenter\.com|google\.com/search|bhphotovideo\.com|officedepot\.com|staples\.com|target\.com|pcpartpicker\.com|listofdisks\.com|pangoly\.com|dealmoon\.com|itechguides\.com|dell\.com)")
 # Information sites seen answering GitHub's checker with 403/404/503 even though people can open the page.
 # A source on one of these must be confirmed by hand (tools/links_verified.json), and is never removed automatically.
-CHECKER_BLOCKERS = re.compile(r"(intel\.com|consumer\.ftc\.gov|fcc\.gov|cloudflare\.com/learning|bls\.gov|esfi\.org|crucial\.com/articles/about-ssd)", re.I)
+CHECKER_BLOCKERS = re.compile(r"(intel\.com|consumer\.ftc\.gov|fcc\.gov|cloudflare\.com/learning|bls\.gov|esfi\.org|crucial\.com/articles/about-ssd|gigabyte\.com|kingston\.com/en/support|msi\.com/faq)", re.I)
 BLOCK_CODES = (403, 503, 429, 400, 999, "RemoteDisconnected", "TimeoutError", "URLError")  # never 404: a missing store page is a real break
 VERIFIED = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "links_verified.json"), encoding="utf-8"))
 SKIP = re.compile(r"(fonts\.g|cdn\.jsdelivr|api\.stackexchange|learn\.microsoft\.com/api|en\.wikipedia\.org/w/api|rest_v1|upload\.wikimedia\.org/wikipedia/commons/thumb/\$|\$\{|maps\.google|google\.com/maps)")

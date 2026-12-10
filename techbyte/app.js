@@ -619,7 +619,7 @@ function adminSignIn(msg){
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ $("adErr").textContent="Enter a valid email address."; return; }
     $("adGo").disabled=true;
     try{
-      if(!sent){ await authCall("otp",{email,create_user:true}); sent=true; $("adCodeRow").hidden=false; $("adGo").textContent="Sign in"; $("adEmail").readOnly=true; $("adCode").focus();
+      if(!sent){ await authCall("otp?redirect_to="+encodeURIComponent(location.origin+location.pathname),{email,create_user:true}); sent=true; $("adCodeRow").hidden=false; $("adGo").textContent="Sign in"; $("adEmail").readOnly=true; $("adCode").focus();
         $("adErr").textContent="Check your email: click the sign-in link, or type its code here. Check spam if it does not arrive in a minute."; }
       else{ const code=$("adCode").value.replace(/\D/g,""); if(code.length<6){ $("adErr").textContent="Enter the code from the email."; $("adGo").disabled=false; return; }
         keepSession(await authCall("verify",{type:"email",email,token:code})); renderAdmin(); return; }

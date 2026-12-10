@@ -71,6 +71,7 @@ def route_brain(page, calls):
         if req.method == "OPTIONS":
             route.fulfill(status=204, headers=cors)
         elif "/auth/v1/" in req.url:
+            calls.append(("AUTH", req.url, None))
             if path.startswith("verify"):
                 route.fulfill(status=200, body=json.dumps({"access_token": "owner-token", "refresh_token": "r", "expires_in": 3600, "user": {"email": "kwinton.mcvay3@gmail.com"}}), headers=js)
             elif path.startswith("user"):
@@ -217,6 +218,11 @@ def run(p, engine, device, fails):
     page.fill("#adEmail", "kwinton.mcvay3@gmail.com")
     page.click("#adGo")
     page.wait_for_timeout(400)
+    # the emailed link must come back to this page, not the bare github.io domain (that was a real 404)
+    otp = [u for m, u, _ in calls if m == "AUTH" and "/auth/v1/otp" in u]
+    want = page.evaluate("location.origin + location.pathname")
+    if not otp or "redirect_to=" not in otp[-1] or __import__("urllib.parse").parse.unquote(otp[-1].split("redirect_to=")[1].split("&")[0]) != want:
+        fail("the sign-in email would not link back to the TechByte page: " + (otp[-1] if otp else "no request"))
     page.fill("#adCode", "123456")
     page.click("#adGo")
     page.wait_for_timeout(900)
