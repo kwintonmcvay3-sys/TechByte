@@ -15,8 +15,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=8.2">
-<link rel="stylesheet" href="game.css?v=8.2">
+<link rel="stylesheet" href="styles.css?v=8.3">
+<link rel="stylesheet" href="game.css?v=8.3">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -292,11 +292,11 @@
       </div>
     </div>
   </div>
-  <!-- Site stats (linked from the footer) -->
-  <div class="cols one" id="view-stats" hidden>
-    <section class="panel" aria-label="Site stats">
-      <div class="panel-head"><h2>Site stats</h2><span class="fine">Counted without cookies or personal data</span></div>
-      <div class="scroll" id="statsBody"></div>
+  <!-- Admin (private: only the owner can sign in and read the numbers) -->
+  <div class="cols one" id="view-admin" hidden>
+    <section class="panel" aria-label="TechByte admin">
+      <div class="panel-head"><h2>Admin</h2><div class="row"><span class="fine" id="adWho"></span><button class="btn ghost small" id="adOut" type="button" hidden>Sign out</button></div></div>
+      <div class="scroll" id="adBody"></div>
     </section>
   </div>
 </main>
@@ -309,7 +309,6 @@
       <a href="#" data-policy="terms">Terms</a>
       <a href="#" data-policy="contact">Contact</a>
       <a href="#" id="creditsLink">Photo credits</a>
-      <a href="#stats">Site stats</a>
     </nav>
     <p class="fine" id="footPrices">Prices are checked every day. Check the live price before you buy.</p>
   </div>
@@ -337,13 +336,13 @@
       <p>TechByte is made by Kwinton McVay. For questions, bug reports, or business use, open an issue on <a href="https://github.com/kwintonmcvay3-sys/TechByte/issues" target="_blank" rel="noopener">GitHub</a>.</p></section>
   </div>
 </div>
-<script src="parts.js?v=8.2"></script>
-<script src="knowledge.js?v=8.2"></script>
-<script src="engine.js?v=8.2"></script>
-<script src="tekvix-bundle.js?v=8.2"></script>
-<script src="brain-config.js?v=8.2"></script>
-<script src="shop-config.js?v=8.2"></script>
-<script src="app.js?v=8.2"></script>
-<script src="game.js?v=8.2"></script>
+<script src="parts.js?v=8.3"></script>
+<script src="knowledge.js?v=8.3"></script>
+<script src="engine.js?v=8.3"></script>
+<script src="tekvix-bundle.js?v=8.3"></script>
+<script src="brain-config.js?v=8.3"></script>
+<script src="shop-config.js?v=8.3"></script>
+<script src="app.js?v=8.3"></script>
+<script src="game.js?v=8.3"></script>
 </body>
 </html>

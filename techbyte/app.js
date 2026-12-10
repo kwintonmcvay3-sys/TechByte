@@ -217,7 +217,7 @@ async function ask(text,shown){
       }
       $("log").scrollTop=$("log").scrollHeight;
     }
-    if(r.build){ state.jb=r.build; renderBuild(); if(r.needs&&r.needs.use&&r.needs.budget) store.set("tb_memory",{use:r.needs.use,budget:r.needs.budget,title:r.build.title,total:r.build.total,at:new Date().toISOString().slice(0,10)}); }
+    if(r.build){ state.jb=r.build; renderBuild(); countEvent("build_planned",r.build.title+"|"+r.build.total); if(r.needs&&r.needs.use&&r.needs.budget) store.set("tb_memory",{use:r.needs.use,budget:r.needs.budget,title:r.build.title,total:r.build.total,at:new Date().toISOString().slice(0,10)}); }
     if(r.learned){ const L=store.get("tb_learned",[]); L.push(r.learned); store.set("tb_learned",L.slice(-200)); shareWording(r.learned[0],r.learned[1]); }
   }catch(err){
     typing.remove();
@@ -441,7 +441,7 @@ $("savedSearch").addEventListener("input",renderSaved);
 $("savedCsv").onclick=()=>{ const cell=v=>{v=String(v==null?"":v); return /[",\n]/.test(v)?`"${v.replace(/"/g,'""')}"`:v;};
   const rows=[["Quote","Date","Customer","Email","Phone","Status","Build","Parts","Labor","Tax","Total"]].concat(saved.map(r=>[r.q.no,r.q.date,r.cust.name,r.cust.email,r.cust.phone,r.status,r.title,r.q.parts.toFixed(2),r.q.labor.toFixed(2),r.q.tax.toFixed(2),r.q.total.toFixed(2)]));
   const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(cell).join(",")).join("\r\n")],{type:"text/csv"})); a.download="techbyte-quotes.csv"; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},500); };
-$("qSave").onclick=()=>{ if(!quoteBlocked()) saveCurrent(); };
+$("qSave").onclick=()=>{ if(!quoteBlocked()){ saveCurrent(); countEvent("quote_saved",String(Date.now())); } };
 $("smBody").addEventListener("click",e=>{ if(e.target.id==="qReprice"){ state.viewSaved=null; renderSummary(); } });
 // ---- Shop logo: resized in the browser and kept with the business settings ----
 function showLogo(){ $("logoBox").innerHTML=biz.logo?`<img src="${biz.logo}" alt="Your logo">`:"No logo"; $("logoClear").hidden=!biz.logo; }
@@ -472,7 +472,7 @@ async function copyText(btn,txt,label){try{await navigator.clipboard.writeText(t
 $("smCopy").onclick=()=>{if(state.current&&!quoteBlocked()) copyText($("smCopy"),summaryPlain(),"Copy as text");};
 $("smEdit").onclick=()=>{if(!state.current) return; pkFrom(state.current.ids); location.hash="picker";};
 const quoteBlocked=()=>{const q=quoteData(); return !q||check(q.c.ids,false).some(x=>x.status==="fail");};
-$("qPrint").onclick=()=>{ if(!quoteBlocked()) window.print(); };
+$("qPrint").onclick=()=>{ if(!quoteBlocked()){ countEvent("quote_printed",String(Date.now()/6e4|0)); window.print(); } };
 $("qCsv").onclick=()=>{const q=quoteData(); if(!q||quoteBlocked()) return; const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([quoteCSV()],{type:"text/csv"})); a.download=q.no+".csv"; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},500);};
 // A share link carries only the part list, never the customer's details or your prices.
 $("qLink").onclick=()=>{if(!state.current||quoteBlocked()) return; copyText($("qLink"),location.origin+location.pathname+"#q="+state.current.ids.join(","),"Copy share link");};
@@ -548,41 +548,125 @@ $("policy").addEventListener("click",e=>{if(e.target.id==="policy") $("policy").
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){ $("policy").hidden=true; $("credits").hidden=true; }});
 
 // ================= Navigation =================
-const VIEWS=["home","tekvix","picker","check","summary","stores","game","stats"];
-// Privacy-friendly visit counter: each page counted once per browser tab session, page name only
+const VIEWS=["home","tekvix","picker","check","summary","stores","game","admin"];
+// Privacy-friendly visit counter: each page counted once per browser tab session, page name only.
+// The owner's own visits and actions are not counted while signed in to the admin page.
 function countView(v){
-  if(!BRAIN.url||!BRAIN.key) return;
+  if(!BRAIN.url||!BRAIN.key||v==="admin"||adminSession()) return;
   try{ const k="tb_seen_"+v; if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,"1"); }catch(_){ return; }
   fetch(BRAIN.url+"/rest/v1/visits",{method:"POST",headers:{...dbHeaders(),"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({page:v})}).catch(()=>{});
 }
-const PAGE_NAME={home:"Home",tekvix:"Tekvix",picker:"Parts picker",check:"Check",summary:"Quote",stores:"Where to buy",game:"Build Rush",stats:"Site stats"};
-async function renderStats(){
-  const box=$("statsBody");
-  if(!BRAIN.url||!BRAIN.key){ box.innerHTML=`<div class="empty"><h3>Visit counting is not switched on</h3><p>It starts when the shared database is connected.</p></div>`; return; }
-  box.innerHTML=`<p class="spec">Loading...</p>`;
-  try{
-    const r=await fetch(BRAIN.url+"/rest/v1/visits_daily?select=day,page,views",{headers:{...dbHeaders()}});
-    if(!r.ok) throw new Error(r.status);
-    const rows=await r.json(); const today=new Date(Date.now()-6*36e5).toISOString().slice(0,10);
-    const byDay={}, byPage={}; let total=0, week=0;
-    const cutoff=new Date(Date.now()-7*864e5).toISOString().slice(0,10);
-    rows.forEach(x=>{ byDay[x.day]=(byDay[x.day]||0)+x.views; byPage[x.page]=(byPage[x.page]||0)+x.views; total+=x.views; if(x.day>cutoff) week+=x.views; });
-    const days=Object.keys(byDay).sort().reverse().slice(0,30);
-    box.innerHTML=`<div class="stat-row"><div><b class="num">${total.toLocaleString()}</b><span>page views, last 120 days</span></div><div><b class="num">${week.toLocaleString()}</b><span>in the last 7 days</span></div><div><b class="num">${(byDay[today]||0).toLocaleString()}</b><span>today</span></div><div><b class="num">${(brain.baked+brain.live).toLocaleString()}</b><span>shared wordings Tekvix learned</span></div></div>
-      <div class="cols stats-cols"><div><h4 class="lbl">By page</h4><table class="q-table"><tbody>${Object.entries(byPage).sort((a,b)=>b[1]-a[1]).map(([p,n])=>`<tr><td>${esc(PAGE_NAME[p]||p)}</td><td class="amt">${n.toLocaleString()}</td></tr>`).join("")||`<tr><td>No visits yet</td></tr>`}</tbody></table></div>
-      <div><h4 class="lbl">By day</h4><table class="q-table"><tbody>${days.map(d=>`<tr><td>${new Date(d+"T12:00:00").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"})}</td><td class="amt">${byDay[d].toLocaleString()}</td></tr>`).join("")||`<tr><td>No visits yet</td></tr>`}</tbody></table></div></div>
-      <p class="fine">Each page is counted once per browser tab session. No cookies, names, or IP addresses are stored by TechByte.</p>`;
-  }catch(_){ box.innerHTML=`<div class="alert note">The stats could not be loaded right now. Try again in a minute.</div>`; }
+// Counts what people do: a build planned by Tekvix, a quote saved or printed. Only the kind and the time are sent.
+const counted=new Set();
+function countEvent(kind,key){
+  if(!BRAIN.url||!BRAIN.key||adminSession()) return;
+  const k=kind+"|"+(key||""); if(counted.has(k)) return; counted.add(k);
+  fetch(BRAIN.url+"/rest/v1/events",{method:"POST",headers:{...dbHeaders(),"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({kind})}).catch(()=>{});
 }
+const PAGE_NAME={home:"Home",tekvix:"Tekvix",picker:"Parts picker",check:"Check",summary:"Quote",stores:"Where to buy",game:"Build Rush",stats:"Site stats (old)",admin:"Admin"};
+const EVENT_NAME={build_planned:"Builds planned by Tekvix",quote_saved:"Quotes saved",quote_printed:"Quotes printed"};
+
+// ================= Admin (owner only) =================
+// Sign-in is a code emailed to the owner; there is no password. The database itself only lets the owner's
+// confirmed email read the numbers (supabase/setup.sql), so hiding this page is not what keeps them private.
+function adminSession(){ const s=store.get("tb_admin",null); return s&&s.access_token?s:null; }
+async function authCall(path,body){
+  const r=await fetch(BRAIN.url+"/auth/v1/"+path,{method:"POST",headers:{apikey:BRAIN.key,"Content-Type":"application/json"},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(j.msg||j.error_description||j.message||("Error "+r.status));
+  return j;
+}
+// The emailed sign-in link brings the owner back with the session in the address (#access_token=...).
+let authNote="";
+function consumeAuthHash(){
+  const h=location.hash.slice(1); if(!/(^|&)(access_token|error)=/.test(h)) return;
+  const q=new URLSearchParams(h);
+  history.replaceState(null,"",location.pathname+location.search+"#admin");
+  if(q.get("access_token")){
+    keepSession({access_token:q.get("access_token"),refresh_token:q.get("refresh_token"),expires_in:+q.get("expires_in")||3600});
+    fetch(BRAIN.url+"/auth/v1/user",{headers:{apikey:BRAIN.key,Authorization:"Bearer "+q.get("access_token")}}).then(r=>r.json()).then(u=>{
+      const s=adminSession(); if(s&&u&&u.email){ s.email=u.email; store.set("tb_admin",s); if(location.hash==="#admin") renderAdmin(); } }).catch(()=>{});
+  } else authNote=/expired/i.test(q.get("error_description")||"")?"That sign-in link has expired. Ask for a new one.":"That sign-in link did not work. Ask for a new one.";
+}
+function keepSession(j){ store.set("tb_admin",{access_token:j.access_token,refresh_token:j.refresh_token,expires_at:Date.now()+((j.expires_in||3600)-60)*1000,email:(j.user&&j.user.email)||""}); }
+async function adminToken(){
+  let s=adminSession(); if(!s) return null;
+  if(Date.now()>s.expires_at){
+    try{ keepSession(await authCall("token?grant_type=refresh_token",{refresh_token:s.refresh_token})); s=adminSession(); }
+    catch(_){ store.del("tb_admin"); return null; }
+  }
+  return s.access_token;
+}
+async function adminGet(view){
+  const t=await adminToken(); if(!t) throw new Error("signed out");
+  const r=await fetch(BRAIN.url+"/rest/v1/"+view,{headers:{apikey:BRAIN.key,Authorization:"Bearer "+t}});
+  if(r.status===401){ store.del("tb_admin"); throw new Error("signed out"); }
+  if(!r.ok) throw new Error(r.status);
+  return r.json();
+}
+function adminSignIn(msg){
+  $("adWho").textContent=""; $("adOut").hidden=true;
+  $("adBody").innerHTML=`<form class="ad-form" id="adForm" novalidate>
+      <h3>Sign in</h3><p class="spec">The site stats are private. Enter the owner's email and we will email you a sign-in link. Click it on this device, or type the code from the email here if it shows one. There is no password.</p>
+      ${msg?`<div class="alert note" role="alert">${esc(msg)}</div>`:""}
+      <label for="adEmail">Email</label><input id="adEmail" type="email" autocomplete="email" required>
+      <div id="adCodeRow" hidden><label for="adCode">Code from the email (or just click the link in the email)</label><input id="adCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10"></div>
+      <p class="spec err" id="adErr" role="alert"></p>
+      <div class="row"><button class="btn" id="adGo" type="submit">Email me a code</button></div></form>`;
+  let sent=false;
+  $("adForm").onsubmit=async e=>{
+    e.preventDefault(); const email=$("adEmail").value.trim().toLowerCase(); $("adErr").textContent="";
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ $("adErr").textContent="Enter a valid email address."; return; }
+    $("adGo").disabled=true;
+    try{
+      if(!sent){ await authCall("otp",{email,create_user:true}); sent=true; $("adCodeRow").hidden=false; $("adGo").textContent="Sign in"; $("adEmail").readOnly=true; $("adCode").focus();
+        $("adErr").textContent="Check your email: click the sign-in link, or type its code here. Check spam if it does not arrive in a minute."; }
+      else{ const code=$("adCode").value.replace(/\D/g,""); if(code.length<6){ $("adErr").textContent="Enter the code from the email."; $("adGo").disabled=false; return; }
+        keepSession(await authCall("verify",{type:"email",email,token:code})); renderAdmin(); return; }
+    }catch(err){ $("adErr").textContent=/rate|seconds|too many/i.test(err.message)?"Too many tries. Wait a minute and try again.":/expired|invalid/i.test(err.message)?"That code did not work or has expired. Check it, or start again for a new code.":"Something went wrong: "+err.message; }
+    $("adGo").disabled=false;
+  };
+}
+async function renderAdmin(){
+  const box=$("adBody");
+  if(!BRAIN.url||!BRAIN.key){ box.innerHTML=`<div class="empty"><h3>The database is not connected</h3><p>Stats start when brain-config.js is filled in.</p></div>`; return; }
+  if(!adminSession()){ adminSignIn(authNote); authNote=""; return; }
+  box.innerHTML=`<p class="spec">Loading...</p>`;
+  let rows, ev;
+  try{ [rows,ev]=await Promise.all([adminGet("visits_daily?select=day,page,views"),adminGet("events_daily?select=day,kind,n")]); }
+  catch(err){ if(!adminSession()){ adminSignIn("You were signed out. Sign in again."); return; }
+    box.innerHTML=`<div class="alert note">The stats could not be loaded (${esc(err.message)}). If you are not the owner, you cannot see them.</div>`; return; }
+  const s=adminSession(); $("adWho").textContent=s.email?"Signed in as "+s.email:""; $("adOut").hidden=false;
+  const today=new Date(Date.now()-6*36e5).toISOString().slice(0,10), cutoff=new Date(Date.now()-7*864e5).toISOString().slice(0,10);
+  const byDay={}, byPage={}; let total=0, week=0;
+  rows.forEach(x=>{ byDay[x.day]=(byDay[x.day]||0)+x.views; byPage[x.page]=(byPage[x.page]||0)+x.views; total+=x.views; if(x.day>cutoff) week+=x.views; });
+  const evTot={}, evWeek={}, evToday={}, evDay={};
+  ev.forEach(x=>{ evTot[x.kind]=(evTot[x.kind]||0)+x.n; if(x.day>cutoff) evWeek[x.kind]=(evWeek[x.kind]||0)+x.n; if(x.day===today) evToday[x.kind]=(evToday[x.kind]||0)+x.n;
+    if(x.kind==="build_planned") evDay[x.day]=(evDay[x.day]||0)+x.n; });
+  const days=[...new Set([...Object.keys(byDay),...Object.keys(evDay)])].sort().reverse().slice(0,30);
+  const n=v=>(v||0).toLocaleString();
+  box.innerHTML=`<div class="stat-row">
+      <div><b class="num">${n(evTot.build_planned)}</b><span>builds planned by Tekvix (${n(evWeek.build_planned)} this week, ${n(evToday.build_planned)} today)</span></div>
+      <div><b class="num">${n((evTot.quote_saved||0)+(evTot.quote_printed||0))}</b><span>quotes saved or printed (${n((evWeek.quote_saved||0)+(evWeek.quote_printed||0))} this week)</span></div>
+      <div><b class="num">${n(total)}</b><span>page views, last 120 days (${n(week)} this week, ${n(byDay[today])} today)</span></div>
+      <div><b class="num">${n(brain.baked+brain.live)}</b><span>shared wordings Tekvix learned</span></div></div>
+    <div class="cols stats-cols"><div><h4 class="lbl">By page</h4><table class="q-table"><tbody>${Object.entries(byPage).sort((a,b)=>b[1]-a[1]).map(([p,v])=>`<tr><td>${esc(PAGE_NAME[p]||p)}</td><td class="amt">${n(v)}</td></tr>`).join("")||`<tr><td>No visits yet</td></tr>`}</tbody></table>
+      <h4 class="lbl">What people did</h4><table class="q-table"><tbody>${Object.keys(EVENT_NAME).map(k=>`<tr><td>${EVENT_NAME[k]}</td><td class="amt">${n(evTot[k])}</td></tr>`).join("")}</tbody></table></div>
+      <div><h4 class="lbl">By day</h4><table class="q-table"><thead><tr><th>Day</th><th class="amt">Views</th><th class="amt">Builds</th></tr></thead><tbody>${days.map(d=>`<tr><td>${new Date(d+"T12:00:00").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"})}</td><td class="amt">${n(byDay[d])}</td><td class="amt">${n(evDay[d])}</td></tr>`).join("")||`<tr><td colspan="3">No visits yet</td></tr>`}</tbody></table></div></div>
+    <p class="fine">Only the owner's signed-in email can read these numbers; the database refuses everyone else. Your own visits are not counted while you are signed in. No cookies, names, or IP addresses are stored by TechByte.</p>`;
+}
+$("adOut").onclick=()=>{ const s=adminSession(); store.del("tb_admin"); if(s) fetch(BRAIN.url+"/auth/v1/logout",{method:"POST",headers:{apikey:BRAIN.key,Authorization:"Bearer "+s.access_token}}).catch(()=>{}); renderAdmin(); };
 let lastView=null;
 function route(){
+  consumeAuthHash();
+  if(location.hash==="#stats") history.replaceState(null,"","#admin");  // the old public stats link now opens the private admin page
   const h=location.hash.slice(1); const v=VIEWS.includes(h)?h:"home";
   VIEWS.forEach(x=>{$("view-"+x).hidden=x!==v; const n=$("nav-"+x); if(n) n.setAttribute("aria-current",x===v?"page":"false");});
   if(lastView!==v){ const el=$("view-"+v); el.classList.remove("enter"); void el.offsetWidth; el.classList.add("enter"); lastView=v; }
   if(v==="tekvix") startTekvix().catch(()=>{});
   if(v==="check") renderCheck();
   if(v==="summary"){ fillForm($("qBiz"),biz); renderSummary(); renderSaved(); }
-  if(v==="stats") renderStats();
+  if(v==="admin") renderAdmin();
   countView(v);
   if(v==="picker") renderPickerChecks();
   if(v==="stores") renderStores();

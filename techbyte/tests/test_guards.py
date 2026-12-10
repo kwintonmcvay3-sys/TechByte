@@ -114,6 +114,15 @@ if pages and views:
         if v not in allowed:
             fail("page '{}' is not allowed by the visits table in supabase/setup.sql, so its visits would be lost".format(v))
 
+# Private stats: the public key may only ADD page views and events, never read them
+for obj in ("visits", "visits_daily", "events", "events_daily"):
+    if re.search(r"grant\s+select\s+on\s+public\." + obj + r"\s+to\s+[^;]*\banon\b", sql, re.I):
+        fail("supabase/setup.sql lets the public read {}; only the signed-in owner may".format(obj))
+    if not re.search(r"revoke all on public\." + obj + r" from anon", sql, re.I):
+        fail("supabase/setup.sql must revoke public access to " + obj)
+if "security_invoker" not in sql:
+    fail("the stats views must use security_invoker so the owner-only rules apply to them")
+
 # 4. Schedules -------------------------------------------------------------------------------------------
 brain = open(os.path.join(wf_dir, "brain.yml"), encoding="utf-8").read()
 if "push:" not in brain:

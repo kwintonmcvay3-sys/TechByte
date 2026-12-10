@@ -23,7 +23,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PORT = 8799
 AXE = next((p for p in [os.path.join(ROOT, "node_modules", "axe-core", "axe.min.js"), os.path.join(os.path.dirname(ROOT), "node_modules", "axe-core", "axe.min.js")] if os.path.exists(p)), None)
 PYO = os.environ.get("PYODIDE_DIR")
-VIEWS = ["home", "tekvix", "picker", "check", "summary", "stores", "game", "stats"]
+VIEWS = ["home", "tekvix", "picker", "check", "summary", "stores", "game", "admin"]
 
 
 def serve():
@@ -63,11 +63,24 @@ def route_brain(page, calls):
     page.route("**/brain-config.js*", lambda r: r.fulfill(body='window.TB_BRAIN={url:"%s",key:"test-anon-key"};' % FAKE_DB, headers={"content-type": "application/javascript"}))
     def db(route):
         req = route.request
-        path = req.url.split("/rest/v1/")[-1]
+        path = req.url.split("/rest/v1/")[-1].split("/auth/v1/")[-1]
         calls.append((req.method, path.split("?")[0], req.post_data))
         cors = {"access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "GET,POST,OPTIONS"}
+        js = dict(cors, **{"content-type": "application/json"})
+        authed = (req.headers.get("authorization") or "") == "Bearer owner-token"
         if req.method == "OPTIONS":
             route.fulfill(status=204, headers=cors)
+        elif "/auth/v1/" in req.url:
+            if path.startswith("verify"):
+                route.fulfill(status=200, body=json.dumps({"access_token": "owner-token", "refresh_token": "r", "expires_in": 3600, "user": {"email": "kwinton.mcvay3@gmail.com"}}), headers=js)
+            elif path.startswith("user"):
+                route.fulfill(status=200, body=json.dumps({"email": "kwinton.mcvay3@gmail.com"}), headers=js)
+            else:
+                route.fulfill(status=200, body="{}", headers=js)
+        elif path.startswith(("visits_daily", "events_daily")) and not authed:
+            route.fulfill(status=401, body=json.dumps({"code": "42501", "message": "permission denied"}), headers=js)
+        elif path.startswith("events_daily"):
+            route.fulfill(status=200, body=json.dumps([{"day": "2026-12-09", "kind": "build_planned", "n": 31}, {"day": "2026-12-09", "kind": "quote_saved", "n": 4}]), headers=js)
         elif req.method == "POST":
             route.fulfill(status=201, body="", headers=cors)
         elif path.startswith("shared_wordings"):
@@ -192,10 +205,34 @@ def run(p, engine, device, fails):
     if page.locator("#savedList li:has([data-open])").count() != 0:
         fail("deleting a saved quote did not remove it")
     # visit counter and shared brain talk to the database the way the setup script allows
-    page.evaluate("location.hash='stats'")
-    page.wait_for_timeout(800)
-    if "24" not in page.locator("#statsBody").text_content():
-        fail("Site stats did not show the counted visits")
+    if not any(m == "POST" and pth == "events" and body and json.loads(body) == {"kind": "build_planned"} for m, pth, body in calls):
+        fail("a build planned by Tekvix was not counted (or sent more than its kind)")
+    if page.locator("a[href='#stats'], a[href='#admin']").count():
+        fail("the site links to the private stats")
+    # the admin page: a visitor only sees the sign-in; the owner signs in with the emailed code and sees the numbers
+    page.evaluate("localStorage.removeItem('tb_admin'); location.hash='stats'")
+    page.wait_for_timeout(600)
+    if page.evaluate("location.hash") != "#admin" or not page.locator("#adEmail").is_visible() or "24" in page.locator("#adBody").text_content():
+        fail("the old stats link did not open the private sign-in")
+    page.fill("#adEmail", "kwinton.mcvay3@gmail.com")
+    page.click("#adGo")
+    page.wait_for_timeout(400)
+    page.fill("#adCode", "123456")
+    page.click("#adGo")
+    page.wait_for_timeout(900)
+    body = page.locator("#adBody").text_content()
+    if "24" not in body or "31" not in body:
+        fail("after signing in, the admin page did not show page views (24) and builds planned (31)")
+    # the emailed link lands with the session in the address
+    page.evaluate("localStorage.removeItem('tb_admin')")
+    page.goto(base + "#access_token=owner-token&refresh_token=r&expires_in=3600&token_type=bearer&type=magiclink")
+    page.wait_for_timeout(1200)
+    if page.evaluate("location.hash") != "#admin" or "31" not in page.locator("#adBody").text_content():
+        fail("the emailed sign-in link did not open the admin page signed in")
+    page.click("#adOut")
+    page.wait_for_timeout(300)
+    if not page.locator("#adEmail").is_visible():
+        fail("Sign out did not return to the sign-in form")
     if not any(m == "POST" and pth == "visits" for m, pth, _ in calls):
         fail("page views were not counted")
     if any(m == "POST" and pth == "visits" and body and set(json.loads(body)) != {"page"} for m, pth, body in calls):
