@@ -95,7 +95,7 @@ LABELS = {"build": "planning a PC", "budget": "setting a budget", "use": "what t
           "why": "explaining the parts", "summary": "the build summary", "compat": "checking if parts work together", "price": "a price check", "info": "explaining a part",
           "compare": "comparing parts", "where": "where to buy", "trouble": "fixing a computer problem", "files": "fixing a file problem", "identity": "who I am",
           "capability": "what I can do", "bye": "saying goodbye"}
-TROUBLE_WORDS = r"\b(won'?t|wont|doesn'?t|not (turn|turning|work|working|charging|booting)|slow|broken|broke|crash|freez|frozen|blue screen|black screen|overheat|hot|fix|repair|virus|battery|charge|charging|cracked|spill|dead|beep|noise|stuck)"
+TROUBLE_WORDS = r"\b(won'?t|wont|doesn'?t|isn'?t|can'?t|not (turn|turning|work|working|charging|booting|detected|showing|connecting|printing)|slow|broken|broke|crash|freez|frozen|blue screen|black screen|overheat|hot|fix|repair|virus|malware|hacked|scam|battery|charge|charging|cracked|spill|dead|beep|noise|buzz|whin|squeal|grind|rattl|loud|stuck|full|out of (space|storage)|stutter|flicker|lag|no (sound|audio|display|signal|internet)|keeps? (dropping|disconnecting|crashing|restarting|freezing)|disconnect|encrypted|clicking)"
 ISSUE_CHIPS = [["That fixed it", "that fixed it"], ["Still not working", "still not working"], ["Start over", "start over"]]
 
 INFO = {
@@ -132,7 +132,7 @@ ADVICE = [
     (r"\b(difference|diff|better|vs|versus)\b.*\b(ssd|hdd|hard drive)\b.*\b(ssd|hdd|hard drive)\b", "ssd_hdd"),
     # only questions about getting or paying for Windows; "how do I turn on BitLocker in Windows" goes to the topic notes
     (r"\b(do i need|need|needs|buy|get|cost|costs|price|include|includes|add|which|come with|comes with|license|key)\b[^?.]{0,25}\b(windows|operating system|os)\b|\bwindows\b[^?.]{0,20}\b(cost|price|license|key|home or pro|pro or home|included)\b|\blicense key\b", "windows"),
-    (r"\b(how long|how much time).*(build|take|last)", "time"),
+    (r"\b(how long|how much time)\b.*\b(to build|take|(pc|computer|desktop|build|it) last)\b", "time"),
     (r"\b(keyboard|mouse|headset|speakers|webcam|peripherals|accessories)\b", "peripherals"),
 ]
 ADVICE_TEXT = {
@@ -263,6 +263,24 @@ class Tekvix:
         # "4K" next to resolution words is a screen resolution, not a $4,000 budget
         if ents.get("budget") == 4000 and re.search(r"\b4k\b", low) and re.search(r"\b(1080p|1440p|2160p|resolution|monitor|screen|tv|display|uhd|video|videos|camera|sd|microsd|record|recording|footage|hdr)\b", low) and not re.search(r"\$|budget|dollars|spend", low):
             del ents["budget"]
+        # A question that one of my notes answers strongly beats guessing a build from a stray word
+        # ("my storage is full" is a problem to fix, not a request for more storage; "is it worth upgrading to
+        # Windows 11" is a question, not an upgrade order).
+        asks_build = re.search(r"\b(build|plan|spec|put together|make)\b.{0,30}\b(pc|computer|rig|desktop|tower)\b|\b(pc|computer|rig|desktop|tower|setup) for\b|\bpc under\b", low)
+        if not ents.get("budget") and not parts and not asks_build and not any(re.search(pat, low) for pat, key in ADVICE):
+            define_q = re.match(r"\s*(what('?s| is| are| does)|whats|explain|tell me about|define|meaning of)\b", low)
+            fix = [h for h in self.kb.search(text, top=3) if h[1]["type"] != "learn"]
+            lh = self.kb.search(text, "learn", top=2)
+            if fix and not define_q and re.search(TROUBLE_WORDS, low) and fix[0][0] >= 0.6 and not (lh and lh[0][0] > fix[0][0] + 0.15):
+                return "files" if fix[0][1]["type"] == "files" else "trouble"
+            shop_laptop = re.search(r"\b(laptops?|notebook|macbook|chromebook)\b", low) and re.search(r"\b(best|recommend|suggest|get me|pick|which (laptop|one)|for (school|college|work|gaming|business|editing))\b", low)
+            if lh and not shop_laptop:
+                top, second = lh[0][0], (lh[1][0] if len(lh) > 1 else 0)
+                question = QUESTION.search(low) or re.search(r"\b(vs|versus|or)\b", low) or re.search(TROUBLE_WORDS, low)
+                clear = (question and top >= 0.35 and top >= 1.6 * second) or (top >= 0.7 and top >= 2 * second)
+                if clear and not (fix and fix[0][0] > top and re.search(TROUBLE_WORDS, low)):
+                    self._lhits = lh
+                    return "learn"
         define = re.match(r"\s*(what('?s| is| are)|whats|explain|tell me about|difference between)\b", low)
         compare = re.search(r"\b(vs|versus|or)\b", low)
         if (define or compare) and not ents.get("budget") and self._learn_hit(text, 0.4 if define else 0.6):
@@ -297,6 +315,8 @@ class Tekvix:
         if re.search(r"\bwindows\b", low) and re.search(r"\b(product key|keys?|activat\w*|genuine|grey market|gray market)\b", low) and self._learn_hit(text, 0.4):
             return "learn"
         for pat, key in ADVICE:
+            if re.search(pat, low) and key in ("peripherals", "time") and self._learn_hit(text, 0.8):
+                return "learn"
             if re.search(pat, low) and not (key in ("amd_intel", "nvidia_amd") and len(parts) >= 2) and not (key == "windows" and intent in ("trouble", "files")):
                 ents["advice"] = key
                 return "advice"
@@ -323,6 +343,9 @@ class Tekvix:
             if any(k in low for k in INFO):
                 return "info"
         if intent in ("trouble", "files") and conf > 0.3:
+            hits = self.kb.search(text)  # "speed up my laptop" is a slow-PC fix even if it sounds like a files question
+            if hits and hits[0][0] > 0.6:
+                return "files" if hits[0][1]["type"] == "files" else "trouble"
             return intent
         if intent in ("cheaper", "better", "why", "add") and self.build:
             if intent == "add" and not any(k in ents for k in ("wifi", "small", "quiet", "ram_gb", "more_ram", "tb", "more_storage", "res", "cpu_brand", "gpu_brand", "no_gpu", "monitors", "raid")):
@@ -356,8 +379,27 @@ class Tekvix:
                 return "files" if hits[0][1]["type"] == "files" else "trouble"
             if OFF_TOPIC.search(low) and not on_topic(text, self.cat):
                 return "offtopic"
-            return "unknown"
+            return self._best_effort(text, low) or "unknown"
+        if intent == "build" and not ents.get("budget") and not ents.get("use") and not parts and not asks_build \
+                and QUESTION.search(low) and self._clear_learn(text, 0.3):
+            return "learn"  # "does my pc support windows 11" is a question, not a build order
         return intent
+
+    def _clear_learn(self, text, floor):
+        hits = self.kb.search(text, "learn", top=2)
+        if hits and hits[0][0] >= floor and (len(hits) < 2 or hits[0][0] >= 1.25 * hits[1][0]):
+            self._lhits = hits
+            return True
+        return False
+
+    def _best_effort(self, text, low):
+        """Last try before "I did not catch that": a problem that matches a fix, or a note that is clearly the best fit."""
+        fix = [h for h in self.kb.search(text, top=2) if h[1]["type"] != "learn"]
+        if fix and re.search(TROUBLE_WORDS, low) and fix[0][0] >= 0.3:
+            return "files" if fix[0][1]["type"] == "files" else "trouble"
+        if self._clear_learn(text, 0.26):
+            return "learn"
+        return None
 
     def _out(self, reply, chips, intent, conf, ents):
         b = None
@@ -880,6 +922,8 @@ class Tekvix:
         return ("\n".join(lines) + "\n\nPrices this year change week to week, so use the price link on each part to check today's number.", AFTER_CHIPS if self.build else START_CHIPS)
 
     def _do_compare(self, text, e):
+        if len(e.get("parts", [])) < 2:  # "hdd vs ssd" compares kinds of parts, which my notes explain
+            return self._do_learn(text, e) if self._learn_hit(text, 0.2) else self._do_unknown(text, e)
         a, b = [self.cat.get(p) for p in e["parts"][:2]]
         if a["cat"] != b["cat"]:
             return ("Those are different kinds of parts ({} and {}), so they do not compete. Want me to check if they work together instead?".format(self.cat.cats[a["cat"]].lower(), self.cat.cats[b["cat"]].lower()), START_CHIPS)

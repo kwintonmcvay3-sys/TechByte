@@ -7,10 +7,28 @@ from .nlu import tokens
 STOP = set("a an the to of and or for is are be it i me my we our you your this that these do does can will with on in at by from not no".split())
 
 
+KEEP = set("gaming string thing bring nothing something anything everything during ceiling ring king wing spring swing sing ping bed red shed speed need feed seed embed".split())
+
+
 def _stem(w):
-    # light plural folding so "VPNs", "printers", and "firewalls" match "vpn", "printer", "firewall"
-    if len(w) > 3 and w.endswith("s") and not w.endswith(("ss", "us", "is", "os")):
-        return w[:-1]
+    """Light word folding so different forms of a word match: "VPNs" finds "vpn", "batteries" finds "battery",
+    "lagging" finds "lag", "overheated" finds "overheat". Short words and a few look-alikes are left alone."""
+    if w in KEEP or len(w) <= 3 or not w.isalpha():
+        return w
+    if w.endswith("ies") and len(w) > 4:
+        return w[:-3] + "y"
+    for suf in ("ing", "ed"):
+        if w.endswith(suf) and len(w) - len(suf) >= 3:
+            root = w[:-len(suf)]
+            if len(root) >= 4 and root[-1] == root[-2] and root[-1] not in "lsz":  # lagging -> lag, stopped -> stop
+                root = root[:-1]
+            return root
+    if w.endswith("es") and w[:-2].endswith(("ch", "sh", "x", "ss")):
+        return w[:-2]
+    if w.endswith("s") and not w.endswith(("ss", "us", "is", "os")):
+        w = w[:-1]
+    if w.endswith("e") and len(w) > 4 and not w.endswith(("ee", "ie", "ye")):  # "charge" and "charging" both become "charg"
+        w = w[:-1]
     return w
 
 
@@ -37,7 +55,10 @@ class KnowledgeBase:
         self.idf = {w: math.log((n + 1) / (c + 1)) + 1 for w, c in df.items()}
         self.vecs = [self._vec(d) for d in docs]
         self.title_terms = [set(_terms(a["title"])) for a in articles]
-        self.kw_norm = [[_norm(k) for k in a.get("keywords", []) if _norm(k).strip()] for a in articles]
+        # Plural-folded keywords, kept only when folding dropped no words: "u vs h" would fold to just "vs"
+        # and then match every comparison question.
+        self.kw_norm = [[_norm(k) for k in a.get("keywords", []) if _norm(k).strip() and len(_norm(k).split()) == len(tokens(k.replace("'", "")))]
+                        for a in articles]
 
     def _vec(self, terms):
         tf = {}

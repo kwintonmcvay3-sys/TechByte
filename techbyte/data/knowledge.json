@@ -130,7 +130,12 @@
     "takes forever",
     "freezes",
     "freezing",
-    "takes a long time"
+    "takes a long time",
+    "speed up",
+    "speed up my pc",
+    "speed up my laptop",
+    "make my computer faster",
+    "make my pc faster"
    ],
    "steps": [
     "Restart the PC. This clears out memory and finishes pending updates.",
@@ -240,7 +245,10 @@
     "network",
     "disconnects",
     "disconnecting",
-    "ethernet"
+    "ethernet",
+    "slow internet",
+    "internet slow",
+    "internet is slow"
    ],
    "steps": [
     "Check another device. If nothing in the building is online, unplug the modem and router for 30 seconds, then plug them back in.",
@@ -520,7 +528,12 @@
     "infected",
     "popup",
     "pop-up",
-    "popups"
+    "popups",
+    "files encrypted",
+    "files got encrypted",
+    "want money",
+    "pay to unlock",
+    "ransom note"
    ],
    "steps": [
     "Disconnect the PC from the network right away. Unplug the Ethernet cable and turn off Wi-Fi.",
@@ -820,7 +833,7 @@
     "2 sticks",
     "which slots"
    ],
-   "body": "Most desktop boards read memory over two channels at once. Two matching sticks fill both channels and can make games and built-in graphics much faster than one stick of the same total size.",
+   "body": "Most desktop boards read memory over two channels at once (dual channel). Two matching sticks fill both channels and can make games and built-in graphics much faster than one stick of the same total size.",
    "points": [
     "Use the two slots the manual marks first, usually the 2nd and 4th from the processor.",
     "Buy memory as one kit, so the sticks are matched.",
@@ -907,7 +920,11 @@
     "resolution",
     "2k",
     "qhd",
-    "uhd"
+    "uhd",
+    "monitor size",
+    "best monitor size",
+    "what size monitor",
+    "how big a monitor"
    ],
    "body": "Resolution is how many pixels the screen has. 1080p is 1920 x 1080, 1440p is 2560 x 1440, and 4K is 3840 x 2160. More pixels look sharper but need a faster graphics card in games.",
    "points": [
@@ -937,7 +954,9 @@
     "oled",
     "mini led",
     "panel type",
-    "which monitor"
+    "which monitor",
+    "curved monitor",
+    "ultrawide"
    ],
    "body": "The panel type decides how the picture looks. IPS has the best colors and viewing angles, VA has deeper blacks, and OLED has perfect blacks and very fast response but costs more.",
    "points": [
@@ -963,7 +982,10 @@
     "platinum",
     "efficiency rating",
     "psu rating",
-    "psu tier"
+    "psu tier",
+    "power supply rating",
+    "psu efficiency",
+    "power supply efficiency"
    ],
    "body": "The 80 Plus rating shows how much wall power turns into usable power instead of heat. Bronze is at least 82 percent efficient, Gold about 87 to 90 percent, Platinum about 89 to 92 percent.",
    "points": [
@@ -1321,7 +1343,11 @@
     "malware",
     "hacked",
     "password manager",
-    "phishing"
+    "phishing",
+    "stay safe online",
+    "online safety",
+    "safe online",
+    "protect my computer"
    ],
    "body": "Windows Security (built in and free) is enough antivirus for most people. The bigger risks are weak passwords, skipped updates, and phishing emails.",
    "points": [
@@ -1442,7 +1468,10 @@
     "wi-fi 7",
     "802.11ax",
     "802.11be",
-    "wireless standard"
+    "wireless standard",
+    "how does wifi work",
+    "how wifi works",
+    "what is wifi"
    ],
    "body": "Wi-Fi 6 is the current baseline; Wi-Fi 6E adds the less crowded 6 GHz band; Wi-Fi 7 is faster still. You only get the newer speeds if the router supports them too.",
    "points": [
@@ -1557,9 +1586,12 @@
     "igpu",
     "apu",
     "onboard graphics",
-    "no graphics card"
+    "no graphics card",
+    "need a graphics card",
+    "do i need a graphics card",
+    "without a graphics card"
    ],
-   "body": "Many processors have graphics built in, so they can run a monitor without a graphics card. That is enough for office work, school, video, and light games.",
+   "body": "Many processors have graphics built in, so they can run a monitor without a graphics card. That is enough for office work, school, video, and light games. AMD calls processors with strong integrated graphics APUs.",
    "points": [
     "Plug the monitor into the motherboard's video port when using built-in graphics.",
     "Processors with an F in the name (like the i5-14400F) have no built-in graphics.",
@@ -1782,7 +1814,10 @@
     "macbook vs windows",
     "imac",
     "should i get a mac",
-    "apple vs windows"
+    "apple vs windows",
+    "mac or windows",
+    "windows or mac",
+    "mac vs windows"
    ],
    "body": "Macs run macOS and are made only by Apple; Windows PCs come from many makers and can be built yourself. Both are good; the right one depends on the apps and games you need.",
    "points": [
@@ -1809,7 +1844,10 @@
     "chromebook",
     "chromeos",
     "chrome os",
-    "google laptop"
+    "google laptop",
+    "chromebook vs laptop",
+    "chromebook or laptop",
+    "chromebook or windows"
    ],
    "body": "A Chromebook runs Google's ChromeOS, which works mostly through the Chrome browser and web apps. They are cheap, simple, and hard to infect with viruses, which is why many schools use them.",
    "points": [
@@ -2029,7 +2067,10 @@
     "1tb",
     "2tb",
     "is 1tb enough",
-    "running out of space"
+    "running out of space",
+    "how many tb",
+    "how many gb of storage",
+    "storage do i need"
    ],
    "body": "Storage holds Windows, your programs, and your files. Modern games can use 100GB or more each.",
    "points": [
@@ -2107,7 +2148,17 @@
     "mesh",
     "access point",
     "wifi extender",
-    "slow wifi"
+    "slow wifi",
+    "what router should i get",
+    "best router",
+    "which router",
+    "router to buy",
+    "wifi faster",
+    "faster wifi",
+    "improve wifi",
+    "weak wifi",
+    "better wifi signal",
+    "wifi range"
    ],
    "body": "The modem connects your home to the internet provider; the router shares that connection with your devices by Wi-Fi and cable. Mesh systems use several units to cover a bigger home.",
    "points": [
@@ -2160,7 +2211,8 @@
     "files encrypted",
     "ransom",
     "pay the ransom",
-    "locked files"
+    "locked files",
+    "pay to unlock"
    ],
    "body": "Ransomware is malware that locks your files and demands payment. It usually gets in through phishing emails, weak passwords, or software that was not updated.",
    "points": [
@@ -2274,7 +2326,9 @@
     "win10",
     "end of support",
     "windows 10 support",
-    "upgrade to windows 11"
+    "upgrade to windows 11",
+    "worth upgrading to windows 11",
+    "should i upgrade to windows 11"
    ],
    "body": "Microsoft ended regular support for Windows 10 on October 14, 2025. PCs still run, but they no longer get free security fixes, which makes them riskier to use online.",
    "points": [
@@ -2554,7 +2608,14 @@
     "what does f mean",
     "x3d",
     "core ultra",
-    "ryzen 5 vs ryzen 7"
+    "ryzen 5 vs ryzen 7",
+    "i5 vs i7",
+    "i7 vs i9",
+    "i3 vs i5",
+    "ryzen 7 vs ryzen 9",
+    "core i5",
+    "core i7",
+    "intel core"
    ],
    "body": "Processor names follow a pattern: brand, tier, generation, model, and a letter at the end.",
    "points": [
@@ -3311,7 +3372,11 @@
     "megabytes",
     "gigabyte",
     "terabyte",
-    "kb mb gb"
+    "kb mb gb",
+    "bit",
+    "byte",
+    "bits",
+    "bytes"
    ],
    "body": "A bit is a single 1 or 0, and a byte is 8 bits. Internet speeds use megabits per second (Mbps), but downloads usually show megabytes per second (MB/s). Divide Mbps by 8 to get MB/s: a 400 Mbps plan downloads at about 50 MB/s at best.",
    "points": [
@@ -3654,7 +3719,11 @@
     "remote access scam",
     "microsoft called",
     "said i have a virus",
-    "called me about my computer"
+    "called me about my computer",
+    "saying they are microsoft",
+    "microsoft support called",
+    "tech support called",
+    "someone called saying"
    ],
    "body": "Pop-ups or calls saying your computer is infected and you must call a number are scams. Real companies like Microsoft and Apple do not call you out of the blue or put phone numbers in error messages.",
    "points": [
@@ -3762,7 +3831,10 @@
     "http",
     "web server",
     "browser and server",
-    "what is a website"
+    "what is a website",
+    "server",
+    "what is a server",
+    "servers"
    ],
    "body": "When you open a website, your browser finds the server's address using DNS, then asks the server for the page over HTTP. HTTPS is the encrypted version. The server sends back HTML, styles, pictures, and scripts, and your browser puts the page together.",
    "points": [
@@ -3925,7 +3997,10 @@
     "llm",
     "ai chatbot",
     "generative ai",
-    "is ai always right"
+    "is ai always right",
+    "machine learning",
+    "what is ai",
+    "artificial intelligence"
    ],
    "body": "AI chatbots are large language models trained on huge amounts of text to predict likely words. That makes them good at explaining and drafting, but they can state wrong facts confidently. Check important answers against reliable sources.",
    "points": [
@@ -4039,7 +4114,15 @@
     "coding for beginners",
     "which programming language",
     "python or javascript",
-    "how to start coding"
+    "how to start coding",
+    "html",
+    "css",
+    "software developer",
+    "become a programmer",
+    "become a developer",
+    "programming language",
+    "first language",
+    "language should i learn"
    ],
    "body": "Python is a popular first language because it reads almost like English. To build websites, learn HTML, CSS, and JavaScript. Pick a small project you care about and build it a step at a time.",
    "points": [
@@ -4123,7 +4206,15 @@
     "a+ certification",
     "tech support job",
     "help desk job",
-    "cybersecurity career"
+    "cybersecurity career",
+    "jobs in it",
+    "tech jobs",
+    "computer jobs",
+    "jobs in tech",
+    "certifications",
+    "it certification",
+    "certifications for it",
+    "jobs are there"
    ],
    "body": "Many IT careers start in help desk or computer support, fixing hardware, software, and network problems. The CompTIA A+ certification is a common first step, followed by Network+ and Security+ for networking and cybersecurity.",
    "points": [
@@ -4689,7 +4780,12 @@
     "system restore",
     "recovery drive",
     "factory reset",
-    "restore point"
+    "restore point",
+    "wipe my laptop",
+    "wipe my pc",
+    "before selling",
+    "erase everything",
+    "sell my laptop"
    ],
    "body": "Windows has several recovery tools. System Restore rolls back system changes without touching files. Reset this PC reinstalls Windows and can keep your files or remove everything. A recovery drive on a USB stick helps when Windows will not start.",
    "points": [
@@ -4813,6 +4909,622 @@
     [
      "JEDEC (memory standards body)",
      "https://www.jedec.org/"
+    ]
+   ]
+  },
+  {
+   "id": "learn-heatsink",
+   "type": "learn",
+   "title": "Heatsinks",
+   "keywords": [
+    "heatsink",
+    "heat sink",
+    "heatsinks",
+    "cooler fins",
+    "m.2 heatsink",
+    "ssd heatsink",
+    "vrm heatsink"
+   ],
+   "body": "A heatsink is a block of metal, usually aluminum or copper with thin fins, that pulls heat away from a hot chip and lets the air carry it off.",
+   "points": [
+    "CPU coolers, graphics cards, motherboard power parts (VRMs) and fast M.2 SSDs all use heatsinks.",
+    "Thermal paste or a thermal pad sits between the chip and the heatsink so heat crosses the gap.",
+    "A fan blowing across the fins moves the heat out much faster; dust in the fins makes it worse.",
+    "Fast PCIe 4.0 and 5.0 SSDs can slow down when hot, so use the motherboard's M.2 heatsink if it has one."
+   ],
+   "sources": [
+    [
+     "Lenovo: What is a heat sink?",
+     "https://www.lenovo.com/ph/en/glossary/what-is-heat-sink/"
+    ]
+   ]
+  },
+  {
+   "id": "learn-kvm",
+   "type": "learn",
+   "title": "KVM switches",
+   "keywords": [
+    "kvm",
+    "kvm switch",
+    "one keyboard two computers",
+    "share keyboard and mouse",
+    "switch between computers"
+   ],
+   "body": "A KVM switch (keyboard, video, mouse) lets one keyboard, monitor and mouse control two or more computers. You press a button or hotkey to flip between them.",
+   "points": [
+    "Handy when a work laptop and a home PC share one desk.",
+    "Match the video ports and resolution: a 4K or high refresh monitor needs a KVM rated for it.",
+    "Some monitors have a KVM built in, often using one USB-C cable for video and the USB devices.",
+    "Software options such as Mouse Without Borders share a mouse across PCs over the network instead."
+   ],
+   "sources": [
+    [
+     "Lenovo: What is a KVM switch?",
+     "https://www.lenovo.com/us/en/glossary/kvm-switch/"
+    ]
+   ]
+  },
+  {
+   "id": "learn-mac-address",
+   "type": "learn",
+   "title": "MAC addresses",
+   "keywords": [
+    "mac address",
+    "media access control",
+    "physical address",
+    "hardware address",
+    "find my mac address"
+   ],
+   "body": "A MAC address is the hardware ID of a network adapter, written as six pairs like 3C-52-82-1A-2B-4C. Your router uses it to tell devices apart on the local network.",
+   "points": [
+    "Every Wi-Fi card and Ethernet port has its own MAC address; it is not the same as the IP address.",
+    "On Windows, open Command Prompt and type getmac, or look in Settings, Network and internet, your connection, Hardware properties.",
+    "Phones and Windows can use a random MAC address on Wi-Fi for privacy, so it may change per network.",
+    "It has nothing to do with Apple Mac computers; MAC stands for Media Access Control."
+   ],
+   "sources": [
+    [
+     "NIST: Media Access Control address",
+     "https://csrc.nist.gov/glossary/term/media_access_control_address"
+    ]
+   ]
+  },
+  {
+   "id": "learn-pixel",
+   "type": "learn",
+   "title": "Pixels",
+   "keywords": [
+    "pixel",
+    "pixels",
+    "dead pixel",
+    "stuck pixel",
+    "pixel density",
+    "ppi",
+    "pixelated"
+   ],
+   "body": "A pixel (picture element) is the smallest dot on a screen or in a picture. Each pixel shows one color, and millions of them together make the image.",
+   "points": [
+    "Resolution counts pixels: 1920 x 1080 is about 2 million, 4K is about 8 million.",
+    "Pixel density (PPI) is how tightly they are packed; more per inch looks sharper.",
+    "A dead pixel stays dark; a stuck pixel stays one color. Check a new monitor for them inside the return window.",
+    "A picture looks pixelated (blocky) when it is stretched bigger than its real resolution."
+   ],
+   "sources": [
+    [
+     "Lenovo: What is a pixel?",
+     "https://www.lenovo.com/us/en/glossary/pixel/"
+    ]
+   ]
+  },
+  {
+   "id": "learn-kernel",
+   "type": "learn",
+   "title": "The kernel",
+   "keywords": [
+    "kernel",
+    "os kernel",
+    "linux kernel",
+    "windows kernel",
+    "kernel mode",
+    "kernel panic"
+   ],
+   "body": "The kernel is the core of an operating system. It sits between programs and the hardware and decides who gets the processor, memory, files and devices.",
+   "points": [
+    "Apps ask the kernel for things (open a file, send data) instead of touching the hardware themselves.",
+    "Drivers run close to the kernel, so a bad driver can crash the whole system: a blue screen on Windows, a kernel panic on Mac or Linux.",
+    "Linux is technically just a kernel; a Linux distribution adds the desktop and apps around it.",
+    "Some game anti-cheat tools run at kernel level, which is why they need deep permissions."
+   ],
+   "sources": [
+    [
+     "Lenovo: What is a kernel?",
+     "https://www.lenovo.com/us/en/glossary/kernel/"
+    ]
+   ]
+  },
+  {
+   "id": "learn-api",
+   "type": "learn",
+   "title": "APIs",
+   "keywords": [
+    "api",
+    "apis",
+    "application programming interface",
+    "rest api",
+    "api key",
+    "web api"
+   ],
+   "body": "An API (application programming interface) is a set of rules that lets one program ask another for data or actions, the way a menu lets you order from a kitchen without going inside.",
+   "points": [
+    "A weather app uses a weather service's API to get the forecast.",
+    "Web APIs usually send and receive JSON text over the internet.",
+    "An API key is like a password for an app; keep it secret and never post it publicly.",
+    "Tekvix itself is built on simple code functions that work the same way an API does."
+   ],
+   "sources": [
+    [
+     "MDN: API glossary",
+     "https://developer.mozilla.org/en-US/docs/Glossary/API"
+    ]
+   ]
+  },
+  {
+   "id": "learn-mouse-dpi",
+   "type": "learn",
+   "title": "Mouse DPI and sensitivity",
+   "keywords": [
+    "dpi",
+    "mouse dpi",
+    "cpi",
+    "mouse sensitivity",
+    "polling rate",
+    "gaming mouse",
+    "edpi"
+   ],
+   "body": "DPI (dots per inch, also called CPI) is how far the cursor moves for each inch you slide the mouse. Higher DPI moves the cursor farther with less hand movement.",
+   "points": [
+    "DPI is the mouse's hardware setting; sensitivity in Windows or a game is the software setting on top of it.",
+    "Higher is not better: many players use 400 to 1600 DPI and lower in-game sensitivity for steady aim.",
+    "Polling rate (like 1000 Hz) is how often the mouse reports to the PC; 1000 Hz is plenty for most people.",
+    "Gaming mice usually have a DPI button or an app to save a few presets."
+   ],
+   "sources": [
+    [
+     "Lenovo: How can I adjust my mouse sensitivity?",
+     "https://www.lenovo.com/us/en/glossary/how-to-change-mouse-sensitivity/"
+    ]
+   ]
+  },
+  {
+   "id": "learn-egpu",
+   "type": "learn",
+   "title": "External graphics (eGPU)",
+   "keywords": [
+    "egpu",
+    "external gpu",
+    "external graphics card",
+    "external graphics",
+    "gpu enclosure",
+    "graphics dock"
+   ],
+   "body": "An eGPU is a box with its own power supply that holds a desktop graphics card and plugs into a laptop. It adds real gaming and rendering power to a thin laptop.",
+   "points": [
+    "The laptop needs a Thunderbolt 3 or newer, or a USB4 port that supports external graphics.",
+    "Expect some speed loss compared with the same card in a desktop, because the cable is narrower than a PCIe x16 slot.",
+    "The enclosure plus a card often costs about as much as a budget gaming desktop, so compare both.",
+    "Plug the monitor into the eGPU's card, not the laptop, for the best performance."
+   ],
+   "sources": [
+    [
+     "Lenovo: What is an eGPU?",
+     "https://www.lenovo.com/us/en/glossary/egpu/"
+    ]
+   ]
+  },
+  {
+   "id": "learn-cmos-battery",
+   "type": "learn",
+   "title": "The CMOS battery",
+   "keywords": [
+    "cmos",
+    "cmos battery",
+    "bios battery",
+    "cr2032",
+    "clear cmos",
+    "clock keeps resetting",
+    "time keeps resetting"
+   ],
+   "body": "The CMOS battery is the coin cell (usually a CR2032, 3 volts) on the motherboard. It keeps the clock running and the BIOS settings saved while the PC is unplugged.",
+   "points": [
+    "Signs it is dying: the date and time are wrong after every start, or BIOS settings keep resetting.",
+    "They last years; replacing one is cheap. Shut down and unplug first, then swap it the same side up.",
+    "Clearing CMOS (removing the battery for a minute or using the board's jumper) resets the BIOS to defaults. It fixes a PC that will not start after a bad BIOS setting.",
+    "After clearing, set the date and turn XMP or EXPO back on if you used it."
+   ],
+   "sources": [
+    [
+     "Lenovo: What is CMOS?",
+     "https://www.lenovo.com/sg/en/glossary/cmos/"
+    ]
+   ]
+  },
+  {
+   "id": "learn-resizable-bar",
+   "type": "learn",
+   "title": "Resizable BAR",
+   "keywords": [
+    "resizable bar",
+    "rebar",
+    "re-bar",
+    "smart access memory",
+    "sam",
+    "above 4g decoding"
+   ],
+   "body": "Resizable BAR lets the processor reach all of the graphics card's memory at once instead of 256 MB at a time. AMD calls it Smart Access Memory.",
+   "points": [
+    "The processor, motherboard and graphics card all have to support it (most from 2020 on do).",
+    "Turn it on in the BIOS, usually under PCIe or Advanced settings; Above 4G Decoding often has to be on too.",
+    "Gains range from nothing to about 10 to 20 percent depending on the game.",
+    "Intel Arc graphics cards need it turned on to run well."
+   ],
+   "sources": [
+    [
+     "Corsair: What is Resizable BAR?",
+     "https://www.corsair.com/us/en/explorer/glossary/what-is-resizable-bar/"
+    ]
+   ]
+  },
+  {
+   "id": "learn-coil-whine",
+   "type": "learn",
+   "title": "Coil whine",
+   "keywords": [
+    "coil whine",
+    "whine",
+    "high pitched noise",
+    "buzzing noise",
+    "squealing",
+    "electrical noise",
+    "buzzing sound",
+    "gpu buzzing",
+    "graphics card buzzing",
+    "graphics card noise",
+    "buzzing from graphics card"
+   ],
+   "body": "Coil whine is a thin, high-pitched buzz from tiny coils on a graphics card, power supply or motherboard when a lot of power flows through them. It is normal and does not mean the part is broken.",
+   "points": [
+    "It is loudest under heavy load, like games running at very high frame rates or loading screens.",
+    "Capping the frame rate (V-Sync, or a limit near your monitor's refresh rate) often makes it much quieter.",
+    "It may fade a bit over the first weeks; a different power supply sometimes changes the pitch.",
+    "Clicking or grinding is different: that can be a failing hard drive or a fan hitting a cable."
+   ],
+   "sources": [
+    [
+     "MSI: High-pitched noise (coil whine)",
+     "https://www.msi.com/faq/faq-4050"
+    ]
+   ]
+  },
+  {
+   "id": "learn-check-specs",
+   "type": "learn",
+   "title": "How to check what is in your PC",
+   "keywords": [
+    "check my specs",
+    "pc specs",
+    "computer specs",
+    "system specs",
+    "what graphics card do i have",
+    "what gpu do i have",
+    "which graphics card",
+    "what cpu do i have",
+    "how much ram do i have",
+    "dxdiag",
+    "system information",
+    "cpu model",
+    "what processor do i have",
+    "processor model",
+    "graphics card i have",
+    "gpu i have",
+    "see what graphics card",
+    "processor i have"
+   ],
+   "body": "Windows can tell you exactly what is inside. The quickest way is Task Manager: press Ctrl + Shift + Esc, then open Performance to see the CPU, memory, disks and GPU.",
+   "points": [
+    "Settings, System, About shows the processor, RAM and Windows version.",
+    "Press Windows + R, type dxdiag and press Enter. The Display tab shows the graphics card and its memory.",
+    "Device Manager, Display adapters lists every graphics chip, including built-in graphics.",
+    "On a Mac, open the Apple menu and choose About This Mac."
+   ],
+   "sources": [
+    [
+     "Lenovo: What is DxDiag?",
+     "https://www.lenovo.com/us/en/glossary/dxdiag/"
+    ]
+   ]
+  },
+  {
+   "id": "learn-screenshot",
+   "type": "learn",
+   "title": "Taking screenshots on Windows",
+   "keywords": [
+    "screenshot",
+    "screen shot",
+    "print screen",
+    "prtsc",
+    "snipping tool",
+    "screen record",
+    "capture my screen",
+    "snip"
+   ],
+   "body": "Press Windows + Shift + S to open the Snipping Tool and drag a box around what you want. The picture is copied and saved to your Pictures, Screenshots folder.",
+   "points": [
+    "Print Screen (PrtSc) copies the whole screen so you can paste it anywhere.",
+    "Windows + Shift + R records a video clip of part of the screen.",
+    "Windows + Print Screen saves a full-screen picture straight to the Screenshots folder.",
+    "On a Mac, press Command + Shift + 4 to pick an area."
+   ],
+   "sources": [
+    [
+     "Microsoft: Use Snipping Tool to capture screenshots",
+     "https://support.microsoft.com/en-us/windows/use-snipping-tool-to-capture-screenshots-00246869-1843-655f-f220-97299b865f6b"
+    ]
+   ]
+  },
+  {
+   "id": "learn-clone-drive",
+   "type": "learn",
+   "title": "Moving Windows to a new SSD (cloning)",
+   "keywords": [
+    "clone",
+    "cloning",
+    "clone drive",
+    "clone my hard drive",
+    "migrate to ssd",
+    "move windows to ssd",
+    "copy windows to new drive",
+    "acronis"
+   ],
+   "body": "Cloning copies everything on your old drive, Windows included, onto a new SSD so the PC starts from it with all your apps and files. Many SSD makers include free cloning software.",
+   "points": [
+    "Back up important files first; cloning tools warn that everything on the new drive is erased.",
+    "Connect the new SSD (in a free slot, or with a USB adapter on a laptop), then run the clone from the old drive to the new one.",
+    "Shut down, remove or unplug the old drive, and start the PC; it should boot from the SSD.",
+    "If it will not start, set the SSD first in the BIOS boot order, or do a fresh Windows install instead."
+   ],
+   "sources": [
+    [
+     "Kingston: Acronis True Image for Kingston",
+     "https://www.kingston.com/en/support/technical/acronis-download"
+    ]
+   ]
+  },
+  {
+   "id": "learn-win11-check",
+   "type": "learn",
+   "title": "Can my PC run Windows 11?",
+   "keywords": [
+    "run windows 11",
+    "windows 11 requirements",
+    "pc health check",
+    "windows 11 compatible",
+    "can my pc run windows 11",
+    "eligible for windows 11",
+    "windows 11 check"
+   ],
+   "body": "Run Microsoft's free PC Health Check app and choose Check now. It tells you whether the PC meets the Windows 11 requirements and, if not, why.",
+   "points": [
+    "The main requirements are a supported processor (roughly 2018 or newer), 4 GB of RAM, 64 GB of storage, UEFI Secure Boot and TPM 2.0.",
+    "Many PCs fail only because TPM or Secure Boot is turned off in the BIOS; turning them on fixes it.",
+    "If the processor is too old, the answer is usually a new PC rather than a workaround.",
+    "Windows 10 no longer gets free security updates, so moving to Windows 11 is worth it when the PC qualifies."
+   ],
+   "sources": [
+    [
+     "Microsoft: How to use the PC Health Check app",
+     "https://support.microsoft.com/en-us/windows/how-to-use-the-pc-health-check-app-9c8abd9b-03ba-4e67-81ef-36f37caa7844"
+    ],
+    [
+     "Microsoft: Windows 11 specifications",
+     "https://www.microsoft.com/en-us/windows/windows-11-specifications"
+    ]
+   ]
+  },
+  {
+   "id": "learn-shutdown-sleep",
+   "type": "learn",
+   "title": "Shut down, sleep or hibernate?",
+   "keywords": [
+    "shut down",
+    "shutdown",
+    "sleep mode",
+    "hibernate",
+    "turn off every night",
+    "leave my pc on",
+    "leave computer on",
+    "turn off my pc",
+    "sleep or shut down"
+   ],
+   "body": "Sleep is fine for short breaks and overnight: it uses very little power and picks up right where you left off. Shut down or restart now and then so updates install and Windows starts fresh.",
+   "points": [
+    "Hibernate saves everything to the drive and uses almost no power; good for a laptop you will not charge for a while.",
+    "Restarting about once a week clears out glitches; Restart is a fuller refresh than Shut down on Windows.",
+    "Leaving a PC on does not wear it out much, but it does cost electricity.",
+    "If a laptop gets hot in a bag, it did not really sleep; shut it down before packing it."
+   ],
+   "sources": [
+    [
+     "Microsoft: Shut down, sleep, or hibernate your PC",
+     "https://support.microsoft.com/en-us/windows/shut-down-sleep-or-hibernate-your-pc-2941d165-7d0a-a5e8-c5ad-8c972e8e6eff"
+    ]
+   ]
+  },
+  {
+   "id": "learn-connect-tv",
+   "type": "learn",
+   "title": "Connecting a laptop or PC to a TV",
+   "keywords": [
+    "connect to tv",
+    "connect laptop to tv",
+    "laptop to tv",
+    "pc to tv",
+    "hdmi to tv",
+    "second screen",
+    "cast to tv",
+    "mirror screen",
+    "project to tv",
+    "use tv as monitor"
+   ],
+   "body": "Plug an HDMI cable from the laptop into the TV, switch the TV to that HDMI input, then press Windows + P to pick Duplicate or Extend.",
+   "points": [
+    "No HDMI port? A USB-C to HDMI adapter works if the laptop's USB-C supports video (look for a DisplayPort or Thunderbolt logo).",
+    "Wireless: press Windows + K to cast to a TV or adapter that supports Miracast.",
+    "If the TV shows nothing, go to Settings, System, Display and choose Detect, and try another HDMI port or cable.",
+    "Sound goes to the TV automatically over HDMI; if not, pick the TV in the sound menu."
+   ],
+   "sources": [
+    [
+     "Microsoft: How to use multiple monitors in Windows",
+     "https://support.microsoft.com/help/4561931"
+    ]
+   ]
+  },
+  {
+   "id": "learn-game-stutter",
+   "type": "learn",
+   "title": "Fixing stutter and lag in games",
+   "keywords": [
+    "stutter",
+    "stuttering",
+    "game stutters",
+    "game lag",
+    "games lagging",
+    "fps drops",
+    "frame drops",
+    "low fps",
+    "game is choppy",
+    "choppy",
+    "lag",
+    "lagging"
+   ],
+   "body": "Stutter is when frames arrive unevenly, so the game hitches even if the average FPS looks fine. Most fixes are free.",
+   "points": [
+    "Update the graphics driver from Nvidia, AMD or Intel, and plug the monitor into the graphics card, not the motherboard.",
+    "Close background apps, especially browsers and downloads, and use the Best performance power mode.",
+    "Check temperatures; a hot CPU or GPU slows itself down (thermal throttling).",
+    "Turn on XMP or EXPO in the BIOS so the RAM runs at its rated speed, and use two sticks for dual channel.",
+    "Stutter that only happens the first time you see an area is usually shader compiling and goes away.",
+    "Lower settings or turn on DLSS or FSR; lag online with smooth frames is your internet, not the PC."
+   ],
+   "sources": [
+    [
+     "Microsoft: Tips to improve PC performance in Windows",
+     "https://support.microsoft.com/en-us/windows/tips-to-improve-pc-performance-in-windows-b3b3ef5b-5953-fb6a-2528-4bbed82fba96"
+    ],
+    [
+     "NVIDIA: Reflex",
+     "https://www.nvidia.com/en-us/geforce/technologies/reflex/"
+    ]
+   ]
+  },
+  {
+   "id": "sound",
+   "type": "hardware",
+   "title": "There is no sound",
+   "keywords": [
+    "no sound",
+    "no audio",
+    "sound not working",
+    "audio not working",
+    "speakers not working",
+    "headphones not working",
+    "cant hear",
+    "sound stopped",
+    "volume not working"
+   ],
+   "steps": [
+    "Click the speaker icon on the taskbar, make sure it is not muted, and pick the right output device (speakers, headphones or monitor).",
+    "Check the cable and power: speakers plugged into the green port and turned on, or headphones fully pushed in.",
+    "Open Settings, System, Sound, Volume mixer and make sure the app itself is not muted.",
+    "Restart the PC and install any waiting Windows updates.",
+    "In Device Manager, under Sound, video and game controllers, update the audio driver, or uninstall it and restart so Windows reinstalls it.",
+    "Run the audio troubleshooter in the Get Help app."
+   ],
+   "open": false,
+   "source": "Microsoft Support: Fix sound or audio problems in Windows"
+  },
+  {
+   "id": "flicker",
+   "type": "hardware",
+   "title": "The screen is flickering",
+   "keywords": [
+    "flicker",
+    "flickering",
+    "screen flickers",
+    "screen flashing",
+    "monitor flickering",
+    "screen keeps flashing"
+   ],
+   "steps": [
+    "Press Windows + Ctrl + Shift + B to reset the graphics driver; if that does not help, restart.",
+    "Open Task Manager (Ctrl + Shift + Esc). If Task Manager flickers too, it is the display driver; if it does not, an app is causing it.",
+    "Driver: in Device Manager, Display adapters, roll back a recent driver update, or install the newest one from Nvidia, AMD or Intel.",
+    "App: update or uninstall recently added apps one at a time.",
+    "Reseat or swap the monitor cable, and check that the refresh rate in Display settings matches the monitor.",
+    "If the screen flickers even in the BIOS, the monitor or cable is the likely problem."
+   ],
+   "open": false,
+   "source": "Microsoft Support: Troubleshoot screen flickering in Windows"
+  },
+  {
+   "id": "charge",
+   "type": "hardware",
+   "title": "The laptop will not charge",
+   "keywords": [
+    "wont charge",
+    "won't charge",
+    "not charging",
+    "plugged in not charging",
+    "battery not charging",
+    "charger not working",
+    "laptop wont charge",
+    "doesnt charge"
+   ],
+   "steps": [
+    "Check both ends of the charger, try another wall outlet, and look for a light on the charger or laptop.",
+    "For USB-C charging, use the port marked for power and a charger with enough watts for the laptop.",
+    "Shut down, unplug the charger, hold the power button for 15 seconds, then plug in and start again.",
+    "Look in the maker's app (Lenovo Vantage, MyASUS, Dell Optimizer and others) for a battery limit that stops charging at 60 or 80 percent.",
+    "In Device Manager, under Batteries, uninstall Microsoft ACPI-Compliant Control Method Battery and restart.",
+    "If it still will not charge, the charger or the battery has likely worn out; test with a known-good charger first."
+   ],
+   "open": false,
+   "source": "CompTIA A+ Core 1, 5C: Troubleshooting Mobile Devices"
+  },
+  {
+   "id": "learn-tdp",
+   "type": "learn",
+   "title": "TDP (thermal design power)",
+   "keywords": [
+    "tdp",
+    "thermal design power",
+    "tgp",
+    "tbp",
+    "power draw",
+    "how many watts does a cpu use",
+    "cpu watts"
+   ],
+   "body": "TDP is a number in watts that tells you roughly how much heat a processor or graphics card gives off under heavy work, so you can pick a cooler that keeps up. A higher TDP needs a bigger cooler and more power.",
+   "points": [
+    "A 65W processor runs fine on a basic tower cooler; 125W and up wants a strong air cooler or a liquid cooler.",
+    "Real power draw can go above TDP for short bursts, so leave headroom in the cooler and power supply.",
+    "Graphics cards list TGP or TBP (total board power) instead; that number is closer to what the card really pulls.",
+    "Laptops with the same chip can perform differently because each maker sets its own power limit."
+   ],
+   "sources": [
+    [
+     "Gigabyte: TDP (Thermal Design Power)",
+     "https://www.gigabyte.com/us/glossary/tdp"
     ]
    ]
   }
