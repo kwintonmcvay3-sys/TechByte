@@ -56,6 +56,9 @@ def fetch(url):
 def cut(img, session):
     from rembg import remove
     rgba = remove(img, session=session, post_process_mask=True)
+    # Rebuild from the original photo with the model's mask (rembg darkens the color under soft edges), and
+    # fill holes the model punched in the part itself, like a white label it mistook for a white backdrop.
+    rgba = fill_holes(img.convert("RGBA"), rgba.getchannel("A"))
     # green-screen photos leave a green tint on edges and shiny parts: cap green at the larger of red and blue
     bg = img.resize((64, 64)).getdata()
     edge = [px for i, px in enumerate(bg) if i < 64 or i >= 64 * 63 or i % 64 in (0, 63)]
@@ -80,6 +83,45 @@ def cut(img, session):
     fill = sum(hist[128:]) / float(rgba.size[0] * rgba.size[1])  # how much of the trimmed box is part
     rgba.thumbnail((MAX_SIDE, MAX_SIDE), Image.LANCZOS)
     return rgba, fill
+
+
+def fill_holes(img, a):
+    """Make a hole inside the part solid again when the photo shows part there, not backdrop.
+
+    A hole is a see-through patch fully surrounded by the part. Real holes (a cable loop, a fan grille, a case
+    window) show the backdrop, so they stay see-through. A hole whose colors match the part around it, and
+    not the backdrop seen at the photo's edges, is a mistake by the model, so it is filled. Holes bigger than
+    3 percent of the part are always kept."""
+    import numpy as np
+    from scipy import ndimage
+    rgb = np.asarray(img.convert("RGB")).astype("float32")
+    alpha = np.asarray(a).copy()
+    solid = alpha >= 128
+    area = solid.sum()
+    if not area:
+        return img
+    holes = ~solid & ndimage.binary_fill_holes(solid)
+    lab, n = ndimage.label(holes)
+    edge = np.concatenate([rgb[0], rgb[-1], rgb[:, 0], rgb[:, -1]])
+    backdrop = np.median(edge, axis=0)
+    filled = 0
+    for i in range(1, n + 1):
+        hole = lab == i
+        if hole.sum() > 0.03 * area:
+            continue
+        ring = ndimage.binary_dilation(hole, iterations=3) & solid & ~hole
+        if not ring.any():
+            continue
+        inside = rgb[hole].mean(axis=0)
+        to_part = np.abs(inside - rgb[ring].mean(axis=0)).mean()
+        to_back = np.abs(inside - backdrop).mean()
+        if to_part < 28 and to_part < to_back + 6:
+            alpha[hole] = 255
+            filled += 1
+    if filled:
+        print("   filled {} hole(s) the model cut into the part".format(filled))
+    img.putalpha(Image.fromarray(alpha))
+    return img
 
 
 def finish(rgba, ph):

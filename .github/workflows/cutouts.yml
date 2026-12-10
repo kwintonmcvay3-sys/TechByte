@@ -26,7 +26,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install "rembg[cpu]" pillow
+      - run: pip install "rembg[cpu]" pillow numpy scipy
       - run: python tools/make_cutouts.py --model "${{ github.event.inputs.model || 'isnet-general-use' }}" ${{ github.event.inputs.only && format('--only {0}', github.event.inputs.only) || '' }}
       - name: Commit the cutouts
         run: |
