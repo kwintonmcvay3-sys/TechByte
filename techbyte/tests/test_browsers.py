@@ -244,6 +244,13 @@ def run(p, engine, device, fails):
     page.wait_for_timeout(2500)
     if page.locator("#gBelt .bcard").count() == 0:
         fail("game belt has no parts after starting")
+    # customers come in a random order: a new game never opens with the same customer as the last one
+    firsts = []
+    for _ in range(4):
+        firsts.append(page.evaluate("(()=>{window.BuildRush._begin(); return document.getElementById('gName').textContent})()"))
+        page.wait_for_timeout(150)
+    if any(a == b for a, b in zip(firsts, firsts[1:])):
+        fail("a new game opened with the same customer as the last game: " + ", ".join(firsts))
     if errors:
         fail("JavaScript errors: " + "; ".join(errors[:5]))
     browser.close()

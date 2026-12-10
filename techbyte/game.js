@@ -16,36 +16,51 @@ const REDUCED=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: red
 const ORDERS=[
   {name:"Dana",need:"Office PC",budget:550,time:70,speed:70,look:{skin:"#c68642",hair:"#2b1b10",style:"bun",shirt:"#4a3ae0",earrings:true},
    say:"I work from home. Email, spreadsheets, video calls. Nothing fancy, and I really do not want a graphics card.",
+   says:["I need a quiet PC for my home office: email, spreadsheets, and Zoom all day. No graphics card, please.","My old work computer takes forever to start. I just need something fast and simple for documents and video calls."],
    ids:["cpu_i3_14100","mb_h610m_g","ram_d4_16","ssd_p300_512","gpu_igpu","psu_a550bn","case_q300l","cable_hdmi"]},
   {name:"Jordan",need:"School PC",budget:650,time:65,speed:80,look:{skin:"#f1c27d",hair:"#7a4a1e",style:"short",shirt:"#22b8f0",glasses:true},
    say:"College starts soon. I need it for essays and research, plus a little Minecraft.",
+   says:["My laptop died right before finals. I need a desk PC for papers, online classes, and some Minecraft on weekends.","Starting college in the fall. Something reliable for homework and research that can still run Minecraft."],
    ids:["cpu_i5_14400","mb_h610m_g","ram_d4_16","ssd_nv3_1tb","gpu_igpu","psu_a550bn","case_q300l","cable_hdmi"]},
   {name:"Marcus",need:"1080p gaming PC",budget:1100,time:60,speed:92,look:{skin:"#8d5524",hair:"#1a1210",style:"fade",shirt:"#f08573",headset:true,beard:true,accent:"#f08573"},
    say:"I saved up for my first gaming PC. Smooth 1080p in Fortnite and Valorant, please.",
+   says:["I finally saved enough for a gaming PC. I play Valorant and Fortnite at 1080p and want it smooth.","First real gaming rig! 1080p, high frame rates in shooters, and I want it to last a few years."],
    ids:["cpu_i5_14400f","mb_h610m_g","ram_d4_16","ssd_nv3_1tb","gpu_5060","psu_a550bn","case_q300l","cable_dp"]},
   {name:"Dr. Ruiz",need:"Dental office PC",budget:1300,time:62,speed:100,look:{skin:"#e0ac69",hair:"#3b2a20",style:"curly",shirt:"#5fd08a",coat:true},
    say:"I run Bright Smile Dental. Our front desk PC holds every patient appointment, and we can NOT lose those files.",
+   says:["Our dental office front desk PC keeps every appointment. If a drive fails we lose everything, so it needs a backup drive built in.","I run a small dental office. The scheduling PC must never lose patient files, even if a drive dies."],
    ids:["cpu_i5_14400","mb_h610m_g","ram_d4_32","ssd_nv3_2tb","gpu_igpu","raid_hdd4","psu_a550bn","case_q300l","cable_hdmi"]},
   {name:"Priya",need:"Video editing PC",budget:1900,time:58,speed:112,look:{skin:"#a0693f",hair:"#1a0f0a",style:"long",shirt:"#a394ff",earrings:true},
    say:"I edit 4K videos for my YouTube channel. Lots of cores and memory, please.",
+   says:["My YouTube edits take hours to export. I cut 4K footage and need lots of cores and memory.","I make 4K videos for clients and my channel. I need a PC that renders fast and handles big projects."],
    ids:["cpu_r9_9950x","cool_pa120se","mb_b650m_gp","ram_d5_32","ssd_nv3_2tb","gpu_b570","psu_a650bn","case_q300l","cable_hdmi"]},
   {name:"Leo",need:"1440p streaming PC",budget:2300,time:58,speed:124,look:{skin:"#f6d5b8",hair:"#d4a017",style:"spiky",shirt:"#f0a94a",headset:true,accent:"#22b8f0"},
    say:"I stream at 1440p on Twitch. It has to game and stream at the same time.",
+   says:["I game and stream on Twitch at the same time, at 1440p. It cannot drop frames while I am live.","I want to start streaming at 1440p. Gaming and broadcasting together, no stutter."],
    ids:["cpu_r9_9950x","cool_pa120se","mb_b650m_gp","ram_d5_32","ssd_nv3_1tb","gpu_5070","psu_rm850e","case_q300l","cable_dp"]}
 ];
 const STEP_ORDER=["cpu","cooler","board","ram","ssd","raid","gpu","psu","cable"];
 const HEARTS=3;
 // Difficulty: every level the belt is about 16 percent faster, each part gets less time, and decoys show up more.
 // After the six customers the shift goes into Overtime: the same customers come back, faster, until the hearts run out.
-const order=()=>ORDERS[G.level%ORDERS.length];
+// Customers come in a new random order every game (and every Overtime round), never starting with the same
+// customer as the last game. Difficulty still rises by level, whoever the customer is.
+function shuffled(avoidFirst){
+  const q=ORDERS.map((_,i)=>i);
+  for(let i=q.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [q[i],q[j]]=[q[j],q[i]]; }
+  if(q.length>1&&q[0]===avoidFirst){ const j=1+Math.floor(Math.random()*(q.length-1)); [q[0],q[j]]=[q[j],q[0]]; }
+  return q;
+}
+function queueFor(L){ while(G.queue.length<=L) G.queue.push(...shuffled(G.queue.length?G.queue[G.queue.length-1]:G.lastFirst)); return G.queue[L]; }
+const order=()=>ORDERS[queueFor(G.level)];
 function diff(L){
   const steps=Math.max(1,(G.steps||[]).length||8);
   const perPart=Math.max(2.3,5.0*Math.pow(0.88,L));        // seconds allowed per part: 5.0, 4.4, 3.9, 3.4, 3.0 ... 2.3
   return {time:Math.round(steps*perPart+4), speed:Math.min(380,Math.round(110*Math.pow(1.16,L))),   // belt px/s: 110, 128, 148, 171, 199, 231 ...
     rightChance:Math.max(0.18,0.5-0.05*L), mult:1+0.25*L};
 }
-const G={phase:"start",level:0,step:0,hearts:HEARTS,score:0,combo:0,best:0,installed:[],steps:[],timeLeft:0,cards:[],spawnIn:0,paused:0,raf:null,last:0,served:[],muted:false,visible:false,pool:[]};
-try{G.best=+localStorage.getItem("tb_rush_best")||0; G.muted=localStorage.getItem("tb_rush_mute")==="1";}catch(_){}
+const G={queue:[],lastFirst:-1,say:"",phase:"start",level:0,step:0,hearts:HEARTS,score:0,combo:0,best:0,installed:[],steps:[],timeLeft:0,cards:[],spawnIn:0,paused:0,raf:null,last:0,served:[],muted:false,visible:false,pool:[]};
+try{G.best=+localStorage.getItem("tb_rush_best")||0; const lf=localStorage.getItem("tb_rush_first"); G.lastFirst=lf===null?-1:+lf; G.muted=localStorage.getItem("tb_rush_mute")==="1";}catch(_){}
 
 // ---------- sound (tiny beeps made in the browser) ----------
 let actx=null;
@@ -161,6 +176,7 @@ function drawPC(booting){
 // ---------- order and steps ----------
 function startOrder(){
   const O=order();
+  const lines=[O.say].concat(O.says||[]); G.say=lines[Math.floor(Math.random()*lines.length)];
   G.installed=["case_q300l"].filter(id=>O.ids.includes(id));
   G.steps=STEP_ORDER.filter(c=>O.ids.some(id=>P[id].cat===c)).map(c=>({cat:c,id:O.ids.find(id=>P[id].cat===c)}));
   G.step=0; G.D=diff(G.level); G.timeLeft=G.D.time; G.cards=[]; G.spawnIn=0; G.paused=0; G.combo=0;
@@ -222,7 +238,7 @@ function renderHud(mood){
   $("gName").textContent=`${O.name}`; $("gNeed").textContent=`Level ${G.level+1}${G.level>=ORDERS.length?" (Overtime)":""}: ${O.need}`;
   $("gHearts").innerHTML=Array.from({length:HEARTS},(_,i)=>`<span class="heart ${i<G.hearts?"on":""}">&#9829;</span>`).join("");
   $("gScore").textContent=G.score; $("gCombo").textContent=G.combo>=2?`COMBO x${Math.min(5,G.combo)}`:"";
-  $("gSay").textContent=O.say;
+  $("gSay").textContent=G.say||O.say;
   const st=G.steps[G.step]; $("gSlot").textContent=st?CATS[st.cat]:"Powering on...";
   $("gSteps").innerHTML=G.steps.map((s,i)=>`<li class="${i<G.step?"done":i===G.step?"now":""}">${esc(CATS[s.cat])}${i<G.step?`: <span>${esc(P[s.id].name.replace(" (inside the processor)",""))}</span>`:""}</li>`).join("");
   const spent=G.installed.reduce((s,i)=>s+P[i].price,0);
@@ -293,7 +309,8 @@ function loop(t){
 function run(){ if(!G.raf&&G.phase==="play"&&G.visible){ G.last=0; G.raf=requestAnimationFrame(loop); } }
 function show(which){ $("gTut").hidden=true; $("gStart").hidden=which!=="start"; $("gPlay").hidden=which!=="play"; $("gEnd").hidden=which!=="end"; }
 function begin(){
-  Object.assign(G,{phase:"play",level:0,step:0,hearts:HEARTS,score:0,combo:0,served:[],busy:false});
+  Object.assign(G,{phase:"play",level:0,step:0,hearts:HEARTS,score:0,combo:0,served:[],busy:false,queue:[]});
+  G.lastFirst=queueFor(0); try{localStorage.setItem("tb_rush_first",String(G.lastFirst));}catch(_){}
   show("play"); startOrder(); run();
 }
 function endGame(won){
@@ -367,6 +384,6 @@ $("gBelt").addEventListener("click",e=>{const el=e.target.closest(".bcard"); if(
 muteLabel();
 $("gBestStart").textContent=G.best?`Best score: ${G.best}`:"";
 // start-screen art: a finished, glowing PC
-window.BuildRush={onRoute(v){ G.visible=v; if(v){ preload(Object.keys(P)); run(); } }, _state:G, _orders:ORDERS, _pick:id=>{const c=G.cards.find(x=>x.id===id); if(c) pick(c); return !!c;}, _reason:reasonWrong, _spawnNow:()=>{spawn();}, _face:face, _tut:TUT};
+window.BuildRush={onRoute(v){ G.visible=v; if(v){ preload(Object.keys(P)); run(); } }, _state:G, _orders:ORDERS, _pick:id=>{const c=G.cards.find(x=>x.id===id); if(c) pick(c); return !!c;}, _reason:reasonWrong, _spawnNow:()=>{spawn();}, _face:face, _tut:TUT, _begin:begin};
 if(window.TBApp) window.TBApp.route();
 })();

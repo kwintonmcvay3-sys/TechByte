@@ -21,6 +21,7 @@ jobs:
         run: |
           python tools/build_web.py
           git diff --exit-code -- parts.js knowledge.js tekvix-bundle.js
+      - run: pip install pillow numpy scipy
       - name: Guards (old names, hand-checked sources, workflow wiring, schedules)
         run: python tests/test_guards.py
       - name: Dead-link cleanup is safe
