@@ -1,1136 +1,302 @@
 [
 {
-"id": "learn-hard-drive#0",
-"url": "https://www.lenovo.com/us/en/glossary/hard-drive/",
-"must": [
-"hard drive",
-"hdd"
-]
-},
-{
-"id": "learn-hard-drive#1",
-"url": "https://edu.gcfglobal.org/en/computerbasics/inside-a-computer/1/",
-"must": [
-"inside a computer"
-]
-},
-{
-"id": "learn-heat-pipe#0",
-"url": "https://www.lenovo.com/us/en/glossary/heat-pipe/",
+"id": "learn-heat-pipe#r2-0",
+"url": "https://www.tomshardware.com/reviews/mini,583-8.html",
 "must": [
 "heat pipe"
 ]
 },
 {
-"id": "learn-heat-pipe#1",
-"url": "https://www.corsair.com/us/en/explorer/glossary/what-is-a-heat-pipe/",
+"id": "learn-heat-pipe#r2-1",
+"url": "https://www.lenovo.com/us/en/glossary/liquid-cooling-vs-air-cooling/",
 "must": [
-"heat pipe"
+"cooling"
 ]
 },
 {
-"id": "learn-firmware#0",
-"url": "https://www.lenovo.com/us/en/glossary/firmware/",
+"id": "learn-soc#r2-0",
+"url": "https://www.tomshardware.com/reviews/glossary-soc-system-on-chip-definition,5890.html",
 "must": [
-"firmware"
+"soc"
 ]
 },
 {
-"id": "learn-firmware#1",
-"url": "https://csrc.nist.gov/glossary/term/firmware",
+"id": "learn-soc#r2-1",
+"url": "https://www.arm.com/glossary/soc-development",
 "must": [
-"firmware"
+"soc"
 ]
 },
 {
-"id": "learn-sound-card#0",
-"url": "https://edu.gcfglobal.org/en/computerbasics/inside-a-computer/1/",
-"must": [
-"inside a computer"
-]
-},
-{
-"id": "learn-sound-card#1",
-"url": "https://www.lenovo.com/us/en/glossary/sound-card/",
-"must": [
-"sound card"
-]
-},
-{
-"id": "learn-network-adapter#0",
-"url": "https://edu.gcfglobal.org/en/computerbasics/inside-a-computer/1/",
-"must": [
-"inside a computer"
-]
-},
-{
-"id": "learn-network-adapter#1",
-"url": "https://www.lenovo.com/us/en/glossary/network-adapter/",
-"must": [
-"network adapter"
-]
-},
-{
-"id": "learn-expansion-card#0",
-"url": "https://edu.gcfglobal.org/en/computerbasics/inside-a-computer/1/",
-"must": [
-"inside a computer"
-]
-},
-{
-"id": "learn-expansion-card#1",
-"url": "https://www.lenovo.com/us/en/glossary/expansion-card/",
-"must": [
-"expansion card"
-]
-},
-{
-"id": "learn-soc#0",
-"url": "https://www.lenovo.com/us/en/glossary/soc/",
-"must": [
-"soc",
-"system on"
-]
-},
-{
-"id": "learn-soc#1",
-"url": "https://www.lenovo.com/us/en/glossary/system-on-chip/",
-"must": [
-"system on"
-]
-},
-{
-"id": "learn-flops#0",
-"url": "https://www.lenovo.com/us/en/glossary/flops/",
-"must": [
-"flops"
-]
-},
-{
-"id": "learn-flops#1",
-"url": "https://www.lenovo.com/us/en/glossary/teraflops/",
-"must": [
-"teraflop"
-]
-},
-{
-"id": "learn-lpddr#0",
-"url": "https://www.lenovo.com/us/en/glossary/lpddr/",
+"id": "learn-lpddr#r2-0",
+"url": "https://www.micron.com/products/memory/dram-components/lpddr",
 "must": [
 "lpddr"
 ]
 },
 {
-"id": "learn-lpddr#1",
-"url": "https://www.lenovo.com/us/en/glossary/lpddr5/",
+"id": "learn-lpddr#r2-1",
+"url": "https://www.crucial.com/articles/about-memory/what-is-lpcamm",
 "must": [
-"lpddr"
+"lpcamm"
 ]
 },
 {
-"id": "learn-response-time#0",
-"url": "https://www.lenovo.com/us/en/glossary/response-time/",
+"id": "learn-response-time#r2-0",
+"url": "https://www.rtings.com/monitor/tests/motion/motion-blur-and-response-time",
 "must": [
-"response time"
+"motion",
+"response"
 ]
 },
 {
-"id": "learn-response-time#1",
-"url": "https://www.corsair.com/us/en/explorer/glossary/what-is-monitor-response-time/",
-"must": [
-"response time"
-]
-},
-{
-"id": "learn-mini-led#0",
-"url": "https://www.lenovo.com/us/en/glossary/mini-led/",
+"id": "learn-mini-led#r2-0",
+"url": "https://www.rtings.com/tv/learn/what-is-mini-led",
 "must": [
 "mini led",
-"mini-led"
+"panel"
 ]
 },
 {
-"id": "learn-aspect-ratio#0",
-"url": "https://www.lenovo.com/us/en/glossary/aspect-ratio/",
+"id": "learn-ppi#r2-0",
+"url": "https://www.rtings.com/monitor/tests/inputs/resolution-size",
 "must": [
-"aspect ratio"
+"input",
+"resolution"
 ]
 },
 {
-"id": "learn-ultrawide#0",
-"url": "https://www.lenovo.com/us/en/glossary/ultrawide-monitor/",
-"must": [
-"ultrawide"
-]
-},
-{
-"id": "learn-ultrawide#1",
-"url": "https://www.lenovo.com/us/en/glossary/curved-monitor/",
-"must": [
-"curved"
-]
-},
-{
-"id": "learn-ppi#0",
-"url": "https://www.lenovo.com/us/en/glossary/ppi/",
-"must": [
-"ppi",
-"pixel"
-]
-},
-{
-"id": "learn-ppi#1",
-"url": "https://www.lenovo.com/us/en/glossary/pixel-density/",
-"must": [
-"pixel density"
-]
-},
-{
-"id": "learn-displayport-hdmi#0",
-"url": "https://www.lenovo.com/us/en/glossary/displayport/",
-"must": [
-"displayport"
-]
-},
-{
-"id": "learn-displayport-hdmi#1",
-"url": "https://www.lenovo.com/us/en/glossary/hdmi/",
+"id": "learn-displayport-hdmi#r2-0",
+"url": "https://www.rtings.com/monitor/learn/hdmi-vs-displayport",
 "must": [
 "hdmi"
 ]
 },
 {
-"id": "learn-mechanical-keyboard#0",
-"url": "https://www.lenovo.com/us/en/glossary/mechanical-keyboard/",
+"id": "learn-mechanical-keyboard#r2-0",
+"url": "https://www.rtings.com/keyboard/learn/mechanical-switches",
 "must": [
-"mechanical keyboard"
+"switch"
 ]
 },
 {
-"id": "learn-mechanical-keyboard#1",
-"url": "https://www.corsair.com/us/en/explorer/glossary/what-is-a-mechanical-keyboard/",
+"id": "learn-polling-rate#r2-0",
+"url": "https://www.rtings.com/mouse/tests/control/sensor-latency",
 "must": [
-"mechanical keyboard"
+"mouse",
+"latency",
+"control"
 ]
 },
 {
-"id": "learn-polling-rate#0",
-"url": "https://www.lenovo.com/us/en/glossary/polling-rate/",
-"must": [
-"polling rate"
-]
-},
-{
-"id": "learn-polling-rate#1",
-"url": "https://www.corsair.com/us/en/explorer/glossary/what-is-polling-rate/",
-"must": [
-"polling rate"
-]
-},
-{
-"id": "learn-microphones#0",
-"url": "https://www.lenovo.com/us/en/glossary/microphone/",
-"must": [
-"microphone"
-]
-},
-{
-"id": "learn-microphones#1",
-"url": "https://www.lenovo.com/us/en/glossary/usb-microphone/",
-"must": [
-"microphone"
-]
-},
-{
-"id": "learn-dac#0",
-"url": "https://www.lenovo.com/us/en/glossary/dac/",
+"id": "learn-dac#r2-0",
+"url": "https://www.whathifi.com/advice/dacs-what-is-a-dac-and-do-you-need-one",
 "must": [
 "dac"
 ]
 },
 {
-"id": "learn-dac#1",
-"url": "https://www.lenovo.com/us/en/glossary/digital-to-analog-converter/",
+"id": "learn-dac#r2-1",
+"url": "https://www.soundguys.com/what-is-a-dac-13488/",
 "must": [
-"digital"
+"dac"
 ]
 },
 {
-"id": "learn-noise-cancelling#0",
-"url": "https://www.lenovo.com/us/en/glossary/noise-cancelling/",
+"id": "learn-noise-cancelling#r2-0",
+"url": "https://www.rtings.com/headphones/tests/noise-isolation-cancellation-passive-active",
 "must": [
-"noise"
+"noise isolation",
+"headphone"
 ]
 },
 {
-"id": "learn-noise-cancelling#1",
-"url": "https://www.lenovo.com/us/en/glossary/active-noise-cancellation/",
-"must": [
-"noise"
-]
-},
-{
-"id": "learn-drawing-tablet#0",
-"url": "https://www.lenovo.com/us/en/glossary/drawing-tablet/",
-"must": [
-"tablet"
-]
-},
-{
-"id": "learn-drawing-tablet#1",
-"url": "https://www.lenovo.com/us/en/glossary/graphics-tablet/",
-"must": [
-"tablet"
-]
-},
-{
-"id": "learn-controllers#0",
-"url": "https://www.lenovo.com/us/en/glossary/game-controller/",
+"id": "learn-controllers#r2-0",
+"url": "https://www.microsoft.com/en-us/windows/learning-center/how-to-connect-a-controller-to-a-pc-for-gaming-on-windows-11",
 "must": [
 "controller"
 ]
 },
 {
-"id": "learn-controllers#1",
-"url": "https://www.lenovo.com/us/en/glossary/gamepad/",
-"must": [
-"gamepad",
-"controller"
-]
-},
-{
-"id": "learn-optical-drive#0",
-"url": "https://www.lenovo.com/us/en/glossary/optical-drive/",
+"id": "learn-optical-drive#r2-0",
+"url": "https://techterms.com/definition/opticaldrive",
 "must": [
 "optical"
 ]
 },
 {
-"id": "learn-optical-drive#1",
-"url": "https://edu.gcfglobal.org/en/computerbasics/inside-a-computer/1/",
+"id": "learn-optical-drive#r2-1",
+"url": "https://www.techtarget.com/searchstorage/definition/optical-disc",
 "must": [
-"inside a computer"
+"optical"
 ]
 },
 {
-"id": "learn-binary#0",
-"url": "https://developer.mozilla.org/en-US/docs/Glossary/Bit",
-"must": [
-"bit"
-]
-},
-{
-"id": "learn-binary#1",
-"url": "https://developer.mozilla.org/en-US/docs/Glossary/Byte",
+"id": "learn-binary#r2-0",
+"url": "https://www.techtarget.com/searchstorage/definition/byte",
 "must": [
 "byte"
 ]
 },
 {
-"id": "learn-transistor#0",
-"url": "https://www.lenovo.com/us/en/glossary/transistor/",
+"id": "learn-binary#r2-1",
+"url": "https://www.w3schools.com/programming/prog_bits_and_bytes.php",
 "must": [
-"transistor"
+"bit"
 ]
 },
 {
-"id": "learn-process-node#0",
-"url": "https://www.lenovo.com/us/en/glossary/nanometer/",
+"id": "learn-byte-sizes#r2-0",
+"url": "https://www.techtarget.com/searchstorage/definition/byte",
 "must": [
-"nanometer",
-"nm"
+"byte"
 ]
 },
 {
-"id": "learn-process-node#1",
-"url": "https://www.lenovo.com/us/en/glossary/process-node/",
+"id": "learn-byte-sizes#r2-1",
+"url": "https://www.w3schools.com/programming/prog_bits_and_bytes.php",
 "must": [
-"node"
+"bit"
 ]
 },
 {
-"id": "learn-turbo-boost#0",
-"url": "https://www.lenovo.com/us/en/glossary/turbo-boost/",
+"id": "learn-transistor#r2-0",
+"url": "https://www.asml.com/en/technology/all-about-microchips/microchip-basics",
 "must": [
-"turbo"
+"microchip",
+"building blocks"
 ]
 },
 {
-"id": "learn-turbo-boost#1",
-"url": "https://www.lenovo.com/us/en/glossary/boost-clock/",
+"id": "learn-process-node#r2-0",
+"url": "https://www.asml.com/en/technology/all-about-microchips/microchip-basics",
 "must": [
-"boost"
+"microchip",
+"building blocks"
 ]
 },
 {
-"id": "learn-undervolt#0",
-"url": "https://www.lenovo.com/us/en/glossary/undervolting/",
+"id": "learn-turbo-boost#r2-0",
+"url": "https://www.amd.com/en/resources/support-articles/faqs/cpu-pb2.html",
+"must": [
+"precision boost",
+"processor performance",
+"cpu-pb2"
+]
+},
+{
+"id": "learn-undervolt#r2-0",
+"url": "https://blog.acer.com/en/discussion/1567/undervolting-your-pc-what-it-is-and-why-you-should-try-it",
 "must": [
 "undervolt"
 ]
 },
 {
-"id": "learn-undervolt#1",
-"url": "https://www.corsair.com/us/en/explorer/glossary/what-is-undervolting/",
+"id": "learn-undervolt#r2-1",
+"url": "https://www.digitaltrends.com/computing/how-to-undervolt-cpu-guide/",
 "must": [
 "undervolt"
 ]
 },
 {
-"id": "learn-cas-latency#0",
-"url": "https://www.lenovo.com/us/en/glossary/cas-latency/",
+"id": "learn-cas-latency#r2-0",
+"url": "https://www.crucial.com/support/articles-faq-memory/what-are-memory-timings",
+"must": [
+"timing",
+"memory"
+]
+},
+{
+"id": "learn-cas-latency#r2-1",
+"url": "https://www.crucial.com/usa/en/ram-speed-vs-cas-latency",
 "must": [
 "latency",
-"cas"
+"speed"
 ]
 },
 {
-"id": "learn-cas-latency#1",
-"url": "https://www.corsair.com/us/en/explorer/glossary/what-is-cas-latency/",
-"must": [
-"latency"
-]
-},
-{
-"id": "learn-pcie-riser#0",
-"url": "https://www.lenovo.com/us/en/glossary/riser-card/",
+"id": "learn-pcie-riser#r2-0",
+"url": "https://www.corsair.com/us/en/explorer/glossary/what-is-a-riser-cable/",
 "must": [
 "riser"
 ]
 },
 {
-"id": "learn-pcie-riser#1",
-"url": "https://www.corsair.com/us/en/explorer/glossary/what-is-a-pcie-riser-cable/",
+"id": "learn-pc-tools#r2-0",
+"url": "https://www.tomshardware.com/reviews/how-to-build-a-pc",
 "must": [
-"riser"
+"build a pc"
 ]
 },
 {
-"id": "learn-atx-sizes#0",
-"url": "https://www.lenovo.com/us/en/glossary/atx/",
+"id": "learn-pc-case#r2-0",
+"url": "https://www.tomshardware.com/reviews/how-to-build-a-pc",
 "must": [
-"atx"
+"build a pc"
 ]
 },
 {
-"id": "learn-atx-sizes#1",
-"url": "https://www.lenovo.com/us/en/glossary/micro-atx/",
-"must": [
-"atx"
-]
-},
-{
-"id": "learn-atx-sizes#2",
-"url": "https://www.lenovo.com/us/en/glossary/mini-itx/",
-"must": [
-"itx"
-]
-},
-{
-"id": "learn-pc-tools#0",
-"url": "https://www.lenovo.com/us/en/glossary/how-to-build-a-pc/",
+"id": "learn-case-fans#r2-0",
+"url": "https://www.scan.co.uk/buying-guides/how-to-build-a-gaming-pc",
 "must": [
 "build"
 ]
 },
 {
-"id": "learn-pc-tools#1",
-"url": "https://www.corsair.com/us/en/explorer/glossary/what-is-pc-building/",
+"id": "learn-case-fans#r2-1",
+"url": "https://www.tomshardware.com/reviews/how-to-build-a-pc",
 "must": [
-"build"
+"build a pc"
 ]
 },
 {
-"id": "learn-pc-case#0",
-"url": "https://www.lenovo.com/us/en/glossary/computer-case/",
-"must": [
-"case"
-]
-},
-{
-"id": "learn-pc-case#1",
-"url": "https://www.lenovo.com/us/en/glossary/mid-tower/",
-"must": [
-"tower"
-]
-},
-{
-"id": "learn-case-fans#0",
-"url": "https://www.lenovo.com/us/en/glossary/case-fan/",
-"must": [
-"fan"
-]
-},
-{
-"id": "learn-case-fans#1",
-"url": "https://www.corsair.com/us/en/explorer/glossary/what-is-positive-air-pressure/",
-"must": [
-"pressure"
-]
-},
-{
-"id": "learn-when-to-buy#0",
-"url": "https://www.lenovo.com/us/en/glossary/black-friday/",
-"must": [
-"black friday"
-]
-},
-{
-"id": "learn-when-to-buy#1",
-"url": "https://www.lenovo.com/us/en/glossary/cyber-monday/",
-"must": [
-"cyber monday"
-]
-},
-{
-"id": "learn-startup-apps#0",
-"url": "https://support.microsoft.com/en-us/windows/configure-startup-applications-in-windows-115a420a-0bff-4a6f-90e0-1934c844e473",
-"must": [
-"startup"
-]
-},
-{
-"id": "learn-uninstall#0",
-"url": "https://support.microsoft.com/en-us/windows/uninstall-or-remove-apps-and-programs-in-windows-4b55f974-2cc6-2d2b-d092-5905080eaf98",
-"must": [
-"uninstall"
-]
-},
-{
-"id": "learn-task-manager#0",
-"url": "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec",
-"must": [
-"keyboard shortcuts"
-]
-},
-{
-"id": "learn-windows-update#0",
-"url": "https://support.microsoft.com/en-us/windows/update-windows-3c5ae7fc-9fb6-9af1-1984-b5e0412c556a",
-"must": [
-"update"
-]
-},
-{
-"id": "learn-windows-update#1",
-"url": "https://support.microsoft.com/en-us/windows/troubleshoot-problems-updating-windows-188c2b0f-10a7-d72f-65b8-32d177eb136c",
-"must": [
-"update"
-]
-},
-{
-"id": "learn-safe-mode-how#0",
-"url": "https://support.microsoft.com/en-us/windows/start-your-pc-in-safe-mode-in-windows-92c27cff-db89-8644-1ce4-b3e5e56fe234",
-"must": [
-"safe mode"
-]
-},
-{
-"id": "learn-bios-access#0",
-"url": "https://www.lenovo.com/us/en/glossary/bios/",
-"must": [
-"bios"
-]
-},
-{
-"id": "learn-bios-access#1",
-"url": "https://www.lenovo.com/us/en/glossary/uefi/",
-"must": [
-"uefi"
-]
-},
-{
-"id": "learn-transfer-files#0",
-"url": "https://support.microsoft.com/en-us/windows/getting-started-with-windows-backup-ac0ebc4c-d4ae-4d3b-9ff5-2c4d9a4ba5ec",
-"must": [
-"backup"
-]
-},
-{
-"id": "learn-transfer-files#1",
-"url": "https://support.apple.com/en-us/102613",
-"must": [
-"migration",
-"transfer"
-]
-},
-{
-"id": "learn-zip#0",
-"url": "https://support.microsoft.com/en-us/windows/zip-and-unzip-files-8d28fa72-f2f9-712f-67df-f80cf89fd4e5",
-"must": [
-"zip"
-]
-},
-{
-"id": "learn-screen-resolution-how#0",
-"url": "https://support.microsoft.com/en-us/windows/change-your-screen-resolution-and-layout-in-windows-5effefe3-2eac-e306-0b5d-2073b765876b",
-"must": [
-"resolution"
-]
-},
-{
-"id": "learn-pair-bluetooth#0",
-"url": "https://support.microsoft.com/en-us/windows/pair-a-bluetooth-device-in-windows-2be7b51f-6ae9-b757-a3b9-95ee40c3e242",
-"must": [
-"bluetooth"
-]
-},
-{
-"id": "learn-find-ip#0",
-"url": "https://support.microsoft.com/en-us/windows/find-your-ip-address-in-windows-f21a9bbc-c582-55cd-35e0-73431160a1b9",
-"must": [
-"ip address"
-]
-},
-{
-"id": "learn-mac-screenshot#0",
-"url": "https://support.apple.com/en-us/102646",
-"must": [
-"screenshot"
-]
-},
-{
-"id": "learn-force-quit#0",
-"url": "https://support.apple.com/en-us/102586",
-"must": [
-"force",
-"quit"
-]
-},
-{
-"id": "learn-time-machine#0",
-"url": "https://support.apple.com/en-us/104984",
-"must": [
-"time machine"
-]
-},
-{
-"id": "learn-windows-security#0",
-"url": "https://support.microsoft.com/en-us/windows/stay-protected-with-windows-security-2ae0363d-0ada-c064-8b56-6a39afb6a963",
-"must": [
-"windows security"
-]
-},
-{
-"id": "learn-bitlocker#0",
-"url": "https://support.microsoft.com/en-us/windows/device-encryption-in-windows-cf7e2b6f-3e70-4882-9532-18633605b7df",
-"must": [
-"encryption"
-]
-},
-{
-"id": "learn-onedrive#0",
-"url": "https://www.microsoft.com/en-us/microsoft-365/onedrive/online-cloud-storage",
+"id": "learn-onedrive#r2-0",
+"url": "https://support.microsoft.com/en-us/topic/what-is-onedrive-2f9a8308-9448-07a1-26fe-be6a8fe26547",
 "must": [
 "onedrive"
 ]
 },
 {
-"id": "learn-recycle-bin#0",
-"url": "https://support.microsoft.com/en-us/windows/recover-lost-files-on-windows-10-61f5b28a-f5b8-3cc2-0f8e-a63cb4e1d4c4",
-"must": [
-"recover",
-"lost files"
-]
-},
-{
-"id": "learn-file-extensions#0",
-"url": "https://developer.mozilla.org/en-US/docs/Glossary/MIME_type",
-"must": [
-"mime"
-]
-},
-{
-"id": "learn-file-extensions#1",
-"url": "https://www.lenovo.com/us/en/glossary/file-extension/",
-"must": [
-"extension"
-]
-},
-{
-"id": "learn-pdf#0",
-"url": "https://www.lenovo.com/us/en/glossary/pdf/",
-"must": [
-"pdf"
-]
-},
-{
-"id": "learn-pdf#1",
+"id": "learn-pdf#r2-0",
 "url": "https://www.adobe.com/acrobat/about-adobe-pdf.html",
 "must": [
 "pdf"
 ]
 },
 {
-"id": "learn-registry#0",
-"url": "https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/windows-registry-advanced-users",
+"id": "learn-modem#r2-0",
+"url": "https://www.netgear.com/hub/technology/what-is-a-wifi-router/",
 "must": [
-"registry"
+"router"
 ]
 },
 {
-"id": "learn-powershell#0",
-"url": "https://learn.microsoft.com/en-us/powershell/scripting/overview",
-"must": [
-"powershell"
-]
-},
-{
-"id": "learn-powershell#1",
-"url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands",
-"must": [
-"command"
-]
-},
-{
-"id": "learn-browsers#0",
-"url": "https://developer.mozilla.org/en-US/docs/Glossary/Browser",
-"must": [
-"browser"
-]
-},
-{
-"id": "learn-browsers#1",
-"url": "https://support.microsoft.com/en-us/windows/change-your-default-browser-in-windows-020c58c6-7d77-797a-b74e-8f07946c5db6",
-"must": [
-"browser"
-]
-},
-{
-"id": "learn-browser-extensions#0",
-"url": "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions",
-"must": [
-"extension"
-]
-},
-{
-"id": "learn-browser-cache#0",
-"url": "https://developer.mozilla.org/en-US/docs/Glossary/Cache",
-"must": [
-"cache"
-]
-},
-{
-"id": "learn-incognito#0",
-"url": "https://support.google.com/chrome/answer/95464",
-"must": [
-"incognito"
-]
-},
-{
-"id": "learn-modem#0",
-"url": "https://www.lenovo.com/us/en/glossary/modem/",
-"must": [
-"modem"
-]
-},
-{
-"id": "learn-modem#1",
-"url": "https://www.lenovo.com/us/en/glossary/router-vs-modem/",
-"must": [
-"router",
-"modem"
-]
-},
-{
-"id": "learn-wifi-bands#0",
-"url": "https://www.lenovo.com/us/en/glossary/dual-band-router/",
-"must": [
-"band"
-]
-},
-{
-"id": "learn-wifi-bands#1",
-"url": "https://www.lenovo.com/us/en/glossary/5ghz/",
+"id": "learn-wifi-bands#r2-0",
+"url": "https://www.netgear.com/hub/wifi/routers/difference-2-4-ghz-5-ghz-and-6-ghz/",
 "must": [
 "ghz"
 ]
 },
 {
-"id": "learn-bandwidth#0",
-"url": "https://developer.mozilla.org/en-US/docs/Glossary/Bandwidth",
+"id": "learn-lan#r2-0",
+"url": "https://www.techtarget.com/searchnetworking/definition/local-area-network-LAN",
 "must": [
-"bandwidth"
+"local area network",
+"lan"
 ]
 },
 {
-"id": "learn-ping-latency#0",
-"url": "https://developer.mozilla.org/en-US/docs/Glossary/Latency",
-"must": [
-"latency"
-]
-},
-{
-"id": "learn-fiber#0",
-"url": "https://www.lenovo.com/us/en/glossary/fiber-optic-internet/",
-"must": [
-"fiber"
-]
-},
-{
-"id": "learn-fiber#1",
-"url": "https://www.lenovo.com/us/en/glossary/broadband/",
-"must": [
-"broadband"
-]
-},
-{
-"id": "learn-fiber#2",
-"url": "https://broadbandnow.com/guides/internet-types",
-"must": [
-"internet"
-]
-},
-{
-"id": "learn-lan#0",
-"url": "https://www.lenovo.com/us/en/glossary/lan/",
-"must": [
-"lan",
-"local area"
-]
-},
-{
-"id": "learn-lan#1",
-"url": "https://www.lenovo.com/us/en/glossary/local-area-network/",
-"must": [
-"local area"
-]
-},
-{
-"id": "learn-proxy#0",
-"url": "https://developer.mozilla.org/en-US/docs/Glossary/Proxy_server",
-"must": [
-"proxy"
-]
-},
-{
-"id": "learn-port-forwarding#0",
-"url": "https://developer.mozilla.org/en-US/docs/Glossary/Port",
-"must": [
-"port"
-]
-},
-{
-"id": "learn-isp#0",
-"url": "https://developer.mozilla.org/en-US/docs/Glossary/ISP",
-"must": [
-"isp",
-"internet service"
-]
-},
-{
-"id": "learn-hotspot#0",
-"url": "https://www.lenovo.com/us/en/glossary/hotspot/",
+"id": "learn-hotspot#r2-0",
+"url": "https://support.microsoft.com/en-us/windows/use-your-windows-pc-as-a-mobile-hotspot-c89b0fad-72d5-41e8-f7ea-406ad9036b85",
 "must": [
 "hotspot"
 ]
 },
 {
-"id": "learn-hotspot#1",
-"url": "https://www.lenovo.com/us/en/glossary/mobile-hotspot/",
+"id": "learn-debugging#r2-0",
+"url": "https://www.ibm.com/think/topics/debugging",
 "must": [
-"hotspot"
-]
-},
-{
-"id": "learn-http#0",
-"url": "https://developer.mozilla.org/en-US/docs/Glossary/HTTPS",
-"must": [
-"https"
-]
-},
-{
-"id": "learn-http#1",
-"url": "https://developer.mozilla.org/en-US/docs/Glossary/HTTP",
-"must": [
-"http"
-]
-},
-{
-"id": "learn-url#0",
-"url": "https://developer.mozilla.org/en-US/docs/Glossary/URL",
-"must": [
-"url"
-]
-},
-{
-"id": "learn-data-center#0",
-"url": "https://developer.mozilla.org/en-US/docs/Glossary/Server",
-"must": [
-"server"
-]
-},
-{
-"id": "learn-worm#0",
-"url": "https://csrc.nist.gov/glossary/term/worm",
-"must": [
-"worm"
-]
-},
-{
-"id": "learn-trojan#0",
-"url": "https://csrc.nist.gov/glossary/term/trojan_horse",
-"must": [
-"trojan"
-]
-},
-{
-"id": "learn-spyware#0",
-"url": "https://csrc.nist.gov/glossary/term/spyware",
-"must": [
-"spyware"
-]
-},
-{
-"id": "learn-spyware#1",
-"url": "https://csrc.nist.gov/glossary/term/keystroke_logger",
-"must": [
-"keystroke"
-]
-},
-{
-"id": "learn-botnet-ddos#0",
-"url": "https://csrc.nist.gov/glossary/term/botnet",
-"must": [
-"botnet"
-]
-},
-{
-"id": "learn-botnet-ddos#1",
-"url": "https://csrc.nist.gov/glossary/term/distributed_denial_of_service",
-"must": [
-"denial"
-]
-},
-{
-"id": "learn-data-breach#0",
-"url": "https://csrc.nist.gov/glossary/term/breach",
-"must": [
-"breach"
-]
-},
-{
-"id": "learn-data-breach#1",
-"url": "https://csrc.nist.gov/glossary/term/data_breach",
-"must": [
-"breach"
-]
-},
-{
-"id": "learn-identity-theft#0",
-"url": "https://www.identitytheft.gov/",
-"must": [
-"identity"
-]
-},
-{
-"id": "learn-social-engineering#0",
-"url": "https://csrc.nist.gov/glossary/term/social_engineering",
-"must": [
-"social engineering"
-]
-},
-{
-"id": "learn-zero-day#0",
-"url": "https://csrc.nist.gov/glossary/term/zero_day_attack",
-"must": [
-"zero"
-]
-},
-{
-"id": "learn-zero-day#1",
-"url": "https://csrc.nist.gov/glossary/term/vulnerability",
-"must": [
-"vulnerability"
-]
-},
-{
-"id": "learn-safe-website#0",
-"url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing",
-"must": [
-"phishing"
-]
-},
-{
-"id": "learn-safe-website#1",
-"url": "https://transparencyreport.google.com/safe-browsing/search",
-"must": [
-"safe browsing"
-]
-},
-{
-"id": "learn-cybersecurity#0",
-"url": "https://csrc.nist.gov/glossary/term/cybersecurity",
-"must": [
-"cybersecurity"
-]
-},
-{
-"id": "learn-software#0",
-"url": "https://edu.gcfglobal.org/en/computerbasics/understanding-applications/1/",
-"must": [
-"application"
-]
-},
-{
-"id": "learn-javascript#0",
-"url": "https://developer.mozilla.org/en-US/docs/Glossary/JavaScript",
-"must": [
-"javascript"
-]
-},
-{
-"id": "learn-html-css#0",
-"url": "https://developer.mozilla.org/en-US/docs/Glossary/HTML",
-"must": [
-"html"
-]
-},
-{
-"id": "learn-html-css#1",
-"url": "https://developer.mozilla.org/en-US/docs/Glossary/CSS",
-"must": [
-"css"
-]
-},
-{
-"id": "learn-python#0",
-"url": "https://developer.mozilla.org/en-US/docs/Glossary/Python",
-"must": [
-"python"
-]
-},
-{
-"id": "learn-python#1",
-"url": "https://www.python.org/about/",
-"must": [
-"python"
-]
-},
-{
-"id": "learn-database#0",
-"url": "https://developer.mozilla.org/en-US/docs/Glossary/Database",
-"must": [
-"database"
-]
-},
-{
-"id": "learn-database#1",
-"url": "https://developer.mozilla.org/en-US/docs/Glossary/SQL",
-"must": [
-"sql"
-]
-},
-{
-"id": "learn-compiler#0",
-"url": "https://developer.mozilla.org/en-US/docs/Glossary/Compile",
-"must": [
-"compile"
-]
-},
-{
-"id": "learn-debugging#0",
-"url": "https://developer.mozilla.org/en-US/docs/Glossary/Bug",
-"must": [
-"bug"
-]
-},
-{
-"id": "learn-github#0",
-"url": "https://docs.github.com/en/get-started/start-your-journey/about-github-and-git",
-"must": [
-"github"
-]
-},
-{
-"id": "learn-algorithm#0",
-"url": "https://developer.mozilla.org/en-US/docs/Glossary/Algorithm",
-"must": [
-"algorithm"
-]
-},
-{
-"id": "learn-machine-learning#0",
-"url": "https://www.lenovo.com/us/en/glossary/machine-learning/",
-"must": [
-"machine learning"
-]
-},
-{
-"id": "learn-machine-learning#1",
-"url": "https://www.lenovo.com/us/en/glossary/neural-network/",
-"must": [
-"neural"
-]
-},
-{
-"id": "learn-ai#0",
-"url": "https://www.lenovo.com/us/en/glossary/artificial-intelligence/",
-"must": [
-"artificial intelligence"
-]
-},
-{
-"id": "learn-ai#1",
-"url": "https://csrc.nist.gov/glossary/term/artificial_intelligence",
-"must": [
-"artificial intelligence"
-]
-},
-{
-"id": "learn-copilot-pc#0",
-"url": "https://www.microsoft.com/en-us/windows/copilot-plus-pcs",
-"must": [
-"copilot"
-]
-},
-{
-"id": "learn-byte-sizes#0",
-"url": "https://developer.mozilla.org/en-US/docs/Glossary/Byte",
-"must": [
-"byte"
-]
-},
-{
-"id": "learn-vsync#0",
-"url": "https://www.lenovo.com/us/en/glossary/vsync/",
-"must": [
-"sync"
-]
-},
-{
-"id": "learn-vsync#1",
-"url": "https://www.lenovo.com/us/en/glossary/screen-tearing/",
-"must": [
-"tearing"
-]
-},
-{
-"id": "learn-fsr#0",
-"url": "https://www.amd.com/en/products/graphics/technologies/fidelityfx/super-resolution.html",
-"must": [
-"fidelityfx",
-"super resolution"
-]
-},
-{
-"id": "learn-obs#0",
-"url": "https://obsproject.com/",
-"must": [
-"obs"
-]
-},
-{
-"id": "learn-game-launchers#0",
-"url": "https://store.steampowered.com/about/",
-"must": [
-"steam"
-]
-},
-{
-"id": "learn-graphics-settings#0",
-"url": "https://www.nvidia.com/en-us/geforce/geforce-experience/games/",
-"must": [
-"game"
+"debugging"
 ]
 }
 ]
