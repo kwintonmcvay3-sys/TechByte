@@ -114,8 +114,8 @@ if pages and views:
         if v not in allowed:
             fail("page '{}' is not allowed by the visits table in supabase/setup.sql, so its visits would be lost".format(v))
 
-# Private stats: the public key may only ADD page views and events, never read them
-for obj in ("visits", "visits_daily", "events", "events_daily"):
+# Private stats and service requests: the public key may only ADD them, never read them
+for obj in ("visits", "visits_daily", "events", "events_daily", "requests"):
     if re.search(r"grant\s+select\s+on\s+public\." + obj + r"\s+to\s+[^;]*\banon\b", sql, re.I):
         fail("supabase/setup.sql lets the public read {}; only the signed-in owner may".format(obj))
     if not re.search(r"revoke all on public\." + obj + r" from anon", sql, re.I):

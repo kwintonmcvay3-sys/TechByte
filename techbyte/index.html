@@ -15,8 +15,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=8.5">
-<link rel="stylesheet" href="game.css?v=8.5">
+<link rel="stylesheet" href="styles.css?v=8.6">
+<link rel="stylesheet" href="game.css?v=8.6">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -34,6 +34,7 @@
       <a href="#check" id="nav-check">Check</a>
       <a href="#summary" id="nav-summary">Quote</a>
       <a href="#stores" id="nav-stores">Where to buy</a>
+      <a href="#services" id="nav-services">Services</a>
       <a href="#game" id="nav-game">Build Rush</a>
     </nav>
     <a class="btn top-cta" href="#tekvix">Plan a PC</a>
@@ -88,7 +89,7 @@
           <li><b>Print, PDF, or CSV.</b> Save a PDF, export lines for your books, or send a link.</li>
           <li><b>Nothing to install.</b> No account. Settings and customer details stay on this device.</li>
         </ul>
-        <a class="btn" href="#summary">Set up quotes</a>
+        <div class="row"><a class="btn" href="#summary">Try quotes free</a><a class="btn ghost" href="#services">TechByte Shop pilot</a></div>
       </div>
       <figure class="biz-sample" aria-label="Sample quote">
         <div class="paper">
@@ -242,6 +243,76 @@
     </section>
   </div>
 
+  <!-- Services: what TechByte sells -->
+  <div class="cols one" id="view-services" hidden>
+    <section class="panel" aria-label="Services">
+      <div class="panel-head"><h2>Services</h2><a class="btn ghost" href="#tekvix">Plan it yourself, free</a></div>
+      <div class="scroll">
+        <p class="lead">Tekvix is free to use. When you want a person to check the plan, or you run a repair shop that quotes custom PCs, TechByte offers two paid services.</p>
+        <div class="offers">
+          <article class="offer" aria-labelledby="ofPlan">
+            <h3 id="ofPlan">PC build plan</h3>
+            <p class="price"><b>$35</b> <span>or $55 with a 20-minute video call</span></p>
+            <p>For people buying a PC who want it right the first time.</p>
+            <ul class="ticks">
+              <li>A full parts list for your budget and what you will use it for</li>
+              <li>Every part checked for fit: socket, memory, power, case size</li>
+              <li>Today's prices and where to buy each part</li>
+              <li>One free revision if your budget or plans change</li>
+              <li>Sent by email within 2 days</li>
+            </ul>
+            <button class="btn" type="button" data-offer="build_plan">Order a build plan</button>
+          </article>
+          <article class="offer" aria-labelledby="ofShop">
+            <h3 id="ofShop">TechByte Shop</h3>
+            <p class="price"><b>$29</b> <span>a month after a free 30-day pilot, plus $99 setup</span></p>
+            <p>For computer repair shops that build and quote custom PCs.</p>
+            <ul class="ticks">
+              <li>Quotes with your shop's logo, name, and contact details</li>
+              <li>Compatibility checks before you order parts</li>
+              <li>Saved quotes and printable PDFs for customers</li>
+              <li>Daily part prices from major retailers</li>
+              <li>Set up for you on a short video call</li>
+            </ul>
+            <button class="btn" type="button" data-offer="shop_pilot">Start a free pilot</button>
+          </article>
+        </div>
+        <form class="order" id="orForm" hidden novalidate aria-labelledby="orTitle">
+          <h3 id="orTitle">Send a request</h3>
+          <p class="spec">No payment yet. Kwinton replies by email within 1 business day to confirm the details and send a payment link.</p>
+          <fieldset class="seg" id="orOffer"><legend>Service</legend>
+            <label><input type="radio" name="offer" value="build_plan" checked> Build plan, $35</label>
+            <label><input type="radio" name="offer" value="build_plan_call"> Build plan with video call, $55</label>
+            <label><input type="radio" name="offer" value="shop_pilot"> TechByte Shop free pilot</label>
+          </fieldset>
+          <div class="grid2">
+            <div><label for="orName">Your name</label><input id="orName" autocomplete="name" maxlength="80" required></div>
+            <div><label for="orEmail">Email</label><input id="orEmail" type="email" autocomplete="email" maxlength="120" required></div>
+            <div><label for="orPhone">Phone <span class="opt">(optional)</span></label><input id="orPhone" type="tel" autocomplete="tel" maxlength="30"></div>
+            <div class="for-plan"><label for="orBudget">Budget for the PC</label><input id="orBudget" inputmode="numeric" placeholder="1200" maxlength="6"></div>
+            <div class="for-plan"><label for="orUse">What it is for</label><input id="orUse" maxlength="80" placeholder="Gaming at 1440p, school, video editing"></div>
+            <div class="for-shop" hidden><label for="orShop">Shop name</label><input id="orShop" autocomplete="organization" maxlength="100"></div>
+            <div class="for-shop" hidden><label for="orCity">City</label><input id="orCity" autocomplete="address-level2" maxlength="60" placeholder="Oklahoma City"></div>
+          </div>
+          <label for="orNotes">Anything else <span class="opt">(optional)</span></label>
+          <textarea id="orNotes" rows="3" maxlength="600" placeholder="Parts you already own, a deadline, questions"></textarea>
+          <div class="hp" aria-hidden="true"><label for="orWebsite">Leave this empty</label><input id="orWebsite" tabindex="-1" autocomplete="off"></div>
+          <p class="spec err" id="orErr" role="alert"></p>
+          <div class="row"><button class="btn" type="submit" id="orGo">Send request</button><button class="btn ghost" type="button" id="orCancel">Cancel</button></div>
+          <p class="fine">Your name, email, and details are stored so TechByte can reply. Only Kwinton can read them, and you can ask to have them deleted at any time.</p>
+        </form>
+        <div class="order-done" id="orDone" hidden tabindex="-1"></div>
+        <h3 class="sub">Questions</h3>
+        <dl class="faq">
+          <dt>How do I pay?</dt><dd>After you send a request, you get an email with a secure card payment link. Nothing is charged before you confirm.</dd>
+          <dt>What if the plan is late or wrong?</dt><dd>If your build plan is not sent within 3 days of payment, you get a full refund. If a part in the plan does not fit with the others, it is fixed for free.</dd>
+          <dt>Can I cancel TechByte Shop?</dt><dd>Yes. The pilot is free for 30 days and you are never charged without saying yes. After that, cancel any month.</dd>
+          <dt id="faqCommission" hidden>Does TechByte earn from store links?</dt><dd id="faqCommissionA" hidden>Some buy links are affiliate links, so TechByte may earn a small commission at no extra cost to you. It never changes which parts are recommended.</dd>
+        </dl>
+      </div>
+    </section>
+  </div>
+
   <!-- Build Rush game -->
   <div id="view-game" hidden>
     <div class="game" id="game">
@@ -328,21 +399,21 @@
   <div class="lb-card cr-card"><button class="lb-close" id="poClose" type="button" aria-label="Close">&times;</button>
     <h3 id="poTitle">Privacy, terms, and contact</h3>
     <section id="po-privacy"><h4>Privacy</h4>
-      <p>TechByte has no accounts and no server of its own. Your chats with Tekvix, your builds, quote settings, and customer details are stored only in this browser (local storage). Clear your browser data to remove them. The one exception is the shared brain: when you tap "Yes, remember that" after rewording a message, that single wording is sent with a random visitor number (no name, no account, nothing else from the chat) so Tekvix can understand other customers who say it. Wordings that look like an email, phone number, link, or name are never saved. Page views are counted the same private way: only which page was opened and when, with no cookies, no visitor id, and no IP address stored by TechByte (the database host keeps standard server logs for a short time).</p>
+      <p>TechByte has no accounts and no server of its own. Your chats with Tekvix, your builds, quote settings, and customer details are stored only in this browser (local storage). Clear your browser data to remove them. Two things are stored in TechByte's database. First, if you send a service request, the name, email, phone, and details you type are kept so Kwinton can reply; only he can read them, and they are deleted on request. Second, the shared brain: when you tap "Yes, remember that" after rewording a message, that single wording is sent with a random visitor number (no name, no account, nothing else from the chat) so Tekvix can understand other customers who say it. Wordings that look like an email, phone number, link, or name are never saved. Page views are counted the same private way: only which page was opened and when, with no cookies, no visitor id, and no IP address stored by TechByte (the database host keeps standard server logs for a short time).</p>
       <p>Some features contact other services directly from your browser: Python loads from the jsDelivr CDN, part photos load from Wikimedia Commons, for topics Tekvix has no notes on, it reads Microsoft Learn and Super User (Stack Exchange), and the store map loads from Google Maps with the ZIP code or location you enter. Buy links open the store's own website.</p></section>
     <section id="po-terms"><h4>Terms</h4>
       <p>Prices are estimates from public retailer listings, checked daily, and can change at any time. Always confirm the price and stock with the seller before you buy or quote. Compatibility checks cover common problems but cannot promise that every combination works; check each maker's support list for your exact parts. TechByte is not responsible for purchases made from its suggestions. Part photos belong to their photographers and are used under the licenses in Photo credits. Product names are trademarks of their owners.</p></section>
     <section id="po-contact"><h4>Contact</h4>
-      <p>TechByte is made by Kwinton McVay. For questions, bug reports, or business use, open an issue on <a href="https://github.com/kwintonmcvay3-sys/TechByte/issues" target="_blank" rel="noopener">GitHub</a>.</p></section>
+      <p>TechByte is made by Kwinton McVay. To order a build plan or start a TechByte Shop pilot, use the <a href="#services">Services</a> page. For questions or bug reports, open an issue on <a href="https://github.com/kwintonmcvay3-sys/TechByte/issues" target="_blank" rel="noopener">GitHub</a>.</p></section>
   </div>
 </div>
-<script src="parts.js?v=8.5"></script>
-<script src="knowledge.js?v=8.5"></script>
-<script src="engine.js?v=8.5"></script>
-<script src="tekvix-bundle.js?v=8.5"></script>
-<script src="brain-config.js?v=8.5"></script>
-<script src="shop-config.js?v=8.5"></script>
-<script src="app.js?v=8.5"></script>
-<script src="game.js?v=8.5"></script>
+<script src="parts.js?v=8.6"></script>
+<script src="knowledge.js?v=8.6"></script>
+<script src="engine.js?v=8.6"></script>
+<script src="tekvix-bundle.js?v=8.6"></script>
+<script src="brain-config.js?v=8.6"></script>
+<script src="shop-config.js?v=8.6"></script>
+<script src="app.js?v=8.6"></script>
+<script src="game.js?v=8.6"></script>
 </body>
 </html>

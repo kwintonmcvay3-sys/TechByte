@@ -95,7 +95,7 @@ LABELS = {"build": "planning a PC", "budget": "setting a budget", "use": "what t
           "why": "explaining the parts", "summary": "the build summary", "compat": "checking if parts work together", "price": "a price check", "info": "explaining a part",
           "compare": "comparing parts", "where": "where to buy", "trouble": "fixing a computer problem", "files": "fixing a file problem", "identity": "who I am",
           "capability": "what I can do", "bye": "saying goodbye"}
-TROUBLE_WORDS = r"\b(won'?t|wont|doesn'?t|isn'?t|can'?t|not (turn|turning|work|working|charging|booting|detected|showing|connecting|printing)|slow|broken|broke|crash|freez|frozen|blue screen|black screen|overheat|hot|fix|repair|virus|malware|hacked|scam|battery|charge|charging|cracked|spill|dead|beep|noise|buzz|whin|squeal|grind|rattl|loud|stuck|full|out of (space|storage)|stutter|flicker|lag|no (sound|audio|display|signal|internet)|keeps? (dropping|disconnecting|crashing|restarting|freezing)|disconnect|encrypted|clicking)"
+TROUBLE_WORDS = r"\b(won'?t|wont|doesn'?t|isn'?t|can'?t|not (turn|turning|work|working|charging|booting|detected|showing|connecting|printing)|slow|broken|broke|crash|freez|frozen|blue screen|black screen|overheat|hot|fix|repair|virus|malware|hacked|scam|battery|charge|charging|cracked|spill|dead|beep|noise|buzz|whin|squeal|grind|rattl|smell|burn|smoke|wrong|infected|loud|stuck|full|out of (space|storage)|stutter|flicker|lag|no (sound|audio|display|signal|internet)|keeps? (dropping|disconnecting|crashing|restarting|freezing)|disconnect|encrypted|clicking)"
 ISSUE_CHIPS = [["That fixed it", "that fixed it"], ["Still not working", "still not working"], ["Start over", "start over"]]
 
 INFO = {
@@ -133,7 +133,7 @@ ADVICE = [
     # only questions about getting or paying for Windows; "how do I turn on BitLocker in Windows" goes to the topic notes
     (r"\b(do i need|need|needs|buy|get|cost|costs|price|include|includes|add|which|come with|comes with|license|key)\b[^?.]{0,25}\b(windows|operating system|os)\b|\bwindows\b[^?.]{0,20}\b(cost|price|license|key|home or pro|pro or home|included)\b|\blicense key\b", "windows"),
     (r"\b(how long|how much time)\b.*\b(to build|take|(pc|computer|desktop|build|it) last)\b", "time"),
-    (r"\b(keyboard|mouse|headset|speakers|webcam|peripherals|accessories)\b", "peripherals"),
+    (r"\b(do i (also )?need|need to buy|does (it|the pc|the build) come with|comes? with|included?|what about|forgot( about)?|buy separately)\b.{0,30}\b(keyboard|mouse|headset|speakers|webcam|peripherals|accessories)\b|\bperipherals\b", "peripherals"),
 ]
 ADVICE_TEXT = {
     "assemble": "Building it yourself takes about 2 to 3 hours. Here is the order most builders use:\n1. Put the processor in the motherboard (match the gold triangle), then the cooler if it needs one.\n2. Click the memory sticks into the slots the board manual marks first.\n3. Screw the SSD into the M.2 slot.\n4. Put the motherboard in the case on its standoff screws.\n5. Mount the power supply, then plug in the 24-pin, CPU 8-pin, and graphics card cables.\n6. Slide the graphics card into the top long slot and screw it to the case.\n7. Connect the front panel wires (power button), turn it on, and install Windows from a USB stick.\nTip: build on a table, not carpet, and touch the metal case first to get rid of static.",
@@ -315,8 +315,8 @@ class Tekvix:
         if re.search(r"\bwindows\b", low) and re.search(r"\b(product key|keys?|activat\w*|genuine|grey market|gray market)\b", low) and self._learn_hit(text, 0.4):
             return "learn"
         for pat, key in ADVICE:
-            if re.search(pat, low) and key in ("peripherals", "time") and self._learn_hit(text, 0.8):
-                return "learn"
+            if re.search(pat, low) and (key in ("peripherals", "time") and self._learn_hit(text, 0.8) or self._clear_learn(text, 1.0)):
+                return "learn"  # a note that matches this strongly answers better than the general advice line
             if re.search(pat, low) and not (key in ("amd_intel", "nvidia_amd") and len(parts) >= 2) and not (key == "windows" and intent in ("trouble", "files")):
                 ents["advice"] = key
                 return "advice"
@@ -341,6 +341,8 @@ class Tekvix:
             return "price"
         if re.search(r"^\s*(what|whats|what's) (is|are|does) (a |an |the )?", low) or intent == "info":
             if any(k in low for k in INFO):
+                if not re.fullmatch(r"\s*(what|whats|what's) (is|are|does) (a |an |the )?\S+( do| mean)?\s*\??\s*", low) and self._clear_learn(text, 0.35):
+                    return "learn"  # "is a 1tb ssd enough" is a question for my notes, not the one-line "what is an SSD"
                 return "info"
         if intent in ("trouble", "files") and conf > 0.3:
             hits = self.kb.search(text)  # "speed up my laptop" is a slow-PC fix even if it sounds like a files question
@@ -383,6 +385,10 @@ class Tekvix:
         if intent == "build" and not ents.get("budget") and not ents.get("use") and not parts and not asks_build \
                 and QUESTION.search(low) and self._clear_learn(text, 0.3):
             return "learn"  # "does my pc support windows 11" is a question, not a build order
+        if intent == "build" and conf < 0.5 and not ents.get("budget") and not ents.get("use") and not parts and not asks_build:
+            fix = [h for h in self.kb.search(text, top=2) if h[1]["type"] != "learn"]
+            if fix and fix[0][0] >= 0.5 and re.search(TROUBLE_WORDS, low):
+                return "files" if fix[0][1]["type"] == "files" else "trouble"  # "my computer smells like burning"
         return intent
 
     def _clear_learn(self, text, floor):

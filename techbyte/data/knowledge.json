@@ -526,9 +526,6 @@
     "malware",
     "hacked",
     "infected",
-    "popup",
-    "pop-up",
-    "popups",
     "files encrypted",
     "files got encrypted",
     "want money",
@@ -1065,7 +1062,11 @@
     "mini itx",
     "itx",
     "form factor",
-    "board size"
+    "board size",
+    "micro-atx",
+    "mini-itx",
+    "e-atx",
+    "eatx"
    ],
    "body": "These are motherboard sizes. ATX is full size with the most slots, micro ATX is shorter with fewer slots, and Mini-ITX is tiny with one slot. A case lists the sizes it fits.",
    "points": [
@@ -2406,7 +2407,9 @@
    "keywords": [
     "safe mode",
     "start in safe mode",
-    "boot safe mode"
+    "boot safe mode",
+    "boot into safe mode",
+    "safe mode windows"
    ],
    "body": "Safe mode starts Windows with only the basic drivers. If a problem goes away in safe mode, a driver or startup program is probably the cause.",
    "points": [
@@ -2773,8 +2776,6 @@
    "title": "Webcams and microphones for calls",
    "keywords": [
     "webcam",
-    "microphone",
-    "mic",
     "headset",
     "video calls",
     "zoom quality"
@@ -3376,7 +3377,14 @@
     "bit",
     "byte",
     "bits",
-    "bytes"
+    "bytes",
+    "kilobyte",
+    "megabyte",
+    "kb",
+    "mb",
+    "gb",
+    "tb",
+    "how big is a gigabyte"
    ],
    "body": "A bit is a single 1 or 0, and a byte is 8 bits. Internet speeds use megabits per second (Mbps), but downloads usually show megabytes per second (MB/s). Divide Mbps by 8 to get MB/s: a 400 Mbps plan downloads at about 50 MB/s at best.",
    "points": [
@@ -3723,7 +3731,15 @@
     "saying they are microsoft",
     "microsoft support called",
     "tech support called",
-    "someone called saying"
+    "someone called saying",
+    "pop up saying",
+    "popup",
+    "pop-up",
+    "pop up",
+    "virus pop up",
+    "computer is infected",
+    "infected pop up",
+    "popups"
    ],
    "body": "Pop-ups or calls saying your computer is infected and you must call a number are scams. Real companies like Microsoft and Apple do not call you out of the blue or put phone numbers in error messages.",
    "points": [
@@ -3829,12 +3845,14 @@
     "how does the internet work",
     "how websites work",
     "http",
-    "web server",
     "browser and server",
     "what is a website",
-    "server",
-    "what is a server",
-    "servers"
+    "https",
+    "ssl",
+    "tls",
+    "padlock",
+    "secure website",
+    "certificate"
    ],
    "body": "When you open a website, your browser finds the server's address using DNS, then asks the server for the page over HTTP. HTTPS is the encrypted version. The server sends back HTML, styles, pictures, and scripts, and your browser puts the page together.",
    "points": [
@@ -4474,7 +4492,9 @@
     "xess",
     "upscaling",
     "super resolution",
-    "ai upscaling"
+    "ai upscaling",
+    "fidelityfx",
+    "upscaler"
    ],
    "body": "Upscaling draws a game at a lower resolution and rebuilds a sharp, higher-resolution picture, which raises frame rates a lot. NVIDIA DLSS works on RTX cards, AMD FSR works on most cards, and Intel XeSS works on many cards.",
    "points": [
@@ -4613,7 +4633,12 @@
     "multiple monitors",
     "ultrawide",
     "second monitor",
-    "extend display"
+    "extend display",
+    "ultra wide",
+    "ultrawide monitor",
+    "34 inch monitor",
+    "curved monitor",
+    "super ultrawide"
    ],
    "body": "Two monitors or one ultrawide give more room for work: one screen for a document and one for research. Most graphics cards and many laptops can run two or more screens.",
    "points": [
@@ -4696,7 +4721,12 @@
     "obs",
     "record gameplay",
     "capture card",
-    "streaming pc"
+    "streaming pc",
+    "obs studio",
+    "stream to twitch",
+    "screen recording",
+    "streaming software",
+    "shadowplay"
    ],
    "body": "OBS Studio is free, open source software for recording and live streaming. Graphics cards have built-in video encoders that let you stream with little effect on game performance. A capture card records a console or a second PC.",
    "points": [
@@ -4838,7 +4868,9 @@
     "time machine",
     "back up mac",
     "mac backup",
-    "macbook backup"
+    "macbook backup",
+    "back up a mac",
+    "backup mac"
    ],
    "body": "Time Machine is built into macOS and backs up a Mac to an external drive automatically. It keeps hourly backups for the past day, daily backups for the past month, and weekly backups for older months until the drive fills.",
    "points": [
@@ -4889,9 +4921,6 @@
    "keywords": [
     "ram speed",
     "memory speed",
-    "cl30",
-    "cas latency",
-    "timings",
     "6000mhz",
     "3200mhz"
    ],
@@ -5525,6 +5554,2657 @@
     [
      "Gigabyte: TDP (Thermal Design Power)",
      "https://www.gigabyte.com/us/glossary/tdp"
+    ]
+   ]
+  },
+  {
+   "id": "learn-hard-drive",
+   "type": "learn",
+   "title": "Hard drives (HDD)",
+   "keywords": [
+    "hard drive",
+    "hdd",
+    "hard disk",
+    "spinning drive",
+    "mechanical drive"
+   ],
+   "body": "A hard drive (HDD) stores data on spinning metal platters read by a moving arm. It is cheap per terabyte but much slower than an SSD and can be damaged by drops.",
+   "points": [
+    "Use an SSD for Windows and apps; an HDD is fine for big files like videos and backups.",
+    "Common sizes are 1 to 20 TB; 7200 RPM drives are faster than 5400 RPM ones.",
+    "Clicking or grinding noises mean the drive may be failing: back up right away."
+   ],
+   "sources": [
+    [
+     "Lenovo: Hard Drive glossary",
+     "https://www.lenovo.com/us/en/glossary/hard-drive/"
+    ]
+   ]
+  },
+  {
+   "id": "learn-heat-pipe",
+   "type": "learn",
+   "title": "Heat pipes",
+   "keywords": [
+    "heat pipe",
+    "heat pipes",
+    "heatpipe",
+    "vapor chamber"
+   ],
+   "body": "A heat pipe is a sealed copper tube with a little liquid inside. The liquid boils at the hot end, carries heat as vapor to the fins, cools, and flows back, moving heat far faster than solid metal.",
+   "points": [
+    "Tower CPU coolers and laptop coolers use several heat pipes.",
+    "A vapor chamber is a flat version used in thin laptops and big graphics cards.",
+    "More and thicker heat pipes usually means a cooler can handle more watts."
+   ],
+   "sources": [
+    [
+     "Tom's Hardware: How a heat pipe works",
+     "https://www.tomshardware.com/reviews/mini,583-8.html"
+    ]
+   ]
+  },
+  {
+   "id": "learn-firmware",
+   "type": "learn",
+   "title": "Firmware",
+   "keywords": [
+    "firmware",
+    "firmware update",
+    "embedded software"
+   ],
+   "body": "Firmware is software built into a device's own chip that tells the hardware how to start and work. The BIOS/UEFI on a motherboard, and the code inside SSDs, routers, and controllers, are firmware.",
+   "points": [
+    "Firmware updates fix bugs, add support for new parts, and patch security holes.",
+    "Never turn off a device during a firmware update; it can stop it from starting.",
+    "Get updates only from the maker's own website or app."
+   ],
+   "sources": [
+    [
+     "Lenovo: Firmware glossary",
+     "https://www.lenovo.com/us/en/glossary/firmware/"
+    ],
+    [
+     "NIST: Firmware",
+     "https://csrc.nist.gov/glossary/term/firmware"
+    ]
+   ]
+  },
+  {
+   "id": "learn-sound-card",
+   "type": "learn",
+   "title": "Sound cards and audio",
+   "keywords": [
+    "sound card",
+    "audio card",
+    "onboard audio",
+    "do i need a sound card",
+    "audio interface"
+   ],
+   "body": "A sound card turns digital audio into the signal your speakers or headphones use. Every motherboard has one built in, and it is good enough for most people.",
+   "points": [
+    "You do not need a separate sound card for gaming or school.",
+    "Musicians and podcasters use a USB audio interface for better microphones and lower delay.",
+    "A cheap USB DAC can fix buzzing or hiss from the headphone jack."
+   ],
+   "sources": [
+    [
+     "Lenovo: Sound Card glossary",
+     "https://www.lenovo.com/us/en/glossary/sound-card/"
+    ]
+   ]
+  },
+  {
+   "id": "learn-network-adapter",
+   "type": "learn",
+   "title": "Network adapters",
+   "keywords": [
+    "network adapter",
+    "network card",
+    "nic",
+    "wifi card",
+    "wifi adapter",
+    "ethernet port",
+    "network interface card"
+   ],
+   "body": "A network adapter connects a computer to a network, either by cable (Ethernet) or wirelessly (Wi-Fi). Most motherboards and all laptops have one built in.",
+   "points": [
+    "A desktop without Wi-Fi can use a PCIe Wi-Fi card or a USB Wi-Fi adapter.",
+    "Each adapter has its own MAC address.",
+    "For gaming, a wired Ethernet connection is steadier than Wi-Fi."
+   ],
+   "sources": [
+    [
+     "TechTarget: Network interface card (NIC)",
+     "https://www.techtarget.com/searchnetworking/definition/network-interface-card"
+    ]
+   ]
+  },
+  {
+   "id": "learn-expansion-card",
+   "type": "learn",
+   "title": "Expansion cards",
+   "keywords": [
+    "expansion card",
+    "add-in card",
+    "pcie card",
+    "expansion slot card"
+   ],
+   "body": "An expansion card plugs into a motherboard slot (usually PCIe) to add a feature: graphics, Wi-Fi, more USB ports, a capture card, or extra storage.",
+   "points": [
+    "Check that the motherboard has a free slot of the right size and that the case has room.",
+    "Graphics cards are the biggest expansion cards and need power cables from the power supply.",
+    "Laptops cannot take expansion cards; they use USB or Thunderbolt devices instead."
+   ],
+   "sources": [
+    [
+     "Lenovo: Expansion Card glossary",
+     "https://www.lenovo.com/us/en/glossary/expansion-card/"
+    ]
+   ]
+  },
+  {
+   "id": "learn-soc",
+   "type": "learn",
+   "title": "System on a chip (SoC)",
+   "keywords": [
+    "soc",
+    "system on a chip",
+    "system-on-a-chip",
+    "apple silicon",
+    "snapdragon"
+   ],
+   "body": "A system on a chip (SoC) puts the processor, graphics, memory controller, and other parts on one chip. Phones, tablets, Apple Silicon Macs, and Snapdragon laptops use SoCs.",
+   "points": [
+    "SoCs are very power-efficient, which gives long battery life.",
+    "Memory is often part of the package, so it cannot be upgraded later; buy enough up front.",
+    "Desktop PCs still use separate processors and graphics cards."
+   ],
+   "sources": [
+    [
+     "Tom's Hardware: What is an SoC?",
+     "https://www.tomshardware.com/reviews/glossary-soc-system-on-chip-definition,5890.html"
+    ],
+    [
+     "Arm: What is SoC development?",
+     "https://www.arm.com/glossary/soc-development"
+    ]
+   ]
+  },
+  {
+   "id": "learn-flops",
+   "type": "learn",
+   "title": "FLOPS and TFLOPS",
+   "keywords": [
+    "teraflop",
+    "teraflops",
+    "tflops",
+    "flops",
+    "tops",
+    "floating point operations"
+   ],
+   "body": "FLOPS means floating-point operations per second, a measure of raw math speed. A teraflop (TFLOP) is a trillion per second. TOPS is a similar number used for AI chips.",
+   "points": [
+    "Higher TFLOPS does not always mean faster games; drivers, memory, and design matter too.",
+    "Compare real benchmarks of the games or apps you use instead of TFLOPS.",
+    "NPUs in AI PCs are rated in TOPS; Copilot+ PCs need at least 40 TOPS."
+   ],
+   "sources": [
+    [
+     "Lenovo: Flops glossary",
+     "https://www.lenovo.com/us/en/glossary/flops/"
+    ]
+   ]
+  },
+  {
+   "id": "learn-lpddr",
+   "type": "learn",
+   "title": "LPDDR memory",
+   "keywords": [
+    "lpddr",
+    "lpddr5",
+    "lpddr5x",
+    "soldered ram",
+    "low power ram",
+    "lpcamm"
+   ],
+   "body": "LPDDR is low-power memory used in thin laptops, tablets, and phones. It saves battery and runs fast, but it is soldered to the board, so it can never be upgraded.",
+   "points": [
+    "Buy at least 16 GB in a laptop with LPDDR, since you cannot add more later.",
+    "LPCAMM2 is a newer removable module that brings LPDDR speeds with upgrades.",
+    "Laptops with SO-DIMM slots use regular DDR and can be upgraded."
+   ],
+   "sources": [
+    [
+     "Micron: LPDDR memory",
+     "https://www.micron.com/products/memory/dram-components/lpddr"
+    ],
+    [
+     "Crucial: What is LPCAMM?",
+     "https://www.crucial.com/articles/about-memory/what-is-lpcamm"
+    ]
+   ]
+  },
+  {
+   "id": "learn-response-time",
+   "type": "learn",
+   "title": "Monitor response time",
+   "keywords": [
+    "response time",
+    "gtg",
+    "grey to grey",
+    "gray to gray",
+    "ghosting",
+    "motion blur",
+    "1ms"
+   ],
+   "body": "Response time is how fast a pixel changes color, in milliseconds. Slow response leaves blurry trails (ghosting) behind moving objects.",
+   "points": [
+    "For gaming, look for about 1 to 5 ms gray-to-gray; OLED is close to instant.",
+    "Overdrive settings speed it up, but the highest setting can cause bright halos (overshoot).",
+    "Response time is different from input lag, which is the delay before the screen reacts."
+   ],
+   "sources": [
+    [
+     "RTINGS: Monitor response time test",
+     "https://www.rtings.com/monitor/tests/motion/motion-blur-and-response-time"
+    ]
+   ]
+  },
+  {
+   "id": "learn-mini-led",
+   "type": "learn",
+   "title": "Mini LED displays",
+   "keywords": [
+    "mini led",
+    "mini-led",
+    "local dimming",
+    "dimming zones",
+    "micro led"
+   ],
+   "body": "Mini LED is an LCD backlight made of thousands of tiny LEDs grouped into dimming zones. Dark parts of the picture can turn their zones down, giving deep contrast and very bright HDR.",
+   "points": [
+    "More dimming zones means less glow (blooming) around bright objects on dark backgrounds.",
+    "It is brighter than OLED and cannot burn in, but OLED still has perfect blacks.",
+    "Micro LED is a different, much more expensive technology."
+   ],
+   "sources": [
+    [
+     "RTINGS: What is Mini LED?",
+     "https://www.rtings.com/tv/learn/what-is-mini-led"
+    ]
+   ]
+  },
+  {
+   "id": "learn-aspect-ratio",
+   "type": "learn",
+   "title": "Aspect ratio",
+   "keywords": [
+    "aspect ratio",
+    "16:9",
+    "16:10",
+    "21:9",
+    "32:9",
+    "3:2"
+   ],
+   "body": "Aspect ratio is a screen's width compared to its height. 16:9 is standard for TVs and most monitors, 16:10 and 3:2 give laptops more vertical space, and 21:9 is ultrawide.",
+   "points": [
+    "16:10 or 3:2 laptops show more lines of a document or web page.",
+    "Ultrawide 21:9 is great for racing games and editing timelines, but not every game supports it.",
+    "Videos made for 16:9 show black bars on other shapes."
+   ],
+   "sources": [
+    [
+     "Lenovo: Aspect Ratio glossary",
+     "https://www.lenovo.com/us/en/glossary/aspect-ratio/"
+    ]
+   ]
+  },
+  {
+   "id": "learn-ppi",
+   "type": "learn",
+   "title": "Pixel density (PPI)",
+   "keywords": [
+    "ppi",
+    "pixel density",
+    "pixels per inch",
+    "retina",
+    "sharpness"
+   ],
+   "body": "PPI (pixels per inch) tells you how sharp a screen looks. More pixels packed into the same size makes text and images crisper.",
+   "points": [
+    "A 27-inch 1440p monitor is about 109 PPI; a 27-inch 4K is about 163 PPI.",
+    "At normal desk distance, around 100 to 110 PPI looks good for most people.",
+    "Very high PPI needs Windows scaling (like 150%) so text is not tiny."
+   ],
+   "sources": [
+    [
+     "RTINGS: Monitor resolution and pixel density",
+     "https://www.rtings.com/monitor/tests/inputs/resolution-size"
+    ]
+   ]
+  },
+  {
+   "id": "learn-displayport-hdmi",
+   "type": "learn",
+   "title": "DisplayPort and HDMI",
+   "keywords": [
+    "displayport",
+    "hdmi",
+    "hdmi 2.1",
+    "displayport 2.1",
+    "dp cable",
+    "hdmi vs displayport"
+   ],
+   "body": "HDMI and DisplayPort both carry video and sound to a screen. TVs use HDMI; gaming monitors often support higher refresh rates over DisplayPort.",
+   "points": [
+    "For 1440p above 144 Hz or 4K at 120 Hz, use DisplayPort 1.4 or newer, or HDMI 2.1.",
+    "Plug the cable into the graphics card, not the motherboard, on a desktop with a graphics card.",
+    "Many USB-C ports carry DisplayPort, so a USB-C to DisplayPort or HDMI cable can drive a monitor."
+   ],
+   "sources": [
+    [
+     "RTINGS: HDMI vs DisplayPort",
+     "https://www.rtings.com/monitor/learn/hdmi-vs-displayport"
+    ]
+   ]
+  },
+  {
+   "id": "learn-mechanical-keyboard",
+   "type": "learn",
+   "title": "Mechanical keyboards",
+   "keywords": [
+    "mechanical keyboard",
+    "mechanical keyboards",
+    "keyboard switches",
+    "linear switches",
+    "tactile switches",
+    "clicky switches",
+    "hot swap keyboard",
+    "keycaps",
+    "what keyboard should i get",
+    "which keyboard",
+    "best keyboard",
+    "keyboard to buy",
+    "gaming keyboard"
+   ],
+   "body": "A mechanical keyboard has a separate switch under every key. They feel more precise, last longer, and can be customized with different switches and keycaps.",
+   "points": [
+    "Linear switches are smooth, tactile switches have a bump, and clicky switches click loudly.",
+    "Hot-swap boards let you change switches without soldering.",
+    "Smaller layouts (TKL, 75%, 65%) drop the number pad to give the mouse more room."
+   ],
+   "sources": [
+    [
+     "RTINGS: Mechanical switches",
+     "https://www.rtings.com/keyboard/learn/mechanical-switches"
+    ]
+   ]
+  },
+  {
+   "id": "learn-polling-rate",
+   "type": "learn",
+   "title": "Polling rate",
+   "keywords": [
+    "polling rate",
+    "report rate",
+    "1000hz mouse",
+    "8000hz",
+    "8k polling"
+   ],
+   "body": "Polling rate is how often a mouse or keyboard reports to the computer each second. 1000 Hz means every 1 millisecond.",
+   "points": [
+    "1000 Hz is plenty for almost everyone, including most competitive players.",
+    "4000 to 8000 Hz can feel smoother on very high refresh monitors but uses more CPU and battery.",
+    "Wireless gaming mice now match wired ones on polling rate."
+   ],
+   "sources": [
+    [
+     "RTINGS: Mouse sensor latency and polling rate",
+     "https://www.rtings.com/mouse/tests/control/sensor-latency"
+    ]
+   ]
+  },
+  {
+   "id": "learn-microphones",
+   "type": "learn",
+   "title": "Computer microphones",
+   "keywords": [
+    "microphone",
+    "mic",
+    "usb microphone",
+    "usb mic",
+    "condenser microphone",
+    "dynamic microphone",
+    "xlr",
+    "best mic for streaming"
+   ],
+   "body": "A USB microphone plugs straight into the computer and is the easiest upgrade over a headset or laptop mic. Condenser mics are sensitive and detailed; dynamic mics pick up less room noise.",
+   "points": [
+    "In a noisy or echoey room, a dynamic mic close to your mouth sounds best.",
+    "XLR mics need an audio interface but can be upgraded more later.",
+    "Use a pop filter and keep the mic a hand's width from your mouth."
+   ],
+   "sources": [
+    [
+     "Lenovo: Microphone glossary",
+     "https://www.lenovo.com/us/en/glossary/microphone/"
+    ]
+   ]
+  },
+  {
+   "id": "learn-dac",
+   "type": "learn",
+   "title": "DACs and amps",
+   "keywords": [
+    "dac",
+    "digital to analog converter",
+    "headphone amp",
+    "amp",
+    "audiophile"
+   ],
+   "body": "A DAC (digital-to-analog converter) turns digital sound into the signal headphones play. Every computer and phone has one; a separate DAC or amp helps with demanding headphones or a noisy headphone jack.",
+   "points": [
+    "Most headphones sound fine straight from a PC or phone.",
+    "High-impedance studio headphones (250 ohms and up) benefit from an amp.",
+    "A small USB-C dongle DAC is a cheap fix for hiss or buzzing."
+   ],
+   "sources": [
+    [
+     "What Hi-Fi: What is a DAC?",
+     "https://www.whathifi.com/advice/dacs-what-is-a-dac-and-do-you-need-one"
+    ],
+    [
+     "SoundGuys: What is a DAC?",
+     "https://www.soundguys.com/what-is-a-dac-13488/"
+    ]
+   ]
+  },
+  {
+   "id": "learn-noise-cancelling",
+   "type": "learn",
+   "title": "Noise cancelling (ANC)",
+   "keywords": [
+    "noise cancelling",
+    "noise canceling",
+    "anc",
+    "active noise cancellation",
+    "transparency mode"
+   ],
+   "body": "Active noise cancelling (ANC) headphones use microphones to hear outside noise and play the opposite sound wave to cancel it. It works best on steady sounds like engines and fans.",
+   "points": [
+    "ANC uses battery; most headphones still play passively when it is off.",
+    "Transparency mode lets outside sound in so you can talk without taking them off.",
+    "For calls, look at microphone reviews too; ANC does not fix a bad mic."
+   ],
+   "sources": [
+    [
+     "RTINGS: Headphone noise isolation tests",
+     "https://www.rtings.com/headphones/tests/noise-isolation-cancellation-passive-active"
+    ]
+   ]
+  },
+  {
+   "id": "learn-drawing-tablet",
+   "type": "learn",
+   "title": "Drawing tablets",
+   "keywords": [
+    "drawing tablet",
+    "pen tablet",
+    "graphics tablet",
+    "wacom",
+    "pen display",
+    "stylus"
+   ],
+   "body": "A drawing tablet lets you draw on the computer with a pen. A pen tablet has no screen (you look at the monitor); a pen display has a screen you draw on directly.",
+   "points": [
+    "Beginners often start with an inexpensive pen tablet to learn.",
+    "Pressure levels matter less than a pen that feels steady and has little lag.",
+    "A 2-in-1 laptop or iPad with a stylus can also work for digital art."
+   ],
+   "sources": [
+    [
+     "Lenovo: Tablet glossary",
+     "https://www.lenovo.com/us/en/glossary/graphics-tablet/"
+    ]
+   ]
+  },
+  {
+   "id": "learn-controllers",
+   "type": "learn",
+   "title": "Game controllers on PC",
+   "keywords": [
+    "controller",
+    "game controller",
+    "gamepad",
+    "xbox controller",
+    "ps5 controller",
+    "dualsense"
+   ],
+   "body": "Most PC games support controllers. Xbox controllers work in Windows with no setup; PlayStation controllers work in Steam and over Bluetooth or USB.",
+   "points": [
+    "Plug in with a USB cable for the lowest delay and no pairing.",
+    "Steam Input lets almost any controller work in games that lack support.",
+    "Shooters are usually easier with a mouse; racing and platform games feel better on a controller."
+   ],
+   "sources": [
+    [
+     "Microsoft: Connect a controller to a PC on Windows 11",
+     "https://www.microsoft.com/en-us/windows/learning-center/how-to-connect-a-controller-to-a-pc-for-gaming-on-windows-11"
+    ]
+   ]
+  },
+  {
+   "id": "learn-optical-drive",
+   "type": "learn",
+   "title": "CD, DVD, and Blu-ray drives",
+   "keywords": [
+    "optical drive",
+    "dvd drive",
+    "cd drive",
+    "blu-ray",
+    "disc drive",
+    "dvd"
+   ],
+   "body": "An optical drive reads CDs, DVDs, or Blu-ray discs. Few new PCs or cases have one now, but a USB external drive costs little and works with any computer.",
+   "points": [
+    "Blu-ray drives also play DVDs and CDs.",
+    "Windows does not play DVD movies on its own; a free player like VLC can.",
+    "Most software and games are downloaded now, so you only need one for old discs."
+   ],
+   "sources": [
+    [
+     "TechTerms: Optical drive",
+     "https://techterms.com/definition/opticaldrive"
+    ],
+    [
+     "TechTarget: Optical disks",
+     "https://www.techtarget.com/searchstorage/definition/optical-disc"
+    ]
+   ]
+  },
+  {
+   "id": "learn-binary",
+   "type": "learn",
+   "title": "Binary",
+   "keywords": [
+    "binary",
+    "binary code",
+    "ones and zeros",
+    "1s and 0s",
+    "base 2"
+   ],
+   "body": "Computers store everything as binary: patterns of 1s and 0s, because a transistor is either on or off. Eight binary digits (bits) make a byte, enough for one letter of text.",
+   "points": [
+    "Text, photos, music, and programs are all binary underneath.",
+    "Each extra bit doubles how many values you can store.",
+    "Hexadecimal (0-9 and A-F) is a shorter way people write binary."
+   ],
+   "sources": [
+    [
+     "TechTarget: Byte",
+     "https://www.techtarget.com/searchstorage/definition/byte"
+    ],
+    [
+     "W3Schools: Bits and bytes",
+     "https://www.w3schools.com/programming/prog_bits_and_bytes.php"
+    ]
+   ]
+  },
+  {
+   "id": "learn-transistor",
+   "type": "learn",
+   "title": "Transistors",
+   "keywords": [
+    "transistor",
+    "transistors",
+    "billions of transistors",
+    "how chips work"
+   ],
+   "body": "A transistor is a tiny electronic switch that can be on or off. Processors contain billions of them, and switching them very fast is how a computer does math and logic.",
+   "points": [
+    "Smaller transistors fit more on a chip and use less power.",
+    "Moore's Law noticed the count doubling about every two years.",
+    "Modern chips are made in factories called fabs using light to print patterns."
+   ],
+   "sources": [
+    [
+     "ASML: Microchip basics",
+     "https://www.asml.com/en/technology/all-about-microchips/microchip-basics"
+    ]
+   ]
+  },
+  {
+   "id": "learn-process-node",
+   "type": "learn",
+   "title": "Process nodes (nm)",
+   "keywords": [
+    "process node",
+    "nanometer",
+    "nm",
+    "3nm",
+    "5nm",
+    "tsmc",
+    "manufacturing process",
+    "lithography"
+   ],
+   "body": "A process node (like 3 nm or 5 nm) names a generation of chip manufacturing. Newer nodes pack more, smaller transistors, which usually means faster and more efficient chips.",
+   "points": [
+    "The number is a name now, not a real measurement of any part.",
+    "TSMC, Samsung, and Intel are the main chip makers.",
+    "Compare chips by benchmarks and power use, not by nm alone."
+   ],
+   "sources": [
+    [
+     "ASML: Microchip basics",
+     "https://www.asml.com/en/technology/all-about-microchips/microchip-basics"
+    ]
+   ]
+  },
+  {
+   "id": "learn-turbo-boost",
+   "type": "learn",
+   "title": "Boost clocks (Turbo Boost)",
+   "keywords": [
+    "turbo boost",
+    "boost clock",
+    "precision boost",
+    "max boost",
+    "base clock"
+   ],
+   "body": "Boost clock is the top speed a processor reaches when it has power and cooling to spare. The base clock is the speed it can hold all the time.",
+   "points": [
+    "Better cooling lets a processor stay near its boost clock longer.",
+    "Intel calls it Turbo Boost; AMD calls it Precision Boost.",
+    "Laptops with the same chip boost differently depending on their cooling."
+   ],
+   "sources": [
+    [
+     "AMD: Ryzen desktop processors",
+     "https://www.amd.com/en/products/processors/desktops/ryzen.html"
+    ]
+   ]
+  },
+  {
+   "id": "learn-undervolt",
+   "type": "learn",
+   "title": "Undervolting",
+   "keywords": [
+    "undervolt",
+    "undervolting",
+    "lower voltage",
+    "curve optimizer"
+   ],
+   "body": "Undervolting lowers the voltage a processor or graphics card uses at a given speed. Done carefully, it cuts heat, fan noise, and power with little or no speed loss.",
+   "points": [
+    "Change small steps at a time and test for crashes.",
+    "AMD's Curve Optimizer and the graphics card's own software can do it.",
+    "It is safe for the hardware; too far just causes crashes, which you undo."
+   ],
+   "sources": [
+    [
+     "Acer: Undervolting your PC",
+     "https://blog.acer.com/en/discussion/1567/undervolting-your-pc-what-it-is-and-why-you-should-try-it"
+    ],
+    [
+     "Digital Trends: How to undervolt a CPU",
+     "https://www.digitaltrends.com/computing/how-to-undervolt-cpu-guide/"
+    ]
+   ]
+  },
+  {
+   "id": "learn-cas-latency",
+   "type": "learn",
+   "title": "RAM timings and CL",
+   "keywords": [
+    "cas latency",
+    "cl",
+    "cl30",
+    "cl36",
+    "ram timings",
+    "memory timings",
+    "cl in ram"
+   ],
+   "body": "CL (CAS latency) is how many clock cycles memory waits before answering. Lower is better at the same speed, so DDR5-6000 CL30 is quicker than DDR5-6000 CL36.",
+   "points": [
+    "Speed and timings work together: real delay = CL divided by speed.",
+    "For AMD Ryzen 7000 and 9000, DDR5-6000 CL30 is a popular sweet spot.",
+    "Turn on XMP or EXPO in the BIOS so the RAM runs at its rated timings."
+   ],
+   "sources": [
+    [
+     "Crucial: What are memory timings?",
+     "https://www.crucial.com/support/articles-faq-memory/what-are-memory-timings"
+    ],
+    [
+     "Crucial: RAM speed vs CAS latency",
+     "https://www.crucial.com/usa/en/ram-speed-vs-cas-latency"
+    ]
+   ]
+  },
+  {
+   "id": "learn-pcie-riser",
+   "type": "learn",
+   "title": "PCIe riser cables",
+   "keywords": [
+    "riser cable",
+    "pcie riser",
+    "vertical gpu mount",
+    "vertical mount"
+   ],
+   "body": "A PCIe riser cable lets a graphics card sit away from the motherboard slot, usually to mount it vertically or in a small case.",
+   "points": [
+    "Match the riser's PCIe version to your card and board (4.0 or 5.0) to avoid crashes.",
+    "Vertical mounting can choke the card's fans if it sits too close to the side glass.",
+    "Most builds do not need one."
+   ],
+   "sources": [
+    [
+     "Corsair: What is a riser cable?",
+     "https://www.corsair.com/us/en/explorer/glossary/what-is-a-riser-cable/"
+    ]
+   ]
+  },
+  {
+   "id": "learn-pc-tools",
+   "type": "learn",
+   "title": "Tools to build a PC",
+   "keywords": [
+    "tools to build a pc",
+    "tools do i need",
+    "screwdriver for pc",
+    "what do i need to build a pc",
+    "anti static wrist strap"
+   ],
+   "body": "You mainly need a #2 Phillips screwdriver, ideally magnetic. Everything else is optional: zip ties or Velcro straps, a flashlight, and a clear table.",
+   "points": [
+    "Touch the metal case now and then to discharge static; a wrist strap is nice but optional.",
+    "Have a USB drive (8 GB or more) ready to install Windows.",
+    "Keep the motherboard manual handy for the front-panel pins."
+   ],
+   "sources": [
+    [
+     "Tom's Hardware: How to build a PC",
+     "https://www.tomshardware.com/reviews/how-to-build-a-pc"
+    ]
+   ]
+  },
+  {
+   "id": "learn-pc-case",
+   "type": "learn",
+   "title": "Choosing a PC case",
+   "keywords": [
+    "what case should i buy",
+    "pc case",
+    "computer case",
+    "best case",
+    "case size",
+    "mid tower",
+    "full tower",
+    "small form factor"
+   ],
+   "body": "Pick a case that fits your motherboard size and graphics card length, with a mesh front panel for good airflow. Mid-tower ATX cases fit almost every build.",
+   "points": [
+    "Check the case's maximum graphics card length and CPU cooler height.",
+    "Mesh fronts run cooler and quieter than solid glass fronts.",
+    "Small cases look neat but are harder to build in and run warmer."
+   ],
+   "sources": [
+    [
+     "Tom's Hardware: How to build a PC",
+     "https://www.tomshardware.com/reviews/how-to-build-a-pc"
+    ]
+   ]
+  },
+  {
+   "id": "learn-case-fans",
+   "type": "learn",
+   "title": "How many case fans you need",
+   "keywords": [
+    "how many fans",
+    "case fans",
+    "fan setup",
+    "intake",
+    "exhaust",
+    "positive pressure",
+    "fan direction"
+   ],
+   "body": "Most PCs need two or three fans: one or two pulling air in at the front and one pushing it out at the back. More fans help only if the parts run hot.",
+   "points": [
+    "Fans blow toward the side with the frame and struts; arrows on the frame show direction.",
+    "Slightly more intake than exhaust keeps dust out (positive pressure).",
+    "Bigger fans (140 mm) move the same air more quietly than small ones."
+   ],
+   "sources": [
+    [
+     "Tom's Hardware: How to build a PC",
+     "https://www.tomshardware.com/reviews/how-to-build-a-pc"
+    ]
+   ]
+  },
+  {
+   "id": "learn-startup-apps",
+   "type": "learn",
+   "title": "Stop apps from opening at startup",
+   "keywords": [
+    "startup apps",
+    "startup programs",
+    "stop programs opening at startup",
+    "apps open at startup",
+    "disable startup",
+    "boot faster"
+   ],
+   "body": "Open Settings, Apps, Startup and switch off apps you do not need right away. You can also press Ctrl + Shift + Esc and use the Startup apps tab in Task Manager.",
+   "points": [
+    "Fewer startup apps means the PC is ready faster after you sign in.",
+    "Keep your antivirus, audio, and touchpad or graphics software on.",
+    "Turned-off apps still work; they just do not start by themselves."
+   ],
+   "sources": [
+    [
+     "Microsoft: Configure startup applications in Windows",
+     "https://support.microsoft.com/en-us/windows/configure-startup-applications-in-windows-115a420a-0bff-4a6f-90e0-1934c844e473"
+    ]
+   ]
+  },
+  {
+   "id": "learn-uninstall",
+   "type": "learn",
+   "title": "Uninstalling programs",
+   "keywords": [
+    "uninstall",
+    "remove a program",
+    "delete an app",
+    "uninstall a program",
+    "remove apps"
+   ],
+   "body": "On Windows, open Settings, Apps, Installed apps, select the three dots next to the app, and choose Uninstall. On a Mac, drag the app from Applications to the Trash.",
+   "points": [
+    "Uninstalling unused apps frees space and can speed up startup.",
+    "Do not delete program folders by hand; use Uninstall so everything is removed.",
+    "Some laptop maker apps (drivers, power tools) are worth keeping."
+   ],
+   "sources": [
+    [
+     "Microsoft: Uninstall or remove apps and programs in Windows",
+     "https://support.microsoft.com/en-us/windows/uninstall-or-remove-apps-and-programs-in-windows-4b55f974-2cc6-2d2b-d092-5905080eaf98"
+    ]
+   ]
+  },
+  {
+   "id": "learn-task-manager",
+   "type": "learn",
+   "title": "Task Manager",
+   "keywords": [
+    "task manager",
+    "open task manager",
+    "end task",
+    "ctrl alt delete",
+    "ctrl shift esc",
+    "whats using my cpu"
+   ],
+   "body": "Press Ctrl + Shift + Esc to open Task Manager. It shows which apps use the processor, memory, disk, and network, and lets you close a frozen app with End task.",
+   "points": [
+    "The Performance tab shows your CPU, RAM, GPU, and disk models and how busy they are.",
+    "The Startup apps tab controls what opens when Windows starts.",
+    "Do not end processes you do not recognize; search the name first."
+   ],
+   "sources": [
+    [
+     "Microsoft: Keyboard shortcuts in Windows",
+     "https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec"
+    ]
+   ]
+  },
+  {
+   "id": "learn-windows-update",
+   "type": "learn",
+   "title": "Updating Windows",
+   "keywords": [
+    "update windows",
+    "windows update",
+    "how do i update",
+    "check for updates",
+    "windows update stuck",
+    "update stuck"
+   ],
+   "body": "Open Settings, Windows Update, and select Check for updates. Install everything offered and restart; updates fix security holes and bugs.",
+   "points": [
+    "If an update seems stuck, give it time (an hour on slow PCs), then restart and try again.",
+    "Free up at least 20 GB of space before big feature updates.",
+    "Optional updates include drivers; install them if something is not working."
+   ],
+   "sources": [
+    [
+     "Microsoft: Update Windows",
+     "https://support.microsoft.com/en-us/windows/update-windows-3c5ae7fc-9fb6-9af1-1984-b5e0412c556a"
+    ],
+    [
+     "Microsoft: Troubleshoot problems updating Windows",
+     "https://support.microsoft.com/en-us/windows/troubleshoot-problems-updating-windows-188c2b0f-10a7-d72f-65b8-32d177eb136c"
+    ]
+   ]
+  },
+  {
+   "id": "learn-bios-access",
+   "type": "learn",
+   "title": "Getting into the BIOS",
+   "keywords": [
+    "get into the bios",
+    "enter bios",
+    "bios key",
+    "open bios",
+    "uefi settings",
+    "boot menu key"
+   ],
+   "body": "Restart and tap the setup key as soon as the screen lights up, usually Delete or F2 on desktops and F2, F1, or F10 on laptops. In Windows you can also hold Shift while selecting Restart and choose Troubleshoot, Advanced options, UEFI Firmware Settings.",
+   "points": [
+    "The boot menu key (often F12, F11, or F8) lets you pick a USB drive to start from.",
+    "Change one setting at a time and note what you changed.",
+    "If something goes wrong, use Load Defaults (often F5 or F9) and save."
+   ],
+   "sources": [
+    [
+     "Lenovo: Uefi glossary",
+     "https://www.lenovo.com/us/en/glossary/uefi/"
+    ]
+   ]
+  },
+  {
+   "id": "learn-transfer-files",
+   "type": "learn",
+   "title": "Moving files to a new computer",
+   "keywords": [
+    "transfer files",
+    "move files to a new computer",
+    "new pc transfer",
+    "copy files to new laptop",
+    "windows backup app",
+    "migration assistant"
+   ],
+   "body": "The easiest way is to sign in with the same Microsoft account and use OneDrive or the Windows Backup app, which carries files, settings, and apps to the new PC. An external drive also works: copy your user folders over.",
+   "points": [
+    "Mac to Mac, use Migration Assistant.",
+    "Check browsers are synced (bookmarks and passwords) before wiping the old PC.",
+    "Keep the old drive for a few weeks in case something was missed."
+   ],
+   "sources": [
+    [
+     "Apple: Transfer to a new Mac with Migration Assistant",
+     "https://support.apple.com/en-us/102613"
+    ]
+   ]
+  },
+  {
+   "id": "learn-zip",
+   "type": "learn",
+   "title": "Zip files",
+   "keywords": [
+    "zip",
+    "zip file",
+    "zip a file",
+    "unzip",
+    "compress",
+    "compressed folder",
+    "rar",
+    "7z",
+    "extract"
+   ],
+   "body": "A zip file packs one or more files into a single smaller file. In Windows, right-click files and choose Compress to ZIP file; double-click a zip and select Extract all to unpack it.",
+   "points": [
+    "Zipping makes it easier to email or upload a whole folder.",
+    "Photos and videos barely shrink because they are already compressed.",
+    "Do not open zip files from strangers; they are a common way to spread malware."
+   ],
+   "sources": [
+    [
+     "Microsoft: Zip and unzip files",
+     "https://support.microsoft.com/en-us/windows/zip-and-unzip-files-8d28fa72-f2f9-712f-67df-f80cf89fd4e5"
+    ]
+   ]
+  },
+  {
+   "id": "learn-screen-resolution-how",
+   "type": "learn",
+   "title": "Changing screen resolution and scaling",
+   "keywords": [
+    "change resolution",
+    "screen resolution",
+    "display settings",
+    "text too small",
+    "scaling",
+    "screen looks blurry"
+   ],
+   "body": "Open Settings, System, Display. Set Display resolution to the one marked Recommended, then use Scale to make text and icons bigger or smaller.",
+   "points": [
+    "A blurry screen usually means the resolution is not the recommended one.",
+    "Raise refresh rate under Advanced display.",
+    "On a Mac, open System Settings, Displays."
+   ],
+   "sources": [
+    [
+     "Microsoft: Change your screen resolution and layout in Windows",
+     "https://support.microsoft.com/en-us/windows/change-your-screen-resolution-and-layout-in-windows-5effefe3-2eac-e306-0b5d-2073b765876b"
+    ]
+   ]
+  },
+  {
+   "id": "learn-pair-bluetooth",
+   "type": "learn",
+   "title": "Connecting Bluetooth devices",
+   "keywords": [
+    "connect bluetooth",
+    "pair bluetooth",
+    "bluetooth headphones",
+    "bluetooth speaker",
+    "add a bluetooth device",
+    "airpods to pc"
+   ],
+   "body": "Put the device in pairing mode (usually hold its power or Bluetooth button until a light flashes). On the PC open Settings, Bluetooth and devices, Add device, Bluetooth, and pick it.",
+   "points": [
+    "If it will not show up, turn Bluetooth off and on and move the device closer.",
+    "Remove the device from the list and pair it again if it stops connecting.",
+    "For gaming, wired or 2.4 GHz dongle headsets have less delay than Bluetooth."
+   ],
+   "sources": [
+    [
+     "Microsoft: Pair a Bluetooth device in Windows",
+     "https://support.microsoft.com/en-us/windows/pair-a-bluetooth-device-in-windows-2be7b51f-6ae9-b757-a3b9-95ee40c3e242"
+    ]
+   ]
+  },
+  {
+   "id": "learn-find-ip",
+   "type": "learn",
+   "title": "Finding your IP address",
+   "keywords": [
+    "find my ip",
+    "my ip address",
+    "find ip address",
+    "ipconfig",
+    "what is my ip"
+   ],
+   "body": "On Windows, open Settings, Network and internet, select your connection, then Properties; the IPv4 address is your local address. Typing ipconfig in Command Prompt shows it too.",
+   "points": [
+    "Your local IP (like 192.168.x.x) is inside your home network.",
+    "Your public IP is the one websites see; search what is my IP to find it.",
+    "The router's address is shown as Default gateway."
+   ],
+   "sources": [
+    [
+     "Microsoft: Find your IP address in Windows",
+     "https://support.microsoft.com/en-us/windows/find-your-ip-address-in-windows-f21a9bbc-c582-55cd-35e0-73431160a1b9"
+    ]
+   ]
+  },
+  {
+   "id": "learn-mac-screenshot",
+   "type": "learn",
+   "title": "Screenshots on a Mac",
+   "keywords": [
+    "screenshot on a mac",
+    "mac screenshot",
+    "command shift 4",
+    "command shift 3",
+    "screenshot macbook"
+   ],
+   "body": "Press Shift + Command + 4 and drag to capture an area, or Shift + Command + 3 for the whole screen. Shift + Command + 5 opens the tool with screen recording.",
+   "points": [
+    "Screenshots save to the desktop by default.",
+    "Press Space after Shift + Command + 4 to capture one window.",
+    "Hold Control while capturing to copy to the clipboard instead."
+   ],
+   "sources": [
+    [
+     "Apple: Take a screenshot on Mac",
+     "https://support.apple.com/en-us/102646"
+    ]
+   ]
+  },
+  {
+   "id": "learn-force-quit",
+   "type": "learn",
+   "title": "Force quitting a frozen app",
+   "keywords": [
+    "force quit",
+    "app frozen",
+    "app not responding",
+    "frozen program",
+    "close a frozen app",
+    "spinning wheel"
+   ],
+   "body": "On a Mac press Option + Command + Esc, pick the app, and click Force Quit. On Windows press Ctrl + Shift + Esc, select the app in Task Manager, and click End task.",
+   "points": [
+    "Unsaved work in that app is lost.",
+    "If the whole computer is frozen, hold the power button for 10 seconds.",
+    "An app that freezes often should be updated or reinstalled."
+   ],
+   "sources": [
+    [
+     "Apple: How to force an app to quit on your Mac",
+     "https://support.apple.com/en-us/102586"
+    ]
+   ]
+  },
+  {
+   "id": "learn-windows-security",
+   "type": "learn",
+   "title": "Windows Security (Defender)",
+   "keywords": [
+    "windows defender",
+    "microsoft defender",
+    "windows security",
+    "is defender enough",
+    "built in antivirus"
+   ],
+   "body": "Windows Security, also called Microsoft Defender, is the free antivirus built into Windows. It scans in real time, updates itself, and is enough protection for most people.",
+   "points": [
+    "Keep Windows updated so Defender gets new protections.",
+    "Run a Quick scan if something seems wrong, or a Microsoft Defender Offline scan for stubborn malware.",
+    "You do not need a second antivirus; two can conflict."
+   ],
+   "sources": [
+    [
+     "Microsoft: Stay protected with Windows Security",
+     "https://support.microsoft.com/en-us/windows/stay-protected-with-windows-security-2ae0363d-0ada-c064-8b56-6a39afb6a963"
+    ]
+   ]
+  },
+  {
+   "id": "learn-bitlocker",
+   "type": "learn",
+   "title": "BitLocker and device encryption",
+   "keywords": [
+    "bitlocker",
+    "device encryption",
+    "encrypt my laptop",
+    "encrypt drive",
+    "filevault",
+    "recovery key"
+   ],
+   "body": "BitLocker (or Device encryption on Windows Home) scrambles everything on the drive so a stolen laptop's files cannot be read. On a Mac the same feature is called FileVault.",
+   "points": [
+    "Save the recovery key to your Microsoft account or print it; without it, a locked drive cannot be opened.",
+    "Turn it on in Settings, Privacy and security, Device encryption.",
+    "It has almost no effect on speed on modern PCs."
+   ],
+   "sources": [
+    [
+     "Microsoft: Device encryption in Windows",
+     "https://support.microsoft.com/en-us/windows/device-encryption-in-windows-cf7e2b6f-3e70-4882-9532-18633605b7df"
+    ]
+   ]
+  },
+  {
+   "id": "learn-onedrive",
+   "type": "learn",
+   "title": "OneDrive and cloud folders",
+   "keywords": [
+    "onedrive",
+    "icloud drive",
+    "google drive",
+    "dropbox",
+    "cloud sync"
+   ],
+   "body": "OneDrive is Microsoft's cloud storage. Files in your OneDrive folder sync to the cloud, so you can open them on other devices and get them back if the PC dies.",
+   "points": [
+    "Free accounts get 5 GB; Microsoft 365 plans include 1 TB.",
+    "Sync is not the same as backup: deleting a file deletes it everywhere (but it sits in the online recycle bin for a while).",
+    "iCloud Drive and Google Drive work the same way."
+   ],
+   "sources": [
+    [
+     "Microsoft: What is OneDrive?",
+     "https://support.microsoft.com/en-us/topic/what-is-onedrive-2f9a8308-9448-07a1-26fe-be6a8fe26547"
+    ]
+   ]
+  },
+  {
+   "id": "learn-recycle-bin",
+   "type": "learn",
+   "title": "The Recycle Bin",
+   "keywords": [
+    "recycle bin",
+    "trash",
+    "deleted files",
+    "restore deleted file",
+    "empty recycle bin"
+   ],
+   "body": "Deleted files go to the Recycle Bin (Trash on a Mac) first. Open it, right-click a file, and choose Restore to put it back where it was.",
+   "points": [
+    "Files deleted with Shift + Delete, or from USB drives, skip the Recycle Bin.",
+    "Emptying it frees space but removes the files for good.",
+    "If it is not there, check OneDrive's online recycle bin or your backups."
+   ],
+   "sources": [
+    [
+     "Microsoft: Recover lost files on Windows",
+     "https://support.microsoft.com/en-us/windows/recover-lost-files-on-windows-10-61f5b28a-f5b8-3cc2-0f8e-a63cb4e1d4c4"
+    ]
+   ]
+  },
+  {
+   "id": "learn-file-extensions",
+   "type": "learn",
+   "title": "File extensions",
+   "keywords": [
+    "file extension",
+    "file type",
+    ".exe",
+    ".pdf",
+    ".docx",
+    "show file extensions"
+   ],
+   "body": "A file extension is the ending after the dot in a file name, like .pdf, .docx, .jpg, or .exe. It tells the computer which app opens the file.",
+   "points": [
+    "Turn on File name extensions in File Explorer's View menu to see them.",
+    "Be careful with .exe, .msi, .bat, and .js files from email or downloads; they run code.",
+    "Renaming the extension does not convert a file; use a proper converter."
+   ],
+   "sources": [
+    [
+     "MDN: MIME type",
+     "https://developer.mozilla.org/en-US/docs/Glossary/MIME_type"
+    ],
+    [
+     "Lenovo: Extension glossary",
+     "https://www.lenovo.com/us/en/glossary/file-extension/"
+    ]
+   ]
+  },
+  {
+   "id": "learn-pdf",
+   "type": "learn",
+   "title": "PDF files",
+   "keywords": [
+    "pdf",
+    "pdf file",
+    "portable document format",
+    "edit a pdf",
+    "save as pdf"
+   ],
+   "body": "A PDF is a document that looks the same on every device and printer. Any web browser can open one, and most apps can Print to PDF to make one.",
+   "points": [
+    "To fill in forms, open the PDF in a browser or Acrobat Reader.",
+    "Word can open many PDFs for editing.",
+    "Scanned PDFs are pictures of pages; OCR turns them into searchable text."
+   ],
+   "sources": [
+    [
+     "Adobe: What is a PDF?",
+     "https://www.adobe.com/acrobat/about-adobe-pdf.html"
+    ]
+   ]
+  },
+  {
+   "id": "learn-registry",
+   "type": "learn",
+   "title": "The Windows Registry",
+   "keywords": [
+    "registry",
+    "regedit",
+    "windows registry",
+    "registry cleaner"
+   ],
+   "body": "The Registry is the database where Windows and apps store their settings. You rarely need to touch it, and a wrong change can stop Windows from starting.",
+   "points": [
+    "Skip registry cleaner apps; they do not speed up modern PCs and can break things.",
+    "If a guide tells you to edit it, back up the key first (File, Export).",
+    "Most settings are safer to change through Settings or Control Panel."
+   ],
+   "sources": [
+    [
+     "Microsoft Learn: Windows registry for advanced users",
+     "https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/windows-registry-advanced-users"
+    ]
+   ]
+  },
+  {
+   "id": "learn-powershell",
+   "type": "learn",
+   "title": "Command Prompt and PowerShell",
+   "keywords": [
+    "command prompt",
+    "cmd",
+    "powershell",
+    "terminal",
+    "windows terminal",
+    "use command prompt",
+    "command line windows"
+   ],
+   "body": "Command Prompt and PowerShell let you control Windows by typing commands instead of clicking. Open Terminal from the Start menu; PowerShell is the newer, more powerful one.",
+   "points": [
+    "Useful starters: ipconfig (network info), ping (test a connection), sfc /scannow (repair system files, run as admin).",
+    "Only paste commands you understand from sources you trust.",
+    "On Mac and Linux the same idea is called the Terminal."
+   ],
+   "sources": [
+    [
+     "Microsoft Learn: What is PowerShell?",
+     "https://learn.microsoft.com/en-us/powershell/scripting/overview"
+    ],
+    [
+     "Microsoft Learn: Windows commands",
+     "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands"
+    ]
+   ]
+  },
+  {
+   "id": "learn-browsers",
+   "type": "learn",
+   "title": "Web browsers",
+   "keywords": [
+    "browser",
+    "web browser",
+    "chrome",
+    "edge",
+    "firefox",
+    "safari",
+    "best browser",
+    "default browser",
+    "change default browser"
+   ],
+   "body": "A web browser is the app you use to open websites, like Chrome, Edge, Firefox, or Safari. They all show the same web; they differ in speed, privacy features, and extensions.",
+   "points": [
+    "To change the default on Windows: Settings, Apps, Default apps, pick the browser, Set default.",
+    "Keep the browser updated; it is one of the most attacked programs.",
+    "Sign in to sync bookmarks and passwords across devices."
+   ],
+   "sources": [
+    [
+     "MDN: Browser",
+     "https://developer.mozilla.org/en-US/docs/Glossary/Browser"
+    ],
+    [
+     "Microsoft: Change your default browser in Windows",
+     "https://support.microsoft.com/en-us/windows/change-your-default-browser-in-windows-020c58c6-7d77-797a-b74e-8f07946c5db6"
+    ]
+   ]
+  },
+  {
+   "id": "learn-browser-extensions",
+   "type": "learn",
+   "title": "Browser extensions",
+   "keywords": [
+    "browser extension",
+    "extensions",
+    "chrome extension",
+    "add-on",
+    "ad blocker"
+   ],
+   "body": "A browser extension is a small add-on that gives the browser new features, like blocking ads, managing passwords, or translating pages.",
+   "points": [
+    "Install only from the official store and only extensions you need.",
+    "Extensions can read pages you visit, so check reviews and permissions.",
+    "Too many extensions slow the browser down."
+   ],
+   "sources": [
+    [
+     "MDN: Browser extensions",
+     "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions"
+    ]
+   ]
+  },
+  {
+   "id": "learn-browser-cache",
+   "type": "learn",
+   "title": "Browser cache",
+   "keywords": [
+    "browser cache",
+    "clear cache",
+    "cache in a browser",
+    "clear browsing data",
+    "cache"
+   ],
+   "body": "The browser cache stores copies of pages and images you visited so they load faster next time. Clearing it fixes sites that look broken or out of date.",
+   "points": [
+    "In Chrome or Edge press Ctrl + Shift + Delete to clear browsing data.",
+    "Clearing cookies signs you out of websites; clearing only the cache does not.",
+    "A cache also exists inside processors and drives; same idea, keep recent data close."
+   ],
+   "sources": [
+    [
+     "MDN: Cache",
+     "https://developer.mozilla.org/en-US/docs/Glossary/Cache"
+    ]
+   ]
+  },
+  {
+   "id": "learn-incognito",
+   "type": "learn",
+   "title": "Incognito and private browsing",
+   "keywords": [
+    "incognito",
+    "private browsing",
+    "inprivate",
+    "private window"
+   ],
+   "body": "Incognito (private) mode does not save your history, cookies, or form entries on that device after you close the window. It does not hide you from websites, your school or employer network, or your internet provider.",
+   "points": [
+    "Good for using a shared computer or signing into a second account.",
+    "Downloads and bookmarks you make are still saved.",
+    "For hiding your traffic from the local network, a VPN is what helps."
+   ],
+   "sources": [
+    [
+     "Google: Browse in Incognito mode",
+     "https://support.google.com/chrome/answer/95464"
+    ]
+   ]
+  },
+  {
+   "id": "learn-modem",
+   "type": "learn",
+   "title": "Modems",
+   "keywords": [
+    "modem",
+    "cable modem",
+    "router vs modem",
+    "modem vs router",
+    "gateway",
+    "ont"
+   ],
+   "body": "A modem connects your home to your internet provider's line (cable, fiber, or DSL). The router then shares that one connection with all your devices over Wi-Fi and Ethernet.",
+   "points": [
+    "Many providers give a gateway, which is a modem and router in one box.",
+    "Restarting both (modem first, then router) fixes many internet problems.",
+    "Fiber uses a box called an ONT in place of a modem."
+   ],
+   "sources": [
+    [
+     "NETGEAR: What is a WiFi router?",
+     "https://www.netgear.com/hub/technology/what-is-a-wifi-router/"
+    ]
+   ]
+  },
+  {
+   "id": "learn-wifi-bands",
+   "type": "learn",
+   "title": "2.4 GHz, 5 GHz, and 6 GHz Wi-Fi",
+   "keywords": [
+    "5ghz",
+    "5 ghz",
+    "2.4ghz",
+    "2.4 ghz",
+    "6ghz",
+    "dual band",
+    "tri band",
+    "wifi band"
+   ],
+   "body": "Wi-Fi uses radio bands. 2.4 GHz reaches farther through walls but is slower and crowded; 5 GHz is faster at shorter range; 6 GHz (Wi-Fi 6E and 7) is the fastest and least crowded but has the shortest range.",
+   "points": [
+    "Dual-band routers offer 2.4 and 5 GHz; tri-band adds a second 5 GHz or 6 GHz.",
+    "Use 5 or 6 GHz near the router for gaming and video calls.",
+    "Smart home gadgets often only work on 2.4 GHz."
+   ],
+   "sources": [
+    [
+     "NETGEAR: 2.4 GHz, 5 GHz, and 6 GHz",
+     "https://www.netgear.com/hub/wifi/routers/difference-2-4-ghz-5-ghz-and-6-ghz/"
+    ]
+   ]
+  },
+  {
+   "id": "learn-bandwidth",
+   "type": "learn",
+   "title": "Bandwidth and Mbps",
+   "keywords": [
+    "bandwidth",
+    "mbps",
+    "megabits per second",
+    "gbps",
+    "how fast is my internet",
+    "internet speed"
+   ],
+   "body": "Bandwidth is how much data a connection can carry each second, measured in megabits per second (Mbps). 1,000 Mbps is 1 Gbps.",
+   "points": [
+    "Divide Mbps by 8 for megabytes per second: 400 Mbps downloads about 50 MB per second.",
+    "About 25 Mbps per 4K stream and 100 to 300 Mbps covers most homes.",
+    "Upload speed matters for video calls and streaming yourself."
+   ],
+   "sources": [
+    [
+     "MDN: Bandwidth",
+     "https://developer.mozilla.org/en-US/docs/Glossary/Bandwidth"
+    ]
+   ]
+  },
+  {
+   "id": "learn-ping-latency",
+   "type": "learn",
+   "title": "Ping and latency",
+   "keywords": [
+    "ping",
+    "latency",
+    "high ping",
+    "lag online",
+    "ms ping",
+    "jitter",
+    "packet loss"
+   ],
+   "body": "Latency (ping) is how long data takes to reach a server and come back, in milliseconds. Low ping matters more than raw speed for online games and calls.",
+   "points": [
+    "Under about 50 ms feels great for gaming; over 100 ms feels laggy.",
+    "Use Ethernet instead of Wi-Fi and pick nearby game servers to lower it.",
+    "Packet loss (data that never arrives) causes rubber-banding even with low ping."
+   ],
+   "sources": [
+    [
+     "MDN: Latency",
+     "https://developer.mozilla.org/en-US/docs/Glossary/Latency"
+    ]
+   ]
+  },
+  {
+   "id": "learn-lan",
+   "type": "learn",
+   "title": "LAN and WAN",
+   "keywords": [
+    "lan",
+    "local area network",
+    "wan",
+    "home network",
+    "network"
+   ],
+   "body": "A LAN (local area network) connects devices in one place, like your home or school. The internet is a WAN (wide area network) that links networks around the world.",
+   "points": [
+    "Your router creates your LAN and connects it to the WAN.",
+    "Devices on the same LAN can share printers and files.",
+    "A LAN party means playing games on the same local network."
+   ],
+   "sources": [
+    [
+     "TechTarget: Local area network (LAN)",
+     "https://www.techtarget.com/searchnetworking/definition/local-area-network-LAN"
+    ]
+   ]
+  },
+  {
+   "id": "learn-proxy",
+   "type": "learn",
+   "title": "Proxy servers",
+   "keywords": [
+    "proxy",
+    "proxy server",
+    "web proxy",
+    "proxy vs vpn"
+   ],
+   "body": "A proxy server sits between you and a website and passes requests along for you. Schools and companies use them to filter or speed up web traffic.",
+   "points": [
+    "A web proxy usually does not encrypt your traffic; a VPN does.",
+    "Free proxy sites can see and change what you send; avoid them for logins.",
+    "Proxy settings in Windows are under Settings, Network and internet, Proxy."
+   ],
+   "sources": [
+    [
+     "MDN: Proxy server",
+     "https://developer.mozilla.org/en-US/docs/Glossary/Proxy_server"
+    ]
+   ]
+  },
+  {
+   "id": "learn-port-forwarding",
+   "type": "learn",
+   "title": "Ports and port forwarding",
+   "keywords": [
+    "port forwarding",
+    "port forward",
+    "open ports",
+    "nat type",
+    "upnp",
+    "network port"
+   ],
+   "body": "A port is a numbered door that a program uses on a network address. Port forwarding tells your router to send traffic on a port to one device, which some games and servers need.",
+   "points": [
+    "Most games use UPnP to set this up automatically.",
+    "A strict NAT type in a game often improves with port forwarding or UPnP.",
+    "Only open the ports a program needs; open ports can be attacked."
+   ],
+   "sources": [
+    [
+     "MDN: Port",
+     "https://developer.mozilla.org/en-US/docs/Glossary/Port"
+    ]
+   ]
+  },
+  {
+   "id": "learn-isp",
+   "type": "learn",
+   "title": "Internet service providers (ISPs)",
+   "keywords": [
+    "isp",
+    "internet service provider",
+    "internet provider",
+    "internet plan"
+   ],
+   "body": "An ISP (internet service provider) is the company that connects your home to the internet, like a cable, fiber, phone, or satellite company.",
+   "points": [
+    "Compare the real upload and download speeds, data caps, and price after the promo ends.",
+    "Renting the provider's modem adds a monthly fee; buying your own can pay off.",
+    "If speeds are much lower than your plan, test with Ethernet, then call the ISP."
+   ],
+   "sources": [
+    [
+     "MDN: ISP",
+     "https://developer.mozilla.org/en-US/docs/Glossary/ISP"
+    ]
+   ]
+  },
+  {
+   "id": "learn-hotspot",
+   "type": "learn",
+   "title": "Hotspots",
+   "keywords": [
+    "hotspot",
+    "mobile hotspot",
+    "tether",
+    "tethering",
+    "wifi hotspot",
+    "share phone internet"
+   ],
+   "body": "A hotspot shares an internet connection over Wi-Fi. Your phone can be a mobile hotspot for a laptop, and Windows can share its connection too.",
+   "points": [
+    "Hotspot data counts against your phone plan; watch out for big downloads and updates.",
+    "Set a strong password on your hotspot.",
+    "On Windows: Settings, Network and internet, Mobile hotspot."
+   ],
+   "sources": [
+    [
+     "Microsoft: Use your Windows device as a mobile hotspot",
+     "https://support.microsoft.com/en-us/windows/use-your-windows-pc-as-a-mobile-hotspot-c89b0fad-72d5-41e8-f7ea-406ad9036b85"
+    ]
+   ]
+  },
+  {
+   "id": "learn-url",
+   "type": "learn",
+   "title": "URLs and web addresses",
+   "keywords": [
+    "url",
+    "web address",
+    "link",
+    "domain",
+    "what is a url"
+   ],
+   "body": "A URL is the full address of a page, like https://www.example.com/page. The domain part (example.com) tells you whose site it really is.",
+   "points": [
+    "Read the domain right before the first single slash to spot fake sites.",
+    "Scammers use look-alike domains such as paypa1.com or amazon-security-check.com.",
+    "Hover over a link to see where it really goes before clicking."
+   ],
+   "sources": [
+    [
+     "MDN: URL",
+     "https://developer.mozilla.org/en-US/docs/Glossary/URL"
+    ]
+   ]
+  },
+  {
+   "id": "learn-data-center",
+   "type": "learn",
+   "title": "Servers and data centers",
+   "keywords": [
+    "server",
+    "servers",
+    "data center",
+    "datacenter",
+    "what is a server",
+    "web server"
+   ],
+   "body": "A server is a computer that provides a service to other computers, like a website, email, files, or a game. A data center is a building full of servers with backup power and cooling.",
+   "points": [
+    "Cloud services such as OneDrive and Netflix run in huge data centers.",
+    "A home server or NAS can store files and stream media for your family.",
+    "Servers often use ECC memory and run 24/7."
+   ],
+   "sources": [
+    [
+     "MDN: Server",
+     "https://developer.mozilla.org/en-US/docs/Glossary/Server"
+    ]
+   ]
+  },
+  {
+   "id": "learn-worm",
+   "type": "learn",
+   "title": "Computer worms",
+   "keywords": [
+    "worm",
+    "computer worm",
+    "network worm"
+   ],
+   "body": "A worm is malware that spreads by itself from computer to computer over a network, without anyone opening a file. It often uses an unpatched security hole.",
+   "points": [
+    "Keeping Windows and apps updated closes the holes worms use.",
+    "A firewall blocks many worm attacks.",
+    "A virus needs you to run something; a worm does not."
+   ],
+   "sources": [
+    [
+     "NIST: Worm",
+     "https://csrc.nist.gov/glossary/term/worm"
+    ]
+   ]
+  },
+  {
+   "id": "learn-trojan",
+   "type": "learn",
+   "title": "Trojans",
+   "keywords": [
+    "trojan",
+    "trojan horse",
+    "trojan virus"
+   ],
+   "body": "A trojan is malware disguised as something useful, like a free game, cracked software, or a fake update. Once you run it, it can steal passwords or give an attacker control.",
+   "points": [
+    "Download software only from official sites and app stores.",
+    "Cracked games and 'free' paid software are a top source of trojans.",
+    "Windows Security catches most known trojans; keep it on."
+   ],
+   "sources": [
+    [
+     "NIST: Trojan Horse",
+     "https://csrc.nist.gov/glossary/term/trojan_horse"
+    ]
+   ]
+  },
+  {
+   "id": "learn-spyware",
+   "type": "learn",
+   "title": "Spyware and keyloggers",
+   "keywords": [
+    "spyware",
+    "keylogger",
+    "keystroke logger",
+    "stalkerware",
+    "someone watching my screen"
+   ],
+   "body": "Spyware secretly watches what you do and sends it to someone else. A keylogger records every key you press, including passwords.",
+   "points": [
+    "Turn on two-factor sign-in so a stolen password is not enough.",
+    "Run a full scan with Windows Security; reset the PC if problems continue.",
+    "Change passwords from a different, clean device."
+   ],
+   "sources": [
+    [
+     "NIST: Spyware",
+     "https://csrc.nist.gov/glossary/term/spyware"
+    ]
+   ]
+  },
+  {
+   "id": "learn-botnet-ddos",
+   "type": "learn",
+   "title": "Botnets and DDoS attacks",
+   "keywords": [
+    "botnet",
+    "ddos",
+    "dos attack",
+    "denial of service",
+    "ddosed"
+   ],
+   "body": "A botnet is a large group of infected devices that an attacker controls. A DDoS attack uses many devices to flood a website or connection with traffic until it stops working.",
+   "points": [
+    "Change default passwords on routers, cameras, and smart devices; they are common botnet targets.",
+    "Keep router firmware updated.",
+    "Gamers who get DDoSed can restart the modem to get a new IP address, or use a VPN."
+   ],
+   "sources": [
+    [
+     "NIST: Botnet",
+     "https://csrc.nist.gov/glossary/term/botnet"
+    ],
+    [
+     "NIST: Distributed Denial Of Service",
+     "https://csrc.nist.gov/glossary/term/distributed_denial_of_service"
+    ]
+   ]
+  },
+  {
+   "id": "learn-data-breach",
+   "type": "learn",
+   "title": "Data breaches",
+   "keywords": [
+    "data breach",
+    "breach",
+    "my password was leaked",
+    "have i been pwned",
+    "leaked password",
+    "email in a breach"
+   ],
+   "body": "A data breach is when a company's data, like emails and passwords, is stolen. If a site you use is breached, attackers may try that password on your other accounts.",
+   "points": [
+    "Change the password on that site and anywhere you reused it.",
+    "Use a password manager so every site has a different password.",
+    "Turn on two-factor sign-in for email, banking, and social media."
+   ],
+   "sources": [
+    [
+     "NIST: Breach",
+     "https://csrc.nist.gov/glossary/term/breach"
+    ]
+   ]
+  },
+  {
+   "id": "learn-identity-theft",
+   "type": "learn",
+   "title": "Identity theft",
+   "keywords": [
+    "identity theft",
+    "someone stole my identity",
+    "credit freeze",
+    "identity stolen"
+   ],
+   "body": "Identity theft is when someone uses your personal information, like your name and Social Security number, to open accounts or make purchases. Freezing your credit stops new accounts being opened in your name.",
+   "points": [
+    "Report it and get a recovery plan at IdentityTheft.gov (US).",
+    "A credit freeze at Equifax, Experian, and TransUnion is free.",
+    "Watch bank and card statements for charges you do not recognize."
+   ],
+   "sources": [
+    [
+     "FTC: IdentityTheft.gov",
+     "https://www.identitytheft.gov/"
+    ]
+   ]
+  },
+  {
+   "id": "learn-social-engineering",
+   "type": "learn",
+   "title": "Social engineering",
+   "keywords": [
+    "social engineering",
+    "pretexting",
+    "someone pretending",
+    "manipulation scam",
+    "impersonation"
+   ],
+   "body": "Social engineering tricks people instead of hacking computers: a fake text from your bank, a caller pretending to be IT support, or an urgent email from your boss asking for gift cards.",
+   "points": [
+    "Slow down when a message is urgent or asks for codes, passwords, or payment.",
+    "Contact the person or company yourself using a number or site you already know.",
+    "Never share a sign-in code that was texted to you."
+   ],
+   "sources": [
+    [
+     "NIST: Social Engineering",
+     "https://csrc.nist.gov/glossary/term/social_engineering"
+    ]
+   ]
+  },
+  {
+   "id": "learn-zero-day",
+   "type": "learn",
+   "title": "Zero-day vulnerabilities",
+   "keywords": [
+    "zero day",
+    "zero-day",
+    "vulnerability",
+    "exploit",
+    "security hole",
+    "security patch",
+    "patch"
+   ],
+   "body": "A vulnerability is a security hole in software. A zero-day is one attackers find before the maker has a fix; a patch is the update that closes it.",
+   "points": [
+    "Turn on automatic updates for Windows, browsers, and apps.",
+    "Restart when updates ask; many patches only apply after a restart.",
+    "Uninstall software you no longer use; it cannot be attacked if it is gone."
+   ],
+   "sources": [
+    [
+     "NIST: Zero Day Attack",
+     "https://csrc.nist.gov/glossary/term/zero_day_attack"
+    ],
+    [
+     "NIST: Vulnerability",
+     "https://csrc.nist.gov/glossary/term/vulnerability"
+    ]
+   ]
+  },
+  {
+   "id": "learn-safe-website",
+   "type": "learn",
+   "title": "Is this website safe?",
+   "keywords": [
+    "is this website safe",
+    "website is safe",
+    "scam website",
+    "fake website",
+    "legit website",
+    "safe to buy from"
+   ],
+   "body": "Check the real domain in the address bar, look for HTTPS, and be suspicious of prices that are too good, urgent countdowns, and payment by gift card, wire, or crypto only.",
+   "points": [
+    "Search the store name plus 'scam' or 'reviews' before buying.",
+    "Pay with a credit card or PayPal for buyer protection.",
+    "Browsers and Windows Security warn about many known bad sites; do not click past the warning."
+   ],
+   "sources": [
+    [
+     "CISA: Recognize and report phishing",
+     "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing"
+    ]
+   ]
+  },
+  {
+   "id": "learn-cybersecurity",
+   "type": "learn",
+   "title": "Cybersecurity",
+   "keywords": [
+    "cybersecurity",
+    "cyber security",
+    "information security",
+    "infosec",
+    "cybersecurity career"
+   ],
+   "body": "Cybersecurity is protecting computers, networks, and data from attacks. For most people that means updates, strong unique passwords, two-factor sign-in, backups, and spotting scams.",
+   "points": [
+    "Careers include security analyst, penetration tester, and incident responder.",
+    "CompTIA Security+ is a common first security certification, often after A+ or Network+.",
+    "Practice legally with capture-the-flag challenges and home labs."
+   ],
+   "sources": [
+    [
+     "NIST: Cybersecurity",
+     "https://csrc.nist.gov/glossary/term/cybersecurity"
+    ]
+   ]
+  },
+  {
+   "id": "learn-software",
+   "type": "learn",
+   "title": "Software and apps",
+   "keywords": [
+    "software",
+    "app",
+    "application",
+    "program",
+    "what is an app",
+    "hardware vs software"
+   ],
+   "body": "Software is the set of instructions that tells a computer what to do. Apps (applications) are software you use for a task, like a browser, game, or word processor; the operating system is the software that runs everything else.",
+   "points": [
+    "Hardware is the physical parts; software is the programs.",
+    "Install apps from official stores or the maker's site.",
+    "Updates fix bugs and security holes."
+   ],
+   "sources": [
+    [
+     "TechTarget: Software",
+     "https://www.techtarget.com/searchapparchitecture/definition/software"
+    ]
+   ]
+  },
+  {
+   "id": "learn-javascript",
+   "type": "learn",
+   "title": "JavaScript",
+   "keywords": [
+    "javascript",
+    "js",
+    "node.js",
+    "nodejs",
+    "typescript"
+   ],
+   "body": "JavaScript is the programming language of the web: it makes pages interactive, like menus, games, and live updates. With Node.js it also runs servers and tools.",
+   "points": [
+    "Learn HTML and CSS first, then JavaScript, to build websites.",
+    "TypeScript is JavaScript with types that catch mistakes early.",
+    "TechByte's own site runs on JavaScript."
+   ],
+   "sources": [
+    [
+     "MDN: JavaScript",
+     "https://developer.mozilla.org/en-US/docs/Glossary/JavaScript"
+    ]
+   ]
+  },
+  {
+   "id": "learn-html-css",
+   "type": "learn",
+   "title": "HTML and CSS",
+   "keywords": [
+    "html",
+    "css",
+    "web page code",
+    "how to make a website",
+    "web design"
+   ],
+   "body": "HTML gives a web page its structure and content (headings, text, images, links). CSS controls how it looks (colors, layout, fonts). Together with JavaScript they make every website.",
+   "points": [
+    "You can start with just a text editor and a browser.",
+    "MDN Web Docs is a free, trusted place to learn them.",
+    "Free hosts like GitHub Pages can put a site online."
+   ],
+   "sources": [
+    [
+     "MDN: HTML",
+     "https://developer.mozilla.org/en-US/docs/Glossary/HTML"
+    ],
+    [
+     "MDN: CSS",
+     "https://developer.mozilla.org/en-US/docs/Glossary/CSS"
+    ]
+   ]
+  },
+  {
+   "id": "learn-python",
+   "type": "learn",
+   "title": "Python",
+   "keywords": [
+    "python",
+    "python programming",
+    "learn python"
+   ],
+   "body": "Python is a popular programming language that reads almost like English. It is used for automation, data science, AI, websites, and teaching beginners.",
+   "points": [
+    "Install it free from python.org.",
+    "Good first projects: a calculator, a file renamer, or a simple game.",
+    "Tekvix itself is written in Python."
+   ],
+   "sources": [
+    [
+     "MDN: Python",
+     "https://developer.mozilla.org/en-US/docs/Glossary/Python"
+    ],
+    [
+     "Python Software Foundation: About Python",
+     "https://www.python.org/about/"
+    ]
+   ]
+  },
+  {
+   "id": "learn-database",
+   "type": "learn",
+   "title": "Databases and SQL",
+   "keywords": [
+    "database",
+    "sql",
+    "mysql",
+    "postgresql",
+    "postgres",
+    "sqlite",
+    "table data"
+   ],
+   "body": "A database stores organized data so programs can search and update it quickly. SQL is the language used to ask most databases questions, like 'show every order over $100.'",
+   "points": [
+    "Popular databases: PostgreSQL, MySQL, SQLite, and Microsoft SQL Server.",
+    "TechByte's shared brain and visit counter use a PostgreSQL database.",
+    "Learning basic SQL is useful in almost every IT and data job."
+   ],
+   "sources": [
+    [
+     "MDN: Database",
+     "https://developer.mozilla.org/en-US/docs/Glossary/Database"
+    ],
+    [
+     "MDN: SQL",
+     "https://developer.mozilla.org/en-US/docs/Glossary/SQL"
+    ]
+   ]
+  },
+  {
+   "id": "learn-compiler",
+   "type": "learn",
+   "title": "Compilers and interpreters",
+   "keywords": [
+    "compiler",
+    "compile",
+    "interpreter",
+    "compiled language",
+    "machine code"
+   ],
+   "body": "A compiler translates code a person wrote into machine code the processor runs, before the program starts. An interpreter runs code line by line instead, like Python usually does.",
+   "points": [
+    "C, C++, Rust, and Go are compiled; Python and JavaScript are usually interpreted or compiled on the fly.",
+    "Compiled programs often run faster.",
+    "Compiler errors point to the line where the problem is."
+   ],
+   "sources": [
+    [
+     "MDN: Compile",
+     "https://developer.mozilla.org/en-US/docs/Glossary/Compile"
+    ]
+   ]
+  },
+  {
+   "id": "learn-debugging",
+   "type": "learn",
+   "title": "Bugs and debugging",
+   "keywords": [
+    "bug",
+    "debugging",
+    "debug",
+    "software bug",
+    "glitch"
+   ],
+   "body": "A bug is a mistake in software that makes it act wrongly. Debugging is finding and fixing it, by reading error messages, testing small pieces, and using a debugger to step through code.",
+   "points": [
+    "Reproduce the problem first, then change one thing at a time.",
+    "Read the whole error message; it usually names the file and line.",
+    "Automated tests stop old bugs from coming back."
+   ],
+   "sources": [
+    [
+     "IBM: What is debugging?",
+     "https://www.ibm.com/think/topics/debugging"
+    ]
+   ]
+  },
+  {
+   "id": "learn-github",
+   "type": "learn",
+   "title": "GitHub",
+   "keywords": [
+    "github",
+    "github pages",
+    "repository",
+    "repo",
+    "pull request"
+   ],
+   "body": "GitHub is a website that stores code with Git, so people can share projects, track changes, and work together. It also hosts free websites with GitHub Pages.",
+   "points": [
+    "A repository (repo) is one project's folder and its full history.",
+    "A pull request proposes changes for others to review.",
+    "TechByte's code and website live on GitHub."
+   ],
+   "sources": [
+    [
+     "GitHub Docs: About GitHub and Git",
+     "https://docs.github.com/en/get-started/start-your-journey/about-github-and-git"
+    ]
+   ]
+  },
+  {
+   "id": "learn-algorithm",
+   "type": "learn",
+   "title": "Algorithms",
+   "keywords": [
+    "algorithm",
+    "algorithms",
+    "what is an algorithm"
+   ],
+   "body": "An algorithm is a clear set of steps to solve a problem, like a recipe. Search engines, maps, and social media feeds all run on algorithms.",
+   "points": [
+    "Good algorithms finish quickly even with huge amounts of data.",
+    "Sorting and searching are classic algorithm examples.",
+    "'The algorithm' on social media means the rules deciding what you see."
+   ],
+   "sources": [
+    [
+     "MDN: Algorithm",
+     "https://developer.mozilla.org/en-US/docs/Glossary/Algorithm"
+    ]
+   ]
+  },
+  {
+   "id": "learn-machine-learning",
+   "type": "learn",
+   "title": "Machine learning",
+   "keywords": [
+    "machine learning",
+    "ml",
+    "neural network",
+    "deep learning",
+    "training data",
+    "how does ai learn"
+   ],
+   "body": "Machine learning is a way of making software learn patterns from lots of examples instead of following hand-written rules. Neural networks, loosely inspired by brains, power most modern AI.",
+   "points": [
+    "Training needs huge amounts of data and computing power; using a trained model takes far less.",
+    "Models can repeat mistakes or bias in their training data.",
+    "Graphics cards and NPUs speed up machine learning."
+   ],
+   "sources": [
+    [
+     "Lenovo: Machine Learning glossary",
+     "https://www.lenovo.com/us/en/glossary/machine-learning/"
+    ]
+   ]
+  },
+  {
+   "id": "learn-ai",
+   "type": "learn",
+   "title": "Artificial intelligence (AI)",
+   "keywords": [
+    "artificial intelligence",
+    "what is ai",
+    "ai",
+    "generative ai",
+    "is ai dangerous"
+   ],
+   "body": "Artificial intelligence is software that does tasks that normally need human thinking, like understanding language, recognizing images, or making predictions. Chatbots and image generators are generative AI.",
+   "points": [
+    "AI can be wrong while sounding confident; check important answers.",
+    "Do not paste private information into public AI tools.",
+    "Follow your school's or job's rules about using AI."
+   ],
+   "sources": [
+    [
+     "Lenovo: Artificial Intelligence glossary",
+     "https://www.lenovo.com/us/en/glossary/artificial-intelligence/"
+    ],
+    [
+     "NIST: Artificial Intelligence",
+     "https://csrc.nist.gov/glossary/term/artificial_intelligence"
+    ]
+   ]
+  },
+  {
+   "id": "learn-copilot-pc",
+   "type": "learn",
+   "title": "Copilot+ PCs",
+   "keywords": [
+    "copilot+",
+    "copilot pc",
+    "copilot plus pc",
+    "copilot+ pc",
+    "recall",
+    "40 tops"
+   ],
+   "body": "Copilot+ PCs are Windows laptops with an NPU of at least 40 TOPS, 16 GB of memory, and 256 GB of storage. They run some AI features on the laptop itself, like live captions translation and image tools.",
+   "points": [
+    "Most everyday apps run the same on any modern laptop.",
+    "Battery life on these laptops is usually very good.",
+    "Check app compatibility if the laptop uses an Arm (Snapdragon) chip."
+   ],
+   "sources": [
+    [
+     "Microsoft: Copilot+ PCs",
+     "https://www.microsoft.com/en-us/windows/copilot-plus-pcs"
+    ]
+   ]
+  },
+  {
+   "id": "learn-vsync",
+   "type": "learn",
+   "title": "V-Sync and screen tearing",
+   "keywords": [
+    "v-sync",
+    "vsync",
+    "screen tearing",
+    "tearing",
+    "frame cap",
+    "fps cap"
+   ],
+   "body": "Screen tearing is a split line across the picture when the graphics card sends frames out of step with the monitor. V-Sync fixes it by waiting for the monitor, but adds a little delay.",
+   "points": [
+    "G-Sync or FreeSync (VRR) fixes tearing with less delay than V-Sync.",
+    "With VRR, cap FPS a few frames below the refresh rate.",
+    "In competitive games many players turn V-Sync off and use VRR instead."
+   ],
+   "sources": [
+    [
+     "Lenovo: Sync glossary",
+     "https://www.lenovo.com/us/en/glossary/vsync/"
+    ]
+   ]
+  },
+  {
+   "id": "learn-game-launchers",
+   "type": "learn",
+   "title": "Game launchers (Steam and others)",
+   "keywords": [
+    "steam",
+    "game launcher",
+    "epic games",
+    "xbox app",
+    "game pass",
+    "where to buy pc games"
+   ],
+   "body": "Game launchers are stores and libraries for PC games, like Steam, the Xbox app, Epic Games Store, and EA app. Your purchases stay tied to your account, so you can reinstall on any PC.",
+   "points": [
+    "PC Game Pass is a subscription with hundreds of games.",
+    "Steam sales offer big discounts several times a year.",
+    "Only buy keys from official stores; grey-market key sites can be revoked."
+   ],
+   "sources": [
+    [
+     "Valve: About Steam",
+     "https://store.steampowered.com/about/"
+    ]
+   ]
+  },
+  {
+   "id": "learn-graphics-settings",
+   "type": "learn",
+   "title": "Which game settings matter",
+   "keywords": [
+    "graphics settings",
+    "game settings",
+    "best settings",
+    "texture quality",
+    "shadow quality",
+    "settings for more fps"
+   ],
+   "body": "Resolution and upscaling change FPS the most, then shadows, volumetric lighting, and ray tracing. Texture quality barely costs FPS if you have enough VRAM.",
+   "points": [
+    "Lower shadows and volumetrics first; you will rarely notice.",
+    "Turn on DLSS, FSR, or XeSS before lowering resolution.",
+    "Motion blur and film grain are personal taste and cost little."
+   ],
+   "sources": [
+    [
+     "NVIDIA: GeForce game optimization",
+     "https://www.nvidia.com/en-us/geforce/geforce-experience/games/"
+    ]
+   ]
+  },
+  {
+   "id": "cracked-screen",
+   "type": "hardware",
+   "title": "The screen is cracked or broken",
+   "keywords": [
+    "cracked screen",
+    "screen is cracked",
+    "broken screen",
+    "screen broke",
+    "lines on screen",
+    "dropped my laptop"
+   ],
+   "steps": [
+    "Stop pressing on the screen and back up important files now, using an external monitor if the screen is unreadable.",
+    "Check whether the warranty or an accidental damage plan covers it; contact the maker first.",
+    "Plug into a TV or monitor with HDMI to keep using the laptop meanwhile.",
+    "A replacement laptop screen panel often costs $60 to $200 plus labor; get a quote before deciding.",
+    "Lines or colors on an uncracked screen can be a loose cable or graphics problem; test with an external monitor."
+   ],
+   "open": false,
+   "source": "CompTIA A+ Core 1, 5C: Troubleshooting Mobile Devices (display)"
+  },
+  {
+   "id": "spill",
+   "type": "hardware",
+   "title": "A drink was spilled on the laptop",
+   "keywords": [
+    "spilled",
+    "spill",
+    "water on my laptop",
+    "liquid damage",
+    "dropped in water",
+    "got wet",
+    "coffee on keyboard"
+   ],
+   "steps": [
+    "Turn it off right away by holding the power button, and unplug the charger.",
+    "Turn it upside down in a tent shape to drain, and wipe off what you can.",
+    "Do not turn it on to check it, use a hair dryer, or put it in rice.",
+    "Let it dry at least 48 hours; sugary drinks need professional cleaning.",
+    "If it was sticky or it does not work after drying, take it to a repair shop soon; corrosion spreads."
+   ],
+   "open": false,
+   "source": "CompTIA A+ Core 1, 5C: Troubleshooting Mobile Devices (liquid damage)"
+  },
+  {
+   "id": "burning-smell",
+   "type": "hardware",
+   "title": "A burning smell or smoke",
+   "keywords": [
+    "burning smell",
+    "smells like burning",
+    "smoke",
+    "smell of burning plastic",
+    "sparks"
+   ],
+   "steps": [
+    "Turn the computer off and unplug it from the wall right away.",
+    "Do not turn it back on until the cause is found.",
+    "Look for a scorched cable, a melted connector (graphics card power plug), or a bulging battery.",
+    "A failed power supply is replaced, never opened.",
+    "A swollen laptop battery is a fire risk: stop using it and have it replaced."
+   ],
+   "open": false,
+   "source": "CompTIA A+ Core 1, 5A: Troubleshooting Hardware (burning smell)"
+  },
+  {
+   "id": "mic",
+   "type": "hardware",
+   "title": "The microphone is not working",
+   "keywords": [
+    "microphone not working",
+    "mic not working",
+    "mic isnt working",
+    "no mic",
+    "they cant hear me",
+    "microphone isnt working"
+   ],
+   "steps": [
+    "Check the mute button on the headset or cable and in the app (Discord, Teams, Zoom).",
+    "Open Settings, Privacy and security, Microphone, and allow microphone access for apps and desktop apps.",
+    "Open Settings, System, Sound, and choose the right input device, then speak to see the level move.",
+    "Plug a headset into the pink jack or a different USB port.",
+    "Update or reinstall the audio driver in Device Manager."
+   ],
+   "open": false,
+   "source": "Microsoft Support: Fix microphone problems"
+  },
+  {
+   "id": "camera",
+   "type": "hardware",
+   "title": "The webcam is not working",
+   "keywords": [
+    "webcam not working",
+    "camera not working",
+    "webcam isnt working",
+    "camera isnt working",
+    "no camera",
+    "black camera"
+   ],
+   "steps": [
+    "Check for a physical privacy shutter or a camera key (often F8 or F10) on laptops.",
+    "Open Settings, Privacy and security, Camera, and allow camera access for apps.",
+    "Close other apps that might be using the camera, then try the Camera app.",
+    "Try a different USB port for an external webcam.",
+    "Update or reinstall the camera driver in Device Manager, under Cameras."
+   ],
+   "open": false,
+   "source": "Microsoft Support: Camera doesn't work in Windows"
+  },
+  {
+   "id": "touchpad",
+   "type": "hardware",
+   "title": "The touchpad stopped working",
+   "keywords": [
+    "touchpad",
+    "trackpad",
+    "touchpad not working",
+    "touchpad stopped working",
+    "cursor not moving laptop"
+   ],
+   "steps": [
+    "Press the touchpad toggle key (often F6, F7, or a key with a touchpad icon).",
+    "Open Settings, Bluetooth and devices, Touchpad, and turn it on.",
+    "Unplug a USB mouse; some laptops turn off the touchpad when one is connected.",
+    "Restart the laptop.",
+    "Update the touchpad driver from the laptop maker's support site."
+   ],
+   "open": false,
+   "source": "CompTIA A+ Core 1, 5C: Troubleshooting Mobile Devices (input)"
+  },
+  {
+   "id": "keyboard",
+   "type": "hardware",
+   "title": "The keyboard or mouse is not working",
+   "keywords": [
+    "keyboard not working",
+    "keyboard isnt typing",
+    "keys not working",
+    "mouse not working",
+    "mouse isnt working",
+    "mouse not moving",
+    "wireless mouse not working"
+   ],
+   "steps": [
+    "Try a different USB port, and plug straight into the PC instead of a hub.",
+    "For wireless, replace or charge the batteries and re-plug the USB receiver.",
+    "For Bluetooth, remove the device in Settings and pair it again.",
+    "Check Settings, Accessibility, Keyboard: Filter keys or Sticky keys can make keys seem broken.",
+    "Test it on another computer to tell if the device or the PC is the problem."
+   ],
+   "open": false,
+   "source": "CompTIA A+ Core 1, 5A: Troubleshooting Hardware (input devices)"
+  },
+  {
+   "id": "second-monitor",
+   "type": "hardware",
+   "title": "The second monitor is not detected",
+   "keywords": [
+    "second monitor",
+    "monitor not detected",
+    "external monitor not working",
+    "dual monitor not working",
+    "monitor no signal"
+   ],
+   "steps": [
+    "Check both ends of the cable and set the monitor to the right input (HDMI 1, DisplayPort).",
+    "On a desktop with a graphics card, plug the monitor into the graphics card, not the motherboard.",
+    "Open Settings, System, Display, and select Detect under Multiple displays; press Windows + P and choose Extend.",
+    "Try a different cable or port; some USB-C ports do not carry video.",
+    "Update the graphics driver."
+   ],
+   "open": false,
+   "source": "Microsoft Support: How to use multiple monitors in Windows"
+  },
+  {
+   "id": "phone-pc",
+   "type": "hardware",
+   "title": "The phone will not connect to the computer",
+   "keywords": [
+    "phone wont connect",
+    "phone not showing up",
+    "iphone not showing on pc",
+    "android not connecting",
+    "transfer photos from phone"
+   ],
+   "steps": [
+    "Use a data cable; some cheap cables only charge.",
+    "Unlock the phone and tap Trust (iPhone) or choose File transfer (Android).",
+    "Try a different USB port, then restart both devices.",
+    "For iPhone on Windows, install Apple Devices from the Microsoft Store.",
+    "Photos can also sync through iCloud, Google Photos, or OneDrive instead."
+   ],
+   "open": false,
+   "source": "CompTIA A+ Core 1, 5C: Troubleshooting Mobile Devices (connectivity)"
+  },
+  {
+   "id": "restarts",
+   "type": "hardware",
+   "title": "The PC keeps restarting by itself",
+   "keywords": [
+    "keeps restarting",
+    "restarts randomly",
+    "random restarts",
+    "reboots by itself",
+    "restart loop",
+    "shuts down randomly"
+   ],
+   "steps": [
+    "Check temperatures with a monitoring app; clean dust and make sure fans spin.",
+    "Look in Windows Update history for a recent update or driver, and roll it back.",
+    "Turn off XMP/EXPO or overclocks in the BIOS to test stability.",
+    "Run Windows Memory Diagnostic to check the RAM.",
+    "Restarts under heavy gaming load often point to a weak or failing power supply."
+   ],
+   "open": false,
+   "source": "Microsoft Support: Troubleshooting Windows unexpected restarts and stop code errors"
+  },
+  {
+   "id": "game-crash",
+   "type": "hardware",
+   "title": "A game keeps crashing",
+   "keywords": [
+    "game crashes",
+    "game keeps crashing",
+    "game crashing",
+    "crash to desktop",
+    "game wont launch",
+    "game closes"
+   ],
+   "steps": [
+    "Update the graphics driver from Nvidia, AMD, or Intel.",
+    "Verify the game files in Steam (Properties, Installed Files) or your launcher.",
+    "Turn off overlays and overclocks (including the graphics card's factory OC if needed).",
+    "Lower settings or turn off ray tracing to test for overheating or VRAM limits.",
+    "Check the game's known issues page for a fix."
+   ],
+   "open": false,
+   "source": "CompTIA A+ Core 1, 5B: Troubleshooting Software and Drivers"
+  },
+  {
+   "id": "app-wont-open",
+   "type": "hardware",
+   "title": "An app will not open",
+   "keywords": [
+    "app wont open",
+    "program wont open",
+    "app not opening",
+    "app keeps closing",
+    "software wont start"
+   ],
+   "steps": [
+    "Restart the PC, then try again.",
+    "Install pending Windows and app updates.",
+    "Run the app as administrator (right-click, Run as administrator) to test.",
+    "Use Repair or Reset in Settings, Apps, Installed apps, Advanced options.",
+    "Uninstall and reinstall the app from the official source."
+   ],
+   "open": false,
+   "source": "CompTIA A+ Core 2, 3.2: Troubleshooting Software"
+  },
+  {
+   "id": "forgot-password",
+   "type": "hardware",
+   "title": "Forgot the Windows password",
+   "keywords": [
+    "forgot my password",
+    "forgot windows password",
+    "locked out",
+    "cant sign in",
+    "reset password",
+    "forgot pin"
+   ],
+   "steps": [
+    "On the sign-in screen, select I forgot my password or I forgot my PIN.",
+    "If you use a Microsoft account, reset it at account.live.com/password/reset from any device.",
+    "For a local account, answer the security questions on the sign-in screen.",
+    "Without any of those, Reset this PC from the recovery screen (hold Shift and select Restart); files may be lost.",
+    "Afterward, set up a PIN and a recovery email or phone."
+   ],
+   "open": false,
+   "source": "Microsoft Support: Reset a forgotten Microsoft account password"
+  },
+  {
+   "id": "learn-cleaning",
+   "type": "learn",
+   "title": "Cleaning your computer",
+   "keywords": [
+    "clean my keyboard",
+    "clean keyboard",
+    "clean my computer",
+    "clean my laptop",
+    "dust",
+    "cleaning",
+    "clean the screen",
+    "clean my mouse",
+    "compressed air",
+    "clean vents"
+   ],
+   "body": "Shut down and unplug first. Wipe the keyboard, mouse, and touchpad with a lint-free cloth lightly dampened with 70% isopropyl alcohol, and use short bursts of compressed air to blow crumbs and dust out of keys and vents.",
+   "points": [
+    "Clean screens with a dry microfiber cloth, or one barely damp with water; never spray liquid on the screen.",
+    "Blow dust out of desktop fans and laptop vents every few months; hold fans still so they do not overspin.",
+    "Never use a vacuum inside the PC, and avoid bleach or harsh cleaners.",
+    "Let everything dry fully before turning it back on."
+   ],
+   "sources": [
+    [
+     "HP: How to clean your computer",
+     "https://www.support.hp.com/us-en/document/ish_4507286-4416682-16"
+    ],
+    [
+     "HP Tech Takes: How to clean a keyboard",
+     "https://www.hp.com/us-en/shop/tech-takes/how-to-clean-keyboard"
     ]
    ]
   }

@@ -548,7 +548,7 @@ $("policy").addEventListener("click",e=>{if(e.target.id==="policy") $("policy").
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){ $("policy").hidden=true; $("credits").hidden=true; }});
 
 // ================= Navigation =================
-const VIEWS=["home","tekvix","picker","check","summary","stores","game","admin"];
+const VIEWS=["home","tekvix","picker","check","summary","stores","services","game","admin"];
 // Privacy-friendly visit counter: each page counted once per browser tab session, page name only.
 // The owner's own visits and actions are not counted while signed in to the admin page.
 function countView(v){
@@ -563,8 +563,61 @@ function countEvent(kind,key){
   const k=kind+"|"+(key||""); if(counted.has(k)) return; counted.add(k);
   fetch(BRAIN.url+"/rest/v1/events",{method:"POST",headers:{...dbHeaders(),"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({kind})}).catch(()=>{});
 }
-const PAGE_NAME={home:"Home",tekvix:"Tekvix",picker:"Parts picker",check:"Check",summary:"Quote",stores:"Where to buy",game:"Build Rush",stats:"Site stats (old)",admin:"Admin"};
-const EVENT_NAME={build_planned:"Builds planned by Tekvix",quote_saved:"Quotes saved",quote_printed:"Quotes printed"};
+const PAGE_NAME={home:"Home",tekvix:"Tekvix",picker:"Parts picker",check:"Check",summary:"Quote",stores:"Where to buy",services:"Services",game:"Build Rush",stats:"Site stats (old)",admin:"Admin"};
+const EVENT_NAME={build_planned:"Builds planned by Tekvix",quote_saved:"Quotes saved",quote_printed:"Quotes printed",request_sent:"Service requests sent"};
+
+
+// ================= Services: paid build plans and TechByte Shop pilots =================
+// A request is saved to the database (only the owner can read it); payment happens by a link the owner sends,
+// or straight away when a payment link is set in shop-config.js (TB_PAY).
+const PAY=window.TB_PAY||{};
+const OFFER_NAME={build_plan:"Build plan ($35)",build_plan_call:"Build plan with video call ($55)",shop_pilot:"TechByte Shop free pilot"};
+function orOffer(){ const r=document.querySelector('#orOffer input:checked'); return r?r.value:"build_plan"; }
+function orShowFields(){ const shop=orOffer()==="shop_pilot";
+  document.querySelectorAll("#orForm .for-plan").forEach(x=>x.hidden=shop); document.querySelectorAll("#orForm .for-shop").forEach(x=>x.hidden=!shop); }
+function orOpen(offer){ $("orDone").hidden=true; $("orForm").hidden=false; const r=document.querySelector(`#orOffer input[value="${offer}"]`); if(r) r.checked=true;
+  orShowFields(); $("orErr").textContent=""; $("orForm").scrollIntoView({block:"start",behavior:"smooth"}); setTimeout(()=>$("orName").focus(),250); }
+document.querySelectorAll("[data-offer]").forEach(b=>b.onclick=()=>orOpen(b.dataset.offer));
+document.querySelectorAll("#orOffer input").forEach(r=>r.onchange=orShowFields);
+$("orCancel").onclick=()=>{ $("orForm").hidden=true; };
+if(AFF_ON){ $("faqCommission").hidden=false; $("faqCommissionA").hidden=false; }
+// Fill the budget and use from the current build, so a Tekvix user does not type them again
+function orPrefill(){ const c=state.current, jb=state.jb;
+  if(!$("orBudget").value&&c&&c.budget) $("orBudget").value=c.budget;
+  if(!$("orUse").value&&jb&&jb.use_label) $("orUse").value=jb.use_label; }
+$("orForm").onsubmit=async e=>{
+  e.preventDefault(); $("orErr").textContent="";
+  const offer=orOffer(), shop=offer==="shop_pilot", v=id=>$(id).value.trim();
+  if($("orWebsite").value) { orThanks(offer,v("orName")); return; }   // a bot filled the hidden field: pretend it worked, save nothing
+  const name=v("orName"), email=v("orEmail").toLowerCase(), phone=v("orPhone"), budget=parseInt(v("orBudget").replace(/[^\d]/g,""),10);
+  const bad=[];
+  if(!name) bad.push(["orName","Enter your name."]);
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) bad.push(["orEmail","Enter an email address like you@example.com."]);
+  if(phone&&!/^[\d\s()+.-]{7,30}$/.test(phone)) bad.push(["orPhone","Enter a phone number with digits only, or leave it empty."]);
+  if(!shop&&!(budget>=100&&budget<=20000)) bad.push(["orBudget","Enter a budget between $100 and $20,000."]);
+  if(shop&&!v("orShop")) bad.push(["orShop","Enter your shop's name."]);
+  if(bad.length){ $("orErr").textContent=bad[0][1]; $(bad[0][0]).focus(); return; }
+  const row={offer,name,email,phone:phone||null,notes:v("orNotes")||null};
+  if(shop){ row.shop=v("orShop"); row.city=v("orCity")||null; } else { row.budget=budget; row.use_case=v("orUse")||null; }
+  if(!BRAIN.url||!BRAIN.key){ $("orErr").textContent="Requests are not connected yet. Use the Contact link at the bottom of the page instead."; return; }
+  $("orGo").disabled=true;
+  try{
+    const r=await fetch(BRAIN.url+"/rest/v1/requests",{method:"POST",headers:{...dbHeaders(),"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(row)});
+    if(!r.ok) throw new Error("status "+r.status);
+    orThanks(offer,name);
+  }catch(err){ $("orErr").textContent="The request did not go through. Check your connection and try again."; }
+  $("orGo").disabled=false;
+};
+function orThanks(offer,name){
+  const link=offer==="shop_pilot"?"":PAY[offer]||"";
+  $("orForm").hidden=true; $("orForm").reset(); orShowFields();
+  $("orDone").innerHTML=`<h3>Thanks${name?", "+esc(name.split(" ")[0]):""}. Your request is in.</h3>
+    <p>${offer==="shop_pilot"?"Kwinton will email you within 1 business day to set up a short video call and your free 30-day pilot.":"Kwinton will email you within 1 business day to confirm your budget and what the PC is for."+(link?" You can pay now to get your plan sooner.":" The email includes a secure payment link.")}</p>
+    ${link?`<p><a class="btn" href="${esc(link)}" target="_blank" rel="noopener">Pay ${offer==="build_plan_call"?"$55":"$35"} now</a></p>`:""}
+    <p class="fine">Request: ${esc(OFFER_NAME[offer])}</p>`;
+  $("orDone").hidden=false; $("orDone").focus();
+  countEvent("request_sent");
+}
 
 // ================= Admin (owner only) =================
 // Sign-in is a code emailed to the owner; there is no password. The database itself only lets the owner's
@@ -633,7 +686,9 @@ async function renderAdmin(){
   if(!adminSession()){ adminSignIn(authNote); authNote=""; return; }
   box.innerHTML=`<p class="spec">Loading...</p>`;
   let rows, ev;
-  try{ [rows,ev]=await Promise.all([adminGet("visits_daily?select=day,page,views"),adminGet("events_daily?select=day,kind,n")]); }
+  let reqs=[];
+  try{ [rows,ev,reqs]=await Promise.all([adminGet("visits_daily?select=day,page,views"),adminGet("events_daily?select=day,kind,n"),
+    adminGet("requests?select=created_at,offer,name,email,phone,budget,use_case,shop,city,notes&order=created_at.desc&limit=100").catch(()=>[])]); }
   catch(err){ if(!adminSession()){ adminSignIn("You were signed out. Sign in again."); return; }
     box.innerHTML=`<div class="alert note">The stats could not be loaded (${esc(err.message)}). If you are not the owner, you cannot see them.</div>`; return; }
   const s=adminSession(); $("adWho").textContent=s.email?"Signed in as "+s.email:""; $("adOut").hidden=false;
@@ -649,7 +704,14 @@ async function renderAdmin(){
       <div><b class="num">${n(evTot.build_planned)}</b><span>builds planned by Tekvix (${n(evWeek.build_planned)} this week, ${n(evToday.build_planned)} today)</span></div>
       <div><b class="num">${n((evTot.quote_saved||0)+(evTot.quote_printed||0))}</b><span>quotes saved or printed (${n((evWeek.quote_saved||0)+(evWeek.quote_printed||0))} this week)</span></div>
       <div><b class="num">${n(total)}</b><span>page views, last 120 days (${n(week)} this week, ${n(byDay[today])} today)</span></div>
+      <div><b class="num">${n(reqs.length)}</b><span>service requests (${n(reqs.filter(r=>r.created_at>cutoff).length)} this week)</span></div>
       <div><b class="num">${n(brain.baked+brain.live)}</b><span>shared wordings Tekvix learned</span></div></div>
+    <h4 class="lbl">Service requests</h4>
+    <div class="scroll-x"><table class="q-table req-table"><thead><tr><th>When</th><th>Service</th><th>Who</th><th>Details</th></tr></thead><tbody>${reqs.map(r=>`<tr>
+      <td>${new Date(r.created_at).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}</td>
+      <td>${esc(OFFER_NAME[r.offer]||r.offer)}</td>
+      <td><b>${esc(r.name)}</b><br><a href="mailto:${esc(r.email)}?subject=${encodeURIComponent("Your TechByte "+(r.offer==="shop_pilot"?"Shop pilot":"build plan"))}">${esc(r.email)}</a>${r.phone?`<br>${esc(r.phone)}`:""}</td>
+      <td class="req-detail">${r.offer==="shop_pilot"?esc([r.shop,r.city].filter(Boolean).join(", ")):esc([r.budget?"$"+Number(r.budget).toLocaleString():"",r.use_case].filter(Boolean).join(" · "))}${r.notes?`<br>${esc(r.notes)}`:""}</td></tr>`).join("")||`<tr><td colspan="4">No requests yet. They appear here when someone uses the Services page.</td></tr>`}</tbody></table></div>
     <div class="cols stats-cols"><div><h4 class="lbl">By page</h4><table class="q-table"><tbody>${Object.entries(byPage).sort((a,b)=>b[1]-a[1]).map(([p,v])=>`<tr><td>${esc(PAGE_NAME[p]||p)}</td><td class="amt">${n(v)}</td></tr>`).join("")||`<tr><td>No visits yet</td></tr>`}</tbody></table>
       <h4 class="lbl">What people did</h4><table class="q-table"><tbody>${Object.keys(EVENT_NAME).map(k=>`<tr><td>${EVENT_NAME[k]}</td><td class="amt">${n(evTot[k])}</td></tr>`).join("")}</tbody></table></div>
       <div><h4 class="lbl">By day</h4><table class="q-table"><thead><tr><th>Day</th><th class="amt">Views</th><th class="amt">Builds</th></tr></thead><tbody>${days.map(d=>`<tr><td>${new Date(d+"T12:00:00").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"})}</td><td class="amt">${n(byDay[d])}</td><td class="amt">${n(evDay[d])}</td></tr>`).join("")||`<tr><td colspan="3">No visits yet</td></tr>`}</tbody></table></div></div>
@@ -667,6 +729,7 @@ function route(){
   if(v==="check") renderCheck();
   if(v==="summary"){ fillForm($("qBiz"),biz); renderSummary(); renderSaved(); }
   if(v==="admin") renderAdmin();
+  if(v==="services") orPrefill();
   countView(v);
   if(v==="picker") renderPickerChecks();
   if(v==="stores") renderStores();
@@ -674,7 +737,7 @@ function route(){
   const nav=$("nav-"+v); if(nav&&nav.scrollIntoView&&window.innerWidth<700) nav.scrollIntoView({block:"nearest",inline:"center"});
   window.scrollTo(0,0);
 }
-window.addEventListener("hashchange",()=>{ if(openShared()) {} route(); });
+window.addEventListener("hashchange",()=>{ $("policy").hidden=true; if(openShared()) {} route(); });
 window.TBApp={route};
 renderCatalog(); renderBuild(); renderPicker(); greet(); $("mindView").innerHTML=mindEmpty(); openShared(); route();
 // Phones: the Menu button opens and closes the page list

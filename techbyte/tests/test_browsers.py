@@ -23,7 +23,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PORT = 8799
 AXE = next((p for p in [os.path.join(ROOT, "node_modules", "axe-core", "axe.min.js"), os.path.join(os.path.dirname(ROOT), "node_modules", "axe-core", "axe.min.js")] if os.path.exists(p)), None)
 PYO = os.environ.get("PYODIDE_DIR")
-VIEWS = ["home", "tekvix", "picker", "check", "summary", "stores", "game", "admin"]
+VIEWS = ["home", "tekvix", "picker", "check", "summary", "stores", "services", "game", "admin"]
 
 
 def serve():
@@ -78,6 +78,11 @@ def route_brain(page, calls):
                 route.fulfill(status=200, body=json.dumps({"email": "kwinton.mcvay3@gmail.com"}), headers=js)
             else:
                 route.fulfill(status=200, body="{}", headers=js)
+        elif path.startswith("requests") and req.method == "GET":
+            if authed:
+                route.fulfill(status=200, body=json.dumps([{"created_at": "2026-12-09T18:30:00Z", "offer": "build_plan", "name": "Jordan Lee", "email": "jordan@example.com", "phone": None, "budget": 1200, "use_case": "gaming", "shop": None, "city": None, "notes": "Needs Wi-Fi"}]), headers=js)
+            else:
+                route.fulfill(status=401, body=json.dumps({"code": "42501", "message": "permission denied"}), headers=js)
         elif path.startswith(("visits_daily", "events_daily")) and not authed:
             route.fulfill(status=401, body=json.dumps({"code": "42501", "message": "permission denied"}), headers=js)
         elif path.startswith("events_daily"):
@@ -210,6 +215,33 @@ def run(p, engine, device, fails):
         fail("a build planned by Tekvix was not counted (or sent more than its kind)")
     if page.locator("a[href='#stats'], a[href='#admin']").count():
         fail("the site links to the private stats")
+    # Services: order a build plan; the request goes to the database with only the fields the form shows
+    page.evaluate("location.hash='services'")
+    page.wait_for_timeout(400)
+    if not page.locator("#view-services").is_visible() or "$35" not in page.locator("#view-services").text_content():
+        fail("the Services page did not open with its prices")
+    page.click("[data-offer=build_plan]")
+    page.wait_for_timeout(300)
+    page.fill("#orName", "Jordan Lee")
+    page.fill("#orEmail", "not-an-email")
+    page.click("#orGo")
+    page.wait_for_timeout(200)
+    if "email" not in page.locator("#orErr").text_content().lower():
+        fail("a bad email on the order form was not caught")
+    page.fill("#orEmail", "jordan@example.com")
+    page.fill("#orBudget", "1200")
+    page.fill("#orUse", "gaming")
+    page.click("#orGo")
+    page.wait_for_timeout(700)
+    sent = [json.loads(b) for m, pth, b in calls if m == "POST" and pth == "requests" and b]
+    if not sent or sent[-1].get("offer") != "build_plan" or sent[-1].get("budget") != 1200 or sent[-1].get("email") != "jordan@example.com" or set(sent[-1]) - {"offer", "name", "email", "phone", "budget", "use_case", "notes"}:
+        fail("the build plan request was not sent correctly: " + repr(sent[-1:]))
+    if not page.locator("#orDone").is_visible() or "request is in" not in page.locator("#orDone").text_content():
+        fail("no confirmation after sending a request")
+    page.click("[data-offer=shop_pilot]")
+    page.wait_for_timeout(300)
+    if not page.locator("#orShop").is_visible() or page.locator("#orBudget").is_visible():
+        fail("the shop pilot form did not switch to shop fields")
     # the admin page: a visitor only sees the sign-in; the owner signs in with the emailed code and sees the numbers
     page.evaluate("localStorage.removeItem('tb_admin'); location.hash='stats'")
     page.wait_for_timeout(600)
@@ -227,6 +259,8 @@ def run(p, engine, device, fails):
     page.click("#adGo")
     page.wait_for_timeout(900)
     body = page.locator("#adBody").text_content()
+    if "Jordan Lee" not in body or "jordan@example.com" not in body:
+        fail("the admin page did not list the service request")
     if "24" not in body or "31" not in body:
         fail("after signing in, the admin page did not show page views (24) and builds planned (31)")
     # the emailed link lands with the session in the address

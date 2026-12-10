@@ -55,7 +55,7 @@ create table if not exists public.visits (
 );
 alter table public.visits drop constraint if exists visits_page_check;
 alter table public.visits add constraint visits_page_check
-  check (page in ('home','tekvix','picker','check','summary','stores','game','stats','admin'));
+  check (page in ('home','tekvix','picker','check','summary','stores','game','services','stats','admin'));
 alter table public.visits enable row level security;
 drop policy if exists "visitors can count a page view" on public.visits;
 create policy "visitors can count a page view" on public.visits for insert to anon with check (true);
@@ -79,8 +79,10 @@ grant select on public.visits_daily to authenticated;
 create table if not exists public.events (
   id bigint generated always as identity primary key,
   created_at timestamptz not null default now(),
-  kind text not null check (kind in ('build_planned','quote_saved','quote_printed'))
+  kind text not null check (kind in ('build_planned','quote_saved','quote_printed','request_sent'))
 );
+alter table public.events drop constraint if exists events_kind_check;
+alter table public.events add constraint events_kind_check check (kind in ('build_planned','quote_saved','quote_printed','request_sent'));
 alter table public.events enable row level security;
 drop policy if exists "visitors can count an event" on public.events;
 create policy "visitors can count an event" on public.events for insert to anon with check (true);
@@ -99,3 +101,26 @@ create view public.events_daily with (security_invoker = true) as
   order by 1 desc, 2;
 revoke all on public.events_daily from anon, authenticated;
 grant select on public.events_daily to authenticated;
+
+-- Service requests (build plan orders and repair-shop pilots). Visitors can only send one; only the owner reads them.
+create table if not exists public.requests (
+  id bigint generated always as identity primary key,
+  created_at timestamptz not null default now(),
+  offer text not null check (offer in ('build_plan','build_plan_call','shop_pilot')),
+  name text not null check (char_length(name) between 1 and 80),
+  email text not null check (char_length(email) <= 120 and email ~* '^[^@[:space:]]+@[^@[:space:]]+[.][^@[:space:]]+$'),
+  phone text check (phone is null or char_length(phone) <= 30),
+  budget int check (budget is null or budget between 100 and 20000),
+  use_case text check (use_case is null or char_length(use_case) <= 80),
+  shop text check (shop is null or char_length(shop) <= 100),
+  city text check (city is null or char_length(city) <= 60),
+  notes text check (notes is null or char_length(notes) <= 600)
+);
+alter table public.requests enable row level security;
+drop policy if exists "visitors can send a request" on public.requests;
+create policy "visitors can send a request" on public.requests for insert to anon with check (true);
+drop policy if exists "owner can read requests" on public.requests;
+create policy "owner can read requests" on public.requests for select to authenticated using (public.is_admin());
+revoke all on public.requests from anon, authenticated;
+grant insert (offer, name, email, phone, budget, use_case, shop, city, notes) on public.requests to anon;
+grant select on public.requests to authenticated;

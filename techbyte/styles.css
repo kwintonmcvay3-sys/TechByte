@@ -423,3 +423,34 @@ main{max-width:var(--wrap);margin:0 auto;padding:24px 20px 48px}
 .ad-form label{font-weight:600;font-size:14px;margin-top:6px}
 .ad-form input{font:inherit;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--paper,#fff);color:inherit}
 .ad-form .err{min-height:1.2em}
+
+/* ---- Services ---- */
+.offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:8px 0 20px}
+.offer{border:1px solid var(--rule);border-radius:10px;padding:18px 18px 16px;background:var(--paper);display:flex;flex-direction:column;gap:8px}
+.offer h3{font-size:21px}
+.offer .price{margin:0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.offer .price b{font-family:var(--head);font-size:34px;font-weight:750;color:var(--violet-ink)}
+.offer .price span{color:var(--graphite);font-size:14.5px}
+.offer p{margin:0}
+.offer .ticks{margin:4px 0 8px}
+.offer .btn{align-self:flex-start;margin-top:auto}
+.order{border:1px solid var(--violet);border-radius:10px;padding:18px;margin:0 0 20px;display:grid;gap:8px;background:var(--paper)}
+.order label{font-weight:600;font-size:14px}
+.order input,.order textarea{font:inherit;width:100%;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);color:inherit}
+.order textarea{resize:vertical}
+.order .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 14px}
+.order .grid2 > div{display:grid;gap:4px}
+.order .opt{font-weight:400;color:var(--graphite)}
+.order .seg{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.order .seg legend{font-weight:600;font-size:14px;margin-bottom:6px}
+.order .seg label{font-weight:500;border:1px solid var(--rule);border-radius:8px;padding:8px 12px;display:flex;gap:8px;align-items:center;cursor:pointer}
+.order .seg label:has(input:checked){border-color:var(--violet);background:var(--violet-wash)}
+.order .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.order .err{min-height:1.2em;color:var(--fail)}
+.order-done{border-left:3px solid var(--pass);background:var(--pass-wash);border-radius:8px;padding:14px 16px;margin:0 0 20px}
+.order-done h3{margin-bottom:6px}
+.faq dt{font-weight:600;margin-top:12px}
+.faq dd{margin:4px 0 0;color:var(--graphite)}
+.req-table td{vertical-align:top}
+.req-table .req-detail{color:var(--graphite);font-size:13.5px;max-width:420px}
+.scroll-x{overflow-x:auto}
