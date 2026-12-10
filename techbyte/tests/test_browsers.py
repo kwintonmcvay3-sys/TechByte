@@ -321,6 +321,12 @@ def run(p, engine, device, fails):
     page.wait_for_timeout(2500)
     if page.locator("#gBelt .bcard").count() == 0:
         fail("game belt has no parts after starting")
+    # every belt card whose photo has loaded shows the photo, even if the card appeared before the photo finished
+    page.wait_for_timeout(3000)
+    stuck = page.evaluate("""(()=>{const pre=window.BuildRush._pre; return [...document.querySelectorAll('#gBelt .bcard')]
+        .filter(c=>pre[c.dataset.id]&&pre[c.dataset.id].ready&&c.querySelector('.bphoto.icon')).map(c=>c.dataset.id)})()""")
+    if stuck:
+        fail("belt cards kept the placeholder icon after their photo loaded: " + ", ".join(stuck[:5]))
     # customers come in a random order: a new game never opens with the same customer as the last one
     firsts = []
     for _ in range(4):

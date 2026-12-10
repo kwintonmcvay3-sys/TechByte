@@ -7,7 +7,9 @@ const {P,CATS,check,money,photo,cutout}=window.TB;
 // Part photos for the belt: loaded ahead of time with the background cut away, so each part sits on the card.
 const PRE={}; function preload(ids){ ids.forEach(id=>{ const u=photo(id,200); if(u&&!PRE[id]){ PRE[id]={src:u,ready:false,cut:false};
   const done=c=>{ PRE[id].src=c; PRE[id].cut=c!==u; PRE[id].ready=true; };
-  const im=new Image(); im.onload=()=>{ done(u); PRE[id].cut=!!cutout(id); }; im.src=u; } }); }
+  const im=new Image(); im.onload=()=>{ done(u); PRE[id].cut=!!cutout(id); upgrade(id); }; im.src=u; } }); }
+// A card that went on the belt before its photo finished loading shows an icon; swap the photo in as soon as it arrives.
+function upgrade(id){ document.querySelectorAll(`.bcard[data-id="${id}"] .bphoto.icon`).forEach(sp=>{ sp.outerHTML=icon(id); }); }
 const an=w=>(/^[aeiou]/i.test(w)?"an ":"a ")+w;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const REDUCED=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -384,6 +386,6 @@ $("gBelt").addEventListener("click",e=>{const el=e.target.closest(".bcard"); if(
 muteLabel();
 $("gBestStart").textContent=G.best?`Best score: ${G.best}`:"";
 // start-screen art: a finished, glowing PC
-window.BuildRush={onRoute(v){ G.visible=v; if(v){ preload(Object.keys(P)); run(); } }, _state:G, _orders:ORDERS, _pick:id=>{const c=G.cards.find(x=>x.id===id); if(c) pick(c); return !!c;}, _reason:reasonWrong, _spawnNow:()=>{spawn();}, _face:face, _tut:TUT, _begin:begin};
+window.BuildRush={onRoute(v){ G.visible=v; if(v){ preload(Object.keys(P)); run(); } }, _state:G, _orders:ORDERS, _pick:id=>{const c=G.cards.find(x=>x.id===id); if(c) pick(c); return !!c;}, _reason:reasonWrong, _spawnNow:()=>{spawn();}, _face:face, _tut:TUT, _begin:begin, _pre:PRE};
 if(window.TBApp) window.TBApp.route();
 })();
