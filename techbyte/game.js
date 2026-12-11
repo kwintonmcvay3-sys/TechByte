@@ -219,14 +219,18 @@ function nextCardId(){
   const hasRight=G.cards.some(c=>c.id===st.id);
   if(!hasRight&&(G.cards.length>=3||Math.random()<G.D.rightChance)) return st.id;
   const pool=Math.random()<0.72&&G.pool.same.length?G.pool.same:G.pool.other.length?G.pool.other:G.pool.same;
-  return pool.length?pool[Math.floor(Math.random()*pool.length)][0]:st.id;
+  const onBelt=id=>G.cards.some(c=>c.id===id);   // never two copies of the same part on the belt
+  const fresh=pool.filter(x=>!onBelt(x[0])), spare=[...G.pool.same,...G.pool.other].filter(x=>!onBelt(x[0]));
+  const from=fresh.length?fresh:spare;
+  return from.length?from[Math.floor(Math.random()*from.length)][0]:(onBelt(st.id)?null:st.id);
 }
 function spawn(){
-  const id=nextCardId(); const p=P[id];
+  const id=nextCardId(); if(!id) return; const p=P[id];
   const el=document.createElement("button"); el.type="button"; el.className="bcard"; el.dataset.id=id;
   el.innerHTML=`${icon(id)}<b>${esc(p.name.replace(" (inside the processor)",""))}</b><span>${p.builtin?"Free":money(p.price)}</span>`;
   const belt=$("gBelt"); belt.appendChild(el);
-  G.cards.push({id,el,x:belt.clientWidth+10});
+  const x=belt.clientWidth+10; el.style.translate=`${x}px 0`;
+  G.cards.push({id,el,x});
 }
 function setMood(mood,hold){
   const O=order(); G.mood=mood; $("gFace").innerHTML=face(O.look,mood);
@@ -259,7 +263,7 @@ function pick(card){
     pop(`+${pts}`,card.el);
     toast(`${PRE[card.id]&&PRE[card.id].ready?`<img class="tphoto ${PRE[card.id].cut?"is-cut":"not-cut"}" src="${PRE[card.id].src}" alt="">`:""}<span><b>Nice!</b> ${esc(P[card.id].name.replace(" (inside the processor)",""))} installed.</span>`,"good");
     if(G.step>=G.steps.length){ finishOrder(); return; }
-    buildPool(); G.cards.forEach(c=>{ if(P[c.id].cat!==G.steps[G.step].cat && c.id!==G.steps[G.step].id && Math.random()<0.5){ c.el.remove(); c.dead=true; } }); G.cards=G.cards.filter(c=>!c.dead);
+    buildPool(); G.cards.forEach(c=>{ if(P[c.id].cat!==G.steps[G.step].cat && c.id!==G.steps[G.step].id && Math.random()<0.5){ c.el.classList.add("leave"); c.el.disabled=true; setTimeout(()=>c.el.remove(),220); c.dead=true; } }); G.cards=G.cards.filter(c=>!c.dead);
     renderHud("neutral"); setMood("happy",900); drawPC(false);
   } else {
     const why=reasonWrong(card.id)||"That part does not fit this build.";
@@ -301,7 +305,7 @@ function loop(t){
     else if(G.paused>0){ G.paused-=dt; }
     else {
       const speed=G.D.speed*(window.innerWidth<600?0.75:1);
-      G.cards.forEach(c=>{ c.x-=speed*dt; c.el.style.transform=`translateX(${c.x}px)`; });
+      G.cards.forEach(c=>{ c.x-=speed*dt; c.el.style.translate=`${c.x}px 0`; });  // `translate`, not `transform`: the tap animations use transform
       G.cards.filter(c=>c.x<-170).forEach(c=>c.el.remove()); G.cards=G.cards.filter(c=>c.x>=-170);
       G.spawnIn-=dt; if(G.spawnIn<=0){ spawn(); G.spawnIn=(window.innerWidth<600?150:168)/speed; }
     }
@@ -386,6 +390,6 @@ $("gBelt").addEventListener("click",e=>{const el=e.target.closest(".bcard"); if(
 muteLabel();
 $("gBestStart").textContent=G.best?`Best score: ${G.best}`:"";
 // start-screen art: a finished, glowing PC
-window.BuildRush={onRoute(v){ G.visible=v; if(v){ preload(Object.keys(P)); run(); } }, _state:G, _orders:ORDERS, _pick:id=>{const c=G.cards.find(x=>x.id===id); if(c) pick(c); return !!c;}, _reason:reasonWrong, _spawnNow:()=>{spawn();}, _face:face, _tut:TUT, _begin:begin, _pre:PRE};
+window.BuildRush={onRoute(v){ G.visible=v; if(v){ preload(Object.keys(P)); run(); } }, _state:G, _orders:ORDERS, _pick:id=>{const c=G.cards.find(x=>x.id===id); if(c) pick(c); return !!c;}, _reason:reasonWrong, _spawnNow:()=>{spawn();}, _face:face, _tut:TUT, _begin:begin, _pre:PRE, _cards:()=>G.cards};
 if(window.TBApp) window.TBApp.route();
 })();

@@ -66,6 +66,8 @@
 .bcard span{font-family:var(--mono);font-size:12px;color:#f0c04a}
 .bcard:hover{border-color:#f0c04a;box-shadow:0 0 18px rgba(240,192,74,.35)}
 .bcard.grab{animation:grab .25s forwards}
+.bcard.leave{animation:leave .2s forwards;pointer-events:none}
+@keyframes leave{to{opacity:0;transform:scale(.9)}}
 .bcard.wrong{border-color:var(--bad);animation:shake .35s}
 @keyframes grab{to{opacity:0;transform:translateY(-80px) scale(.6)}}
 .popup{position:absolute;font-family:var(--wordmark);font-size:22px;color:#f0c04a;pointer-events:none;animation:rise .9s forwards;transform:translateX(-50%);text-shadow:0 2px 10px rgba(0,0,0,.6)}

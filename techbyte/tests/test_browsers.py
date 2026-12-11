@@ -334,6 +334,18 @@ def run(p, engine, device, fails):
         .filter(c=>pre[c.dataset.id]&&pre[c.dataset.id].ready&&c.querySelector('.bphoto.icon')).map(c=>c.dataset.id)})()""")
     if stuck:
         fail("belt cards kept the placeholder icon after their photo loaded: " + ", ".join(stuck[:5]))
+    # a tapped card animates where it is; it must not jump to the left end of the belt (a real glitch: the tap animation
+    # used to replace the card's position), and no decoy appears twice on the belt at once
+    moved = page.evaluate("""(async()=>{const BR=window.BuildRush; const st=BR._state; const want=st.steps[st.step].id;
+        let c=BR._cards().find(x=>x.id===want); for(let i=0;i<40&&!c;i++){ BR._spawnNow(); c=BR._cards().find(x=>x.id===want); }
+        if(!c) return "no card"; c.x=420; c.el.style.translate="420px 0"; await new Promise(r=>requestAnimationFrame(r));
+        const before=c.el.getBoundingClientRect().left; BR._pick(want); await new Promise(r=>setTimeout(r,90));
+        const after=c.el.getBoundingClientRect().left; return Math.abs(after-before);})()""")
+    if moved == "no card" or moved > 60:
+        fail("a tapped belt card jumped across the belt (moved %spx)" % moved)
+    dupes = page.evaluate("(()=>{const ids=window.BuildRush._cards().map(c=>c.id); return ids.length-new Set(ids).size})()")
+    if dupes:
+        fail("the same part is on the belt twice at once")
     # customers come in a random order: a new game never opens with the same customer as the last one
     firsts = []
     for _ in range(4):
