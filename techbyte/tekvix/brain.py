@@ -95,7 +95,9 @@ LABELS = {"build": "planning a PC", "budget": "setting a budget", "use": "what t
           "why": "explaining the parts", "summary": "the build summary", "compat": "checking if parts work together", "price": "a price check", "info": "explaining a part",
           "compare": "comparing parts", "where": "where to buy", "trouble": "fixing a computer problem", "files": "fixing a file problem", "identity": "who I am",
           "capability": "what I can do", "bye": "saying goodbye"}
-TROUBLE_WORDS = r"\b(won'?t|wont|doesn'?t|isn'?t|can'?t|not (turn|turning|work|working|charging|booting|detected|showing|connecting|printing)|slow|broken|broke|crash|freez|frozen|blue screen|black screen|overheat|hot|fix|repair|virus|malware|hacked|scam|battery|charge|charging|cracked|spill|dead|beep|noise|buzz|whin|squeal|grind|rattl|smell|burn|smoke|wrong|infected|loud|stuck|full|out of (space|storage)|stutter|flicker|lag|no (sound|audio|display|signal|internet)|keeps? (dropping|disconnecting|crashing|restarting|freezing)|disconnect|encrypted|clicking)"
+TROUBLE_WORDS = r"\b(won'?t|wont|doesn'?t|isn'?t|can'?t|not (turn|turning|work|working|charging|booting|detected|showing|connecting|printing)|slow|broken|broke|crash|freez|frozen|blue screen|black screen|overheat|hot|fix|repair|virus|malware|hacked|scam|battery|charge|charging|cracked|spill|dead|beep|noise|buzz|whin|squeal|grind|rattl|smell|burn|smoke|wrong|infected|loud|stuck|full|out of (space|storage)|stutter|flicker|lag|no (sound|audio|display|signal|internet)|keeps? (dropping|disconnecting|crashing|restarting|freezing)|disconnect|encrypted|clicking|blank|no (picture|camera|connection|wifi|wi-fi|video|image)|shut(s|ting)? (off|down)|turns? (itself )?off|restarts?|reboot|not responding|unresponsive|glitch|stopped working|will not|nothing happens|no (space|room|boot|bootable|power)|not (open|opening|loading|load|starting|start)|camera)"
+# Chatty wrappers around a topic ("i keep hearing about X, what is that") hide the topic from the note search.
+FILLER = re.compile(r"\b(i keep hearing (about|of)|i (keep )?(hear|see|saw|heard)( people)?( talk(ing)? about| mention(ing)?| about)?|what is that|whats that|what's that|what does that mean|can you|could you|please|explain( to me)?|simply|in simple terms|tell me about|i want to know about|help me understand|for a beginner|like i'?m five)\b", re.I)
 ISSUE_CHIPS = [["That fixed it", "that fixed it"], ["Still not working", "still not working"], ["Start over", "start over"]]
 
 INFO = {
@@ -169,6 +171,8 @@ class Tekvix:
         self.last_score = None
         self.last_unknown = None
         self.pending_learn = None
+        self.said = set()       # long paragraphs already given in this chat, so they are not repeated word for word
+        self.last_reply = None
         if not hasattr(self, "errors"):
             self.errors = []
         if not hasattr(self, "learned"):
@@ -179,6 +183,56 @@ class Tekvix:
 
     def _m(self, n):
         return self.cat.money(n)
+
+    def _once(self, key, full, short=""):
+        """Give a long paragraph the first time; after that, the short version (or nothing)."""
+        if key in self.said:
+            return short
+        self.said.add(key)
+        return full
+
+    def _near(self, items, budget, n=3):
+        """Pick the items that best match a budget: the closest ones at or under it, plus one a little over as a stretch.
+        Returns (picks, note) where each pick is (item, label)."""
+        items = sorted(items, key=lambda x: x["price"])
+        if not budget:
+            if len(items) <= n:
+                return [(x, "") for x in items], ""
+            step = (len(items) - 1) / (n - 1)
+            return [(items[round(i * step)], "") for i in range(n)], ""
+        under = [x for x in items if x["price"] <= budget]
+        if [x for x in under if x["price"] >= budget * 0.5]:
+            under = [x for x in under if x["price"] >= budget * 0.5]  # a $900 laptop is not an answer to a $2,000 budget
+        over = [x for x in items if budget < x["price"] <= budget * 1.2]
+        picks = [(x, "right at your budget" if x["price"] >= budget * 0.97 else "under your budget") for x in under[-(n - 1 if over else n):]]
+        if over:
+            picks.append((over[0], "a little over, if you can stretch"))
+        elif len(picks) < 2:
+            up = [x for x in items if x["price"] > budget]
+            if up:
+                picks.append((up[0], "the next step up, if you can save more"))
+        note = ""
+        if not under:
+            low = items[0]
+            if not over:
+                picks = [(low, "the lowest-priced pick I have")]
+            note = "Nothing I track comes in at {}. The lowest is about {}.".format(self._m(budget).replace(".00", ""), self._m(low["price"]).replace(".00", ""))
+        elif under[-1]["price"] < budget * 0.7 and not over:
+            note = "The best picks I track cost less than your budget, so you have room left for a monitor, keyboard, or more storage."
+        return picks, note
+
+    def _sources_line(self, srcs, tail):
+        """Name the sources in full the first time; after that, a short pointer."""
+        key = "src:" + "|".join(srcs)
+        if key in self.said:
+            return "\n\n" + self._pick(["Same sources as above.", "Sources as before.", "From the same review sites."]) + (" " + tail if tail else "")
+        self.said.add(key)
+        return "\n\nPicks are from {}.".format(" and ".join(srcs)) + (" " + tail if tail else "")
+
+    def _list_picks(self, picks):
+        return "\n".join("- {} ({}): about {}{}. {}.{}".format(
+            x["name"], x["tag"], self._m(x["price"]).replace(".00", ""), ", " + lab if lab else "", _cap(x["specs"]),
+            " " + _cap(x["note"]) + "." if x["note"] else "") for x, lab in picks)
 
     # ---------- main entry ----------
     def respond(self, text):
@@ -216,6 +270,10 @@ class Tekvix:
             self.pending_learn = [self.last_unknown, intent]
             reply += "\n\nEarlier you said \"{}\". Did that mean the same thing ({})?".format(self.last_unknown, LABELS[intent])
             chips = [["Yes, remember that", "__learn_yes__"], ["No, it meant something else", "__learn_no__"]] + list(chips)[:4]
+        if reply == self.last_reply and intent not in ("empty", "error"):
+            reply = self._pick(["Same answer as a moment ago: ", "That one gets the same answer: ", "Nothing has changed since I answered that: "]) + reply[0].lower() + reply[1:] \
+                + "\n\nIf you meant something different, add a detail like a budget, a device, or what you are trying to do."
+        self.last_reply = reply
         learned = None
         self.last_unknown = text if intent == "unknown" else None
         out = self._out(reply, chips, intent, conf, ents)
@@ -263,6 +321,11 @@ class Tekvix:
         # "4K" next to resolution words is a screen resolution, not a $4,000 budget
         if ents.get("budget") == 4000 and re.search(r"\b4k\b", low) and re.search(r"\b(1080p|1440p|2160p|resolution|monitor|screen|tv|display|uhd|video|videos|camera|sd|microsd|record|recording|footage|hdr)\b", low) and not re.search(r"\$|budget|dollars|spend", low):
             del ents["budget"]
+        # Two parts of the same kind with comparison words is a head-to-head, not a lesson or a build
+        if len(parts) >= 2 and len({self.cat.get(p)["cat"] for p in parts[:2]}) == 1 and self.cat.get(parts[0])["cat"] in ("gpu", "cpu") \
+                and re.search(r"\b(vs\.?|versus|better than|faster than|worse than|compare|comparison|which is better|or|difference between|against)\b", low) \
+                and not re.search(r"\b(work|works|fit|fits|compatible|bottleneck)\b", low):
+            return "compare"
         # A question that one of my notes answers strongly beats guessing a build from a stray word
         # ("my storage is full" is a problem to fix, not a request for more storage; "is it worth upgrading to
         # Windows 11" is a question, not an upgrade order).
@@ -285,6 +348,12 @@ class Tekvix:
         compare = re.search(r"\b(vs|versus|or)\b", low)
         if (define or compare) and not ents.get("budget") and self._learn_hit(text, 0.4 if define else 0.6):
             return "learn"
+        # A problem description ("gaming pc restarts, what do i do") is never a shopping request, even with a use word in it
+        if re.search(TROUBLE_WORDS, low) and not ents.get("budget") and not parts and not asks_build \
+                and not re.search(r"\b(buy|recommend|suggest|best|which|should i get|looking for|want a|need a new)\b", low):
+            fix = [h for h in self.kb.search(text, top=3) if h[1]["type"] != "learn"]
+            if fix and fix[0][0] >= 0.3:
+                return "files" if fix[0][1]["type"] == "files" else "trouble"
         if not re.search(TROUBLE_WORDS, low) and intent not in ("trouble", "files"):
             if re.search(r"\b(laptops?|notebook|chromebook|macbook|ultrabook|2-in-1|two-in-one)\b", low):
                 # a question about how laptops work gets the explainer; a shopping request gets laptop picks
@@ -326,7 +395,8 @@ class Tekvix:
             return "fixed"
         if (QUESTION.search(low) or (len(low.split()) <= 4 and not ents.get("use"))) and not (parts and re.search(r"\b(work|works|fit|fits|compatible|use|using|with|pair|enough)\b", low)) and not ents.get("budget") and not re.search(TROUBLE_WORDS, low) and intent not in ("trouble", "files") and self._learn_hit(text, 0.42):
             return "learn"
-        if (intent == "compare" or re.search(r"\b(vs|versus|compare|or the|which is better)\b", low)) and len(parts) >= 2:
+        if (intent == "compare" or re.search(r"\b(vs|versus|compare|or the|which is better)\b", low)) and len(parts) >= 2 \
+                and (self.cat.get(parts[0])["cat"] == self.cat.get(parts[1])["cat"] or not re.search(r"\b(work|works|fit|fits|compatible|with|use|on a|in a)\b", low)):
             return "compare"
         if re.search(r"\b(summary|sum it up|full list|final build)\b", low) and self.build:
             return "summary"
@@ -455,6 +525,9 @@ class Tekvix:
     def _do_unknown(self, text, e):
         if OFF_TOPIC.search(text.lower()) and not on_topic(text, self.cat):
             return self._do_offtopic(text, e)
+        saved = self._rescue(text, e)
+        if saved:
+            return saved
         topic = lookup_topic(text)
         if topic:
             self.lookup, self.lookup_q = topic, text
@@ -538,7 +611,7 @@ class Tekvix:
             return "a Core i5 or Ryzen 5 processor, 16GB of memory, and at least a 512GB SSD. Skip models with 8GB of memory or only a hard drive"
         if budget and budget < 1300:
             return "at least an RTX 5060 or RX 9060 XT graphics card, a 6-core processor, 16GB of memory in two sticks, and a 1TB SSD"
-        if budget and budget < 2000:
+        if budget and budget < 2200:
             return "an RTX 5060 Ti 16GB, RTX 5070, or RX 9070 class graphics card, 32GB of memory, and a 1TB to 2TB SSD"
         return "an RTX 5070 Ti, RX 9070 XT, or RTX 5080 class graphics card, a Ryzen 7 7800X3D or 9800X3D, 32GB of memory, and a 2TB SSD"
 
@@ -550,51 +623,71 @@ class Tekvix:
         if assumed and budget:
             n["use"] = use  # the comparison build below needs a use; say that gaming was assumed
         label = planner.USES[use]["label"]
-        msg = ("I assumed this is for gaming; tell me if it is for something else. " if assumed else "") + "Yes, you can buy a PC that comes already built. " + mk.get("note", "")
+        short = label.split(":")[0]
+        money = self._m(budget).replace(".00", "") if budget else ""
+        if budget:
+            opener = self._pick(["Here are prebuilt PCs for {} around {}.", "For {} at about {}, these ready-made PCs fit best.", "Prebuilts for {} on a {} budget:"]).format(short, money)
+        else:
+            opener = self._pick(["Yes, you can buy a PC that comes already built.", "Sure, a prebuilt PC skips the building part.", "A ready-made PC works fine for {}."]).format(short)
+        msg = ("I assumed this is for gaming; tell me if it is for something else. " if assumed else "") + opener
+        msg += self._once("market_note", " " + mk.get("note", ""))
         chips = [["Find stores near me", "__stores__"], ["Show me laptops", "i want a laptop"]]
-        if use in ("gaming", "streaming", "creator", "ai"):
-            picks = sorted(mk.get("prebuilts", []), key=lambda x: x["price"])
-            if budget:
-                fit = [x for x in picks if x["price"] <= budget * 1.1] or picks[:1]
-                picks = fit[-2:]
-            msg += "\n\nPrebuilts that reviewers rate well right now:\n" + "\n".join("- {} ({}): about {}. {}.{}".format(x["name"], x["tag"], self._m(x["price"]).replace(".00", ""), _cap(x["specs"]), " " + _cap(x["note"]) + "." if x["note"] else "") for x in picks)
-        msg += "\n\nAt {}, a good prebuilt for {} should have {}.".format(self._m(budget).replace(".00", "") if budget else "any budget", label, self._tier(budget, use))
+        pool = [x for x in mk.get("prebuilts", []) if use in x.get("use", [])]
+        if not pool and use in ("everyday", "school", "office", "light", "coding"):
+            pool = [x for x in mk.get("prebuilts", []) if "everyday" in x.get("use", [])]
+        if pool:
+            picks, note = self._near(pool, budget)
+            msg += "\n\n" + self._list_picks(picks)
+            if note:
+                msg += "\n" + note
+        msg += "\n\nAt {}, a good prebuilt for {} should have {}.".format(money or "any budget", label, self._tier(budget, use))
         if budget:
             ids, total, sc = planner.plan(self.cat, n, budget)
             if ids:
                 self._set_build(ids, self._title(ids), budget)
-                msg += "\n\nTo compare: building it yourself with my parts list costs {} for parts, plus Windows ($139) and about 2 to 3 hours. I put that build on the sheet. If a prebuilt with the same graphics card and memory costs about the same, the prebuilt is a good deal because it includes Windows, assembly, and a warranty.".format(self._m(total))
+                msg += "\n\n" + self._once("prebuilt_compare",
+                    "To compare: building it yourself with my parts list costs {} for parts, plus Windows ($139) and about 2 to 3 hours. I put that build on the sheet. If a prebuilt with the same graphics card and memory costs about the same, the prebuilt is a good deal because it includes Windows, assembly, and a warranty.",
+                    "Building it yourself instead: {} for parts plus Windows. That build is on the sheet now.").format(self._m(total))
             chips.insert(1, ["Build it myself", "{} pc for ${}".format(use, budget)])
+            others = [b for b in (800, 1200, 1500, 2000, 2500, 3000) if abs(b - budget) > budget * 0.15][:3]
+            chips[2:2] = [["${:,}".format(b), "${} prebuilt pc for {}".format(b, use)] for b in others[:2]]
         else:
-            msg += "\n\nTell me your budget and I will compare a prebuilt with building it yourself."
+            msg += "\n\nTell me your budget and I will pick the ones closest to it and compare them with building it yourself."
             chips[1:1] = [["$800", "$800 prebuilt pc for " + use], ["$1,200", "$1200 prebuilt pc for " + use], ["$2,000", "$2000 prebuilt pc for " + use]]
-        msg += "\n\nWhere to buy one: Best Buy, Micro Center, Costco, Walmart, Newegg, Amazon, or straight from iBuyPower, CyberPowerPC, Dell, HP, and Lenovo. Red flags: one memory stick instead of two, a power supply with no brand listed, \"up to\" specs, and no return policy."
-        msg += "\n\nPicks are from {}. Prices change with sales, so check before you buy.".format(" and ".join(mk.get("prebuilt_sources", [])[:1]))
+        msg += self._once("prebuilt_where",
+            "\n\nWhere to buy one: Best Buy, Micro Center, Costco, Walmart, Newegg, Amazon, or straight from iBuyPower, CyberPowerPC, Dell, HP, and Lenovo. Red flags: one memory stick instead of two, a power supply with no brand listed, \"up to\" specs, and no return policy.")
+        srcs = sorted({x["src"] for x, _ in (picks if pool else []) if x.get("src")})
+        msg += self._sources_line(srcs or mk.get("prebuilt_sources", [])[:1], "Sale prices end, so check before you buy.")
         return msg, chips
 
     def _do_laptop(self, text, e):
         self._apply({k: v for k, v in e.items() if k in ("use", "budget")})
         n, mk = self.needs, self.cat.market
         use, budget = n.get("use") or "school", n.get("budget")
-        tops = [x for x in mk.get("laptops", []) if use in x["use"]] or mk.get("laptops", [])
-        if budget:
-            under = [x for x in tops if x["price"] <= budget * 1.1]
-            tops = under or sorted(tops, key=lambda x: x["price"])[:1]
-        tops = sorted(tops, key=lambda x: x["price"])[-3:]
+        pool = [x for x in mk.get("laptops", []) if use in x["use"]] or mk.get("laptops", [])
+        picks, note = self._near(pool, budget)
         what = {"gaming": "an RTX 5060 laptop graphics chip or better, 16GB of memory, a 1TB SSD, and a 144Hz screen. Check reviews for heat and noise",
                 "streaming": "an RTX 5060 laptop graphics chip or better, 32GB of memory if you can, and a 1TB SSD",
                 "creator": "16 to 32GB of memory, a 1TB SSD, and a bright, color-accurate screen. A MacBook Pro or a laptop with RTX graphics both work",
                 "coding": "16GB of memory at least (32GB is better for Docker and virtual machines), a 512GB to 1TB SSD, and a comfortable keyboard"}.get(
             use, "16GB of memory if you can (8GB is the bare minimum), a 256GB to 512GB SSD, and all-day battery life")
-        msg = "Sure. I plan desktops part by part, but I can also help you pick a laptop. Laptops cannot be upgraded much later, so buy the memory and storage you need now. Memory shortages pushed laptop prices up in 2026, so a good sale matters."
-        msg += "\n\nFor {}{}, laptops reviewers rate well right now:\n".format(planner.USES[use]["label"], " around " + self._m(budget).replace(".00", "") if budget else "")
-        msg += "\n".join("- {} ({}): about {}. {}.{}".format(x["name"], x["tag"], self._m(x["price"]).replace(".00", ""), _cap(x["specs"]), " " + _cap(x["note"]) + "." if x["note"] else "") for x in tops)
+        money = self._m(budget).replace(".00", "") if budget else ""
+        msg = self._once("laptop_intro",
+            "Sure. I plan desktops part by part, but I can also help you pick a laptop. Laptops cannot be upgraded much later, so buy the memory and storage you need now. Memory shortages pushed laptop prices up in 2026, so a good sale matters.",
+            self._pick(["Here are laptops for that.", "Okay, laptops again with that in mind.", "Here is what fits that."]))
+        msg += "\n\nFor {}{}:\n".format(planner.USES[use]["label"].split(":")[0], " around " + money if budget else "")
+        msg += self._list_picks(picks)
+        if note:
+            msg += "\n" + note
         msg += "\n\nWhat to look for: {}.".format(what)
         if use in ("gaming", "streaming", "creator") and budget:
             ids, total, sc = planner.plan(self.cat, n, budget)
             if ids:
-                msg += "\n\nGood to know: a desktop gives you more speed for the money. For {} I can build a desktop for {}. Want to see it?".format(self._m(budget).replace(".00", ""), self._m(total))
-        msg += "\n\nPicks are from {}. Students can often save $100 with education discounts from Apple and Dell. Prices change with sales, so check before you buy.".format(" and ".join(mk.get("laptop_sources", [])))
+                msg += "\n\n" + self._once("laptop_desktop", "Good to know: a desktop gives you more speed for the money. For {} I can build a desktop for {}. Want to see it?",
+                                             "A desktop at {} would come to {} in parts.").format(money, self._m(total))
+        srcs = sorted({x["src"] for x, _ in picks if x.get("src")})
+        msg += self._sources_line(srcs or mk.get("laptop_sources", []), "")
+        msg += self._once("laptop_student", " Students can often save $100 with education discounts from Apple and Dell. Prices change with sales, so check before you buy.", " Prices change, so check before you buy.")
         chips = [["Find stores near me", "__stores__"], ["Gaming laptop", "gaming laptop"], ["School laptop", "laptop for school"], ["Build a desktop instead", "{} pc{}".format(use, " for $" + str(budget) if budget else "")]]
         return msg, chips
 
@@ -939,12 +1032,43 @@ class Tekvix:
             key, what = ("g", "gaming") if re.search(r"gam", text.lower()) else ("m", "multitasking and editing")
         else:
             return ("{}: {} ({}).\n{}: {} ({}).\nThe cheaper one does the job unless you need what the other adds.".format(a["name"], a["spec"], self._m(a["price"]), b["name"], b["spec"], self._m(b["price"])), START_CHIPS)
+        low = text.lower()
+        if a["cat"] == "gpu":
+            asked = "p4k" if re.search(r"\b(4k|2160p)\b", low) else "p1440" if "1440" in low else None
+            rows = [("p1080", "1080p gaming"), ("p1440", "1440p gaming"), ("p4k", "4K gaming")]
+        else:
+            asked = "g" if re.search(r"gam", low) else "m" if re.search(r"edit|render|multitask|work|stream|code|coding", low) else None
+            rows = [("g", "gaming"), ("m", "multitasking and editing")]
+        key = asked or key
+
+        def line(k, what):
+            fa, fb = a[k], b[k]
+            if not fa or not fb:
+                return None
+            pct = abs(fa - fb) / max(1, min(fa, fb)) * 100
+            if pct < 3:
+                return "For {}, they are about the same.".format(what)
+            w, l = (a, b) if fa > fb else (b, a)
+            return "For {}, the {} is about {:.0f}% faster.".format(what, w["name"], pct)
+
         fa, fb = a[key], b[key]
         win, lose = (a, b) if fa >= fb else (b, a)
         pct = abs(fa - fb) / max(1, min(fa, fb)) * 100
-        val = "better value" if (win[key] / win["price"]) >= (lose[key] / lose["price"]) else "faster, but the other is better value"
-        return ("For {}, the {} is about {:.0f}% faster than the {}. Prices: {} vs {}. The {} is the {}.".format(
-            what, win["name"], pct, lose["name"], self._m(win["price"]), self._m(lose["price"]), win["name"], val), START_CHIPS)
+        lines = [line(k, w) for k, w in rows if not asked or k == asked]
+        msg = " ".join(x for x in lines if x)
+        m = re.search(r"\bis (the |an? )?(.+?) (better|faster) than\b", low)
+        if m and pct >= 3:
+            first = a if a["name"].lower().split()[-2] in m.group(2) or a["name"].lower().split()[-1] in m.group(2) else b
+            msg = ("Yes. " if first is win else "No. ") + msg
+        msg += " Prices: {} {}, {} {}.".format(a["name"], self._m(a["price"]), b["name"], self._m(b["price"]))
+        cheap = a if a["price"] <= b["price"] else b
+        if pct < 3:
+            msg += " Since they perform about the same, the {} is the smarter buy.".format(cheap["name"])
+        elif (win[key] / win["price"]) >= (lose[key] / lose["price"]):
+            msg += " The {} is faster and also better value for the money.".format(win["name"])
+        else:
+            msg += " The {} is faster; the {} gives more speed per dollar.".format(win["name"], lose["name"])
+        return (msg, START_CHIPS)
 
     def _learn_hit(self, text, floor):
         hits = self.kb.search(text, "learn", top=2)
@@ -973,6 +1097,19 @@ class Tekvix:
             p = self.cat.get(e["parts"][0])
             return ("{}: {}. Price: {} ({}, {}).".format(p["name"], p["spec"], self._m(p["price"]), p["src"], p["date"]), START_CHIPS)
         return self._do_unknown(text, e)
+
+    def _rescue(self, text, e):
+        """Strip chatty wrappers and try my notes once more before giving up."""
+        core = FILLER.sub(" ", text)
+        if core.strip() and core != text:
+            kind = self._best_effort(core, core.lower())
+            if kind is None and self._learn_hit(core, 0.3):
+                kind = "learn"
+            if kind == "learn":
+                return self._do_learn(core, e)
+            if kind in ("trouble", "files"):
+                return self._do_trouble(core, e, "files" if kind == "files" else "hardware")
+        return None
 
     # ---------- support ----------
     def _do_trouble(self, text, e, kind="hardware"):

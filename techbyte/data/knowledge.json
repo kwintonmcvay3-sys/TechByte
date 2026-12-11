@@ -8210,44 +8210,256 @@
   }
  ],
  "market": {
-  "checked": "2026-12-03",
+  "checked": "2026-12-11",
   "note": "Memory and storage shortages pushed PC and laptop prices up in 2026. Big PC makers buy parts in bulk, so a prebuilt can cost about the same as building, or less.",
   "prebuilt_sources": [
-   "PC Gamer, Best gaming PCs (updated November 17, 2026)",
-   "Tom's Guide, Best gaming PCs 2026"
+   "PC Gamer, Best gaming PCs (updated August 21, 2026)",
+   "PC Gamer, Best cheap gaming PC deals (October 19, 2026)",
+   "Newegg Insider, Best prebuilt gaming desktops 2026"
   ],
   "prebuilts": [
+   {
+    "name": "Yawyore Gaming PC",
+    "tag": "cheapest desktop seen on sale",
+    "price": 600,
+    "specs": "Ryzen 5 5600GT with built-in graphics only, 16GB DDR4, 512GB SSD",
+    "note": "no graphics card, so it is for schoolwork, office work, and light or older games; sale price at Newegg, it was $820",
+    "use": [
+     "everyday",
+     "school",
+     "office",
+     "light"
+    ],
+    "src": "PC Gamer, Best cheap gaming PC deals (October 19, 2026)"
+   },
+   {
+    "name": "iBuyPower TraceMR 274i",
+    "tag": "best budget buy",
+    "price": 749,
+    "specs": "Core i5-14400F, RTX 4060, 16GB DDR5, 1TB SSD",
+    "note": "about $749 in the review",
+    "use": [
+     "gaming",
+     "streaming",
+     "creator"
+    ],
+    "src": "Newegg Insider, Best prebuilt gaming desktops 2026"
+   },
+   {
+    "name": "Apple Mac mini (M6)",
+    "tag": "small, quiet everyday desktop",
+    "price": 824,
+    "specs": "Apple M6 chip in a tiny box; bring your own monitor, keyboard, and mouse",
+    "note": "sale price at Amazon, it was $899. Runs macOS, so check your apps and games support Mac",
+    "use": [
+     "everyday",
+     "school",
+     "office",
+     "coding",
+     "creator"
+    ],
+    "src": "PC Gamer, Best cheap gaming PC deals (October 2026)"
+   },
+   {
+    "name": "ABS Cyclone Aqua (RTX 5060 version)",
+    "tag": "cheap 1080p gaming",
+    "price": 849,
+    "specs": "Core 5 120, RTX 5060, 16GB DDR4, 1TB SSD",
+    "note": "deal price at Walmart",
+    "use": [
+     "gaming",
+     "streaming",
+     "creator"
+    ],
+    "src": "PC Gamer, Best cheap gaming PC deals (October 19, 2026)"
+   },
    {
     "name": "ABS Cyclone Aqua",
     "tag": "best budget gaming",
     "price": 1050,
     "specs": "up to Ryzen 7 9700X or Core i7-14700F, up to RTX 5060 Ti 16GB, up to 32GB DDR5, 1TB SSD",
-    "note": "price depends on the configuration and sale"
+    "note": "price depends on the configuration and sale",
+    "src": "PC Gamer, Best gaming PCs (updated August 21, 2026)",
+    "use": [
+     "gaming",
+     "streaming",
+     "creator"
+    ]
+   },
+   {
+    "name": "Stormcraft Viper",
+    "tag": "budget 1080p gaming",
+    "price": 1150,
+    "specs": "Core i5-14400F, RTX 5060 Ti 8GB, 16GB DDR4, 1TB SSD",
+    "note": "sale price at Newegg, it was $1,400",
+    "use": [
+     "gaming",
+     "streaming",
+     "creator"
+    ],
+    "src": "PC Gamer, Best cheap gaming PC deals (October 19, 2026)"
    },
    {
     "name": "Minisforum AtomMan G1 Pro",
     "tag": "small mini PC for gaming",
     "price": 1495,
     "specs": "Ryzen 9 8945HX, RTX 5060, 32GB DDR5, 1TB SSD",
-    "note": ""
+    "note": "",
+    "src": "PC Gamer, Best gaming PCs (updated August 21, 2026)",
+    "use": [
+     "gaming",
+     "streaming",
+     "creator"
+    ]
+   },
+   {
+    "name": "MSI Codex R2",
+    "tag": "1440p gaming value",
+    "price": 1700,
+    "specs": "Core i5-14400F, RTX 5070, 32GB DDR5, 1TB SSD",
+    "note": "price at Walmart",
+    "use": [
+     "gaming",
+     "streaming",
+     "creator"
+    ],
+    "src": "PC Gamer, Best cheap gaming PC deals (October 19, 2026)"
+   },
+   {
+    "name": "Skytech Gaming O11",
+    "tag": "strong 1440p gaming",
+    "price": 1900,
+    "specs": "Ryzen 7 7700X, RX 9070 XT, 16GB DDR5, 1TB SSD",
+    "note": "sale price at Newegg, it was $2,200. Plan to add a second 16GB of memory later",
+    "use": [
+     "gaming",
+     "streaming",
+     "creator"
+    ],
+    "src": "PC Gamer, Best cheap gaming PC deals (October 19, 2026)"
+   },
+   {
+    "name": "Acer Nitro 85",
+    "tag": "1440p and light 4K gaming",
+    "price": 2050,
+    "specs": "Ryzen 9 9900X, RX 9070 XT, 16GB DDR5, 1TB SSD",
+    "note": "sale price at Amazon, it was $2,300",
+    "use": [
+     "gaming",
+     "streaming",
+     "creator"
+    ],
+    "src": "PC Gamer, Best cheap gaming PC deals (October 19, 2026)"
+   },
+   {
+    "name": "CyberPowerPC GM70929",
+    "tag": "fast gaming processor",
+    "price": 2300,
+    "specs": "Ryzen 7 9800X3D, RX 9070 XT, 32GB DDR5, 2TB SSD",
+    "note": "sale price at Newegg, it was $2,560",
+    "use": [
+     "gaming",
+     "streaming",
+     "creator"
+    ],
+    "src": "PC Gamer, Best cheap gaming PC deals (October 19, 2026)"
    },
    {
     "name": "iBuyPower RDY Element 9 Pro",
     "tag": "best overall gaming",
     "price": 2399,
     "specs": "Ryzen 7 7800X3D, RX 9070 XT 16GB or RTX 5070, 32GB DDR5-6000, 2TB SSD",
-    "note": "often on sale for less"
+    "note": "often on sale for less",
+    "src": "PC Gamer, Best gaming PCs (updated August 21, 2026)",
+    "use": [
+     "gaming",
+     "streaming",
+     "creator"
+    ]
+   },
+   {
+    "name": "Skytech Tempest",
+    "tag": "high-refresh 1440p gaming",
+    "price": 2430,
+    "specs": "Ryzen 7 9800X3D, RTX 5070 Ti, 32GB DDR5, 2TB SSD",
+    "note": "sale price at Walmart, it was $2,700",
+    "use": [
+     "gaming",
+     "streaming",
+     "creator"
+    ],
+    "src": "PC Gamer, Best cheap gaming PC deals (October 19, 2026)"
+   },
+   {
+    "name": "Alienware Aurora",
+    "tag": "big-brand warranty",
+    "price": 2600,
+    "specs": "Core Ultra 9 285, RTX 5070 Ti, 32GB DDR5, 1TB SSD",
+    "note": "sale price at Newegg, it was $3,850",
+    "use": [
+     "gaming",
+     "streaming",
+     "creator"
+    ],
+    "src": "PC Gamer, Best cheap gaming PC deals (October 19, 2026)"
+   },
+   {
+    "name": "Stormcraft Phantom (RTX 5080)",
+    "tag": "4K gaming",
+    "price": 3000,
+    "specs": "Core Ultra 7 270K Plus, RTX 5080, 32GB DDR5, 2TB SSD",
+    "note": "sale price at Newegg, it was $3,300",
+    "use": [
+     "gaming",
+     "streaming",
+     "creator"
+    ],
+    "src": "PC Gamer, Best cheap gaming PC deals (October 19, 2026)"
    },
    {
     "name": "Corsair Vengeance A7500",
     "tag": "high-end gaming",
     "price": 3400,
     "specs": "Ryzen 7 9800X3D, RTX 5080, 32GB DDR5-6000, up to 2TB SSD",
-    "note": "as reviewed"
+    "note": "as reviewed",
+    "src": "PC Gamer, Best gaming PCs (updated August 21, 2026)",
+    "use": [
+     "gaming",
+     "streaming",
+     "creator"
+    ]
+   },
+   {
+    "name": "Framework Desktop",
+    "tag": "best for running AI on your own PC",
+    "price": 3954,
+    "specs": "Ryzen AI Max+ 395, 128GB memory, 2TB SSD",
+    "note": "price as configured; good for AI models, not the best for gaming per dollar",
+    "use": [
+     "ai",
+     "creator"
+    ],
+    "src": "PC Gamer, Best gaming PCs (updated August 21, 2026)"
+   },
+   {
+    "name": "Alienware Area-51",
+    "tag": "no-limits flagship",
+    "price": 5600,
+    "specs": "Core Ultra 9 285K, RTX 5090, 64GB DDR5, 2TB SSD",
+    "note": "",
+    "use": [
+     "gaming",
+     "streaming",
+     "creator",
+     "ai"
+    ],
+    "src": "PC Gamer, Best gaming PCs (updated August 21, 2026)"
    }
   ],
   "laptop_sources": [
-   "Tom's Guide, Best laptops for students (updated November 24, 2026)"
+   "PCWorld, Best laptops 2026 (updated December 9, 2026)",
+   "Tom's Guide, Best laptops for students (updated November 24, 2026)",
+   "Tom's Hardware, Best laptops 2026"
   ],
   "laptops": [
    {
@@ -8259,7 +8471,32 @@
      "school",
      "everyday"
     ],
-    "note": "runs ChromeOS, not Windows"
+    "note": "runs ChromeOS, not Windows",
+    "src": "Tom's Guide, Best laptops for students (updated November 24, 2026)"
+   },
+   {
+    "name": "Asus Chromebook Plus CX34",
+    "tag": "best Chromebook",
+    "price": 499,
+    "specs": "Core i5-1335U, 8GB, 128GB, 14 inch touchscreen",
+    "note": "runs ChromeOS, not Windows",
+    "use": [
+     "school",
+     "everyday"
+    ],
+    "src": "PCWorld, Best laptops 2026 (updated December 9, 2026)"
+   },
+   {
+    "name": "Lenovo Chromebook Plus 14",
+    "tag": "best Chromebook",
+    "price": 600,
+    "specs": "MediaTek Kompanio Ultra 910, 16GB, 256GB",
+    "use": [
+     "school",
+     "everyday"
+    ],
+    "note": "runs ChromeOS",
+    "src": "Tom's Guide, Best laptops for students (updated November 24, 2026)"
    },
    {
     "name": "Apple MacBook Neo",
@@ -8271,7 +8508,8 @@
      "everyday",
      "office"
     ],
-    "note": "$599 with Apple's education discount"
+    "note": "$599 with Apple's education discount",
+    "src": "Tom's Guide, Best laptops for students (updated November 24, 2026)"
    },
    {
     "name": "Dell XPS 13 (2026)",
@@ -8284,18 +8522,87 @@
      "everyday",
      "coding"
     ],
-    "note": "$599 with the student discount"
+    "note": "$599 with the student discount",
+    "src": "Tom's Guide, Best laptops for students (updated November 24, 2026)"
    },
    {
-    "name": "Lenovo Chromebook Plus 14",
-    "tag": "best Chromebook",
-    "price": 600,
-    "specs": "MediaTek Kompanio Ultra 910, 16GB, 256GB",
+    "name": "Framework Laptop 13",
+    "tag": "best for upgrading and repairing",
+    "price": 849,
+    "specs": "Ryzen AI 7 350, 16GB, 1TB, 13.5 inch",
+    "note": "the starting price; the tested setup cost more. You can swap memory, storage, and ports yourself",
+    "use": [
+     "coding",
+     "school",
+     "office"
+    ],
+    "src": "PCWorld, Best laptops 2026 (updated December 9, 2026)"
+   },
+   {
+    "name": "Acer Nitro V 16 AI",
+    "tag": "best budget gaming laptop",
+    "price": 899,
+    "specs": "Ryzen 5 240, RTX 5050, 16GB, 512GB, 16 inch 180Hz",
+    "note": "it sometimes drops to about $630 on sale",
+    "use": [
+     "gaming",
+     "streaming"
+    ],
+    "src": "PCWorld, Best laptops 2026 (updated December 9, 2026)"
+   },
+   {
+    "name": "Microsoft Surface Pro",
+    "tag": "best lightweight",
+    "price": 929,
+    "specs": "Snapdragon X Plus, 16GB, 512GB, 12 inch",
+    "note": "uses an Arm chip, so some older apps and many games do not run",
     "use": [
      "school",
+     "office",
      "everyday"
     ],
-    "note": "runs ChromeOS"
+    "src": "PCWorld, Best laptops 2026 (updated December 9, 2026)"
+   },
+   {
+    "name": "Acer Swift 16 AI",
+    "tag": "best college laptop",
+    "price": 1000,
+    "specs": "Core Ultra 7 256V, 16GB, 1TB, 16 inch OLED",
+    "note": "sale price at Best Buy, it was $1,200",
+    "use": [
+     "school",
+     "office",
+     "everyday",
+     "coding"
+    ],
+    "src": "PCWorld, Best laptops 2026 (updated December 9, 2026)"
+   },
+   {
+    "name": "Acer Aspire 16 AI",
+    "tag": "best overall Windows laptop",
+    "price": 1100,
+    "specs": "Core Ultra 7 355, 16GB, 512GB, 16 inch OLED",
+    "note": "price at Micro Center, it was $1,280",
+    "use": [
+     "school",
+     "office",
+     "everyday"
+    ],
+    "src": "PCWorld, Best laptops 2026 (updated December 9, 2026)"
+   },
+   {
+    "name": "Dell 14S",
+    "tag": "best battery life",
+    "price": 1150,
+    "specs": "Core Ultra 7 355, 16GB, 512GB, 14 inch OLED touchscreen",
+    "note": "price at Dell, it was $1,470",
+    "use": [
+     "office",
+     "school",
+     "everyday",
+     "coding"
+    ],
+    "src": "PCWorld, Best laptops 2026 (updated December 9, 2026)"
    },
    {
     "name": "Apple MacBook Air M5",
@@ -8307,7 +8614,21 @@
      "coding",
      "school"
     ],
-    "note": ""
+    "note": "",
+    "src": "Tom's Guide, Best laptops for students (updated November 24, 2026)"
+   },
+   {
+    "name": "Lenovo Yoga Slim 7i Aura Edition",
+    "tag": "best ultralight",
+    "price": 1519,
+    "specs": "Intel Core Ultra, 32GB as tested, weighs 2.15 pounds",
+    "note": "",
+    "use": [
+     "office",
+     "coding",
+     "creator"
+    ],
+    "src": "Tom's Hardware, Best laptops 2026"
    },
    {
     "name": "Lenovo Legion 5i",
@@ -8319,7 +8640,8 @@
      "streaming",
      "creator"
     ],
-    "note": "deal price; it changes often"
+    "note": "deal price; it changes often",
+    "src": "Tom's Guide, Best laptops (November 2026)"
    },
    {
     "name": "Apple MacBook Pro 14 (M6)",
@@ -8330,7 +8652,21 @@
      "creator",
      "coding"
     ],
-    "note": "$1,749 on sale"
+    "note": "$1,749 on sale",
+    "src": "Tom's Guide, Best laptops for students (updated November 24, 2026)"
+   },
+   {
+    "name": "Alienware 16X Aurora",
+    "tag": "best gaming laptop",
+    "price": 2000,
+    "specs": "Core Ultra 9 275HX, RTX 5070, 32GB, 1TB, 16 inch 240Hz",
+    "note": "tested at $2,000; Dell listed it at $2,200",
+    "use": [
+     "gaming",
+     "streaming",
+     "creator"
+    ],
+    "src": "PCWorld, Best laptops 2026 (updated December 9, 2026)"
    }
   ]
  }

@@ -126,7 +126,7 @@ USE_WORDS = [
     ("business", r"\b(business|my shop|store|employees?|staff|clients?|front desk|quickbooks|invoic\w*|office manager|dental|clinic|llc|company|cannot lose|cant lose|can not lose)\b"),
     ("school", r"\b(school|student|homework|college|class|essays?)\b"),
     ("home", r"\b(family|kids?|movies|photos|household|grandma|grandpa|parents)\b"),
-    ("office", r"\b(office|work computer|spreadsheets?|excel|word|zoom|teams|emails?)\b"),
+    ("office", r"\b(office|work computer|spreadsheets?|excel|word|zoom|teams|emails?|for work|for my job|work from home|wfh|remote work)\b"),
     ("everyday", r"\b(browsing|everyday|basic|simple|web|youtube|netflix|facebook|general use|nothing fancy)\b"),
 ]
 

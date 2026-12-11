@@ -160,8 +160,22 @@ def candidates(cat, needs):
                             yield full
 
 
+_PLANS = {}
+
+
 def plan(cat, needs, budget):
-    """Best build at or under budget. Returns (ids, total, score) or (None, cheapest_total, None)."""
+    """Best build at or under budget. Returns (ids, total, score) or (None, cheapest_total, None).
+    The same needs and budget always give the same build, so answers are kept for repeat questions."""
+    key = (id(cat), repr(sorted(needs.items())), budget)
+    if key not in _PLANS:
+        if len(_PLANS) > 500:
+            _PLANS.clear()
+        _PLANS[key] = _plan(cat, needs, budget)
+    ids, total, score = _PLANS[key]
+    return (list(ids) if ids else ids), total, score
+
+
+def _plan(cat, needs, budget):
     use = USES[needs.get("use") or "everyday"]
     pool = []
     cheapest = None
