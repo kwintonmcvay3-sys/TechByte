@@ -618,7 +618,7 @@ function orAlert(row){
     Service:OFFER_NAME[row.offer]||row.offer,Name:row.name,Email:row.email,Phone:row.phone||"",
     ...(shop?{Shop:row.shop||"",City:row.city||""}:{Budget:row.budget?"$"+row.budget:"","For":row.use_case||""}),Notes:row.notes||"",
     "See all requests":location.origin+location.pathname+"#admin"};
-  fetch("https://formsubmit.co/ajax/"+encodeURIComponent(key),{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(body)}).catch(()=>{});
+  fetch("https://formsubmit.co/ajax/"+key.replace(/[^\w.@+-]/g,""),{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(body)}).catch(()=>{});
 }
 function orThanks(offer,name){
   const link=offer==="shop_pilot"?"":PAY[offer]||"";

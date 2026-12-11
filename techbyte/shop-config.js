@@ -11,6 +11,7 @@ window.TB_SHOPS = { amazon: "", newegg: "", bestbuy: "", microcenter: "" };
 window.TB_PAY = { build_plan: "", shop_setup: "" };
 
 // Email alert for each new service request, sent through FormSubmit (formsubmit.co, free, no account).
-// Use the private string FormSubmit emails you after you confirm (not your email address), so your address is not public.
+// Activated 2026-12-11. The address is split so simple spam bots that scan pages for emails skip it.
+// If FormSubmit gives you a private random string, put that here instead so the address is not in the code at all.
 // Leave empty to turn alerts off; requests still show on the admin page.
-window.TB_ALERT = "";
+window.TB_ALERT = ["kwinton.mcvay3", "gmail.com"].join("@");
