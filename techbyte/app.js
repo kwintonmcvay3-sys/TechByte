@@ -614,7 +614,7 @@ $("orForm").onsubmit=async e=>{
 function orAlert(row){
   const key=String(window.TB_ALERT||"").trim(); if(!key) return;
   const shop=row.offer==="shop_pilot";
-  const body={_subject:"New TechByte request: "+(OFFER_NAME[row.offer]||row.offer)+" from "+row.name,_template:"table",_captcha:"false",
+  const body={_replyto:row.email,_subject:"New TechByte request: "+(OFFER_NAME[row.offer]||row.offer)+" from "+row.name,_template:"table",_captcha:"false",
     Service:OFFER_NAME[row.offer]||row.offer,Name:row.name,Email:row.email,Phone:row.phone||"",
     ...(shop?{Shop:row.shop||"",City:row.city||""}:{Budget:row.budget?"$"+row.budget:"","For":row.use_case||""}),Notes:row.notes||"",
     "See all requests":location.origin+location.pathname+"#admin"};
