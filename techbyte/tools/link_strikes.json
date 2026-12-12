@@ -1,1 +1,12 @@
-{}
+{
+ "https://www.corsair.com/us/en/explorer/glossary/what-is-a-riser-cable/": {
+  "first": "2026-12-12",
+  "last": "2026-12-12",
+  "status": 403
+ },
+ "https://www.corsair.com/us/en/explorer/glossary/what-is-resizable-bar/": {
+  "first": "2026-12-12",
+  "last": "2026-12-12",
+  "status": 403
+ }
+}
