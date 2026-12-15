@@ -1,1 +1,42 @@
-{}
+{
+ "https://www.corsair.com/us/en/explorer/glossary/what-is-a-riser-cable/": {
+  "first": "2026-12-15",
+  "last": "2026-12-15",
+  "status": 403
+ },
+ "https://www.corsair.com/us/en/explorer/glossary/what-is-resizable-bar/": {
+  "first": "2026-12-15",
+  "last": "2026-12-15",
+  "status": 403
+ },
+ "https://www.crucial.com/articles/about-memory/difference-between-speed-and-latency": {
+  "first": "2026-12-15",
+  "last": "2026-12-15",
+  "status": 403
+ },
+ "https://www.crucial.com/articles/about-memory/what-is-lpcamm": {
+  "first": "2026-12-15",
+  "last": "2026-12-15",
+  "status": 403
+ },
+ "https://www.crucial.com/store/advisor": {
+  "first": "2026-12-15",
+  "last": "2026-12-15",
+  "status": 403
+ },
+ "https://www.crucial.com/support/articles-faq-memory/what-are-memory-timings": {
+  "first": "2026-12-15",
+  "last": "2026-12-15",
+  "status": 403
+ },
+ "https://www.crucial.com/usa/en/ram-speed-vs-cas-latency": {
+  "first": "2026-12-15",
+  "last": "2026-12-15",
+  "status": 403
+ },
+ "https://www.micron.com/products/memory/dram-components/lpddr": {
+  "first": "2026-12-15",
+  "last": "2026-12-15",
+  "status": 403
+ }
+}
