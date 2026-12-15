@@ -129,8 +129,7 @@ const COMMONS="https://commons.wikimedia.org/wiki/";
 // Part pictures: the clean cut-out (made by tools/make_cutouts.py) when there is one, or the original photo.
 // The original photo is still used for the large view, where the photographer's credit is shown.
 const CUT=DB.cutouts||{};
-// A stand-in CPU photo whose printing names a different model has a "plain" copy with the printing removed.
-function cutout(id){const p=P[id], c=p&&p.photo&&CUT[p.photo.file]; return c?(c.plain||c.src):null;}
+function cutout(id){const p=P[id]; return p&&p.photo&&CUT[p.photo.file]?CUT[p.photo.file].src:null;}
 function photo(id,w){const p=P[id]; if(!p||!p.photo) return null; if((w||250)<960&&cutout(id)) return cutout(id); const ph=p.photo, f=encodeURIComponent(ph.file), size=(w||250)<=250?250:(w<=500?500:960);
   // Direct thumbnail address on Wikimedia's image server (it allows the page to read the pixels, which the cutout needs)
   return "https://upload.wikimedia.org/wikipedia/commons/thumb/"+ph.h+"/"+f+"/"+(/\.tiff?$/i.test(ph.file)?"lossy-page1-"+size+"px-"+f+".jpg":size+"px-"+f);}

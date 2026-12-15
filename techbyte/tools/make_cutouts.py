@@ -182,10 +182,6 @@ def main():
         if os.path.exists(old):
             os.remove(old)
         del manifest[k]
-    # stand-in CPU photos get a copy without the wrong model number printed on them
-    sys.path.insert(0, HERE)
-    import plain_photos
-    plain_photos.run(manifest, db)
     json.dump(manifest, open(manifest_path, "w", encoding="utf-8"), indent=1, ensure_ascii=False, sort_keys=True)
     print("cutouts:", len(manifest))
 

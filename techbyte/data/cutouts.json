@@ -66,7 +66,6 @@
   "fill": 0.613,
   "h": 531,
   "model": "birefnet-general",
-  "plain": "assets/parts/amd-5nmccd-6nmiod-zen4-raphael-ryzen-5-7600-100-000001015-bq-a4b49c-plain.webp",
   "src": "assets/parts/amd-5nmccd-6nmiod-zen4-raphael-ryzen-5-7600-100-000001015-bq-a4b49c.webp",
   "w": 720
  },
@@ -74,7 +73,6 @@
   "fill": 0.913,
   "h": 720,
   "model": "birefnet-general",
-  "plain": "assets/parts/amd-5nmccd-6nmiod-zen4-raphael-ryzen-5-7600-100-000001015-bq-a0ba07-plain.webp",
   "src": "assets/parts/amd-5nmccd-6nmiod-zen4-raphael-ryzen-5-7600-100-000001015-bq-a0ba07.webp",
   "w": 718
  },
@@ -89,7 +87,6 @@
   "fill": 0.957,
   "h": 713,
   "model": "birefnet-general",
-  "plain": "assets/parts/amd-7nm-12nmio-zen2-matisse-ryzen-5-3600-100-000000031-bf-19-f143d5-plain.webp",
   "src": "assets/parts/amd-7nm-12nmio-zen2-matisse-ryzen-5-3600-100-000000031-bf-19-f143d5.webp",
   "w": 720
  },
@@ -97,7 +94,6 @@
   "fill": 0.928,
   "h": 719,
   "model": "birefnet-general",
-  "plain": "assets/parts/amd-ryzen-5-5600x-a2b029-plain.webp",
   "src": "assets/parts/amd-ryzen-5-5600x-a2b029.webp",
   "w": 720
  },
@@ -105,7 +101,6 @@
   "fill": 0.682,
   "h": 720,
   "model": "birefnet-general",
-  "plain": "assets/parts/amd-ryzen-5-7600-top-imgp6773-smial-wp-3d4566-plain.webp",
   "src": "assets/parts/amd-ryzen-5-7600-top-imgp6773-smial-wp-3d4566.webp",
   "w": 701
  },
@@ -120,7 +115,6 @@
   "fill": 0.88,
   "h": 720,
   "model": "birefnet-general",
-  "plain": "assets/parts/amd-ryzen-9-7900x-a3d3de-plain.webp",
   "src": "assets/parts/amd-ryzen-9-7900x-a3d3de.webp",
   "w": 719
  },
@@ -275,7 +269,6 @@
   "fill": 0.863,
   "h": 720,
   "model": "isnet-general-use",
-  "plain": "assets/parts/intel-core-i5-13600k-7038d4-plain.webp",
   "src": "assets/parts/intel-core-i5-13600k-7038d4.webp",
   "w": 605
  },
@@ -283,7 +276,6 @@
   "fill": 0.895,
   "h": 720,
   "model": "birefnet-general",
-  "plain": "assets/parts/intel-core-i7-12700k-a52d94-plain.webp",
   "src": "assets/parts/intel-core-i7-12700k-a52d94.webp",
   "w": 605
  },
