@@ -632,16 +632,22 @@ function orThanks(offer,name){
 }
 
 // ================= Admin (owner only) =================
-// Sign-in is a code emailed to the owner; there is no password. The database itself only lets the owner's
-// confirmed email read the numbers (supabase/setup.sql), so hiding this page is not what keeps them private.
+// Sign-in is the owner's email AND password. The emailed code is only for setting or resetting the password.
+// The database checks this too: it only shows the private numbers to the owner's account when the session was
+// signed in with the password (public.is_admin() in supabase/setup.sql), so a session from an emailed code alone,
+// or hiding this page, is not what keeps them private.
 function adminSession(){ const s=store.get("tb_admin",null); return s&&s.access_token?s:null; }
-async function authCall(path,body){
-  const r=await fetch(BRAIN.url+"/auth/v1/"+path,{method:"POST",headers:{apikey:BRAIN.key,"Content-Type":"application/json"},body:JSON.stringify(body)});
+async function authCall(path,body,method,token){
+  const h={apikey:BRAIN.key,"Content-Type":"application/json"}; if(token) h.Authorization="Bearer "+token;
+  const r=await fetch(BRAIN.url+"/auth/v1/"+path,{method:method||"POST",headers:h,body:JSON.stringify(body)});
   const j=await r.json().catch(()=>({}));
   if(!r.ok) throw new Error(j.msg||j.error_description||j.message||("Error "+r.status));
   return j;
 }
-// The emailed sign-in link brings the owner back with the session in the address (#access_token=...).
+// How this session was signed in, read from the token itself (the "amr" claim): "password", "otp", "magiclink"...
+function signedInWith(token){ try{ const b=token.split(".")[1].replace(/-/g,"+").replace(/_/g,"/"); return (JSON.parse(decodeURIComponent(escape(atob(b)))).amr||[]).map(m=>m.method); }catch(_){ return []; } }
+const usedPassword=s=>signedInWith(s.access_token).includes("password");
+// The emailed link brings the owner back with the session in the address (#access_token=...). That session can only set a password.
 let authNote="";
 function consumeAuthHash(){
   const h=location.hash.slice(1); if(!/(^|&)(access_token|error)=/.test(h)) return;
@@ -651,13 +657,13 @@ function consumeAuthHash(){
     keepSession({access_token:q.get("access_token"),refresh_token:q.get("refresh_token"),expires_in:+q.get("expires_in")||3600});
     fetch(BRAIN.url+"/auth/v1/user",{headers:{apikey:BRAIN.key,Authorization:"Bearer "+q.get("access_token")}}).then(r=>r.json()).then(u=>{
       const s=adminSession(); if(s&&u&&u.email){ s.email=u.email; store.set("tb_admin",s); if(location.hash==="#admin") renderAdmin(); } }).catch(()=>{});
-  } else authNote=/expired/i.test(q.get("error_description")||"")?"That sign-in link has expired. Ask for a new one.":"That sign-in link did not work. Ask for a new one.";
+  } else authNote=/expired/i.test(q.get("error_description")||"")?"That email link has expired. Ask for a new one.":"That email link did not work. Ask for a new one.";
 }
 function keepSession(j){ store.set("tb_admin",{access_token:j.access_token,refresh_token:j.refresh_token,expires_at:Date.now()+((j.expires_in||3600)-60)*1000,email:(j.user&&j.user.email)||""}); }
 async function adminToken(){
   let s=adminSession(); if(!s) return null;
   if(Date.now()>s.expires_at){
-    try{ keepSession(await authCall("token?grant_type=refresh_token",{refresh_token:s.refresh_token})); s=adminSession(); }
+    try{ const em=s.email; keepSession(await authCall("token?grant_type=refresh_token",{refresh_token:s.refresh_token})); s=adminSession(); if(!s.email&&em){ s.email=em; store.set("tb_admin",s); } }
     catch(_){ store.del("tb_admin"); return null; }
   }
   return s.access_token;
@@ -669,26 +675,74 @@ async function adminGet(view){
   if(!r.ok) throw new Error(r.status);
   return r.json();
 }
+const EMAIL_RX=/^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+function authError(m){ return /invalid login|invalid credentials|invalid_grant/i.test(m)?"Wrong email or password.":/rate|seconds|too many/i.test(m)?"Too many tries. Wait a minute and try again.":/expired|invalid/i.test(m)?"That code did not work or has expired. Check it, or ask for a new one.":/weak|short|characters/i.test(m)?"Pick a longer password (at least 12 characters).":"Something went wrong: "+m; }
 function adminSignIn(msg){
   $("adWho").textContent=""; $("adOut").hidden=true;
   $("adBody").innerHTML=`<form class="ad-form" id="adForm" novalidate>
-      <h3>Sign in</h3><p class="spec">The site stats are private. Enter the owner's email and we will email you a sign-in link. Click it on this device, or type the code from the email here if it shows one. There is no password.</p>
+      <h3>Sign in</h3><p class="spec">The site stats and service requests are private. Sign in with the owner's email and password.</p>
       ${msg?`<div class="alert note" role="alert">${esc(msg)}</div>`:""}
-      <label for="adEmail">Email</label><input id="adEmail" type="email" autocomplete="email" required>
-      <div id="adCodeRow" hidden><label for="adCode">Code from the email (or just click the link in the email)</label><input id="adCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10"></div>
+      <label for="adEmail">Email</label><input id="adEmail" type="email" autocomplete="username" required>
+      <label for="adPass">Password</label><input id="adPass" type="password" autocomplete="current-password" required>
       <p class="spec err" id="adErr" role="alert"></p>
-      <div class="row"><button class="btn" id="adGo" type="submit">Email me a code</button></div></form>`;
+      <div class="row"><button class="btn" id="adGo" type="submit">Sign in</button><button class="btn ghost" id="adReset" type="button">First time, or forgot the password?</button></div></form>`;
+  $("adReset").onclick=()=>adminReset($("adEmail").value.trim());
+  $("adForm").onsubmit=async e=>{
+    e.preventDefault(); const email=$("adEmail").value.trim().toLowerCase(), password=$("adPass").value; $("adErr").textContent="";
+    if(!EMAIL_RX.test(email)){ $("adErr").textContent="Enter a valid email address."; return; }
+    if(!password){ $("adErr").textContent="Enter the password."; return; }
+    $("adGo").disabled=true;
+    try{ keepSession(await authCall("token?grant_type=password",{email,password})); $("adPass").value=""; renderAdmin(); return; }
+    catch(err){ $("adErr").textContent=authError(err.message); }
+    $("adGo").disabled=false;
+  };
+}
+// Set or reset the password: prove you own the email with an emailed code (or its link), then choose a password.
+function adminReset(prefill,msg){
+  $("adWho").textContent=""; $("adOut").hidden=true;
+  $("adBody").innerHTML=`<form class="ad-form" id="adForm" novalidate>
+      <h3>Set or reset the password</h3><p class="spec">Enter the owner's email. We will email a code and a link. Type the code here, or click the link on this device, then choose a password.</p>
+      ${msg?`<div class="alert note" role="alert">${esc(msg)}</div>`:""}
+      <label for="adEmail">Email</label><input id="adEmail" type="email" autocomplete="email" required value="${esc(prefill||"")}">
+      <div id="adCodeRow" hidden><label for="adCode">Code from the email</label><input id="adCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10"></div>
+      <p class="spec err" id="adErr" role="alert"></p>
+      <div class="row"><button class="btn" id="adGo" type="submit">Email me a code</button><button class="btn ghost" id="adBack" type="button">Back to sign in</button></div></form>`;
+  $("adBack").onclick=()=>adminSignIn();
   let sent=false;
   $("adForm").onsubmit=async e=>{
     e.preventDefault(); const email=$("adEmail").value.trim().toLowerCase(); $("adErr").textContent="";
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ $("adErr").textContent="Enter a valid email address."; return; }
+    if(!EMAIL_RX.test(email)){ $("adErr").textContent="Enter a valid email address."; return; }
     $("adGo").disabled=true;
     try{
-      if(!sent){ await authCall("otp?redirect_to="+encodeURIComponent(location.origin+location.pathname),{email,create_user:true}); sent=true; $("adCodeRow").hidden=false; $("adGo").textContent="Sign in"; $("adEmail").readOnly=true; $("adCode").focus();
-        $("adErr").textContent="Check your email: click the sign-in link, or type its code here. Check spam if it does not arrive in a minute."; }
+      if(!sent){ await authCall("otp?redirect_to="+encodeURIComponent(location.origin+location.pathname),{email,create_user:false}); sent=true; $("adCodeRow").hidden=false; $("adGo").textContent="Continue"; $("adEmail").readOnly=true; $("adCode").focus();
+        $("adErr").textContent="Check your email for the code. Check spam if it does not arrive in a minute."; }
       else{ const code=$("adCode").value.replace(/\D/g,""); if(code.length<6){ $("adErr").textContent="Enter the code from the email."; $("adGo").disabled=false; return; }
-        keepSession(await authCall("verify",{type:"email",email,token:code})); renderAdmin(); return; }
-    }catch(err){ $("adErr").textContent=/rate|seconds|too many/i.test(err.message)?"Too many tries. Wait a minute and try again.":/expired|invalid/i.test(err.message)?"That code did not work or has expired. Check it, or start again for a new code.":"Something went wrong: "+err.message; }
+        const j=await authCall("verify",{type:"email",email,token:code}); keepSession(j); const s=adminSession(); s.email=email; store.set("tb_admin",s); adminSetPassword(); return; }
+    }catch(err){ $("adErr").textContent=/signups not allowed|not found/i.test(err.message)?"That email is not the owner's account.":authError(err.message); }
+    $("adGo").disabled=false;
+  };
+}
+function adminSetPassword(){
+  const s=adminSession(); if(!s){ adminSignIn(); return; }
+  $("adWho").textContent=s.email?"Email confirmed: "+s.email:""; $("adOut").hidden=false;
+  $("adBody").innerHTML=`<form class="ad-form" id="adForm" novalidate>
+      <h3>Choose a password</h3><p class="spec">Your email is confirmed. Choose a password for the admin page: at least 12 characters. A short sentence you will remember works well. From now on you sign in with your email and this password.</p>
+      <input type="email" autocomplete="username" value="${esc(s.email||"")}" hidden>
+      <label for="adNew">New password</label><input id="adNew" type="password" autocomplete="new-password" minlength="12" required>
+      <label for="adNew2">Type it again</label><input id="adNew2" type="password" autocomplete="new-password" minlength="12" required>
+      <p class="spec err" id="adErr" role="alert"></p>
+      <div class="row"><button class="btn" id="adGo" type="submit">Save password and sign in</button></div></form>`;
+  $("adForm").onsubmit=async e=>{
+    e.preventDefault(); const a=$("adNew").value, b=$("adNew2").value; $("adErr").textContent="";
+    if(a.length<12){ $("adErr").textContent="Use at least 12 characters."; return; }
+    if(a!==b){ $("adErr").textContent="The two passwords do not match."; return; }
+    $("adGo").disabled=true;
+    try{
+      const t=await adminToken(); if(!t) throw new Error("Your email code expired. Start again.");
+      const u=await authCall("user",{password:a},"PUT",t);
+      const email=(u&&u.email)||s.email;
+      keepSession(await authCall("token?grant_type=password",{email,password:a})); renderAdmin(); return;
+    }catch(err){ $("adErr").textContent=authError(err.message); }
     $("adGo").disabled=false;
   };
 }
@@ -696,6 +750,7 @@ async function renderAdmin(){
   const box=$("adBody");
   if(!BRAIN.url||!BRAIN.key){ box.innerHTML=`<div class="empty"><h3>The database is not connected</h3><p>Stats start when brain-config.js is filled in.</p></div>`; return; }
   if(!adminSession()){ adminSignIn(authNote); authNote=""; return; }
+  if(!usedPassword(adminSession())){ adminSetPassword(); return; }
   box.innerHTML=`<p class="spec">Loading...</p>`;
   let rows, ev;
   let reqs=[];

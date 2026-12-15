@@ -39,11 +39,15 @@ grant select on public.shared_wordings to anon;
 
 -- Privacy-friendly visit counter: one row per page view, holding only the page name and the time.
 -- No cookies, no IP address, no visitor id. Visitors can only ADD a page view.
--- Only the owner, signed in with their confirmed email, can READ the numbers (the admin page).
+-- Only the owner can READ the numbers (the admin page): their confirmed email, AND a session that was signed in
+-- with the password. A session from an emailed code or link ("otp"/"magiclink" in the token's amr claim) can only
+-- set the password; it cannot read anything.
 create or replace function public.is_admin() returns boolean
 language sql stable security definer set search_path = '' as $$
   select exists (select 1 from auth.users u
                  where u.id = auth.uid() and lower(u.email) = 'kwinton.mcvay3@gmail.com' and u.email_confirmed_at is not null)
+     and exists (select 1 from jsonb_array_elements(coalesce(auth.jwt() -> 'amr', '[]'::jsonb)) m
+                 where m ->> 'method' = 'password')
 $$;
 revoke all on function public.is_admin() from public;
 grant execute on function public.is_admin() to anon, authenticated;

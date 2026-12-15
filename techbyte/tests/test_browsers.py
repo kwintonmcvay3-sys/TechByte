@@ -54,6 +54,16 @@ def route_offline(page):
 
 
 FAKE_DB = "https://techbyte-test.supabase.co"
+
+
+def fake_jwt(method):
+    """A token shaped like Supabase's, saying how the session signed in (the amr claim the site and database check)."""
+    import base64
+    b = lambda d: base64.urlsafe_b64encode(json.dumps(d).encode()).decode().rstrip("=")
+    return b({"alg": "HS256"}) + "." + b({"sub": "owner", "email": "kwinton.mcvay3@gmail.com", "amr": [{"method": method, "timestamp": 1765800000}]}) + ".sig"
+
+
+PASS_TOKEN, CODE_TOKEN, OWNER_PASSWORD = fake_jwt("password"), fake_jwt("otp"), "a long test password"
 LOGO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures", "logo.png")
 
 
@@ -65,15 +75,24 @@ def route_brain(page, calls):
         req = route.request
         path = req.url.split("/rest/v1/")[-1].split("/auth/v1/")[-1]
         calls.append((req.method, path.split("?")[0], req.post_data))
-        cors = {"access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "GET,POST,OPTIONS"}
+        cors = {"access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "GET,POST,PUT,OPTIONS"}
         js = dict(cors, **{"content-type": "application/json"})
-        authed = (req.headers.get("authorization") or "") == "Bearer owner-token"
+        authed = (req.headers.get("authorization") or "") == "Bearer " + PASS_TOKEN  # the database only trusts password sign-ins
         if req.method == "OPTIONS":
             route.fulfill(status=204, headers=cors)
         elif "/auth/v1/" in req.url:
             calls.append(("AUTH", req.url, None))
             if path.startswith("verify"):
-                route.fulfill(status=200, body=json.dumps({"access_token": "owner-token", "refresh_token": "r", "expires_in": 3600, "user": {"email": "kwinton.mcvay3@gmail.com"}}), headers=js)
+                route.fulfill(status=200, body=json.dumps({"access_token": CODE_TOKEN, "refresh_token": "r", "expires_in": 3600, "user": {"email": "kwinton.mcvay3@gmail.com"}}), headers=js)
+            elif path.startswith("token") and "grant_type=password" in req.url:
+                body = json.loads(req.post_data or "{}")
+                if body.get("email") == "kwinton.mcvay3@gmail.com" and body.get("password") == OWNER_PASSWORD:
+                    route.fulfill(status=200, body=json.dumps({"access_token": PASS_TOKEN, "refresh_token": "r2", "expires_in": 3600, "user": {"email": "kwinton.mcvay3@gmail.com"}}), headers=js)
+                else:
+                    route.fulfill(status=400, body=json.dumps({"error": "invalid_grant", "error_description": "Invalid login credentials"}), headers=js)
+            elif path.startswith("user") and req.method == "PUT":
+                ok = (req.headers.get("authorization") or "") == "Bearer " + CODE_TOKEN and json.loads(req.post_data or "{}").get("password") == OWNER_PASSWORD
+                route.fulfill(status=200 if ok else 401, body=json.dumps({"email": "kwinton.mcvay3@gmail.com"}), headers=js)
             elif path.startswith("user"):
                 route.fulfill(status=200, body=json.dumps({"email": "kwinton.mcvay3@gmail.com"}), headers=js)
             else:
@@ -249,33 +268,61 @@ def run(p, engine, device, fails):
     page.wait_for_timeout(300)
     if not page.locator("#orShop").is_visible() or page.locator("#orBudget").is_visible():
         fail("the shop pilot form did not switch to shop fields")
-    # the admin page: a visitor only sees the sign-in; the owner signs in with the emailed code and sees the numbers
+    # the admin page: a visitor only sees the sign-in, which asks for the email AND the password
     page.evaluate("localStorage.removeItem('tb_admin'); location.hash='stats'")
     page.wait_for_timeout(600)
-    if page.evaluate("location.hash") != "#admin" or not page.locator("#adEmail").is_visible() or "24" in page.locator("#adBody").text_content():
-        fail("the old stats link did not open the private sign-in")
+    if page.evaluate("location.hash") != "#admin" or not page.locator("#adEmail").is_visible() or not page.locator("#adPass").is_visible() or "24" in page.locator("#adBody").text_content():
+        fail("the admin page did not open on the email and password sign-in")
     page.fill("#adEmail", "kwinton.mcvay3@gmail.com")
+    page.fill("#adPass", "wrong password")
+    page.click("#adGo")
+    page.wait_for_timeout(500)
+    if "Wrong email or password" not in page.locator("#adErr").text_content() or "Jordan" in page.locator("#adBody").text_content():
+        fail("a wrong password was not refused")
+    # first time / forgot: the emailed code only lets the owner choose a password, never see the numbers
+    page.click("#adReset")
+    page.wait_for_timeout(300)
     page.click("#adGo")
     page.wait_for_timeout(400)
-    # the emailed link must come back to this page, not the bare github.io domain (that was a real 404)
     otp = [u for m, u, _ in calls if m == "AUTH" and "/auth/v1/otp" in u]
     want = page.evaluate("location.origin + location.pathname")
     if not otp or "redirect_to=" not in otp[-1] or __import__("urllib.parse").parse.unquote(otp[-1].split("redirect_to=")[1].split("&")[0]) != want:
-        fail("the sign-in email would not link back to the TechByte page: " + (otp[-1] if otp else "no request"))
+        fail("the reset email would not link back to the TechByte page: " + (otp[-1] if otp else "no request"))
     page.fill("#adCode", "123456")
     page.click("#adGo")
-    page.wait_for_timeout(900)
+    page.wait_for_timeout(700)
+    if not page.locator("#adNew").is_visible() or "Jordan" in page.locator("#adBody").text_content():
+        fail("after the emailed code, the admin page did not ask for a new password (or showed private data)")
+    page.fill("#adNew", "short")
+    page.fill("#adNew2", "short")
+    page.click("#adGo")
+    page.wait_for_timeout(300)
+    if "12 characters" not in page.locator("#adErr").text_content():
+        fail("a too-short password was accepted")
+    page.fill("#adNew", OWNER_PASSWORD)
+    page.fill("#adNew2", OWNER_PASSWORD)
+    page.click("#adGo")
+    page.wait_for_timeout(1000)
     body = page.locator("#adBody").text_content()
     if "Jordan Lee" not in body or "jordan@example.com" not in body:
-        fail("the admin page did not list the service request")
+        fail("the admin page did not list the service request after the password was set")
     if "24" not in body or "31" not in body:
         fail("after signing in, the admin page did not show page views (24) and builds planned (31)")
-    # the emailed link lands with the session in the address
+    # sign out, then sign back in with just the email and password
+    page.click("#adOut")
+    page.wait_for_timeout(300)
+    page.fill("#adEmail", "kwinton.mcvay3@gmail.com")
+    page.fill("#adPass", OWNER_PASSWORD)
+    page.click("#adGo")
+    page.wait_for_timeout(900)
+    if "31" not in page.locator("#adBody").text_content():
+        fail("signing in with the email and password did not open the admin page")
+    # the emailed link lands with a code-only session: it must ask for a password, not show the numbers
     page.evaluate("localStorage.removeItem('tb_admin')")
-    page.goto(base + "#access_token=owner-token&refresh_token=r&expires_in=3600&token_type=bearer&type=magiclink")
+    page.goto(base + "#access_token=" + CODE_TOKEN + "&refresh_token=r&expires_in=3600&token_type=bearer&type=magiclink")
     page.wait_for_timeout(1200)
-    if page.evaluate("location.hash") != "#admin" or "31" not in page.locator("#adBody").text_content():
-        fail("the emailed sign-in link did not open the admin page signed in")
+    if page.evaluate("location.hash") != "#admin" or not page.locator("#adNew").is_visible() or "Jordan" in page.locator("#adBody").text_content():
+        fail("the emailed link did not lead to choosing a password")
     page.click("#adOut")
     page.wait_for_timeout(300)
     if not page.locator("#adEmail").is_visible():
