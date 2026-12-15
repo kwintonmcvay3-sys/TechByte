@@ -40,7 +40,8 @@
     "h": "a/a5",
     "match": "similar",
     "note": "Shown: Intel Core i7-12700K. Every 12th to 14th gen Intel desktop chip has this shape; only the printing changes.",
-    "credit": "Photo: 4300streetcar, CC BY 4.0, via Wikimedia Commons"
+    "credit": "Photo: 4300streetcar, CC BY 4.0, via Wikimedia Commons",
+    "wipe_print": true
    }
   },
   "cpu_i3_14100f": {
@@ -68,7 +69,8 @@
     "h": "b/bf",
     "match": "similar",
     "note": "Shown: Intel Core i7-12700K from an angle. Every 12th to 14th gen Intel desktop chip has this shape.",
-    "credit": "Photo: Eric Gaba (Sting - fr:Sting), CC BY-SA 4.0, via Wikimedia Commons"
+    "credit": "Photo: Eric Gaba (Sting - fr:Sting), CC BY-SA 4.0, via Wikimedia Commons",
+    "print_ok": true
    }
   },
   "cpu_i5_14400f": {
@@ -96,7 +98,8 @@
     "h": "7/70",
     "match": "similar",
     "note": "Shown: Intel Core i5-13600K. Every 12th to 14th gen Intel desktop chip has this shape; only the printing changes.",
-    "credit": "Photo: 4300streetcar, CC BY 4.0, via Wikimedia Commons"
+    "credit": "Photo: 4300streetcar, CC BY 4.0, via Wikimedia Commons",
+    "wipe_print": true
    }
   },
   "cpu_i5_14400": {
@@ -124,7 +127,8 @@
     "h": "b/b5",
     "match": "similar",
     "note": "Shown: an Intel 14th gen Core chip. Every 12th to 14th gen Intel desktop chip has this shape.",
-    "credit": "Photo: Мой Компьютер, CC BY 3.0, via Wikimedia Commons"
+    "credit": "Photo: Мой Компьютер, CC BY 3.0, via Wikimedia Commons",
+    "print_ok": true
    }
   },
   "cpu_r5_5500": {
@@ -151,7 +155,8 @@
     "h": "f/f1",
     "match": "similar",
     "note": "Shown: Ryzen 5 3600. Every AM4 Ryzen has this shape; only the printing changes.",
-    "credit": "Photo: Fritzchens Fritz, CC0, via Wikimedia Commons"
+    "credit": "Photo: Fritzchens Fritz, CC0, via Wikimedia Commons",
+    "wipe_print": true
    }
   },
   "cpu_r5_5600": {
@@ -178,7 +183,8 @@
     "h": "a/a2",
     "match": "similar",
     "note": "Shown: Ryzen 5 5600X. The 5600 looks the same apart from the printing.",
-    "credit": "Photo: Phiarc, CC BY-SA 4.0, via Wikimedia Commons"
+    "credit": "Photo: Phiarc, CC BY-SA 4.0, via Wikimedia Commons",
+    "wipe_print": true
    }
   },
   "cpu_r7_5700x": {
@@ -232,7 +238,8 @@
     "h": "4/4d",
     "match": "similar",
     "note": "Shown: a Ryzen 8000G-series chip. Every AM5 Ryzen has this shape.",
-    "credit": "Photo: Мой Компьютер, CC BY 3.0, via Wikimedia Commons"
+    "credit": "Photo: Мой Компьютер, CC BY 3.0, via Wikimedia Commons",
+    "print_ok": true
    }
   },
   "cpu_r5_7600x": {
@@ -259,7 +266,8 @@
     "h": "a/a0",
     "match": "similar",
     "note": "Shown: Ryzen 5 7600, the non-X version of this chip. They look the same apart from the printing.",
-    "credit": "Photo: FritzchensFritz, CC0, via Wikimedia Commons"
+    "credit": "Photo: FritzchensFritz, CC0, via Wikimedia Commons",
+    "wipe_print": true
    }
   },
   "cpu_r5_9600x": {
@@ -313,7 +321,8 @@
     "h": "3/3d",
     "match": "similar",
     "note": "Shown: Ryzen 5 7600. Every Ryzen 7000 and 8000 desktop chip has this shape; only the printing changes.",
-    "credit": "Photo: Smial, Free Art License, via Wikimedia Commons"
+    "credit": "Photo: Smial, Free Art License, via Wikimedia Commons",
+    "wipe_print": true
    }
   },
   "cpu_r7_9700x": {
@@ -367,7 +376,8 @@
     "h": "a/a3",
     "match": "similar",
     "note": "Shown: Ryzen 9 7900X. Every AM5 Ryzen has this shape; only the printing changes.",
-    "credit": "Photo: CristoCalis, CC BY-SA 4.0, via Wikimedia Commons"
+    "credit": "Photo: CristoCalis, CC BY-SA 4.0, via Wikimedia Commons",
+    "wipe_print": true
    }
   },
   "cpu_r7_7800x3d": {
@@ -421,7 +431,8 @@
     "h": "a/a4",
     "match": "similar",
     "note": "Shown: another AM5 Ryzen chip. The 9800X3D has the same shape; only the printing changes.",
-    "credit": "Photo: FritzchensFritz, CC0, via Wikimedia Commons"
+    "credit": "Photo: FritzchensFritz, CC0, via Wikimedia Commons",
+    "wipe_print": true
    }
   },
   "cpu_r9_9950x": {

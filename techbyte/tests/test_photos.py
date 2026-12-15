@@ -22,6 +22,15 @@ for pid, p in parts.items():
         problems.append("{} cut-out file is missing: {}".format(pid, c["src"]))
     if c["src"] not in site:
         problems.append("{} cut-out is not in parts.js (run tools/build_web.py)".format(pid))
+    # A stand-in CPU photo prints another model's name on the lid. Either say the printing is fine for this part
+    # ("print_ok": the underside, or the same model) or have a plain copy with the printing removed ("wipe_print").
+    if p["cat"] == "cpu" and ph.get("match") != "exact" and not ph.get("print_ok"):
+        if not ph.get("wipe_print"):
+            problems.append("{} shows another CPU's printing; set photo.wipe_print (then run tools/plain_photos.py) or photo.print_ok".format(pid))
+        elif not c.get("plain") or not os.path.exists(os.path.join(ROOT, c["plain"])):
+            problems.append("{} needs its plain photo (run tools/plain_photos.py)".format(pid))
+        elif c["plain"] not in site:
+            problems.append("{} plain photo is not in parts.js (run tools/build_web.py)".format(pid))
 # Speckle: small see-through spots inside a part (a label punched full of holes by the background remover)
 try:
     import numpy as np
