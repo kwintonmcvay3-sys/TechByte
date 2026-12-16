@@ -94,3 +94,7 @@ techbyte/
   docs/                     Parts list, user guide, test log
   assets/logo.png
 ```
+
+## Third-party code
+
+- `qrcode.js`: QR Code Generator for JavaScript by Kazuhiko Arase, MIT license (https://github.com/kazuhikoarase/qrcode-generator), version 1.4.4. Draws the scan codes in the footer and on quotes.

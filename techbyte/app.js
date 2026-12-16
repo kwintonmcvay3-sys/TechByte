@@ -391,10 +391,30 @@ function renderSummary(){
     <div class="q-sum"><span>Parts</span><span>${money(q.parts)}</span>${q.labor?`<span>Labor</span><span>${money(q.labor)}</span>`:""}<span>Sales tax (${+biz.tax||0}% on parts)</span><span>${money(q.tax)}</span><span class="grand">Total</span><span class="grand">${money(q.total)}</span></div>
     <div class="q-notes">${cust.notes?`<div><h4>Notes</h4><p>${esc(cust.notes)}</p></div>`:""}${biz.terms?`<div><h4>Terms</h4><p>${esc(biz.terms)}</p></div>`:""}
       <p class="fine">Part prices from public retailer listings, checked ${esc(checkedLabel)}. ${bad.length?"":"All 14 compatibility checks passed."}</p></div>
+    ${bad.length?"":`<div class="q-qr" id="quoteQr"><span class="qr">${qrSvg(shareUrl(c.ids),"Scan code that opens this build on TechByte")}</span><span><b>Scan to see this build</b><br>Opens this exact parts list on TechByte, with today's prices and the full compatibility check. It does not include your name or contact details.</span></div>`}
   </article>
   <div class="q-noprint q-ok">${q.saved?savedNote(q):""}${budgetNote}${bad.length?"":`<div class="alert good"><b>Ready to send.</b> Every part works together.${biz.markup?` Your parts cost is ${money(q.cost)}; margin on parts is ${money(cents(q.parts-q.cost))}.`:""}</div>`}
   ${!biz.name?`<p class="fine">Add your business name and fees on the right. They are saved on this device for every quote.</p>`:""}</div>`;
 }
+// ---- Scan codes (QR): open the site, or a quoted build, on a phone ----
+// qrcode.js is Kazuhiko Arase's MIT-licensed QR Code generator, kept in this repo so it works offline.
+let qrN=0;
+function qrSvg(text,label){
+  if(typeof qrcode!=="function") return "";
+  // Level L keeps long build links to fewer, bigger squares, which phones read more easily from paper
+  const q=qrcode(0,text.length>60?"L":"M"); q.addData(text); q.make();
+  // crisp edges: no blurred gray between squares, so cameras find them at any screen size
+  return q.createSvgTag({cellSize:4,margin:16,scalable:true,title:{text:label||"Scan code for "+text,id:"qrt"+(++qrN)}}).replace("<svg ",'<svg shape-rendering="crispEdges" ');
+}
+const SITE_URL=location.origin+location.pathname;
+function shareUrl(ids){ return SITE_URL+"#q="+ids.join(","); }
+(function siteQr(){
+  const box=$("siteQr"); if(!box) return;
+  box.innerHTML=qrSvg(SITE_URL,"Scan code that opens TechByte");
+  $("siteQrBtn").onclick=()=>{ $("qrBigCode").innerHTML=qrSvg(SITE_URL,"Large scan code that opens TechByte"); $("qrBigUrl").textContent=SITE_URL.replace(/^https:\/\//,""); $("qrBig").showModal(); };
+  $("qrBigClose").onclick=()=>$("qrBig").close();
+  $("qrBig").addEventListener("click",e=>{ if(e.target===$("qrBig")) $("qrBig").close(); });
+})();
 // ---- Saved quotes: kept on this device, with the prices they were quoted at ----
 const QSTAT=["Draft","Sent","Accepted","Declined"];
 let saved=LS.get("tb_quotes",[]);
@@ -475,7 +495,7 @@ const quoteBlocked=()=>{const q=quoteData(); return !q||check(q.c.ids,false).som
 $("qPrint").onclick=()=>{ if(!quoteBlocked()){ countEvent("quote_printed",String(Date.now()/6e4|0)); window.print(); } };
 $("qCsv").onclick=()=>{const q=quoteData(); if(!q||quoteBlocked()) return; const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([quoteCSV()],{type:"text/csv"})); a.download=q.no+".csv"; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},500);};
 // A share link carries only the part list, never the customer's details or your prices.
-$("qLink").onclick=()=>{if(!state.current||quoteBlocked()) return; copyText($("qLink"),location.origin+location.pathname+"#q="+state.current.ids.join(","),"Copy share link");};
+$("qLink").onclick=()=>{if(!state.current||quoteBlocked()) return; copyText($("qLink"),shareUrl(state.current.ids),"Copy share link");};
 function openShared(){const m=location.hash.match(/^#q=([a-z0-9_,]+)$/i); if(!m) return false;
   const ids=m[1].split(",").filter(id=>P[id]); if(!ids.length) return false;
   pkFrom(ids); setCurrent("a shared link","Shared build","a shared build",ids,{},null); history.replaceState(null,"","#summary"); return true;}

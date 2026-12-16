@@ -350,6 +350,18 @@ main{max-width:var(--wrap);margin:0 auto;padding:24px 20px 48px}
 .foot-in div p{color:var(--graphite);font-size:14px;max-width:60ch}
 .foot-in nav{display:flex;gap:18px;flex-wrap:wrap;align-self:start;font-size:14.5px}
 .foot-in .fine{grid-column:1/-1}
+/* Scan codes: always black on white, with a quiet border, so phone cameras read them in light or dark mode */
+.qr{display:block;background:#fff;line-height:0}
+.qr svg{display:block;width:100%;height:auto}
+.foot-qr{grid-column:1/-1;display:flex;align-items:center;gap:14px;font-size:14px;color:var(--graphite)}
+.qr-btn{border:1px solid var(--rule);border-radius:10px;padding:0;background:#fff;cursor:zoom-in;width:96px;flex:none;overflow:hidden}
+.qr-btn:focus-visible{outline:3px solid var(--accent,#3b5bdb);outline-offset:2px}
+.qr-big{border:0;border-radius:16px;padding:24px;text-align:center;max-width:min(92vw,440px)}
+.qr-big::backdrop{background:rgba(10,10,30,.7)}
+.qr-big .qr{width:min(78vw,360px);margin:10px auto}
+.qr-big h2{margin:0;font-family:var(--head)}
+.q-qr{display:flex;gap:14px;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);font-size:13px}
+.q-qr .qr{width:180px;flex:none}
 
 /* Screen change: a short fade so it is clear the page changed */
 .enter{animation:enter .2s ease-out}

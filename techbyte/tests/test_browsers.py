@@ -119,6 +119,24 @@ def route_brain(page, calls):
     page.route("https://formsubmit.co/**", alert)
 
 
+def scan(page, sel):
+    """Read a QR code on the page with OpenCV's QR reader. None when OpenCV is not installed here."""
+    try:
+        import cv2
+        import numpy as np
+    except ImportError:
+        return None
+    el = page.locator(sel).first
+    if el.count() == 0:
+        return "(no code on the page)"
+    el.scroll_into_view_if_needed()
+    png = el.screenshot()
+    img = cv2.imdecode(np.frombuffer(png, np.uint8), cv2.IMREAD_COLOR)
+    img = cv2.copyMakeBorder(img, 40, 40, 40, 40, cv2.BORDER_CONSTANT, value=(255, 255, 255))
+    text, _, _ = cv2.QRCodeDetector().detectAndDecode(img)
+    return text or "(unreadable code)"
+
+
 def run(p, engine, device, fails):
     label = "{} {}".format(engine, device or "desktop")
     browser = getattr(p, engine).launch()
@@ -192,6 +210,24 @@ def run(p, engine, device, fails):
     page.wait_for_timeout(400)
     if page.evaluate("['qPrint','qCsv','qLink','smCopy'].some(i=>document.getElementById(i).disabled)"):
         fail("quote buttons disabled for a build with no problems")
+    # scan codes: read them with a real QR reader, the way a phone camera would
+    ids = page.evaluate("window.TB && TB.state ? TB.state.current.ids.join(',') : ''") or ""
+    base = page.evaluate("location.origin + location.pathname")
+    got = scan(page, "#quoteQr .qr")
+    if got is not None and (not got.startswith(base + "#q=") or (ids and got != base + "#q=" + ids)):
+        fail("the quote's scan code opens {!r}, not this build".format(got))
+    got = scan(page, "#siteQr")
+    if got is not None and got != base:
+        fail("the footer scan code opens {!r}, not the site".format(got))
+    page.click("#siteQrBtn")
+    page.wait_for_timeout(300)
+    if not page.evaluate("document.getElementById('qrBig').open"):
+        fail("tapping the footer scan code did not show the large code")
+    got = scan(page, "#qrBigCode")
+    if got is not None and got != base:
+        fail("the large scan code opens {!r}, not the site".format(got))
+    page.click("#qrBigClose")
+    page.wait_for_timeout(200)
     # saved quotes: save, survive a reload, reopen, then delete
     page.fill("#qCust input[name=name]", "Bright Smile Dental")
     page.click("#qSave")

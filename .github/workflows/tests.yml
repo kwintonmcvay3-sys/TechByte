@@ -58,7 +58,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - run: pip install playwright
+      - run: pip install playwright opencv-python-headless numpy
       - name: Install test browsers (refresh package lists first, retry once if the mirror hiccups)
         run: |
           sudo apt-get update -q
