@@ -217,6 +217,7 @@ def budget(text):
         v = float(m.group(1))
         return int(v * 1000) if v < 20 else None
     talk = (re.search(r"\b(budget|dollars?|bucks|spend|around|about|under|up to|max|maximum|no more than|price|cost|grand|for|at)\b", t, re.I)
+            or re.search(r"\b(make it|bump it|raise it|go up to|change it to|how about|what about|try)\s+\$?\s*\d{3,5}\b", t, re.I)
             or re.fullmatch(r"\s*\d{3,5}\s*", t)
             or re.search(r"\b(pc|computer|build|rig|desktop|gaming|school|office|editing|streaming|coding|business)\b", t, re.I))
     if not talk:

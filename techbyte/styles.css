@@ -161,6 +161,7 @@ main{max-width:var(--wrap);margin:0 auto;padding:24px 20px 48px}
 
 /* Tekvix chat */
 #log{height:min(56vh,560px);overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px}
+#log>*{flex-shrink:0}  /* a long answer must scroll, never get squeezed until its text spills out of the bubble */
 .msg{max-width:88%;padding:10px 14px;border-radius:10px;white-space:pre-wrap;line-height:1.5;font-size:15.5px}
 .msg.bot{align-self:flex-start;background:var(--bench);border-top-left-radius:3px}
 .msg.user{align-self:flex-end;background:var(--violet);color:#fff;border-top-right-radius:3px}

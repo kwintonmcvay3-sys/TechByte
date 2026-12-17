@@ -237,6 +237,7 @@ class Tekvix:
     # ---------- main entry ----------
     def respond(self, text):
         self.turn += 1
+        self.auto_budget = False
         text = (text or "").strip()
         if not text:
             return self._out("Go ahead, I am listening. Tell me what the computer is for, or what is going wrong.", START_CHIPS, "empty", 1.0, {})
@@ -326,6 +327,14 @@ class Tekvix:
                 and re.search(r"\b(vs\.?|versus|better than|faster than|worse than|compare|comparison|which is better|or|difference between|against)\b", low) \
                 and not re.search(r"\b(work|works|fit|fits|compatible|bottleneck)\b", low):
             return "compare"
+        # "what is the cheapest computer I can build for gaming" asks for a build, not a lesson on the words in it
+        if re.search(r"\b(cheapest|lowest (cost|price)|as cheap as (possible|you can)|least expensive|bare minimum|tight budget|cheap(est)? (way|option))\b", low) \
+                and not ents.get("budget") and not parts \
+                and re.search(r"\b(pc|computer|rig|desktop|tower|build|setup)\b", low) \
+                and not re.search(r"\b(laptops?|notebook|chromebook|macbook|pre-?built|pre built|prebuilts|mini pc|all.in.one)\b", low) \
+                and not re.search(TROUBLE_WORDS, low):
+            ents["cheapest"] = True
+            return "build"
         # A question that one of my notes answers strongly beats guessing a build from a stray word
         # ("my storage is full" is a problem to fix, not a request for more storage; "is it worth upgrading to
         # Windows 11" is a question, not an upgrade order).
@@ -731,6 +740,7 @@ class Tekvix:
     def _do_build(self, text, e):
         self._apply(e)
         n = self.needs
+        self.auto_budget = False
         if e.get("cheapest") and not n.get("use"):
             n["cheapest"] = True
         if not n.get("use"):
@@ -744,6 +754,7 @@ class Tekvix:
             low = planner.cheapest_possible(self.cat, n)
             if low:
                 n["budget"] = int(low[1]) + 1
+                self.auto_budget = True  # they asked for the lowest price, so never call this number "your budget"
         if not n.get("budget"):
             low = planner.cheapest_possible(self.cat, n)
             hint = " With today's prices, a new PC for that starts around {}.".format(self._m(low[1])) if low else ""
@@ -779,7 +790,9 @@ class Tekvix:
         A = self._m(asked).replace(".00", "")
         if not extras and not taxed:
             msg, chips = self._present_parts(text)
-            if self.build:
+            if self.build and getattr(self, "auto_budget", False):
+                msg += "\n\nThat is the parts only. Windows (from $139), a monitor, and {}% sales tax are extra. Give me a budget and I can build something stronger.".format(TAX_RATE)
+            elif self.build:
                 t = self.build["total"]
                 with_tax = round(t * (1 + rate), 2)
                 msg += "\n\nWhat your {} covers: the parts only. With {}% sales tax the parts come to {}{}. Windows (from $139) and a monitor are extra. Say \"include Windows and a monitor\" or \"including tax\" and I will fit them into the {}.".format(
@@ -841,12 +854,18 @@ class Tekvix:
         self._set_build(ids, self._title(ids), n["budget"])
         lines = ["{}: {} ({})".format(self.cat.cats[self.cat.get(i)["cat"]], self.cat.get(i)["name"], self._m(self.cat.get(i)["price"])) for i in ids]
         under = n["budget"] - total
-        opener = self._pick(["Here is what I would build for {} at {}:".format(label, self._m(n["budget"]).replace(".00", "")),
+        auto = getattr(self, "auto_budget", False)
+        opener = "The cheapest new PC for {} that passes every check comes to {}:".format(label, self._m(total)) if auto else self._pick(["Here is what I would build for {} at {}:".format(label, self._m(n["budget"]).replace(".00", "")),
                              "For {} with a {} budget, this is my pick:".format(label, self._m(n["budget"]).replace(".00", "")),
                              "Okay, {} on {}. Here is the plan:".format(label, self._m(n["budget"]).replace(".00", ""))])
         msg = opener + "\n" + "\n".join("- " + l for l in lines)
-        msg += "\n\nParts total: {}{}.".format(self._m(total), ", right at your budget" if under < 15 else ", {} under your budget".format(self._m(under)))
+        if auto:
+            msg += "\n\nParts total: {}.".format(self._m(total))
+        else:
+            msg += "\n\nParts total: {}{}.".format(self._m(total), ", right at your budget" if under < 15 else ", {} under your budget".format(self._m(under)))
         msg += "\n\n" + self._headline(ids)
+        if auto and n.get("use") in ("gaming", "streaming"):
+            msg += " Expect about 60 FPS at 1080p on medium to high settings in most games. The newest, heaviest games may need lower settings, so for 60 FPS on high in everything, spend more on the graphics card."
         up = planner.step_up(self.cat, n, total, s)
         if up and up[1] - total <= max(150, n["budget"] * 0.25):
             diff = [i for i in up[0] if i not in ids]

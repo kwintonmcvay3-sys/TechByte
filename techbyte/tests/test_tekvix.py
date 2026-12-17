@@ -389,6 +389,23 @@ def t_the_assistant_is_called_tekvix():
     assert "Tekvix" in r["reply"], r["reply"][:120]
 
 
+def t_cheapest_build_question_gets_a_build_not_a_lesson():
+    # Demo Day bug: this got the FPS help note instead of a PC
+    for q in ["What is the cheapest computer i can build that can run any game at 60 fps",
+              "whats the cheapest gaming pc", "cheapest pc i can build for school"]:
+        J.reset()
+        r = J.respond(q)
+        assert r["intent"] == "build" and r["build"], (q, r["intent"])
+        assert "your budget" not in r["reply"] and "budget, this is my pick" not in r["reply"], r["reply"][:160]
+    J.reset()
+    assert J.respond("what is fps")["intent"] == "learn"
+    J.reset()
+    assert J.respond("cheapest laptop for school")["intent"] == "laptop"
+    J.reset()
+    J.respond("cheapest gaming pc")
+    assert "$1,000" in J.respond("make it 1000")["reply"]
+
+
 for name, fn in list(globals().items()):
     if name.startswith("t_"):
         test(name[2:], fn)
