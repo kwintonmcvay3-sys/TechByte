@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-16",
+ "checked": "2026-12-17",
  "cats": {
   "cpu": "Processor",
   "cooler": "Cooler",
@@ -686,7 +686,7 @@
    "price": 104,
    "spec": "DDR4, two sticks",
    "src": "Tom's Hardware RAM price index",
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "url": "https://www.tomshardware.com/gift-guides-seasonal-sales/the-lowest-priced-ram-in-2026-price-tracking-on-ddr5-and-ddr4-memory-of-all-capacities",
    "mem": "DDR4",
    "gb": 16,
@@ -706,7 +706,7 @@
    "price": 183.0,
    "spec": "DDR4, two sticks",
    "src": "Tom's Hardware RAM price index",
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "url": "https://www.tomshardware.com/gift-guides-seasonal-sales/the-lowest-priced-ram-in-2026-price-tracking-on-ddr5-and-ddr4-memory-of-all-capacities",
    "mem": "DDR4",
    "gb": 32,
@@ -726,7 +726,7 @@
    "price": 257.0,
    "spec": "DDR5, two sticks",
    "src": "Tom's Hardware RAM price index",
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "url": "https://www.tomshardware.com/gift-guides-seasonal-sales/the-lowest-priced-ram-in-2026-price-tracking-on-ddr5-and-ddr4-memory-of-all-capacities",
    "mem": "DDR5",
    "gb": 16,
@@ -746,7 +746,7 @@
    "price": 369.0,
    "spec": "DDR5, two sticks",
    "src": "Tom's Hardware RAM price index",
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "url": "https://www.tomshardware.com/gift-guides-seasonal-sales/the-lowest-priced-ram-in-2026-price-tracking-on-ddr5-and-ddr4-memory-of-all-capacities",
    "mem": "DDR5",
    "gb": 32,
@@ -766,7 +766,7 @@
    "price": 1079.0,
    "spec": "DDR5, two sticks",
    "src": "Tom's Hardware RAM price index",
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "url": "https://www.tomshardware.com/gift-guides-seasonal-sales/the-lowest-priced-ram-in-2026-price-tracking-on-ddr5-and-ddr4-memory-of-all-capacities",
    "mem": "DDR5",
    "gb": 64,
@@ -803,11 +803,11 @@
   "ssd_nv3_1tb": {
    "cat": "ssd",
    "name": "Kingston NV3 1TB NVMe SSD",
-   "price": 155.4,
+   "price": 157.49,
    "spec": "M.2 NVMe, PCIe 4.0",
    "src": "Amazon listing, sold by Amazon (listofdisks tracker)",
-   "date": "2026-12-16",
-   "url": "https://www.listofdisks.com/products/kingston-nv3-1tb-snv3s-1000g-844b4c?range=30",
+   "date": "2026-12-17",
+   "url": "https://www.listofdisks.com/products/kingston-nv3-1tb-snv3s-1000g-844b4c",
    "iface": "M.2",
    "tb": 1,
    "drives": 1,
@@ -846,7 +846,7 @@
    "price": 379.99,
    "spec": "M.2 NVMe, PCIe 4.0, faster and longer warranty",
    "src": "B&H Photo listing",
-   "date": "2026-12-16",
+   "date": "2026-12-17",
    "url": "https://www.bhphotovideo.com/c/product/1855150-REG/samsung_mz_v9s2t0b_am_2tb_990_evo_plus.html",
    "iface": "M.2",
    "tb": 2,
@@ -865,9 +865,9 @@
    "name": "Samsung 990 Pro 4TB NVMe SSD",
    "price": 699.99,
    "spec": "M.2 NVMe, PCIe 4.0, top speed, 4TB",
-   "src": "Tom's Hardware SSD deals (Amazon)",
-   "date": "2026-12-11",
-   "url": "https://www.tomshardware.com/news/best-ssd-deals",
+   "src": "PC Guide deal (Amazon)",
+   "date": "2026-12-17",
+   "url": "https://www.pcguide.com/deals/4tb-samsung-990-pro-ssd-deal-gets-hundreds-slashed-off-recent-peak-prices-in-holiday-deal/",
    "iface": "M.2",
    "tb": 4,
    "drives": 1,
@@ -905,11 +905,11 @@
   "raid_ssd1": {
    "cat": "raid",
    "name": "2 x Kingston NV3 1TB SSDs (RAID 1 mirror)",
-   "price": 310.8,
+   "price": 314.98,
    "spec": "Two matching M.2 NVMe drives, uses 2 M.2 slots",
-   "src": "Amazon, sold by Amazon ($155.40 each, listofdisks tracker)",
-   "date": "2026-12-16",
-   "url": "https://www.listofdisks.com/products/kingston-nv3-1tb-snv3s-1000g-844b4c?range=30",
+   "src": "Amazon, sold by Amazon ($157.49 each, listofdisks tracker)",
+   "date": "2026-12-17",
+   "url": "https://www.listofdisks.com/products/kingston-nv3-1tb-snv3s-1000g-844b4c",
    "iface": "M.2",
    "tb": 1,
    "drives": 2,
@@ -980,8 +980,8 @@
    "price": 419,
    "spec": "Entry 1080p card, 8GB, about 130 watts, one 8-pin cable",
    "src": "Tom's Hardware GPU price index",
-   "date": "2026-12-16",
-   "url": "https://www.tomshardware.com/news/lowest-gpu-prices",
+   "date": "2026-12-17",
+   "url": "https://www.tomshardware.com/news/gpu-pricing-index",
    "outputs": [
     "HDMI",
     "DisplayPort"
@@ -1011,8 +1011,8 @@
    "price": 461.0,
    "spec": "Solid 1080p card with DLSS, 8GB, about 145 watts, one 8-pin cable",
    "src": "Tom's Hardware GPU price index",
-   "date": "2026-12-16",
-   "url": "https://www.tomshardware.com/news/lowest-gpu-prices",
+   "date": "2026-12-17",
+   "url": "https://www.tomshardware.com/news/gpu-pricing-index",
    "outputs": [
     "HDMI",
     "DisplayPort"
@@ -1042,8 +1042,8 @@
    "price": 509.0,
    "spec": "Fast 1080p card with DLSS, 8GB, about 180 watts, one 8-pin cable",
    "src": "Tom's Hardware GPU price index",
-   "date": "2026-12-16",
-   "url": "https://www.tomshardware.com/news/lowest-gpu-prices",
+   "date": "2026-12-17",
+   "url": "https://www.tomshardware.com/news/gpu-pricing-index",
    "outputs": [
     "HDMI",
     "DisplayPort"
@@ -1073,8 +1073,8 @@
    "price": 509.0,
    "spec": "Fast 1080p card, 8GB, about 160 watts, one 8-pin cable",
    "src": "Tom's Hardware GPU price index",
-   "date": "2026-12-16",
-   "url": "https://www.tomshardware.com/news/lowest-gpu-prices",
+   "date": "2026-12-17",
+   "url": "https://www.tomshardware.com/news/gpu-pricing-index",
    "outputs": [
     "HDMI",
     "DisplayPort"
@@ -1104,8 +1104,8 @@
    "price": 729.0,
    "spec": "Strong 1440p card, 12GB, about 220 watts, two 8-pin cables",
    "src": "Tom's Hardware GPU price index",
-   "date": "2026-12-16",
-   "url": "https://www.tomshardware.com/news/lowest-gpu-prices",
+   "date": "2026-12-17",
+   "url": "https://www.tomshardware.com/news/gpu-pricing-index",
    "outputs": [
     "HDMI",
     "DisplayPort"
@@ -1135,8 +1135,8 @@
    "price": 739,
    "spec": "1080p and 1440p card with 16GB, about 160 watts, one 8-pin cable",
    "src": "Tom's Hardware GPU price index",
-   "date": "2026-12-16",
-   "url": "https://www.tomshardware.com/news/lowest-gpu-prices",
+   "date": "2026-12-17",
+   "url": "https://www.tomshardware.com/news/gpu-pricing-index",
    "outputs": [
     "HDMI",
     "DisplayPort"
@@ -1166,8 +1166,8 @@
    "price": 899.0,
    "spec": "Strong 1440p card with DLSS 4, 12GB, about 250 watts, 16-pin power",
    "src": "Tom's Hardware GPU price index",
-   "date": "2026-12-16",
-   "url": "https://www.tomshardware.com/news/lowest-gpu-prices",
+   "date": "2026-12-17",
+   "url": "https://www.tomshardware.com/news/gpu-pricing-index",
    "outputs": [
     "HDMI",
     "DisplayPort"
@@ -1197,8 +1197,8 @@
    "price": 869.0,
    "spec": "Strong 1440p card, 16GB, about 220 watts, two 8-pin cables",
    "src": "Tom's Hardware GPU price index",
-   "date": "2026-12-16",
-   "url": "https://www.tomshardware.com/news/lowest-gpu-prices",
+   "date": "2026-12-17",
+   "url": "https://www.tomshardware.com/news/gpu-pricing-index",
    "outputs": [
     "HDMI",
     "DisplayPort"
@@ -1228,8 +1228,8 @@
    "price": 1034.0,
    "spec": "1440p max settings, 4K with upscaling, 16GB, about 304 watts, two 8-pin cables",
    "src": "Tom's Hardware GPU price index",
-   "date": "2026-12-16",
-   "url": "https://www.tomshardware.com/news/lowest-gpu-prices",
+   "date": "2026-12-17",
+   "url": "https://www.tomshardware.com/news/gpu-pricing-index",
    "outputs": [
     "HDMI",
     "DisplayPort"
@@ -1259,8 +1259,8 @@
    "price": 1399.0,
    "spec": "High end 1440p and 4K card, 16GB, about 300 watts, 16-pin power",
    "src": "Tom's Hardware GPU price index",
-   "date": "2026-12-16",
-   "url": "https://www.tomshardware.com/news/lowest-gpu-prices",
+   "date": "2026-12-17",
+   "url": "https://www.tomshardware.com/news/gpu-pricing-index",
    "outputs": [
     "HDMI",
     "DisplayPort"
@@ -1290,8 +1290,8 @@
    "price": 2099.0,
    "spec": "4K gaming card, 16GB, about 360 watts, 16-pin power",
    "src": "Tom's Hardware GPU price index",
-   "date": "2026-12-16",
-   "url": "https://www.tomshardware.com/news/lowest-gpu-prices",
+   "date": "2026-12-17",
+   "url": "https://www.tomshardware.com/news/gpu-pricing-index",
    "outputs": [
     "HDMI",
     "DisplayPort"
