@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-20",
+ "checked": "2026-12-21",
  "cats": {
   "cpu": "Processor",
   "cooler": "Cooler",
@@ -46,11 +46,11 @@
   "cpu_i3_14100f": {
    "cat": "cpu",
    "name": "Intel Core i3-14100F",
-   "price": 95,
+   "price": 94.99,
    "spec": "4 cores, 8 threads, no built-in graphics, cooler in the box",
-   "src": "Tom's Hardware CPU price index",
-   "date": "2026-12-20",
-   "url": "https://www.tomshardware.com/gift-guides-seasonal-sales/lowest-cpu-prices-2026",
+   "src": "Amazon listing, sold by Amazon (BasketPrice tracker)",
+   "date": "2026-12-21",
+   "url": "https://www.basketprice.com/p/intel-core-i3-14100f-desktop-processor-4-cores-4-p-cores-0-b0cq1mn1y2",
    "socket": "LGA1700",
    "mem": [
     "DDR4",
@@ -74,10 +74,10 @@
   "cpu_i5_14400f": {
    "cat": "cpu",
    "name": "Intel Core i5-14400F",
-   "price": 149.98,
+   "price": 149.99,
    "spec": "10 cores, 16 threads, no built-in graphics, cooler in the box",
-   "src": "Amazon listing (BasketPrice tracker)",
-   "date": "2026-12-11",
+   "src": "Amazon listing, sold by Amazon (BasketPrice tracker)",
+   "date": "2026-12-21",
    "url": "https://www.basketprice.com/p/intel-core-i5-14400f-desktop-processor-10-cores-6-p-cores-4-b0cq1y7khv",
    "socket": "LGA1700",
    "mem": [
@@ -238,11 +238,11 @@
   "cpu_r5_7600x": {
    "cat": "cpu",
    "name": "AMD Ryzen 5 7600X",
-   "price": 157,
+   "price": 159.0,
    "spec": "6 cores, 12 threads, basic built-in graphics, no cooler in the box",
-   "src": "Tom's Hardware CPU price index",
-   "date": "2026-12-20",
-   "url": "https://www.tomshardware.com/gift-guides-seasonal-sales/lowest-cpu-prices-2026",
+   "src": "Newegg listing with code AMDF35",
+   "date": "2026-12-21",
+   "url": "https://www.newegg.com/AMD-Desktop-CPU-Processor/BrandSubCat/ID-1028-343",
    "socket": "AM5",
    "mem": [
     "DDR5"
@@ -265,11 +265,11 @@
   "cpu_r5_9600x": {
    "cat": "cpu",
    "name": "AMD Ryzen 5 9600X",
-   "price": 169,
+   "price": 173.42,
    "spec": "6 cores, 12 threads, basic built-in graphics, no cooler in the box",
-   "src": "Tom's Hardware CPU price index",
-   "date": "2026-12-20",
-   "url": "https://www.tomshardware.com/gift-guides-seasonal-sales/lowest-cpu-prices-2026",
+   "src": "Amazon listing (ByteSizedDeals tracker)",
+   "date": "2026-12-21",
+   "url": "https://bytesizeddeals.com/cpu/price-checker",
    "socket": "AM5",
    "mem": [
     "DDR5"
@@ -292,11 +292,11 @@
   "cpu_r7_7700x": {
    "cat": "cpu",
    "name": "AMD Ryzen 7 7700X",
-   "price": 209,
+   "price": 219.0,
    "spec": "8 cores, 16 threads, basic built-in graphics, no cooler in the box",
-   "src": "Tom's Hardware CPU price index",
-   "date": "2026-12-20",
-   "url": "https://www.tomshardware.com/gift-guides-seasonal-sales/lowest-cpu-prices-2026",
+   "src": "Newegg listing with code AMDF34",
+   "date": "2026-12-21",
+   "url": "https://www.newegg.com/AMD-Desktop-CPU-Processor/BrandSubCat/ID-1028-343",
    "socket": "AM5",
    "mem": [
     "DDR5"
@@ -319,11 +319,11 @@
   "cpu_r7_9700x": {
    "cat": "cpu",
    "name": "AMD Ryzen 7 9700X",
-   "price": 254,
+   "price": 269.0,
    "spec": "8 cores, 16 threads, basic built-in graphics, no cooler in the box",
-   "src": "Tom's Hardware CPU price index",
-   "date": "2026-12-20",
-   "url": "https://www.tomshardware.com/gift-guides-seasonal-sales/lowest-cpu-prices-2026",
+   "src": "Amazon listing (ByteSizedDeals tracker)",
+   "date": "2026-12-21",
+   "url": "https://bytesizeddeals.com/cpu/price-checker",
    "socket": "AM5",
    "mem": [
     "DDR5"
@@ -346,11 +346,11 @@
   "cpu_r9_9900x": {
    "cat": "cpu",
    "name": "AMD Ryzen 9 9900X",
-   "price": 319,
+   "price": 329.0,
    "spec": "12 cores, 24 threads, basic built-in graphics, no cooler in the box",
-   "src": "Tom's Hardware CPU price index",
-   "date": "2026-12-20",
-   "url": "https://www.tomshardware.com/gift-guides-seasonal-sales/lowest-cpu-prices-2026",
+   "src": "Amazon listing with coupon (ByteSizedDeals tracker)",
+   "date": "2026-12-21",
+   "url": "https://bytesizeddeals.com/cpu/price-checker",
    "socket": "AM5",
    "mem": [
     "DDR5"
@@ -373,11 +373,11 @@
   "cpu_r7_7800x3d": {
    "cat": "cpu",
    "name": "AMD Ryzen 7 7800X3D",
-   "price": 339,
+   "price": 329.8,
    "spec": "8 cores, extra game cache, basic built-in graphics, no cooler in the box",
-   "src": "Tom's Hardware CPU price index",
-   "date": "2026-12-20",
-   "url": "https://www.tomshardware.com/gift-guides-seasonal-sales/lowest-cpu-prices-2026",
+   "src": "Amazon listing (ByteSizedDeals tracker)",
+   "date": "2026-12-21",
+   "url": "https://bytesizeddeals.com/cpu/price-checker",
    "socket": "AM5",
    "mem": [
     "DDR5"
@@ -400,11 +400,11 @@
   "cpu_r7_9800x3d": {
    "cat": "cpu",
    "name": "AMD Ryzen 7 9800X3D",
-   "price": 410,
+   "price": 399.0,
    "spec": "8 cores, extra game cache, the fastest gaming chip here, no cooler in the box",
-   "src": "Tom's Hardware CPU price index",
-   "date": "2026-12-20",
-   "url": "https://www.tomshardware.com/gift-guides-seasonal-sales/lowest-cpu-prices-2026",
+   "src": "Amazon listing (ByteSizedDeals tracker)",
+   "date": "2026-12-21",
+   "url": "https://bytesizeddeals.com/cpu/price-checker",
    "socket": "AM5",
    "mem": [
     "DDR5"
@@ -429,9 +429,9 @@
    "name": "AMD Ryzen 9 9950X",
    "price": 489,
    "spec": "16 cores, 32 threads, basic built-in graphics, no cooler in the box",
-   "src": "Tom's Hardware CPU price index",
-   "date": "2026-12-20",
-   "url": "https://www.tomshardware.com/gift-guides-seasonal-sales/lowest-cpu-prices-2026",
+   "src": "Amazon listing with coupon (ByteSizedDeals tracker)",
+   "date": "2026-12-21",
+   "url": "https://bytesizeddeals.com/cpu/price-checker",
    "socket": "AM5",
    "mem": [
     "DDR5"
@@ -723,11 +723,11 @@
   "ram_d5_16": {
    "cat": "ram",
    "name": "16GB DDR5-6000 kit (2 x 8GB)",
-   "price": 257.0,
+   "price": 247.99,
    "spec": "DDR5, two sticks",
-   "src": "Tom's Hardware RAM price index",
-   "date": "2026-12-20",
-   "url": "https://www.tomshardware.com/gift-guides-seasonal-sales/the-lowest-priced-ram-in-2026-price-tracking-on-ddr5-and-ddr4-memory-of-all-capacities",
+   "src": "Newegg listing",
+   "date": "2026-12-21",
+   "url": "https://www.newegg.com/p/pl?N=100007611+4131+8000+600561668+600006072",
    "mem": "DDR5",
    "gb": 16,
    "sticks": 2,
@@ -743,11 +743,11 @@
   "ram_d5_32": {
    "cat": "ram",
    "name": "32GB DDR5-6000 kit (2 x 16GB)",
-   "price": 369.0,
+   "price": 439.99,
    "spec": "DDR5, two sticks",
-   "src": "Tom's Hardware RAM price index",
-   "date": "2026-12-20",
-   "url": "https://www.tomshardware.com/gift-guides-seasonal-sales/the-lowest-priced-ram-in-2026-price-tracking-on-ddr5-and-ddr4-memory-of-all-capacities",
+   "src": "Newegg listing",
+   "date": "2026-12-21",
+   "url": "https://www.newegg.com/p/pl?d=32gb+ddr5+6000mhz",
    "mem": "DDR5",
    "gb": 32,
    "sticks": 2,
@@ -763,11 +763,11 @@
   "ram_d5_64": {
    "cat": "ram",
    "name": "64GB DDR5-6000 kit (2 x 32GB)",
-   "price": 1079.0,
+   "price": 999.99,
    "spec": "DDR5, two sticks",
-   "src": "Tom's Hardware RAM price index",
-   "date": "2026-12-20",
-   "url": "https://www.tomshardware.com/gift-guides-seasonal-sales/the-lowest-priced-ram-in-2026-price-tracking-on-ddr5-and-ddr4-memory-of-all-capacities",
+   "src": "Newegg listing",
+   "date": "2026-12-21",
+   "url": "https://www.newegg.com/p/pl?d=64gb+ddr5-6000+%282x32gb%29",
    "mem": "DDR5",
    "gb": 64,
    "sticks": 2,
@@ -806,7 +806,7 @@
    "price": 157.49,
    "spec": "M.2 NVMe, PCIe 4.0",
    "src": "Amazon listing, sold by Amazon (listofdisks tracker)",
-   "date": "2026-12-19",
+   "date": "2026-12-21",
    "url": "https://www.listofdisks.com/products/kingston-nv3-1tb-snv3s-1000g-844b4c?range=90",
    "iface": "M.2",
    "tb": 1,
@@ -825,9 +825,9 @@
    "name": "Kingston NV3 2TB NVMe SSD",
    "price": 279.99,
    "spec": "M.2 NVMe, PCIe 4.0",
-   "src": "B&H listing (listofdisks tracker)",
-   "date": "2026-12-11",
-   "url": "https://listofdisks.com/products/kingston-nv3-2tb-snv3s-2000g-8e1a58?offers=all",
+   "src": "Sold by Newegg on Amazon and Best Buy (listofdisks tracker)",
+   "date": "2026-12-21",
+   "url": "https://www.listofdisks.com/products/kingston-nv3-2tb-snv3s-2000g-8e1a58?range=180",
    "iface": "M.2",
    "tb": 2,
    "drives": 1,
@@ -843,11 +843,11 @@
   "ssd_990evo_2tb": {
    "cat": "ssd",
    "name": "Samsung 990 EVO Plus 2TB NVMe SSD",
-   "price": 379.99,
+   "price": 349.99,
    "spec": "M.2 NVMe, PCIe 4.0, faster and longer warranty",
-   "src": "B&H Photo listing",
-   "date": "2026-12-20",
-   "url": "https://www.bhphotovideo.com/c/product/1855150-REG/samsung_mz_v9s2t0b_am_2tb_990_evo_plus.html",
+   "src": "Best Buy listing (listofdisks tracker)",
+   "date": "2026-12-21",
+   "url": "https://www.listofdisks.com/products/samsung-evo-2tb-mz-v9s2t0b-am-298dfa",
    "iface": "M.2",
    "tb": 2,
    "drives": 1,
@@ -886,7 +886,7 @@
    "price": 389.98,
    "spec": "Two matching 3.5 inch NAS hard drives, CMR, uses 2 SATA ports and 2 drive bays",
    "src": "MaxMyBuild tracker (Amazon, $194.99 each)",
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "url": "https://www.maxmybuild.com/storage/hard-drives/wd-red-plus/4tb",
    "iface": "SATA",
    "tb": 4,
@@ -908,7 +908,7 @@
    "price": 314.98,
    "spec": "Two matching M.2 NVMe drives, uses 2 M.2 slots",
    "src": "Amazon, sold by Amazon ($157.49 each, listofdisks tracker)",
-   "date": "2026-12-19",
+   "date": "2026-12-21",
    "url": "https://www.listofdisks.com/products/kingston-nv3-1tb-snv3s-1000g-844b4c?range=90",
    "iface": "M.2",
    "tb": 1,
@@ -1008,11 +1008,11 @@
   "gpu_5060": {
    "cat": "gpu",
    "name": "Nvidia RTX 5060 8GB",
-   "price": 461.0,
+   "price": 499.99,
    "spec": "Solid 1080p card with DLSS, 8GB, about 145 watts, one 8-pin cable",
-   "src": "Tom's Hardware GPU price index",
-   "date": "2026-12-20",
-   "url": "https://www.tomshardware.com/news/lowest-gpu-prices",
+   "src": "Amazon and Best Buy listings (ByteSizedDeals tracker)",
+   "date": "2026-12-21",
+   "url": "https://bytesizeddeals.com/gpu/price-checker",
    "outputs": [
     "HDMI",
     "DisplayPort"
@@ -1039,11 +1039,11 @@
   "gpu_5060ti8": {
    "cat": "gpu",
    "name": "Nvidia RTX 5060 Ti 8GB",
-   "price": 509.0,
+   "price": 529.99,
    "spec": "Fast 1080p card with DLSS, 8GB, about 180 watts, one 8-pin cable",
-   "src": "Tom's Hardware GPU price index",
-   "date": "2026-12-20",
-   "url": "https://www.tomshardware.com/news/lowest-gpu-prices",
+   "src": "Newegg listing (ByteSizedDeals tracker)",
+   "date": "2026-12-21",
+   "url": "https://bytesizeddeals.com/gpu/price-checker",
    "outputs": [
     "HDMI",
     "DisplayPort"
@@ -1101,11 +1101,11 @@
   "gpu_9070gre": {
    "cat": "gpu",
    "name": "AMD Radeon RX 9070 GRE 12GB",
-   "price": 729.0,
+   "price": 699.99,
    "spec": "Strong 1440p card, 12GB, about 220 watts, two 8-pin cables",
-   "src": "Tom's Hardware GPU price index",
-   "date": "2026-12-20",
-   "url": "https://www.tomshardware.com/news/lowest-gpu-prices",
+   "src": "Amazon listing with coupon (ByteSizedDeals tracker)",
+   "date": "2026-12-21",
+   "url": "https://bytesizeddeals.com/gpu/price-checker",
    "outputs": [
     "HDMI",
     "DisplayPort"
@@ -1132,11 +1132,11 @@
   "gpu_9060xt16": {
    "cat": "gpu",
    "name": "AMD Radeon RX 9060 XT 16GB",
-   "price": 739,
+   "price": 719.0,
    "spec": "1080p and 1440p card with 16GB, about 160 watts, one 8-pin cable",
-   "src": "Tom's Hardware GPU price index",
-   "date": "2026-12-20",
-   "url": "https://www.tomshardware.com/news/lowest-gpu-prices",
+   "src": "Amazon listing (ByteSizedDeals tracker)",
+   "date": "2026-12-21",
+   "url": "https://bytesizeddeals.com/gpu/price-checker",
    "outputs": [
     "HDMI",
     "DisplayPort"
@@ -1163,11 +1163,11 @@
   "gpu_5070": {
    "cat": "gpu",
    "name": "Nvidia RTX 5070 12GB",
-   "price": 899.0,
+   "price": 899.99,
    "spec": "Strong 1440p card with DLSS 4, 12GB, about 250 watts, 16-pin power",
-   "src": "Tom's Hardware GPU price index",
-   "date": "2026-12-20",
-   "url": "https://www.tomshardware.com/news/lowest-gpu-prices",
+   "src": "Newegg listing (ByteSizedDeals tracker)",
+   "date": "2026-12-21",
+   "url": "https://bytesizeddeals.com/gpu/price-checker",
    "outputs": [
     "HDMI",
     "DisplayPort"
@@ -1194,11 +1194,11 @@
   "gpu_9070": {
    "cat": "gpu",
    "name": "AMD Radeon RX 9070 16GB",
-   "price": 869.0,
+   "price": 949.99,
    "spec": "Strong 1440p card, 16GB, about 220 watts, two 8-pin cables",
-   "src": "Tom's Hardware GPU price index",
-   "date": "2026-12-20",
-   "url": "https://www.tomshardware.com/news/lowest-gpu-prices",
+   "src": "Newegg listing",
+   "date": "2026-12-21",
+   "url": "https://www.newegg.com/p/pl?d=rx+9070+16gb",
    "outputs": [
     "HDMI",
     "DisplayPort"
@@ -1225,11 +1225,11 @@
   "gpu_9070xt": {
    "cat": "gpu",
    "name": "AMD Radeon RX 9070 XT 16GB",
-   "price": 1034.0,
+   "price": 994.99,
    "spec": "1440p max settings, 4K with upscaling, 16GB, about 304 watts, two 8-pin cables",
-   "src": "Tom's Hardware GPU price index",
-   "date": "2026-12-20",
-   "url": "https://www.tomshardware.com/news/lowest-gpu-prices",
+   "src": "Amazon listing with coupon (ByteSizedDeals tracker)",
+   "date": "2026-12-21",
+   "url": "https://bytesizeddeals.com/gpu/price-checker",
    "outputs": [
     "HDMI",
     "DisplayPort"
@@ -1256,11 +1256,11 @@
   "gpu_5070ti": {
    "cat": "gpu",
    "name": "Nvidia RTX 5070 Ti 16GB",
-   "price": 1399.0,
+   "price": 1299.99,
    "spec": "High end 1440p and 4K card, 16GB, about 300 watts, 16-pin power",
-   "src": "Tom's Hardware GPU price index",
-   "date": "2026-12-20",
-   "url": "https://www.tomshardware.com/news/lowest-gpu-prices",
+   "src": "Amazon listing (ByteSizedDeals tracker)",
+   "date": "2026-12-21",
+   "url": "https://bytesizeddeals.com/gpu/price-checker",
    "outputs": [
     "HDMI",
     "DisplayPort"
@@ -1287,11 +1287,11 @@
   "gpu_5080": {
    "cat": "gpu",
    "name": "Nvidia RTX 5080 16GB",
-   "price": 2099.0,
+   "price": 1899.99,
    "spec": "4K gaming card, 16GB, about 360 watts, 16-pin power",
-   "src": "Tom's Hardware GPU price index",
-   "date": "2026-12-20",
-   "url": "https://www.tomshardware.com/news/lowest-gpu-prices",
+   "src": "Amazon listing (ByteSizedDeals tracker)",
+   "date": "2026-12-21",
+   "url": "https://bytesizeddeals.com/gpu/price-checker",
    "outputs": [
     "HDMI",
     "DisplayPort"
@@ -1361,7 +1361,7 @@
    "price": 109.99,
    "spec": "850 watts, modular, three 8-pin cables plus a native 16-pin (12V-2x6) cable",
    "src": "Newegg listing (sold by Newegg)",
-   "date": "2026-12-20",
+   "date": "2026-12-21",
    "url": "https://www.newegg.com/corsair-rmx-series-atx-3-1-compatible-850-w-cybenetics-gold-power-supply-black-rm850e/p/N82E16817139336",
    "watts": 850,
    "pins8": 3,
