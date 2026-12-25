@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-24",
+ "checked": "2026-12-25",
  "cats": {
   "cpu": "Processor",
   "cooler": "Cooler",
@@ -268,7 +268,7 @@
    "price": 179.0,
    "spec": "6 cores, 12 threads, basic built-in graphics, no cooler in the box",
    "src": "Amazon listing with coupon (ByteSizedDeals tracker)",
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "url": "https://bytesizeddeals.com/cpu/price-checker",
    "socket": "AM5",
    "mem": [
@@ -322,7 +322,7 @@
    "price": 269.0,
    "spec": "8 cores, 16 threads, basic built-in graphics, no cooler in the box",
    "src": "Amazon and Best Buy listings (ByteSizedDeals tracker)",
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "url": "https://bytesizeddeals.com/cpu/price-checker",
    "socket": "AM5",
    "mem": [
@@ -349,7 +349,7 @@
    "price": 329.0,
    "spec": "12 cores, 24 threads, basic built-in graphics, no cooler in the box",
    "src": "Amazon listing with coupon (ByteSizedDeals tracker)",
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "url": "https://bytesizeddeals.com/cpu/price-checker",
    "socket": "AM5",
    "mem": [
@@ -376,7 +376,7 @@
    "price": 329.79,
    "spec": "8 cores, extra game cache, basic built-in graphics, no cooler in the box",
    "src": "Amazon listing (ByteSizedDeals tracker)",
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "url": "https://bytesizeddeals.com/cpu/price-checker",
    "socket": "AM5",
    "mem": [
@@ -403,7 +403,7 @@
    "price": 399.0,
    "spec": "8 cores, extra game cache, the fastest gaming chip here, no cooler in the box",
    "src": "Newegg and Amazon listings (ByteSizedDeals tracker)",
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "url": "https://bytesizeddeals.com/cpu/price-checker",
    "socket": "AM5",
    "mem": [
@@ -430,7 +430,7 @@
    "price": 489,
    "spec": "16 cores, 32 threads, basic built-in graphics, no cooler in the box",
    "src": "Newegg and Amazon listings (ByteSizedDeals tracker)",
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "url": "https://bytesizeddeals.com/cpu/price-checker",
    "socket": "AM5",
    "mem": [
@@ -743,10 +743,10 @@
   "ram_d5_32": {
    "cat": "ram",
    "name": "32GB DDR5-6000 kit (2 x 16GB)",
-   "price": 439.99,
+   "price": 449.99,
    "spec": "DDR5, two sticks",
-   "src": "Best Buy listing (ByteSizedDeals RAM index)",
-   "date": "2026-12-24",
+   "src": "Newegg listing, V-Color DDR5-6000 CL30 2 x 16GB (ByteSizedDeals RAM index)",
+   "date": "2026-12-25",
    "url": "https://bytesizeddeals.com/ram/price-index",
    "mem": "DDR5",
    "gb": 32,
@@ -825,9 +825,9 @@
    "name": "Kingston NV3 2TB NVMe SSD",
    "price": 279.99,
    "spec": "M.2 NVMe, PCIe 4.0",
-   "src": "Sold by Newegg on Best Buy and Walmart (listofdisks tracker)",
-   "date": "2026-12-24",
-   "url": "https://listofdisks.com/products/kingston-nv3-2tb-snv3s-2000g-8e1a58?offers=all",
+   "src": "Sold by Newegg on Best Buy, Walmart and Amazon (listofdisks tracker)",
+   "date": "2026-12-25",
+   "url": "https://www.listofdisks.com/products/kingston-nv3-2tb-snv3s-2000g-8e1a58",
    "iface": "M.2",
    "tb": 2,
    "drives": 1,
@@ -846,7 +846,7 @@
    "price": 349.99,
    "spec": "M.2 NVMe, PCIe 4.0, faster and longer warranty",
    "src": "Best Buy listing (listofdisks tracker)",
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "url": "https://www.listofdisks.com/products/samsung-evo-2tb-mz-v9s2t0b-am-298dfa",
    "iface": "M.2",
    "tb": 2,
@@ -1008,10 +1008,10 @@
   "gpu_5060": {
    "cat": "gpu",
    "name": "Nvidia RTX 5060 8GB",
-   "price": 439.99,
+   "price": 459.99,
    "spec": "Solid 1080p card with DLSS, 8GB, about 145 watts, one 8-pin cable",
-   "src": "Newegg listing (ByteSizedDeals GPU price index)",
-   "date": "2026-12-24",
+   "src": "Newegg listing with email promo (ByteSizedDeals GPU price index)",
+   "date": "2026-12-25",
    "url": "https://bytesizeddeals.com/gpu/price-index",
    "outputs": [
     "HDMI",
@@ -1041,8 +1041,8 @@
    "name": "Nvidia RTX 5060 Ti 8GB",
    "price": 509.99,
    "spec": "Fast 1080p card with DLSS, 8GB, about 180 watts, one 8-pin cable",
-   "src": "Amazon listing (ByteSizedDeals GPU price index)",
-   "date": "2026-12-24",
+   "src": "Newegg listing with email promo (ByteSizedDeals GPU price index)",
+   "date": "2026-12-25",
    "url": "https://bytesizeddeals.com/gpu/price-index",
    "outputs": [
     "HDMI",
@@ -1103,8 +1103,8 @@
    "name": "AMD Radeon RX 9070 GRE 12GB",
    "price": 699.99,
    "spec": "Strong 1440p card, 12GB, about 220 watts, two 8-pin cables",
-   "src": "Amazon listing (ByteSizedDeals GPU price index)",
-   "date": "2026-12-24",
+   "src": "Newegg listing with email promo (ByteSizedDeals GPU price index)",
+   "date": "2026-12-25",
    "url": "https://bytesizeddeals.com/gpu/price-index",
    "outputs": [
     "HDMI",
@@ -1134,8 +1134,8 @@
    "name": "AMD Radeon RX 9060 XT 16GB",
    "price": 729.99,
    "spec": "1080p and 1440p card with 16GB, about 160 watts, one 8-pin cable",
-   "src": "Newegg listing (ByteSizedDeals GPU price index)",
-   "date": "2026-12-24",
+   "src": "Newegg listing with email promo (ByteSizedDeals GPU price index)",
+   "date": "2026-12-25",
    "url": "https://bytesizeddeals.com/gpu/price-index",
    "outputs": [
     "HDMI",
@@ -1166,7 +1166,7 @@
    "price": 909.99,
    "spec": "Strong 1440p card with DLSS 4, 12GB, about 250 watts, 16-pin power",
    "src": "Newegg listing (ByteSizedDeals GPU price index)",
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "url": "https://bytesizeddeals.com/gpu/price-index",
    "outputs": [
     "HDMI",
@@ -1197,7 +1197,7 @@
    "price": 859.99,
    "spec": "Strong 1440p card, 16GB, about 220 watts, two 8-pin cables",
    "src": "Amazon listing (ByteSizedDeals GPU price index)",
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "url": "https://bytesizeddeals.com/gpu/price-index",
    "outputs": [
     "HDMI",
@@ -1227,8 +1227,8 @@
    "name": "AMD Radeon RX 9070 XT 16GB",
    "price": 979.0,
    "spec": "1440p max settings, 4K with upscaling, 16GB, about 304 watts, two 8-pin cables",
-   "src": "Newegg listing (ByteSizedDeals GPU price index)",
-   "date": "2026-12-24",
+   "src": "Newegg listing with email promo (ByteSizedDeals GPU price index)",
+   "date": "2026-12-25",
    "url": "https://bytesizeddeals.com/gpu/price-index",
    "outputs": [
     "HDMI",
@@ -1256,10 +1256,10 @@
   "gpu_5070ti": {
    "cat": "gpu",
    "name": "Nvidia RTX 5070 Ti 16GB",
-   "price": 1339.99,
+   "price": 1299.99,
    "spec": "High end 1440p and 4K card, 16GB, about 300 watts, 16-pin power",
    "src": "Amazon listing (ByteSizedDeals GPU price index)",
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "url": "https://bytesizeddeals.com/gpu/price-index",
    "outputs": [
     "HDMI",
@@ -1290,7 +1290,7 @@
    "price": 1899.99,
    "spec": "4K gaming card, 16GB, about 360 watts, 16-pin power",
    "src": "Amazon listing (ByteSizedDeals GPU price index)",
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "url": "https://bytesizeddeals.com/gpu/price-index",
    "outputs": [
     "HDMI",
@@ -1522,7 +1522,7 @@
    "spec": "23.8 inch, 1920 x 1080, 144Hz IPS, HDMI",
    "price": 99.99,
    "src": "Dell.com price",
-   "date": "2026-12-23",
+   "date": "2026-12-25",
    "url": "https://www.dell.com/en-us/shop/monitors/apd/dell-24-monitor-se2426h/se2426h/-",
    "live": "https://www.google.com/search?tbm=shop&q=Dell+SE2426H",
    "ports": [
