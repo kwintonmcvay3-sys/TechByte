@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-25",
+ "checked": "2026-12-27",
  "cats": {
   "cpu": "Processor",
   "cooler": "Cooler",
@@ -104,9 +104,9 @@
    "name": "Intel Core i5-14400",
    "price": 169.98,
    "spec": "10 cores, 16 threads, built-in graphics, cooler in the box",
-   "src": "Amazon listing, sold by Amazon (BasketPrice tracker)",
-   "date": "2026-12-24",
-   "url": "https://www.basketprice.com/p/intel-core-i5-14400-desktop-processor-10-cores-6-p-cores-4-b0cq1m1yxm",
+   "src": "Amazon and B&H Photo listings (BuildCores tracker)",
+   "date": "2026-12-27",
+   "url": "https://www.buildcores.com/products/CPU/4gpcgj4hc/Intel-Core-i5-14400",
    "socket": "LGA1700",
    "mem": [
     "DDR4",
@@ -184,11 +184,11 @@
   "cpu_r7_5700x": {
    "cat": "cpu",
    "name": "AMD Ryzen 7 5700X",
-   "price": 184.67,
+   "price": 184.0,
    "spec": "8 cores, 16 threads, no built-in graphics, no cooler in the box",
-   "src": "Amazon listing, sold by Amazon (BasketPrice tracker)",
-   "date": "2026-12-24",
-   "url": "https://www.basketprice.com/p/amd-ryzen-7-5700x-8-core-16-thread-unlocked-desktop-b09vchqhz6",
+   "src": "Amazon listing (BuildCores tracker)",
+   "date": "2026-12-27",
+   "url": "https://www.buildcores.com/products/CPU/jhwusuw6y/AMD-Ryzen-7-5700X",
    "socket": "AM4",
    "mem": [
     "DDR4"
@@ -268,7 +268,7 @@
    "price": 179.0,
    "spec": "6 cores, 12 threads, basic built-in graphics, no cooler in the box",
    "src": "Amazon listing with coupon (ByteSizedDeals tracker)",
-   "date": "2026-12-25",
+   "date": "2026-12-27",
    "url": "https://bytesizeddeals.com/cpu/price-checker",
    "socket": "AM5",
    "mem": [
@@ -346,10 +346,10 @@
   "cpu_r9_9900x": {
    "cat": "cpu",
    "name": "AMD Ryzen 9 9900X",
-   "price": 329.0,
+   "price": 369.0,
    "spec": "12 cores, 24 threads, basic built-in graphics, no cooler in the box",
-   "src": "Amazon listing with coupon (ByteSizedDeals tracker)",
-   "date": "2026-12-25",
+   "src": "Amazon and Newegg listings (ByteSizedDeals tracker)",
+   "date": "2026-12-27",
    "url": "https://bytesizeddeals.com/cpu/price-checker",
    "socket": "AM5",
    "mem": [
@@ -373,10 +373,10 @@
   "cpu_r7_7800x3d": {
    "cat": "cpu",
    "name": "AMD Ryzen 7 7800X3D",
-   "price": 329.79,
+   "price": 339.0,
    "spec": "8 cores, extra game cache, basic built-in graphics, no cooler in the box",
-   "src": "Amazon listing (ByteSizedDeals tracker)",
-   "date": "2026-12-25",
+   "src": "Amazon listing with coupon (ByteSizedDeals tracker)",
+   "date": "2026-12-27",
    "url": "https://bytesizeddeals.com/cpu/price-checker",
    "socket": "AM5",
    "mem": [
@@ -402,8 +402,8 @@
    "name": "AMD Ryzen 7 9800X3D",
    "price": 399.0,
    "spec": "8 cores, extra game cache, the fastest gaming chip here, no cooler in the box",
-   "src": "Newegg and Amazon listings (ByteSizedDeals tracker)",
-   "date": "2026-12-25",
+   "src": "Amazon listing with coupon (ByteSizedDeals tracker)",
+   "date": "2026-12-27",
    "url": "https://bytesizeddeals.com/cpu/price-checker",
    "socket": "AM5",
    "mem": [
@@ -427,10 +427,10 @@
   "cpu_r9_9950x": {
    "cat": "cpu",
    "name": "AMD Ryzen 9 9950X",
-   "price": 489,
+   "price": 499.0,
    "spec": "16 cores, 32 threads, basic built-in graphics, no cooler in the box",
-   "src": "Newegg and Amazon listings (ByteSizedDeals tracker)",
-   "date": "2026-12-25",
+   "src": "Amazon, Newegg and Walmart listings (ByteSizedDeals tracker)",
+   "date": "2026-12-27",
    "url": "https://bytesizeddeals.com/cpu/price-checker",
    "socket": "AM5",
    "mem": [
@@ -1008,11 +1008,11 @@
   "gpu_5060": {
    "cat": "gpu",
    "name": "Nvidia RTX 5060 8GB",
-   "price": 459.99,
+   "price": 439.99,
    "spec": "Solid 1080p card with DLSS, 8GB, about 145 watts, one 8-pin cable",
-   "src": "Newegg listing with email promo (ByteSizedDeals GPU price index)",
-   "date": "2026-12-25",
-   "url": "https://bytesizeddeals.com/gpu/price-index",
+   "src": "Newegg listing with email promo (ByteSizedDeals GPU price checker)",
+   "date": "2026-12-27",
+   "url": "https://bytesizeddeals.com/gpu/price-checker",
    "outputs": [
     "HDMI",
     "DisplayPort"
@@ -1041,9 +1041,9 @@
    "name": "Nvidia RTX 5060 Ti 8GB",
    "price": 509.99,
    "spec": "Fast 1080p card with DLSS, 8GB, about 180 watts, one 8-pin cable",
-   "src": "Newegg listing with email promo (ByteSizedDeals GPU price index)",
-   "date": "2026-12-25",
-   "url": "https://bytesizeddeals.com/gpu/price-index",
+   "src": "Newegg listing with email promo (ByteSizedDeals GPU price checker)",
+   "date": "2026-12-27",
+   "url": "https://bytesizeddeals.com/gpu/price-checker",
    "outputs": [
     "HDMI",
     "DisplayPort"
@@ -1103,9 +1103,9 @@
    "name": "AMD Radeon RX 9070 GRE 12GB",
    "price": 699.99,
    "spec": "Strong 1440p card, 12GB, about 220 watts, two 8-pin cables",
-   "src": "Newegg listing with email promo (ByteSizedDeals GPU price index)",
-   "date": "2026-12-25",
-   "url": "https://bytesizeddeals.com/gpu/price-index",
+   "src": "Newegg listing with email promo (ByteSizedDeals GPU price checker)",
+   "date": "2026-12-27",
+   "url": "https://bytesizeddeals.com/gpu/price-checker",
    "outputs": [
     "HDMI",
     "DisplayPort"
@@ -1134,9 +1134,9 @@
    "name": "AMD Radeon RX 9060 XT 16GB",
    "price": 729.99,
    "spec": "1080p and 1440p card with 16GB, about 160 watts, one 8-pin cable",
-   "src": "Newegg listing with email promo (ByteSizedDeals GPU price index)",
-   "date": "2026-12-25",
-   "url": "https://bytesizeddeals.com/gpu/price-index",
+   "src": "Newegg listing with email promo (ByteSizedDeals GPU price checker)",
+   "date": "2026-12-27",
+   "url": "https://bytesizeddeals.com/gpu/price-checker",
    "outputs": [
     "HDMI",
     "DisplayPort"
@@ -1165,9 +1165,9 @@
    "name": "Nvidia RTX 5070 12GB",
    "price": 909.99,
    "spec": "Strong 1440p card with DLSS 4, 12GB, about 250 watts, 16-pin power",
-   "src": "Newegg listing (ByteSizedDeals GPU price index)",
-   "date": "2026-12-25",
-   "url": "https://bytesizeddeals.com/gpu/price-index",
+   "src": "Newegg listing (ByteSizedDeals GPU price checker)",
+   "date": "2026-12-27",
+   "url": "https://bytesizeddeals.com/gpu/price-checker",
    "outputs": [
     "HDMI",
     "DisplayPort"
@@ -1194,11 +1194,11 @@
   "gpu_9070": {
    "cat": "gpu",
    "name": "AMD Radeon RX 9070 16GB",
-   "price": 859.99,
+   "price": 879.99,
    "spec": "Strong 1440p card, 16GB, about 220 watts, two 8-pin cables",
-   "src": "Amazon listing (ByteSizedDeals GPU price index)",
-   "date": "2026-12-25",
-   "url": "https://bytesizeddeals.com/gpu/price-index",
+   "src": "Newegg listing with email promo (ByteSizedDeals GPU price checker)",
+   "date": "2026-12-27",
+   "url": "https://bytesizeddeals.com/gpu/price-checker",
    "outputs": [
     "HDMI",
     "DisplayPort"
@@ -1227,9 +1227,9 @@
    "name": "AMD Radeon RX 9070 XT 16GB",
    "price": 979.0,
    "spec": "1440p max settings, 4K with upscaling, 16GB, about 304 watts, two 8-pin cables",
-   "src": "Newegg listing with email promo (ByteSizedDeals GPU price index)",
-   "date": "2026-12-25",
-   "url": "https://bytesizeddeals.com/gpu/price-index",
+   "src": "Newegg listing with email promo (ByteSizedDeals GPU price checker)",
+   "date": "2026-12-27",
+   "url": "https://bytesizeddeals.com/gpu/price-checker",
    "outputs": [
     "HDMI",
     "DisplayPort"
@@ -1258,9 +1258,9 @@
    "name": "Nvidia RTX 5070 Ti 16GB",
    "price": 1299.99,
    "spec": "High end 1440p and 4K card, 16GB, about 300 watts, 16-pin power",
-   "src": "Amazon listing (ByteSizedDeals GPU price index)",
-   "date": "2026-12-25",
-   "url": "https://bytesizeddeals.com/gpu/price-index",
+   "src": "Amazon listing (ByteSizedDeals GPU price checker)",
+   "date": "2026-12-27",
+   "url": "https://bytesizeddeals.com/gpu/price-checker",
    "outputs": [
     "HDMI",
     "DisplayPort"
@@ -1289,9 +1289,9 @@
    "name": "Nvidia RTX 5080 16GB",
    "price": 1899.99,
    "spec": "4K gaming card, 16GB, about 360 watts, 16-pin power",
-   "src": "Amazon listing (ByteSizedDeals GPU price index)",
-   "date": "2026-12-25",
-   "url": "https://bytesizeddeals.com/gpu/price-index",
+   "src": "Amazon listing (ByteSizedDeals GPU price checker)",
+   "date": "2026-12-27",
+   "url": "https://bytesizeddeals.com/gpu/price-checker",
    "outputs": [
     "HDMI",
     "DisplayPort"
