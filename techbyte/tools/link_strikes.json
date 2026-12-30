@@ -1,1 +1,7 @@
-{}
+{
+ "https://formsubmit.co/ajax/": {
+  "first": "2026-12-30",
+  "last": "2026-12-30",
+  "status": "URLError"
+ }
+}
