@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-31",
+ "checked": "2027-01-01",
  "cats": {
   "cpu": "Processor",
   "cooler": "Cooler",
@@ -267,8 +267,8 @@
    "name": "AMD Ryzen 5 9600X",
    "price": 209.0,
    "spec": "6 cores, 12 threads, basic built-in graphics, no cooler in the box",
-   "src": "Amazon and Newegg listings (ByteSizedDeals CPU price checker)",
-   "date": "2026-12-31",
+   "src": "Amazon listing (ByteSizedDeals CPU price checker)",
+   "date": "2027-01-01",
    "url": "https://bytesizeddeals.com/cpu/price-checker",
    "socket": "AM5",
    "mem": [
@@ -321,8 +321,8 @@
    "name": "AMD Ryzen 7 9700X",
    "price": 339.99,
    "spec": "8 cores, 16 threads, basic built-in graphics, no cooler in the box",
-   "src": "Amazon and Walmart listings (ByteSizedDeals CPU price checker)",
-   "date": "2026-12-31",
+   "src": "Amazon listing (ByteSizedDeals CPU price checker)",
+   "date": "2027-01-01",
    "url": "https://bytesizeddeals.com/cpu/price-checker",
    "socket": "AM5",
    "mem": [
@@ -349,7 +349,7 @@
    "price": 389.99,
    "spec": "12 cores, 24 threads, basic built-in graphics, no cooler in the box",
    "src": "Amazon listing (ByteSizedDeals CPU price checker)",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "url": "https://bytesizeddeals.com/cpu/price-checker",
    "socket": "AM5",
    "mem": [
@@ -376,7 +376,7 @@
    "price": 348.0,
    "spec": "8 cores, extra game cache, basic built-in graphics, no cooler in the box",
    "src": "Amazon listing (ByteSizedDeals CPU price checker)",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "url": "https://bytesizeddeals.com/cpu/price-checker",
    "socket": "AM5",
    "mem": [
@@ -400,10 +400,10 @@
   "cpu_r7_9800x3d": {
    "cat": "cpu",
    "name": "AMD Ryzen 7 9800X3D",
-   "price": 444.0,
+   "price": 437.99,
    "spec": "8 cores, extra game cache, the fastest gaming chip here, no cooler in the box",
-   "src": "Amazon and Newegg listings (ByteSizedDeals CPU price checker)",
-   "date": "2026-12-31",
+   "src": "Amazon listing (ByteSizedDeals CPU price checker)",
+   "date": "2027-01-01",
    "url": "https://bytesizeddeals.com/cpu/price-checker",
    "socket": "AM5",
    "mem": [
@@ -430,7 +430,7 @@
    "price": 499.0,
    "spec": "16 cores, 32 threads, basic built-in graphics, no cooler in the box",
    "src": "Amazon, Newegg and Walmart listings (ByteSizedDeals CPU price checker)",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "url": "https://bytesizeddeals.com/cpu/price-checker",
    "socket": "AM5",
    "mem": [
@@ -746,7 +746,7 @@
    "price": 439.99,
    "spec": "DDR5, two sticks",
    "src": "Best Buy listing, sold by Best Buy, Lexar DDR5-6000 CL38 2 x 16GB (ByteSizedDeals RAM tracker)",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "url": "https://bytesizeddeals.com/ram/32gb-ddr5-5600",
    "mem": "DDR5",
    "gb": 32,
@@ -766,7 +766,7 @@
    "price": 989.99,
    "spec": "DDR5, two sticks",
    "src": "Amazon listing, sold by Amazon, Corsair DDR5-6000 CL40 2 x 32GB (ByteSizedDeals RAM tracker)",
-   "date": "2026-12-30",
+   "date": "2027-01-01",
    "url": "https://bytesizeddeals.com/ram/64gb-ddr5-5600",
    "mem": "DDR5",
    "gb": 64,
@@ -806,7 +806,7 @@
    "price": 148.99,
    "spec": "M.2 NVMe, PCIe 4.0",
    "src": "Amazon listing (ByteSizedDeals SSD price checker)",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "url": "https://bytesizeddeals.com/ssd/price-checker",
    "iface": "M.2",
    "tb": 1,
@@ -908,7 +908,7 @@
    "price": 297.98,
    "spec": "Two matching M.2 NVMe drives, uses 2 M.2 slots",
    "src": "Amazon ($148.99 each, ByteSizedDeals SSD price checker)",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "url": "https://bytesizeddeals.com/ssd/price-checker",
    "iface": "M.2",
    "tb": 1,
@@ -1008,10 +1008,10 @@
   "gpu_5060": {
    "cat": "gpu",
    "name": "Nvidia RTX 5060 8GB",
-   "price": 439.99,
+   "price": 499.99,
    "spec": "Solid 1080p card with DLSS, 8GB, about 145 watts, one 8-pin cable",
-   "src": "Newegg listing with email promo (ByteSizedDeals GPU price checker)",
-   "date": "2026-12-31",
+   "src": "Best Buy listing (ByteSizedDeals GPU price checker)",
+   "date": "2027-01-01",
    "url": "https://bytesizeddeals.com/gpu/price-checker",
    "outputs": [
     "HDMI",
@@ -1039,10 +1039,10 @@
   "gpu_5060ti8": {
    "cat": "gpu",
    "name": "Nvidia RTX 5060 Ti 8GB",
-   "price": 529.99,
+   "price": 569.99,
    "spec": "Fast 1080p card with DLSS, 8GB, about 180 watts, one 8-pin cable",
-   "src": "Amazon listing (ByteSizedDeals GPU price checker)",
-   "date": "2026-12-31",
+   "src": "Best Buy and Newegg listings (ByteSizedDeals GPU price checker)",
+   "date": "2027-01-01",
    "url": "https://bytesizeddeals.com/gpu/price-checker",
    "outputs": [
     "HDMI",
@@ -1101,10 +1101,10 @@
   "gpu_9070gre": {
    "cat": "gpu",
    "name": "AMD Radeon RX 9070 GRE 12GB",
-   "price": 699.99,
+   "price": 729.99,
    "spec": "Strong 1440p card, 12GB, about 220 watts, two 8-pin cables",
-   "src": "Newegg listing with email promo (ByteSizedDeals GPU price checker)",
-   "date": "2026-12-31",
+   "src": "Best Buy and Amazon listings (ByteSizedDeals GPU price checker)",
+   "date": "2027-01-01",
    "url": "https://bytesizeddeals.com/gpu/price-checker",
    "outputs": [
     "HDMI",
@@ -1132,10 +1132,10 @@
   "gpu_9060xt16": {
    "cat": "gpu",
    "name": "AMD Radeon RX 9060 XT 16GB",
-   "price": 729.99,
+   "price": 749.99,
    "spec": "1080p and 1440p card with 16GB, about 160 watts, one 8-pin cable",
-   "src": "Newegg listing with email promo (ByteSizedDeals GPU price checker)",
-   "date": "2026-12-31",
+   "src": "Newegg listing (ByteSizedDeals GPU price checker)",
+   "date": "2027-01-01",
    "url": "https://bytesizeddeals.com/gpu/price-checker",
    "outputs": [
     "HDMI",
@@ -1166,7 +1166,7 @@
    "price": 909.99,
    "spec": "Strong 1440p card with DLSS 4, 12GB, about 250 watts, 16-pin power",
    "src": "Newegg listing (ByteSizedDeals GPU price checker)",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "url": "https://bytesizeddeals.com/gpu/price-checker",
    "outputs": [
     "HDMI",
@@ -1194,10 +1194,10 @@
   "gpu_9070": {
    "cat": "gpu",
    "name": "AMD Radeon RX 9070 16GB",
-   "price": 879.99,
+   "price": 999.99,
    "spec": "Strong 1440p card, 16GB, about 220 watts, two 8-pin cables",
-   "src": "Newegg listing with email promo (ByteSizedDeals GPU price checker)",
-   "date": "2026-12-31",
+   "src": "Amazon listing (ByteSizedDeals GPU price checker)",
+   "date": "2027-01-01",
    "url": "https://bytesizeddeals.com/gpu/price-checker",
    "outputs": [
     "HDMI",
@@ -1225,10 +1225,10 @@
   "gpu_9070xt": {
    "cat": "gpu",
    "name": "AMD Radeon RX 9070 XT 16GB",
-   "price": 979.0,
+   "price": 1045.0,
    "spec": "1440p max settings, 4K with upscaling, 16GB, about 304 watts, two 8-pin cables",
-   "src": "Newegg listing with email promo (ByteSizedDeals GPU price checker)",
-   "date": "2026-12-31",
+   "src": "Amazon and Newegg listings (ByteSizedDeals GPU price checker)",
+   "date": "2027-01-01",
    "url": "https://bytesizeddeals.com/gpu/price-checker",
    "outputs": [
     "HDMI",
@@ -1259,7 +1259,7 @@
    "price": 1299.99,
    "spec": "High end 1440p and 4K card, 16GB, about 300 watts, 16-pin power",
    "src": "Amazon listing (ByteSizedDeals GPU price checker)",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "url": "https://bytesizeddeals.com/gpu/price-checker",
    "outputs": [
     "HDMI",
@@ -1289,8 +1289,8 @@
    "name": "Nvidia RTX 5080 16GB",
    "price": 1899.99,
    "spec": "4K gaming card, 16GB, about 360 watts, 16-pin power",
-   "src": "Amazon listing (ByteSizedDeals GPU price checker)",
-   "date": "2026-12-31",
+   "src": "Best Buy listing (ByteSizedDeals GPU price checker)",
+   "date": "2027-01-01",
    "url": "https://bytesizeddeals.com/gpu/price-checker",
    "outputs": [
     "HDMI",
